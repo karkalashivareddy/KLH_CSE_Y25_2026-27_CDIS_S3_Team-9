@@ -6,6 +6,7 @@ import { useAuth } from './auth-context'
 import { AdminCatalogPage, CatalogPage, ProductDetailPage } from './catalog'
 import { CartPage, CartProvider, useCart } from './cart'
 import { AdminOrderDetailPage, AdminOrdersPage, CheckoutPage, OrderDetailPage, OrderHistoryPage } from './orders'
+import { ThemeProvider } from './ThemeProvider'
 
 const links = [
   { href: '/', label: 'Overview', icon: '◫' },
@@ -152,7 +153,7 @@ function AdminPage() {
 }
 
 export default function App() {
-  return <AuthProvider><CartProvider><ErrorBoundary><Shell><Routes>
+  return <ThemeProvider><AuthProvider><CartProvider><ErrorBoundary><Shell><Routes>
     <Route path="/" element={<Overview />} />
     <Route path="/architecture" element={<InformationPage title="Architecture" copy="The target architecture and design decisions are maintained in the repository documentation." />} />
      <Route path="/recovery" element={<InformationPage title="Recovery planning" copy="Recovery objectives and workflows are being defined; no recovery automation is available." />} />
@@ -170,5 +171,5 @@ export default function App() {
     <Route path="/account" element={<ProtectedRoute><AccountPage /></ProtectedRoute>} />
     <Route path="/admin" element={<ProtectedRoute requiredRole="ADMIN"><AdminPage /></ProtectedRoute>} />
     <Route path="*" element={<Navigate to="/" replace />} />
-  </Routes></Shell></ErrorBoundary></CartProvider></AuthProvider>
+  </Routes></Shell></ErrorBoundary></CartProvider></AuthProvider></ThemeProvider>
 }
