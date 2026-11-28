@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { installMockApi, setTheme, type MockApiOptions } from './fixtures/mockApp'
+import { installMockApi, setMotion, setTheme, type MockApiOptions } from './fixtures/mockApp'
 import { filterBenign, installRuntimeGuards, writeEvidence, type EvidenceEntry } from './fixtures/evidence'
 
 interface SweepRoute {
@@ -41,11 +41,22 @@ for (const route of routes) {
     for (const viewport of viewports) {
       test(`sweep ${route.name} ${theme} ${viewport.width}x${viewport.height}`, async ({ page }, testInfo) => {
         await setTheme(page, theme)
+        // Stable a11y snapshots: disable theme transitions so axe never samples
+        // intermediate colours. Reduced-motion is itself part of the WCAG sweep.
+        await setMotion(page, 'off')
         await page.setViewportSize({ width: viewport.width, height: viewport.height })
         const guards = installRuntimeGuards(page)
         await installMockApi(page, route.mock)
-        await page.goto(route.path, { waitUntil: 'domcontentloaded' })
+        await page.goto(route.path, { waitUntil: 'load' })
+        await page.evaluate(() => document.fonts.ready)
         await expect(page.getByRole('heading', { name: route.waitFor }).first()).toBeVisible()
+        // Wait for the first committed style/layout pass so axe never samples
+        // transient pre-paint colours.
+        await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+        await expect.poll(() => page.evaluate(() => {
+          const content = document.querySelector('main .page-content') ?? document.body
+          return getComputedStyle(content).color === getComputedStyle(document.body).color
+        }), { timeout: 5000 }).toBe(true)
 
         const overflow = await page.evaluate(() => {
           const doc = document.documentElement
