@@ -45,11 +45,15 @@ for (const route of routes) {
         const guards = installRuntimeGuards(page)
         await installMockApi(page, route.mock)
         await page.goto(route.path, { waitUntil: 'domcontentloaded' })
-        await expect(page.getByText(route.waitFor).first()).toBeVisible()
+        await expect(page.getByRole('heading', { name: route.waitFor }).first()).toBeVisible()
 
         const overflow = await page.evaluate(() => {
           const doc = document.documentElement
-          return doc.scrollWidth > window.innerWidth + 1
+          const overflowing = [...doc.querySelectorAll('body *')]
+            .filter((element) => element.getBoundingClientRect().right > window.innerWidth + 1)
+            .slice(0, 8)
+            .map((element) => `${element.tagName.toLowerCase()}.${element.className || '(no class)'}`.slice(0, 160))
+          return { detected: doc.scrollWidth > window.innerWidth + 1, elements: overflowing }
         })
 
         const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22a', 'wcag22aa']).analyze()
@@ -59,13 +63,19 @@ for (const route of routes) {
           viewport,
           project: testInfo.project.name,
           timestamp: new Date().toISOString(),
-          horizontalOverflow: overflow,
+          horizontalOverflow: overflow.detected,
+          overflowElements: overflow.elements,
           consoleErrors: filterBenign(guards.consoleErrors),
           consoleWarnings: filterBenign(guards.consoleWarnings),
           pageErrors: guards.pageErrors,
           requestFailures: guards.requestFailures.filter((entry) => !/\/api\/v1\//.test(entry) || route.mock.offline === true),
           cspViolations: guards.cspViolations,
-          axeViolations: axe.violations.map((violation) => ({ id: violation.id, impact: violation.impact, help: violation.help })),
+          axeViolations: axe.violations.map((violation) => ({
+            id: violation.id,
+            impact: violation.impact,
+            help: violation.help,
+            nodes: violation.nodes.map((node) => `${node.target.join(' ')} :: ${node.failureSummary ?? ''}`),
+          })),
         }
 
         const fileName = `sweep-${route.name}-${theme}-${viewport.width}x${viewport.height}-${testInfo.project.name}.json`

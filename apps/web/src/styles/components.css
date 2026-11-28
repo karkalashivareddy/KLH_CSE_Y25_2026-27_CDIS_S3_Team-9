@@ -251,10 +251,13 @@
   gap: var(--space-4);
   height: 3.25rem;
   padding: 0 var(--space-6);
+  background: var(--surface-1);
   border-bottom: 1px solid var(--border);
   color: var(--text-3);
   font-size: var(--text-xs);
 }
+.breadcrumb { color: var(--text-3); }
+.breadcrumb span { color: var(--text-3); }
 .breadcrumb strong { color: var(--text); }
 .env-pill {
   display: inline-flex;

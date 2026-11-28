@@ -1,22 +1,85 @@
 /* Phase D accessible auth form enhancements. */
 
-.auth-form .password-field {
+/* The legacy auth styles are light-only; map them onto theme tokens. */
+.auth-card {
+  background: var(--surface-1);
+  border-color: var(--border);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+}
+.auth-card h1 { color: var(--text); }
+.auth-form label { color: var(--text-2); }
+.auth-form input {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text);
+}
+.auth-form button,
+.auth-card > button {
+  background: var(--primary);
+  color: var(--primary-contrast);
+}
+.field-hint,
+.auth-switch,
+.auth-card [role='status'],
+.account-lead { color: var(--text-2); }
+.auth-switch a,
+.auth-card a,
+.account-details dd a { color: var(--primary); }
+.form-error,
+.nav-error { color: var(--danger); }
+.form-notice {
+  background: color-mix(in oklab, var(--success) 12%, var(--surface-1));
+  color: var(--success);
+}
+.account-details dt { color: var(--text-3); }
+
+.auth-card .auth-aside {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-content: end;
+  gap: var(--space-2);
+  min-height: 8rem;
+  margin-block: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+
+.auth-aside .aurora,
+.auth-aside .grid-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.auth-aside > strong { color: var(--text); font-size: var(--text-lg); }
+.auth-aside > small { color: var(--text-2); font-size: var(--text-xs); line-height: 1.6; }
+
+.auth-form .password-field {
   display: flex;
   align-items: center;
+  gap: var(--space-2);
 }
 
 .auth-form .password-field input {
-  width: 100%;
-  padding-right: var(--space-12);
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  padding-right: var(--space-3);
 }
 
 .auth-form .password-toggle {
-  position: absolute;
-  inset-inline-end: var(--space-1);
+  flex: 0 0 auto;
   min-width: 44px;
   min-height: 44px;
-  padding: 0;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
   color: var(--text-3);
 }
 
