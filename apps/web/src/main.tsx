@@ -8,6 +8,9 @@ import './styles/tokens.css'
 import './styles/base.css'
 import './styles/components.css'
 import './styles/auth.css'
+import './styles/routes-commerce.css'
+import './styles/visuals.css'
+import './styles/showcase.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
