@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CloudResilience">
+  <rect width="64" height="64" rx="14" fill="#0A0F1A"/>
+  <path d="M18 44V20h13c8 0 13 4 13 11s-5 11-13 11H18Zm7-6h6c4 0 6-2 6-5s-2-5-6-5h-6v10Z" fill="#2DD4BF"/>
+  <path d="M18 20h7v24h-7z" fill="#4F8CFF"/>
+</svg>

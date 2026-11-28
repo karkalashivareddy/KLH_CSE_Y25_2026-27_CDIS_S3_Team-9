@@ -1,46 +1,211 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
-import { CatalogPage } from './catalog'
-import { AuthContext } from './auth-context'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { AdminCatalogPage, CatalogPage, ProductDetailPage } from './catalog'
+import { AuthContext, type AuthContextValue } from './auth-context'
 import { CartProvider } from './cart'
 
-const page = { content: [
-  { id: 'p-1', sku: 'LAMP-1', name: 'Desk lamp', slug: 'desk-lamp', price: 29.5, currency: 'USD', category_id: 'c-1', category_name: 'Lighting', available_quantity: 2 },
-], page: 0, size: 12, totalElements: 13, totalPages: 2 }
-const auth = { user: null, loading: false, login: vi.fn(), register: vi.fn(), logout: vi.fn() }
-function renderCatalog() { return render(<AuthContext.Provider value={auth}><CartProvider><MemoryRouter><CatalogPage/></MemoryRouter></CartProvider></AuthContext.Provider>) }
+const product = { id: 'p-1', sku: 'LAMP-1', name: 'Desk lamp', slug: 'desk-lamp', price: 29.5, currency: 'USD', category_id: 'c-1', category_name: 'Lighting', available_quantity: 2 }
+const page = { content: [product], page: 0, size: 12, totalElements: 13, totalPages: 2 }
+const categories = [{ id: 'c-1', name: 'Lighting', slug: 'lighting', active: true }]
+const customer = { id: 'u-1', email: 'buyer@example.test', firstName: 'Test', lastName: 'Buyer', roles: ['CUSTOMER' as const] }
+const emptyCart = { cartId: null, itemCount: 0, totalQuantity: 0, subtotal: 0, currency: 'USD', items: [] }
+const anonymous: AuthContextValue = { user: null, loading: false, login: vi.fn(), register: vi.fn(), logout: vi.fn() }
+const signedIn: AuthContextValue = { ...anonymous, user: customer }
+
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), { status })
+}
+
+function renderCatalog(initialEntries = ['/catalog']) {
+  return render(<AuthContext.Provider value={anonymous}><CartProvider><MemoryRouter initialEntries={initialEntries}><CatalogPage /></MemoryRouter></CartProvider></AuthContext.Provider>)
+}
+
+function renderDetail(path: string, initialEntries: string[], auth: AuthContextValue = signedIn) {
+  return render(<AuthContext.Provider value={auth}><CartProvider><MemoryRouter initialEntries={initialEntries}><Routes><Route path={path} element={<ProductDetailPage />} /></Routes></MemoryRouter></CartProvider></AuthContext.Provider>)
+}
+
+function HistoryControls() {
+  const navigate = useNavigate()
+  const location = useLocation()
+  return <><span data-testid="current-search">{location.search}</span><button type="button" onClick={() => navigate(-1)}>History back</button><button type="button" onClick={() => navigate(1)}>History forward</button></>
+}
 
 describe('catalog page', () => {
-  afterEach(() => vi.unstubAllGlobals())
+  afterEach(() => {
+    cleanup()
+    vi.unstubAllGlobals()
+    Object.defineProperty(window.navigator, 'onLine', { configurable: true, get: () => true })
+  })
 
   it('renders API products, category filters, availability and database pagination', async () => {
-    const fetchMock=vi.fn()
-      .mockResolvedValueOnce(new Response(JSON.stringify([{id:'c-1',name:'Lighting',slug:'lighting',active:true}]),{status:200}))
-      .mockResolvedValueOnce(new Response(JSON.stringify(page),{status:200}))
-      .mockResolvedValueOnce(new Response(JSON.stringify(page),{status:200}))
-    vi.stubGlobal('fetch',fetchMock)
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(json(categories))
+      .mockResolvedValueOnce(json(page))
+      .mockResolvedValueOnce(json(page))
+    vi.stubGlobal('fetch', fetchMock)
     renderCatalog()
-    expect(await screen.findByRole('link',{name:'Desk lamp'})).toBeTruthy()
+    expect(await screen.findByRole('link', { name: 'Desk lamp' })).toBeTruthy()
     expect(screen.getByText('2 available')).toBeTruthy()
-    fireEvent.change(screen.getByLabelText('Search products'),{target:{value:'lamp'}})
-    fireEvent.click(screen.getByRole('button',{name:'Apply filters'}))
-    await waitFor(()=>expect(fetchMock).toHaveBeenCalledTimes(3))
+    expect(screen.getByTestId('catalog-page')).toBeTruthy()
+    fireEvent.change(screen.getByLabelText('Search products'), { target: { value: 'lamp' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3))
     expect(String(fetchMock.mock.calls[2][0])).toContain('q=lamp')
-    fireEvent.click(screen.getByRole('button',{name:'Next'}))
-    await waitFor(()=>expect(fetchMock).toHaveBeenCalledTimes(4))
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(4))
     expect(String(fetchMock.mock.calls[3][0])).toContain('page=1')
   })
 
   it('shows honest empty and API failure states', async () => {
-    vi.stubGlobal('fetch',vi.fn()
-      .mockResolvedValueOnce(new Response(JSON.stringify([]),{status:200}))
-      .mockResolvedValueOnce(new Response(JSON.stringify({...page,content:[],totalElements:0,totalPages:0}),{status:200})))
-    const {unmount}=renderCatalog()
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(json([]))
+      .mockResolvedValueOnce(json({ ...page, content: [], totalElements: 0, totalPages: 0 })))
+    const { unmount } = renderCatalog()
     expect(await screen.findByText('No products found')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Clear filters' })).toBeTruthy()
     unmount()
-    vi.stubGlobal('fetch',vi.fn().mockResolvedValue(new Response(JSON.stringify({message:'unavailable'}),{status:503})))
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json({ message: 'unavailable' }, 503)))
     renderCatalog()
-    expect(await screen.findByRole('alert')).toBeTruthy()
+    expect(await screen.findByText('Products could not be loaded. Please retry.')).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: 'Retry' }).length).toBeGreaterThan(0)
+  })
+
+  it('reserves height while loading and ignores a response that becomes stale', async () => {
+    let resolveInitial: (value: Response) => void = () => undefined
+    const initial = new Promise<Response>((resolve) => { resolveInitial = resolve })
+    const fetchMock = vi.fn(async (input: unknown) => String(input).includes('/categories') ? json(categories) : initial)
+    vi.stubGlobal('fetch', fetchMock)
+    renderCatalog()
+    expect(screen.getByTestId('catalog-skeleton')).toBeTruthy()
+    await act(async () => { resolveInitial(json(page)); await initial })
+    expect(await screen.findByText('Desk lamp')).toBeTruthy()
+    expect(screen.queryByTestId('catalog-skeleton')).toBeNull()
+  })
+
+  it('keeps the newest results when an earlier filter response arrives late', async () => {
+    let resolveOld: (value: Response) => void = () => undefined
+    let resolveNew: (value: Response) => void = () => undefined
+    const oldResponse = new Promise<Response>((resolve) => { resolveOld = resolve })
+    const newResponse = new Promise<Response>((resolve) => { resolveNew = resolve })
+    const oldPage = { ...page, content: [{ ...product, id: 'p-old', name: 'Old lamp' }] }
+    const newPage = { ...page, content: [{ ...product, id: 'p-new', name: 'New lamp' }] }
+    vi.stubGlobal('fetch', vi.fn(async (input: unknown) => {
+      const url = String(input)
+      if (url.includes('/categories')) return json(categories)
+      if (url.includes('q=old')) return oldResponse
+      if (url.includes('q=new')) return newResponse
+      return json(page)
+    }))
+    renderCatalog()
+    expect(await screen.findByText('Desk lamp')).toBeTruthy()
+    fireEvent.change(screen.getByLabelText('Search products'), { target: { value: 'old' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
+    fireEvent.change(screen.getByLabelText('Search products'), { target: { value: 'new' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
+    await waitFor(() => expect(screen.getByTestId('catalog-refreshing')).toBeTruthy())
+    await act(async () => { resolveNew(json(newPage)); await newResponse })
+    expect(await screen.findByText('New lamp')).toBeTruthy()
+    await act(async () => { resolveOld(json(oldPage)); await oldResponse })
+    expect(screen.queryByText('Old lamp')).toBeNull()
+    expect(screen.getByText('New lamp')).toBeTruthy()
+  })
+
+  it('restores query, category, page, sort and direction from router history', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (input: unknown) => String(input).includes('/categories') ? json(categories) : json(page)))
+    render(<AuthContext.Provider value={anonymous}><CartProvider><MemoryRouter initialEntries={['/catalog', '/catalog?q=lamp&categoryId=c-1&page=1&sort=price&direction=desc']} initialIndex={1}>
+      <HistoryControls /><CatalogPage />
+    </MemoryRouter></CartProvider></AuthContext.Provider>)
+    expect(await screen.findByText('Desk lamp')).toBeTruthy()
+    expect(screen.getByLabelText('Search products')).toHaveValue('lamp')
+    expect(screen.getByLabelText('Category')).toHaveValue('c-1')
+    expect(screen.getByLabelText('Sort by')).toHaveValue('price')
+    expect(screen.getByLabelText('Direction')).toHaveValue('desc')
+    fireEvent.click(screen.getByRole('button', { name: 'History back' }))
+    await waitFor(() => expect(screen.getByTestId('current-search').textContent).toBe(''))
+    await waitFor(() => expect(screen.getByLabelText('Search products')).toHaveValue(''))
+    fireEvent.click(screen.getByRole('button', { name: 'History forward' }))
+    await waitFor(() => expect(screen.getByLabelText('Search products')).toHaveValue('lamp'))
+  })
+
+  it('shows an offline banner instead of inventing a catalog', async () => {
+    Object.defineProperty(window.navigator, 'onLine', { configurable: true, get: () => false })
+    vi.stubGlobal('fetch', vi.fn(async () => json({ message: 'offline' }, 503)))
+    renderCatalog()
+    expect(await screen.findByTestId('offline-notice')).toBeTruthy()
+    expect(screen.queryByText('Products could not be loaded. Please retry.')).toBeNull()
+  })
+})
+
+describe('product detail page', () => {
+  afterEach(() => {
+    cleanup()
+    vi.unstubAllGlobals()
+  })
+
+  it('loads a real product, uses a deterministic placeholder and adds to cart', async () => {
+    const fetchMock = vi.fn(async (input: unknown) => {
+      const url = String(input)
+      if (url.includes('/auth/csrf')) return json({ headerName: 'X-XSRF-TOKEN', token: 'csrf-token' })
+      if (url.includes('/cart')) return json(emptyCart)
+      if (url.endsWith('/products/p-1')) return json(product)
+      return json({})
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    renderDetail('/products/:id', ['/products/p-1'])
+    expect(await screen.findByRole('heading', { name: 'Desk lamp' })).toBeTruthy()
+    expect(screen.getByText('Illustrative simulation')).toBeTruthy()
+    expect(screen.getByRole('img', { name: `Illustrative placeholder for Desk lamp` })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Add to cart' }))
+    expect(await screen.findByText('Added to your cart.')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Back to catalog' })).toBeTruthy()
+  })
+
+  it('shows Product not found for a 404 and never requests an empty id', async () => {
+    const notFoundFetch = vi.fn(async () => json({ message: 'Product not found' }, 404))
+    vi.stubGlobal('fetch', notFoundFetch)
+    renderDetail('/products/:id', ['/products/missing'])
+    expect(await screen.findByText('Product not found')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Add to cart' })).toBeNull()
+
+    cleanup()
+    const emptyFetch = vi.fn(async () => json({}))
+    vi.stubGlobal('fetch', emptyFetch)
+    renderDetail('/products', ['/products'], anonymous)
+    expect(await screen.findByText('Product not found')).toBeTruthy()
+    expect(emptyFetch).not.toHaveBeenCalled()
+  })
+})
+
+describe('admin catalog', () => {
+  afterEach(() => { cleanup(); vi.unstubAllGlobals() })
+
+  it('validates forms, confirms archive, and renders inventory in tables', async () => {
+    const statusUpdates: unknown[] = []
+    const created: unknown[] = []
+    vi.stubGlobal('fetch', vi.fn(async (input: unknown, init?: RequestInit) => {
+      const url = String(input)
+      if (url.includes('/auth/csrf')) return json({ headerName: 'X-XSRF-TOKEN', token: 'csrf-token' })
+      if (url.endsWith('/admin/categories')) return json(categories)
+      if (url.endsWith('/admin/products') && !init?.method) return json([product])
+      if (url.endsWith('/admin/products') && init?.method === 'POST') { created.push(JSON.parse(String(init.body))); return json(product) }
+      if (url.endsWith('/admin/inventory/p-1')) return json({ inventory: { quantity_on_hand: 10, quantity_reserved: 2, available_quantity: 8 }, movements: [{ id: 'm-1', movement_type: 'INITIAL', quantity_delta: 10, reserved_delta: 0, reason: 'Seed' }] })
+      if (url.includes('/admin/products/p-1/status')) { statusUpdates.push(JSON.parse(String(init?.body))); return json(product) }
+      return json({})
+    }))
+    const admin = { user: { ...customer, roles: ['ADMIN' as const] }, loading: false, login: vi.fn(), register: vi.fn(), logout: vi.fn() }
+    render(<AuthContext.Provider value={admin}><MemoryRouter initialEntries={['/admin/catalog']}><AdminCatalogPage /></MemoryRouter></AuthContext.Provider>)
+    expect(await screen.findByText('Recent movements')).toBeTruthy()
+    expect(screen.getAllByText('10').length).toBeGreaterThan(0)
+    expect(screen.getByText('Seed')).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Create draft' }))
+    expect(screen.getByText('Enter a SKU.')).toBeTruthy()
+    expect(created).toHaveLength(0)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Archive product' }))
+    const dialog = screen.getByRole('dialog', { name: 'Archive product confirmation' })
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Archive product' }))
+    await waitFor(() => expect(statusUpdates).toEqual([{ status: 'ARCHIVED' }]))
   })
 })

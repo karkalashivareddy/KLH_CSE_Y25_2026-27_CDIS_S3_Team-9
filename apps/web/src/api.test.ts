@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { checkout, getApiHealth, login, logout } from './api'
+import { checkout, getApiHealth, getProducts, login, logout } from './api'
 
 describe('getApiHealth', () => {
   afterEach(() => vi.unstubAllGlobals())
@@ -16,6 +16,18 @@ describe('getApiHealth', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 503 })))
 
     await expect(getApiHealth()).rejects.toThrow('Request failed (503)')
+  })
+
+  it('turns malformed JSON into a scoped API error', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{not-json', { status: 200 })))
+
+    await expect(getApiHealth()).rejects.toThrow('The server returned malformed JSON.')
+  })
+
+  it('rejects an unexpected response shape at the API boundary', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ results: [] }), { status: 200 })))
+
+    await expect(getProducts()).rejects.toThrow('The server returned an unexpected response.')
   })
 
   it('uses a server-provided CSRF token for session login and logout', async () => {

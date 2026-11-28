@@ -1,0 +1,18 @@
+{
+  "route": "/login",
+  "theme": "dark",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "project": "chromium-desktop",
+  "timestamp": "2026-11-28T17:16:41.110Z",
+  "horizontalOverflow": false,
+  "overflowElements": [],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "cspViolations": [],
+  "axeViolations": []
+}
