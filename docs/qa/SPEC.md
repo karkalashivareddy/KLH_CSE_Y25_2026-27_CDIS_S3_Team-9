@@ -90,13 +90,13 @@ Each requirement is testable and traced in `TRACEABILITY.md`.
 ### Motion and effects
 
 - **REQ-033** Motion tokens live in `src/motion/tokens.ts` and CSS variables; durations are 0.15/0.25/0.45/0.9 s with documented easings and springs.
-- **REQ-034** Motion handles route, reveal, stagger, hover, state and count-up animation, with `MotionConfig reducedMotion="user"`.
+- **REQ-034** Motion handles route, reveal, stagger, hover, state and count-up animation eligibility with `MotionConfig reducedMotion="user"` and `useInView`; visual transitions are CSS classes/keyframes because the locked CSP `style-src 'self'` forbids inline styles emitted by animated `style` props.
 - **REQ-035** GSAP + ScrollTrigger is used only for the desktop pinned “Life of an order” story and is created inside `useGSAP`/`gsap.matchMedia()` with full cleanup.
 - **REQ-036** Lenis is used only on `/` and `/platform`, never on shop/cart/checkout/auth/orders/admin; touch momentum remains native.
 - **REQ-037** The in-page “Pause animations” control sets `data-motion="off"` and `cr-motion=off`; with OS reduced motion or this control on, no infinite animations run and no content remains at `opacity: 0`.
 - **REQ-038** After 20 route changes, `ScrollTrigger.getAll().length` and `document.getAnimations().length` return to baseline; StrictMode causes no duplicate listeners or animations.
 - **REQ-039** The effects library implements aurora, grid, noise, glass, spotlight, gradient border, tilt, magnetic button, glow pulse, shimmer, text reveal, image reveal, count-up, marquee, cursor glow, scroll progress and parallax with documented fallbacks.
-- **REQ-040** A 2 px scroll-progress bar appears on `/` and `/platform` only and uses `scaleX`.
+- **REQ-040** A 2 px scroll-progress line appears on `/` and `/platform` only. It updates an SVG `stroke-dashoffset` attribute rather than an inline CSS transform, preserving the locked CSP.
 - **REQ-041** Count-up stats use only numbers present in repo evidence and show the final value immediately when motion is off.
 - **REQ-042** Every illustrative visual carries a visible “Illustrative simulation” or “Sample data” label; no fake testimonials, metrics, cloud telemetry or payment branding.
 
