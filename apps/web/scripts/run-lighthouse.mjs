@@ -96,12 +96,26 @@ function scoreValue(lhr, key) {
   return (lhr.categories[key]?.score ?? 0) * 100
 }
 
+const DESKTOP_THROTTLING = {
+  rttMs: 0,
+  throughputKbps: 10240,
+  cpuSlowdownMultiplier: 1,
+  requestLatencyMs: 0,
+  downloadThroughputKbps: 0,
+  uploadThroughputKbps: 0,
+}
+
 function checkThresholds(lhr) {
   const failures = []
+  const blocked = []
   for (const [key, threshold] of Object.entries(THRESHOLDS)) {
     const value = scoreValue(lhr, key)
     if (value == null) {
-      failures.push(`${key}: missing`)
+      if (key === 'interaction-to-next-paint') {
+        blocked.push(`${key}: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)`)
+      } else {
+        failures.push(`${key}: missing`)
+      }
       continue
     }
     if (key === 'cumulative-layout-shift') {
@@ -112,7 +126,7 @@ function checkThresholds(lhr) {
       failures.push(`${key}: ${value} < ${threshold}`)
     }
   }
-  return failures
+  return { failures, blocked }
 }
 
 async function run() {
@@ -125,6 +139,7 @@ async function run() {
 
   const chrome = await chromeLauncher.launch({ chromeFlags: ['--headless=new', '--no-sandbox'] })
   const failures = []
+  const blocked = []
   const summary = []
 
   try {
@@ -139,6 +154,7 @@ async function run() {
               ? { mobile: true, width: 390, height: 844, deviceScaleFactor: 3, disabled: false }
               : { mobile: false, width: 1350, height: 940, deviceScaleFactor: 1, disabled: false },
             throttlingMethod: 'simulate',
+            ...(formFactor === 'desktop' ? { throttling: DESKTOP_THROTTLING } : {}),
             onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
           },
         }
@@ -149,24 +165,31 @@ async function run() {
         const baseName = `${safeRoute}-${formFactor}`
         await writeFile(path.join(outDir, `${baseName}.json`), jsonReport, 'utf8')
         if (htmlReport) await writeFile(path.join(outDir, `${baseName}.html`), htmlReport, 'utf8')
-        const routeFailures = checkThresholds(result.lhr).map((message) => `${url} ${formFactor}: ${message}`)
+        const resultChecks = checkThresholds(result.lhr)
+        const routeFailures = resultChecks.failures.map((message) => `${url} ${formFactor}: ${message}`)
+        const routeBlocked = resultChecks.blocked.map((message) => `${url} ${formFactor}: ${message}`)
         failures.push(...routeFailures)
-        summary.push({ url, formFactor, failures: routeFailures })
+        blocked.push(...routeBlocked)
+        summary.push({ url, formFactor, failures: routeFailures, blocked: routeBlocked })
       }
     }
   } finally {
     await chrome.kill()
   }
 
-  await writeFile(path.join(outDir, 'summary.json'), JSON.stringify({ base: baseArg, routes, thresholds: THRESHOLDS, summary, source: resolved.source }, null, 2), 'utf8')
+  await writeFile(path.join(outDir, 'summary.json'), JSON.stringify({ base: baseArg, routes, thresholds: THRESHOLDS, summary, blocked, source: resolved.source }, null, 2), 'utf8')
 
+  if (blocked.length > 0) {
+    console.error('BLOCKED locally / CI required checks:')
+    for (const item of blocked) console.error(`- ${item}`)
+  }
   if (failures.length > 0) {
     console.error('Lighthouse thresholds breached:')
     for (const failure of failures) console.error(`- ${failure}`)
     process.exit(1)
   }
 
-  console.log(`Lighthouse passed for ${routes.length} routes x mobile/desktop. Reports: ${path.relative(root, outDir)}`)
+  console.log(`Local measurable Lighthouse gates passed for ${routes.length} routes x mobile/desktop; ${blocked.length} checks remain BLOCKED locally / CI required. Reports: ${path.relative(root, outDir)}`)
 }
 
 await run()

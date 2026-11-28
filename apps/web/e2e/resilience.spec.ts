@@ -3,23 +3,17 @@ import { installMockApi } from './fixtures/mockApp'
 
 test.describe('resilience and error states', () => {
   test('catalog shows error and retry recovers', async ({ page }) => {
-    let fail = true
-    await page.route('**/api/v1/**', async (route) => {
-      const url = new URL(route.request().url())
-      if (url.pathname === '/api/v1/products') {
-        if (fail) {
-          fail = false
-          await route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ message: 'Products could not be loaded. Please retry.' }) })
-          return
-        }
-      }
-      await route.fallback()
-    })
-    await installMockApi(page, { role: 'guest', failProducts: false })
+    await installMockApi(page, { role: 'guest', failProducts: true })
     await page.goto('/catalog')
     await expect(page.getByText('Products could not be loaded. Please retry.')).toBeVisible()
+
+    // Replace the failing mock, then change a filter so the catalog refetches.
+    await page.unroute('**/api/v1/**')
+    await installMockApi(page, { role: 'guest' })
+    await page.locator('#catalog-q').fill('resilience')
     await page.getByRole('button', { name: 'Apply filters' }).click()
     await expect(page.getByRole('heading', { name: 'Explore products' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Resilience Starter Kit' })).toBeVisible()
   })
 
   test('401/session-ended is surfaced by protected route redirect behavior', async ({ page }) => {
@@ -48,6 +42,9 @@ test.describe('resilience and error states', () => {
 
     let firstCheckout = true
     await page.unroute('**/api/v1/**')
+    // Install the base mock first, then the checkout fault injector. Playwright
+    // evaluates the most recently registered route first.
+    await installMockApi(page, { role: 'customer', staleCart: true })
     await page.route('**/api/v1/**', async (route) => {
       const request = route.request()
       const url = new URL(request.url())
@@ -70,7 +67,6 @@ test.describe('resilience and error states', () => {
       }
       await route.fallback()
     })
-    await installMockApi(page, { role: 'customer', staleCart: true })
     await page.goto('/checkout')
     await expect(page.getByRole('heading', { name: 'Review and place order' })).toBeVisible()
     await page.getByRole('button', { name: /Place order/ }).click()

@@ -79,7 +79,8 @@ test.describe('keyboard and motion', () => {
       }
     })
     expect(state.htmlMotion).toBe('off')
-    expect(state.animationDuration === '0.01ms' || state.animationName === 'none').toBe(true)
+    const animationsDisabled = (duration: string, name: string) => name === 'none' || Number.parseFloat(duration) <= 0.001
+    expect(animationsDisabled(state.animationDuration, state.animationName)).toBe(true)
     expect(Number.parseFloat(state.bodyOpacity)).toBeGreaterThan(0.9)
 
     await page.emulateMedia({ reducedMotion: 'no-preference' })
@@ -93,7 +94,7 @@ test.describe('keyboard and motion', () => {
         const style = window.getComputedStyle(document.querySelector('.route-enter') as Element)
         return { duration: style.animationDuration, name: style.animationName }
       })
-      expect(afterPause.duration === '0.01ms' || afterPause.name === 'none').toBe(true)
+      expect(animationsDisabled(afterPause.duration, afterPause.name)).toBe(true)
     }
   })
 })

@@ -1,0 +1,27 @@
+{
+  "route": "/",
+  "theme": "dark",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "project": "chromium-desktop",
+  "timestamp": "2026-11-28T17:15:25.665Z",
+  "horizontalOverflow": false,
+  "overflowElements": [
+    "span.cr-visual-aurora",
+    "ul.(no class)",
+    "li.(no class)",
+    "li.(no class)",
+    "li.(no class)",
+    "li.(no class)",
+    "li.(no class)",
+    "ul.(no class)"
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "cspViolations": [],
+  "axeViolations": []
+}

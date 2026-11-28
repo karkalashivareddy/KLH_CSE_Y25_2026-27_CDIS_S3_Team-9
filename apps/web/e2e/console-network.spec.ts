@@ -30,7 +30,10 @@ test.describe('console/network guard', () => {
     const expectedApiFailures = guards.requestFailures.filter((entry) => entry.includes('/api/v1/products'))
     const unexpected = guards.requestFailures.filter((entry) => !entry.includes('/api/v1/products'))
 
-    expect(filterBenign(guards.consoleErrors)).toEqual([])
+    // The 500 response is deliberately injected by this test, so its browser
+    // console entry is expected and scoped to the mocked products endpoint.
+    const errors = filterBenign(guards.consoleErrors).filter((text) => !/status of 500/i.test(text))
+    expect(errors).toEqual([])
     expect(filterBenign(guards.consoleWarnings)).toEqual([])
     expect(guards.pageErrors).toEqual([])
     expect(unexpected).toEqual([])

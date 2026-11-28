@@ -1,0 +1,18 @@
+{
+  "route": "/catalog",
+  "theme": "light",
+  "viewport": {
+    "width": 320,
+    "height": 700
+  },
+  "project": "chromium-mobile",
+  "timestamp": "2026-11-28T17:16:48.737Z",
+  "horizontalOverflow": false,
+  "overflowElements": [],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "cspViolations": [],
+  "axeViolations": []
+}

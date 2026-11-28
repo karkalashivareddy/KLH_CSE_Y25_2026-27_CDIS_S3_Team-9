@@ -23,9 +23,10 @@ export function SkeletonLines({ rows = 4, testId }: { rows?: number; testId?: st
   return <div className="rc-skeleton-lines" aria-hidden="true" data-testid={testId}>{Array.from({ length: rows }, (_, index) => <div className="rc-skeleton-line rc-skeleton-line-wide" key={index} />)}</div>
 }
 
-export function ErrorPanel({ message, onRetry, testId }: { message: string; onRetry?: () => void; testId?: string }) {
+export function ErrorPanel({ message, detail, onRetry, testId }: { message: string; detail?: string; onRetry?: () => void; testId?: string }) {
   return <section className="rc-error-panel" role="alert" data-testid={testId}>
     <p>{message}</p>
+    {detail ? <p>{detail}</p> : null}
     {onRetry ? <Button size="sm" variant="secondary" onClick={onRetry}>Retry</Button> : null}
   </section>
 }
