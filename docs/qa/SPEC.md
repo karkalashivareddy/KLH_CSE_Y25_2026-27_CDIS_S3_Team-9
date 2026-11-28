@@ -76,7 +76,7 @@ Each requirement is testable and traced in `TRACEABILITY.md`.
 
 ### Visual and content
 
-- **REQ-023** Design tokens use the exact dark values `--bg-void #070B12`, `--bg-base #0A0F1A`, `--surface-1 #0F1626`, `--surface-2 #141C30`, `--surface-3 #1B2540`, `--border #243049`, `--text #E8EEF9`, `--text-2 #A3B1CC`, `--text-3 #7C8BAA`, `--primary #2DD4BF`, `--secondary #4F8CFF`, `--violet #8B7CFF`, `--success #34D399`, `--warning #F5B544`, `--danger #FF5C7A`, with matching light-theme values.
+- **REQ-023** Design tokens use the specified dark values `--bg-void #070B12`, `--bg-base #0A0F1A`, `--surface-1 #0F1626`, `--surface-2 #141C30`, `--surface-3 #1B2540`, `--border #243049`, `--text #E8EEF9`, `--text-2 #A3B1CC`, `--primary #2DD4BF`, `--secondary #4F8CFF`, `--violet #8B7CFF`, `--success #34D399`, `--warning #F5B544`, `--danger #FF5C7A`, with matching light-theme values. `--text-3` is lightened from the draft `#7C8BAA` to `#8795B4` because the draft value failed 4.5:1 on `--surface-3`; hue is unchanged and `scripts/check-contrast.mjs` now reports 54/54 passing pairs.
 - **REQ-024** Dark is the default theme; light and system options persist in `localStorage` under `cr-theme` and apply before first paint via `/theme-init.js`.
 - **REQ-025** Space Grotesk Variable, Inter Variable and JetBrains Mono Variable are self-hosted via `@fontsource-variable/*`; no external font/script/style/image host appears in the network trace.
 - **REQ-026** Layout uses a 1200 px marketing container / 1360 px dashboard container, 12-column grid, bento cards, sticky glass header, aurora/grid/noise hero and hairline section transitions.
