@@ -242,7 +242,7 @@
   font-size: var(--text-xs);
   font-weight: 700;
 }
-.main-column { min-width: 0; display: flex; flex-direction: column; }
+.main-column { grid-column: 2; min-width: 0; display: flex; flex-direction: column; }
 .main-area { margin-left: 0; flex: 1 1 auto; min-width: 0; }
 .topbar {
   display: flex;
@@ -461,6 +461,7 @@
 
 @media (max-width: 960px) {
   .app-shell { grid-template-columns: minmax(0, 1fr); }
+  .main-column { grid-column: 1; }
   .sidebar { display: none; }
   .mobile-menu-button { display: inline-flex; }
   .toggle-label { display: none; }

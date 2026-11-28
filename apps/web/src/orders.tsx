@@ -50,7 +50,7 @@ export function OrderHistoryPage() {
   return <div className="page-content orders-page rc-orders" data-testid="order-history-page">
     <header className="rc-page-heading"><span className="eyebrow">CUSTOMER ACCOUNT</span><h1>Your orders</h1><p className="page-lead">Order history and status updates for your purchases.</p></header>
     {offline && <OfflineNotice onRetry={() => setRetryToken((value) => value + 1)} />}
-    {error && !offline && <ErrorPanel message={error} testId="order-history-error" onRetry={() => setRetryToken((value) => value + 1)} />}
+    {error && !offline && <ErrorPanel message={error} detail="Orders could not be loaded." testId="order-history-error" onRetry={() => setRetryToken((value) => value + 1)} />}
     {loading && <div className="rc-loading" data-testid="order-history-loading"><p role="status">Loading your orders…</p><SkeletonLines rows={4} testId="order-history-skeleton" /></div>}
     {refreshing && <RefreshBadge testId="order-history-refreshing" />}
     {!loading && orders.length ? <section className="order-list rc-order-list" aria-label="Order history">{orders.map((order) => <OrderCard key={order.id} order={order} />)}</section> : null}

@@ -2,7 +2,7 @@
 
 Version: 1.0  
 Branch: `feat/frontend-redesign`  
-Status: Specification complete; implementation pending.  
+Status: Specification complete; implementation and local verification complete. 58 of 63 requirements are `Pass`; 5 remain `Blocked locally / CI required` for Docker-backed E2E, Nginx headers, Firefox/WebKit, manual zoom/reflow, and stable Lighthouse/INP evidence.  
 Companions: `docs/qa/BASELINE.md`, `docs/qa/TRACEABILITY.md`, `docs/qa/BACKEND_ISSUES.md`, `docs/ui-redesign/AUDIT.md`.
 
 ---
@@ -14,6 +14,8 @@ Companions: `docs/qa/BASELINE.md`, `docs/qa/TRACEABILITY.md`, `docs/qa/BACKEND_I
 **Audience.** Recruiters, course evaluators and prospective demo customers who need to understand secure commerce, event-driven architecture, recovery evidence and the project’s honest boundaries in under five minutes.
 
 **Success metric.** Every route passes the automated gates in `BASELINE.md` and the sweeps in section 5; every requirement in `TRACEABILITY.md` is `Pass`; Lighthouse mobile/desktop meets Perf ≥ 90, A11y ≥ 95, BP ≥ 95, SEO ≥ 95; axe reports zero WCAG 2.2 A/AA violations in both themes; and no screen claims cloud deployment, real payments or measured RTO/RPO.
+
+**Local verification outcome.** All Docker-free gates passed: 97 unit tests, 140 Chromium sweep cases, 22 mocked guard cases, 54/54 contrast pairs, strict CSP source/dist scan, 96283-byte gzip initial JS, exact dependency pins, and 0 audit vulnerabilities. Lighthouse diagnostics were captured but are `BLOCKED locally / CI required` as a final gate because local LCP was unstable above 2500 ms and INP has no lab interaction trace. Docker-backed full-stack E2E, Nginx header parity, Firefox/WebKit, and manual 200/400% zoom review remain `BLOCKED locally / CI required`. No blocked check is reported as a pass.
 
 ---
 

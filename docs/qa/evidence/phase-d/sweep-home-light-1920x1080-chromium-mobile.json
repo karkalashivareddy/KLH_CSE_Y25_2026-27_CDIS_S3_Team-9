@@ -1,0 +1,23 @@
+{
+  "route": "/",
+  "theme": "light",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "project": "chromium-mobile",
+  "timestamp": "2026-11-28T17:16:19.705Z",
+  "horizontalOverflow": false,
+  "overflowElements": [
+    "ul.(no class)",
+    "li.(no class)",
+    "li.(no class)",
+    "li.(no class)"
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "cspViolations": [],
+  "axeViolations": []
+}

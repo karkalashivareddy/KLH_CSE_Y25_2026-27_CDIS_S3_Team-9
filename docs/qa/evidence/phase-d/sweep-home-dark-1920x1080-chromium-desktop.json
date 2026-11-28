@@ -1,0 +1,23 @@
+{
+  "route": "/",
+  "theme": "dark",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "project": "chromium-desktop",
+  "timestamp": "2026-11-28T17:15:35.971Z",
+  "horizontalOverflow": false,
+  "overflowElements": [
+    "ul.(no class)",
+    "li.(no class)",
+    "li.(no class)",
+    "li.(no class)"
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "cspViolations": [],
+  "axeViolations": []
+}
