@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff } from 'lucide-react'
-import { ApiError, checkAdminAccess, getApiHealth, type ApiHealth } from './api'
+import { ApiError, checkAdminAccess } from './api'
 import { AuthProvider } from './auth'
 import { useAuth } from './auth-context'
 import { ErrorBoundary } from './components/ErrorBoundary'
@@ -27,45 +27,16 @@ const AdminOrderDetailPage = lazy(() => import('./orders').then((module) => ({ d
 const ArchitecturePage = lazy(() => import('./pages/Architecture').then((module) => ({ default: module.ArchitecturePage })))
 const RecoveryPage = lazy(() => import('./pages/Recovery').then((module) => ({ default: module.RecoveryPage })))
 const PlatformPage = lazy(() => import('./pages/Platform').then((module) => ({ default: module.PlatformPage })))
+const OverviewPage = lazy(() => import('./pages/Overview').then((module) => ({ default: module.OverviewPage })))
+const DesignGalleryPage = import.meta.env.DEV
+  ? lazy(() => import('./pages/DesignGallery').then((module) => ({ default: module.DesignGallery })))
+  : () => null
 
 function RouteFallback() {
   return <div className="page-content route-loading">
     <span className="eyebrow">LOADING WORKSPACE</span>
     <h1>Loading workspace…</h1>
     <div className="skeleton" aria-hidden="true" />
-  </div>
-}
-
-function Overview() {
-  const [health, setHealth] = useState<ApiHealth | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  useEffect(() => { let active = true; getApiHealth().then((result) => { if (active) setHealth(result) }).catch(() => { if (active) setError('unavailable') }); return () => { active = false } }, [])
-
-  return <div className="page-content">
-    <section className="welcome reveal">
-      <div>
-        <span className="eyebrow">ENGINEERING WORKSPACE</span>
-        <h1>Build resilience<br /><span className="gradient-text">by design.</span></h1>
-        <p>A secure, cost-conscious foundation for exploring cloud-native commerce and disaster recovery. No cloud telemetry is shown.</p>
-        <div className="cluster">
-          <Link className="button button-primary button-lg" to="/catalog">Shop the demo</Link>
-          <Link className="button button-secondary button-lg" to="/platform">Explore the platform</Link>
-        </div>
-      </div>
-      <div className="welcome-art" aria-hidden="true">
-        <span className="orbit orbit-one" /><span className="orbit orbit-two" />
-        <span className="core">CR</span>
-        <span className="orbit-node node-a">Plan</span><span className="orbit-node node-b">Build</span><span className="orbit-node node-c">Verify</span>
-      </div>
-    </section>
-    <div className="section-heading"><div><h2>Foundation status</h2><p>Real application connectivity only; no invented operational metrics.</p></div><span className="status-label"><span className="status-dot" /> DEVELOPMENT</span></div>
-    <section className="status-grid" aria-label="Foundation status">
-      <article className="status-card"><div className="card-top"><span className="status-icon blue">API</span><span className="tag">BACKEND</span></div><h3>Application API</h3><p role="status" aria-live="polite">{health ? `Health endpoint: ${health.status}` : error ? 'API is not reachable' : 'Checking local API…'}</p><div className={`service-state ${health ? 'up' : error ? 'down' : ''}`}><span className="status-dot" />{health ? 'Connected' : error ? 'Unavailable' : 'Checking'}</div></article>
-      <article className="status-card"><div className="card-top"><span className="status-icon teal">DB</span><span className="tag">STATE SERVICES</span></div><h3>Data services</h3><p>PostgreSQL owns durable business data and carts; Redis stores shared HTTP sessions.</p><div className="service-state planned"><span className="status-dot" />Runtime status: use API readiness</div></article>
-      <article className="status-card"><div className="card-top"><span className="status-icon violet">☁</span><span className="tag">CLOUD</span></div><h3>Cloud providers</h3><p>No cloud account is connected in this phase.</p><div className="service-state planned"><span className="status-dot" />Not connected</div></article>
-    </section>
-    <section className="callout"><span className="callout-mark" aria-hidden="true">✳</span><div><strong>Designed for deliberate resilience</strong><p>Identity is protected by server-side sessions, backend authorization, and CSRF defenses.</p></div><Link to="/register">Create a customer account <span aria-hidden="true">→</span></Link></section>
-    <footer className="page-footer">CloudResilience · Team 9 <span>Phase 4 · Distributed state</span></footer>
   </div>
 }
 
@@ -255,7 +226,8 @@ export default function App() {
               <AppShell>
                 <Suspense fallback={<RouteFallback />}>
                   <Routes>
-                    <Route path="/" element={<Overview />} />
+                    <Route path="/" element={<OverviewPage />} />
+                    <Route path="/__design" element={<DesignGalleryPage />} />
                     <Route path="/platform" element={<PlatformPage />} />
                     <Route path="/architecture" element={<ArchitecturePage />} />
                     <Route path="/recovery" element={<RecoveryPage />} />

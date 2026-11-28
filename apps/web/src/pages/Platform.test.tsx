@@ -1,14 +1,33 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { ThemeProvider } from '../ThemeProvider'
 import { PlatformPage } from './Platform'
 
-describe('platform deep dive', () => {
-  afterEach(cleanup)
+vi.mock('lenis', () => ({
+  default: class MockLenis {
+    raf(): void { /* no animation loop in jsdom */ }
+    destroy(): void { /* no listeners in jsdom */ }
+  },
+}))
 
-  it('renders every section with honest labels', () => {
-    render(<MemoryRouter><PlatformPage /></MemoryRouter>)
-    expect(screen.getByRole('heading', { level: 1, name: /Design decisions/i })).toBeInTheDocument()
+function renderPlatform() {
+  return render(<ThemeProvider><MemoryRouter><PlatformPage /></MemoryRouter></ThemeProvider>)
+}
+
+describe('platform deep dive', () => {
+  afterEach(() => {
+    cleanup()
+    vi.unstubAllGlobals()
+    vi.restoreAllMocks()
+    window.localStorage.clear()
+    document.documentElement.removeAttribute('data-motion')
+  })
+
+  it('renders every section with honest labels', async () => {
+    renderPlatform()
+    expect(await screen.findByRole('heading', { level: 1, name: /Design decisions/i })).toBeInTheDocument()
+
     const headings = [
       /Separate the boundary from the state/,
       /Every order has an auditable path/,
@@ -24,10 +43,52 @@ describe('platform deep dive', () => {
     expect(screen.getAllByText('RTO not measured').length).toBeGreaterThan(0)
   })
 
-  it('has a labelled scrollspy for every section', () => {
-    render(<MemoryRouter><PlatformPage /></MemoryRouter>)
+  it('has a labelled scrollspy for every section', async () => {
+    renderPlatform()
+    await screen.findByRole('heading', { level: 1, name: /Design decisions/i })
+
     const nav = screen.getByRole('navigation', { name: 'Platform sections' })
     expect(nav.querySelectorAll('a')).toHaveLength(6)
     expect(nav.querySelector('a[href="#architecture"]')).toHaveAttribute('aria-current', 'location')
+  })
+
+  it('keeps section ids in order and exposes no inline styles', async () => {
+    const { container } = renderPlatform()
+    await screen.findByRole('heading', { level: 1, name: /Design decisions/i })
+
+    expect(Array.from(container.querySelectorAll('[data-cr-section]')).map((node) => node.getAttribute('data-cr-section'))).toEqual([
+      'architecture',
+      'event-flow',
+      'recovery',
+      'observability',
+      'security',
+      'cost',
+      'cta',
+    ])
+    expect(container.querySelectorAll('[style]')).toHaveLength(0)
+  })
+
+  it('moves the scrollspy with visible sections and disconnects the observer', async () => {
+    const state: { callback: IntersectionObserverCallback | null; disconnected: number } = { callback: null, disconnected: 0 }
+    class MockIntersectionObserver {
+      constructor(callback: IntersectionObserverCallback) { state.callback = callback }
+      observe(): void { /* no layout in jsdom */ }
+      unobserve(): void { /* no layout in jsdom */ }
+      disconnect(): void { state.disconnected += 1 }
+      takeRecords(): IntersectionObserverEntry[] { return [] }
+    }
+    vi.stubGlobal('IntersectionObserver', MockIntersectionObserver)
+
+    const view = renderPlatform()
+    await screen.findByRole('heading', { level: 1, name: /Design decisions/i })
+    const target = document.getElementById('security')
+
+    act(() => {
+      state.callback?.([{ isIntersecting: true, intersectionRatio: 0.8, target } as unknown as IntersectionObserverEntry], {} as IntersectionObserver)
+    })
+    expect(document.querySelector('a[href="#security"]')).toHaveAttribute('aria-current', 'location')
+
+    view.unmount()
+    expect(state.disconnected).toBe(1)
   })
 })

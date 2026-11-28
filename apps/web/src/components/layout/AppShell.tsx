@@ -37,7 +37,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return <>
     <a className="skip-link" href="#main-content">Skip to main content</a>
-    <ScrollProgress />
+    {location.pathname !== '/' && <ScrollProgress />}
     <Header menuOpen={menuOpen} onMenu={openMenu} />
     <div className="app-shell">
       <aside className="sidebar" aria-label="Workspace sidebar">
