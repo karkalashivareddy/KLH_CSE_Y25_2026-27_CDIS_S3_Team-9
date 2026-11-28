@@ -1,0 +1,94 @@
+import { expect, test } from '@playwright/test'
+import { installMockApi } from './fixtures/mockApp'
+
+test.describe('resilience and error states', () => {
+  test('catalog shows error and retry recovers', async ({ page }) => {
+    let fail = true
+    await page.route('**/api/v1/**', async (route) => {
+      const url = new URL(route.request().url())
+      if (url.pathname === '/api/v1/products') {
+        if (fail) {
+          fail = false
+          await route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ message: 'Products could not be loaded. Please retry.' }) })
+          return
+        }
+      }
+      await route.fallback()
+    })
+    await installMockApi(page, { role: 'guest', failProducts: false })
+    await page.goto('/catalog')
+    await expect(page.getByText('Products could not be loaded. Please retry.')).toBeVisible()
+    await page.getByRole('button', { name: 'Apply filters' }).click()
+    await expect(page.getByRole('heading', { name: 'Explore products' })).toBeVisible()
+  })
+
+  test('401/session-ended is surfaced by protected route redirect behavior', async ({ page }) => {
+    await installMockApi(page, { role: 'guest' })
+    await page.goto('/orders')
+    await expect(page).toHaveURL(/\/login$/)
+    await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
+  })
+
+  test('offline banner appears after offline event', async ({ page }) => {
+    await installMockApi(page, { role: 'guest' })
+    await page.goto('/')
+    await expect(page.getByRole('heading', { name: /Build resilience/i })).toBeVisible()
+    await page.context().setOffline(true)
+    await page.evaluate(() => window.dispatchEvent(new Event('offline')))
+    await expect(page.getByText(/You are offline/i)).toBeVisible()
+    await page.context().setOffline(false)
+  })
+
+  test('cart stale/partial availability and checkout retry are observable', async ({ page }) => {
+    await installMockApi(page, { role: 'customer', staleCart: true, partialProduct: true })
+    await page.goto('/cart')
+    await expect(page.getByRole('heading', { name: /^Cart/ })).toBeVisible()
+    await expect(page.getByText(/only 2 currently available/i)).toBeVisible()
+    await expect(page.getByText(/no longer active/i)).toBeVisible()
+
+    let firstCheckout = true
+    await page.unroute('**/api/v1/**')
+    await page.route('**/api/v1/**', async (route) => {
+      const request = route.request()
+      const url = new URL(request.url())
+      if (url.pathname === '/api/v1/checkout' && request.method() === 'POST') {
+        if (firstCheckout) {
+          firstCheckout = false
+          await route.fulfill({ status: 409, contentType: 'application/json', body: JSON.stringify({ message: 'Insufficient available inventory' }) })
+          return
+        }
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            id: 'order-created-2', orderNumber: 'CR-2026-0003', status: 'CONFIRMED', paymentStatus: 'SUCCEEDED',
+            subtotal: 49.99, discountAmount: 0, taxAmount: 0, shippingAmount: 0, totalAmount: 49.99, currency: 'USD',
+            createdAt: '2026-11-28T12:00:00Z', updatedAt: '2026-11-28T12:00:00Z', items: [], history: [],
+          }),
+        })
+        return
+      }
+      await route.fallback()
+    })
+    await installMockApi(page, { role: 'customer', staleCart: true })
+    await page.goto('/checkout')
+    await expect(page.getByRole('heading', { name: 'Review and place order' })).toBeVisible()
+    await page.getByRole('button', { name: /Place order/ }).click()
+    await expect(page.getByRole('alert')).toContainText('Insufficient available inventory')
+    await page.getByRole('button', { name: /Place order/ }).click()
+    await expect(page).toHaveURL(/\/orders\/order-created-2/)
+  })
+
+  test('simulated payment notice and order error+retry are visible', async ({ page }) => {
+    await installMockApi(page, { role: 'customer', failOrders: true })
+    await page.goto('/orders')
+    await expect(page.getByRole('alert')).toContainText('Orders could not be loaded.')
+
+    await page.unroute('**/api/v1/**')
+    await installMockApi(page, { role: 'customer' })
+    await page.getByRole('button', { name: 'Retry' }).click()
+    await expect(page.getByRole('heading', { name: 'Your orders' })).toBeVisible()
+    await page.goto('/checkout')
+    await expect(page.getByText(/simulated payment; no real payment details or charges are involved/i)).toBeVisible()
+  })
+})

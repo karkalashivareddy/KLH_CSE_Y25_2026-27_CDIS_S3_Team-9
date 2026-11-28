@@ -16,7 +16,13 @@
     "test": "vitest run",
     "test:e2e:install": "playwright install chromium",
     "test:e2e": "playwright test",
-    "check:contrast": "node scripts/check-contrast.mjs"
+    "test:e2e:sweeps": "playwright test e2e/sweeps.spec.ts",
+    "test:e2e:guards": "playwright test e2e/console-network.spec.ts e2e/keyboard-motion.spec.ts e2e/links-assets.spec.ts e2e/resilience.spec.ts",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:csp": "node scripts/check-csp-source.mjs --dist=dist",
+    "check:bundle": "node scripts/check-bundle-budget.mjs dist",
+    "check:deps": "node scripts/check-dependencies.mjs",
+    "check:lighthouse": "node scripts/run-lighthouse.mjs http://127.0.0.1:5174 --routes=/,/platform,/catalog,/cart,/checkout"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.0",
