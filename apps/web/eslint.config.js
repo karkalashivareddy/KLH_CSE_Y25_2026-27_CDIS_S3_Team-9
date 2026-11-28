@@ -14,4 +14,12 @@ export default tseslint.config(
     plugins: { 'react-hooks': hooks, 'react-refresh': refresh },
     rules: { ...hooks.configs.flat.recommended.rules, 'react-refresh/only-export-components': ['warn', { allowConstantExport: true }] },
   },
+  {
+    files: ['public/**/*.js'],
+    languageOptions: { globals: { ...globals.browser } },
+  },
+  {
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: { ...globals.node } },
+  },
 )

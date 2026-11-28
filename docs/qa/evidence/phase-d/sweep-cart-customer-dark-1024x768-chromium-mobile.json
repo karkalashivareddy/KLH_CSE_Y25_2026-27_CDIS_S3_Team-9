@@ -1,0 +1,18 @@
+{
+  "route": "/cart",
+  "theme": "dark",
+  "viewport": {
+    "width": 1024,
+    "height": 768
+  },
+  "project": "chromium-mobile",
+  "timestamp": "2026-11-28T17:17:48.786Z",
+  "horizontalOverflow": false,
+  "overflowElements": [],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "cspViolations": [],
+  "axeViolations": []
+}

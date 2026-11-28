@@ -1,0 +1,12 @@
+{
+  "name": "CloudResilience — Resilience Control Room",
+  "short_name": "CloudResilience",
+  "description": "An honest, local demo workspace for secure, event-driven commerce and recovery planning.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0F1A",
+  "theme_color": "#070B12",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

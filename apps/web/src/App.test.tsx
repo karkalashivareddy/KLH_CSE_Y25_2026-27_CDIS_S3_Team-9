@@ -10,19 +10,19 @@ describe('CloudResilience workspace', () => {
     vi.restoreAllMocks()
   })
 
-  it('shows foundation status without claiming cloud telemetry', () => {
+  it('shows foundation status without claiming cloud telemetry', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')))
     render(<MemoryRouter><App /></MemoryRouter>)
-    expect(screen.getByRole('heading', { name: /build resilience/i })).toBeInTheDocument()
-    expect(screen.getByText(/no cloud telemetry is shown/i)).toBeInTheDocument()
-    expect(screen.getByText(/not connected/i)).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /build resilience/i })).toBeInTheDocument()
+    expect(await screen.findByText(/no cloud telemetry is shown/i)).toBeInTheDocument()
+    expect(await screen.findByText(/not connected/i)).toBeInTheDocument()
   })
 
-  it('shows an explicit loading state while the API request is pending', () => {
+  it('shows an explicit loading state while the API request is pending', async () => {
     vi.stubGlobal('fetch', vi.fn().mockReturnValue(new Promise(() => undefined)))
     render(<MemoryRouter><App /></MemoryRouter>)
 
-    expect(screen.getByText('Checking local API…')).toBeInTheDocument()
+    expect(await screen.findByText('Checking local API…')).toBeInTheDocument()
   })
 
   it('shows a disconnected state when the API request fails', async () => {
@@ -40,5 +40,7 @@ describe('CloudResilience workspace', () => {
 
     expect(screen.getByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Reload workspace' })).toBeInTheDocument()
+    expect(screen.getByText(/Reference:/)).toBeInTheDocument()
+    expect(screen.getByText(/^ERR-/)).toBeInTheDocument()
   })
 })

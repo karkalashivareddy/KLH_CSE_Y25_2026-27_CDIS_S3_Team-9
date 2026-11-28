@@ -8,7 +8,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true
-    const clearOnUnauthorized = () => { if (active) setUser(null) }
+    const clearOnUnauthorized = () => {
+      if (!active) return
+      setUser(null)
+      window.dispatchEvent(new Event('cloudresilience:session-expired'))
+    }
     window.addEventListener('cloudresilience:unauthorized', clearOnUnauthorized)
     getCurrentUser().then((current) => { if (active) setUser(current) })
       .catch((error: unknown) => { if (active && !(error instanceof ApiError && error.status === 401)) setUser(null) })

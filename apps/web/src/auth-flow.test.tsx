@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
@@ -112,5 +112,39 @@ describe('authentication UI', () => {
     render(<MemoryRouter initialEntries={['/account']}><App /></MemoryRouter>)
 
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument()
+  })
+
+  it('shows the session-ended notice and a safe return path after a protected 401', async () => {
+    vi.stubGlobal('fetch', vi.fn((input: RequestInfo | URL) => {
+      const url = String(input)
+      if (url.endsWith('/auth/me')) return Promise.resolve(response(200, customer))
+      if (url.endsWith('/cart')) return Promise.resolve(response(200, { items: [], totalQuantity: 0 }))
+      return Promise.resolve(response(200, { status: 'UP' }))
+    }))
+    render(<MemoryRouter initialEntries={['/account?tab=profile#details']}><App /></MemoryRouter>)
+    expect((await screen.findAllByText(customer.email)).length).toBeGreaterThan(0)
+
+    act(() => { window.dispatchEvent(new Event('cloudresilience:unauthorized')) })
+
+    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('Your session has ended. Sign in again.')
+  })
+
+  it('toggles password visibility and links inline validation errors', async () => {
+    vi.stubGlobal('fetch', vi.fn((input: RequestInfo | URL) => String(input).endsWith('/auth/me')
+      ? Promise.resolve(response(401, { message: 'Authentication required' }))
+      : Promise.resolve(response(200, { status: 'UP' }))))
+    render(<MemoryRouter initialEntries={['/register']}><App /></MemoryRouter>)
+
+    const password = screen.getByLabelText('Password')
+    expect(password).toHaveAttribute('type', 'password')
+    fireEvent.click(screen.getByRole('button', { name: 'Show password' }))
+    expect(password).toHaveAttribute('type', 'text')
+    fireEvent.click(screen.getByRole('button', { name: 'Create account' }))
+
+    const emailError = await screen.findByText('Enter a valid email address.')
+    expect(emailError).toHaveAttribute('id', 'register-email-error')
+    expect(screen.getByLabelText('Email')).toHaveAttribute('aria-describedby', 'register-email-error')
+    expect(screen.getByLabelText('Password')).toHaveAttribute('aria-invalid', 'true')
   })
 })

@@ -1,0 +1,18 @@
+{
+  "route": "/orders",
+  "theme": "dark",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "project": "chromium-mobile",
+  "timestamp": "2026-11-28T17:18:22.146Z",
+  "horizontalOverflow": false,
+  "overflowElements": [],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "cspViolations": [],
+  "axeViolations": []
+}
