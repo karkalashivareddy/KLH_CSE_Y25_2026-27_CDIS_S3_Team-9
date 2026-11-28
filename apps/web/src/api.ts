@@ -26,6 +26,45 @@ export class ApiError extends Error {
   }
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function assertPayload(path: string, payload: unknown): void {
+  const pathname = path.split('?')[0]
+  const invalid = (): never => { throw new ApiError(200, 'The server returned an unexpected response.') }
+
+  if (pathname === '/api/v1/auth/csrf') {
+    if (!isRecord(payload) || typeof payload.headerName !== 'string' || typeof payload.token !== 'string') invalid()
+    return
+  }
+  if (pathname === '/api/v1/health') {
+    if (!isRecord(payload) || typeof payload.status !== 'string') invalid()
+    return
+  }
+  if (pathname === '/api/v1/auth/me' || pathname === '/api/v1/auth/login' || pathname === '/api/v1/auth/register') {
+    if (!isRecord(payload) || !Array.isArray(payload.roles)) invalid()
+    return
+  }
+  if (pathname === '/api/v1/cart' || pathname.startsWith('/api/v1/cart/')) {
+    if (!isRecord(payload) || !Array.isArray(payload.items)) invalid()
+    return
+  }
+  if (pathname === '/api/v1/products' || pathname === '/api/v1/orders' || pathname === '/api/v1/admin/orders') {
+    if (!isRecord(payload) || !Array.isArray(payload.content)) invalid()
+    return
+  }
+  if (pathname === '/api/v1/admin/products' || pathname === '/api/v1/admin/categories' || pathname === '/api/v1/categories') {
+    if (!Array.isArray(payload)) invalid()
+    return
+  }
+  if (pathname === '/api/v1/admin/orders/summary') {
+    if (!isRecord(payload) || typeof payload.totalOrders !== 'number' || !isRecord(payload.byStatus)) invalid()
+    return
+  }
+  if (payload !== null && typeof payload !== 'object') invalid()
+}
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(`${apiBase}${path}`, {
     ...init,
@@ -42,7 +81,14 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     throw new ApiError(response.status, message)
   }
   if (response.status === 204) return undefined as T
-  return response.json() as Promise<T>
+  let payload: unknown
+  try {
+    payload = await response.json()
+  } catch {
+    throw new ApiError(response.status, 'The server returned malformed JSON.')
+  }
+  assertPayload(path, payload)
+  return payload as T
 }
 
 async function csrfHeader(): Promise<Record<string, string>> {

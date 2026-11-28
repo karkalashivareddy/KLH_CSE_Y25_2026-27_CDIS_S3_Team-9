@@ -1,5 +1,6 @@
-import { Suspense, lazy, useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Eye, EyeOff } from 'lucide-react'
 import { ApiError, checkAdminAccess, getApiHealth, type ApiHealth } from './api'
 import { AuthProvider } from './auth'
 import { useAuth } from './auth-context'
@@ -11,6 +12,7 @@ import { CartPage, CartProvider } from './cart'
 import { MotionProvider } from './motion/MotionProvider'
 import { ThemeProvider } from './ThemeProvider'
 import { ToastProvider } from './components/ui/ToastProvider'
+import { safeReturnPath } from './lib/safe-redirect'
 
 export { ErrorBoundary }
 
@@ -78,6 +80,49 @@ function AuthLayout({ title, children }: { title: string; children: ReactNode })
   </div>
 }
 
+const SESSION_NOTICE = 'Your session has ended. Sign in again.'
+
+function PasswordField({ id, label, autoComplete, value, onChange, hint, errorId }: {
+  id: string
+  label: string
+  autoComplete: string
+  value: string
+  onChange: (value: string) => void
+  hint?: string
+  errorId?: string
+}) {
+  const [visible, setVisible] = useState(false)
+  const describedBy = [hint ? `${id}-hint` : undefined, errorId].filter(Boolean).join(' ') || undefined
+  return <>
+    <label htmlFor={id}>{label}</label>
+    <span className="password-field">
+      <input
+        id={id}
+        type={visible ? 'text' : 'password'}
+        autoComplete={autoComplete}
+        required
+        minLength={autoComplete === 'new-password' ? 12 : undefined}
+        maxLength={72}
+        value={value}
+        aria-invalid={errorId ? true : undefined}
+        aria-describedby={describedBy}
+        onChange={(event) => onChange(event.target.value)}
+      />
+      <Button
+        className="password-toggle"
+        variant="ghost"
+        size="sm"
+        aria-label={`${visible ? 'Hide' : 'Show'} password`}
+        aria-controls={id}
+        onClick={() => setVisible((current) => !current)}
+      >
+        {visible ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+      </Button>
+    </span>
+    {hint && <small id={`${id}-hint`} className="field-hint">{hint}</small>}
+  </>
+}
+
 function LoginPage() {
   const { login } = useAuth()
   const navigate = useNavigate()
@@ -86,46 +131,81 @@ function LoginPage() {
   const [pending, setPending] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const submitting = useRef(false)
   const notice = (location.state as { notice?: string } | null)?.notice
   async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setError(''); setPending(true)
-    try { await login({ email, password }); const from = (location.state as { from?: string } | null)?.from; navigate(from ?? '/account', { replace: true }) }
-    catch (reason) { setError(reason instanceof ApiError && reason.status === 401 ? 'Email or password was not accepted.' : reason instanceof Error ? reason.message : 'Sign in failed.') }
-    finally { setPending(false) }
+    event.preventDefault()
+    if (submitting.current) return
+    submitting.current = true
+    setError(''); setPending(true)
+    try {
+      await login({ email, password })
+      navigate(safeReturnPath((location.state as { from?: string } | null)?.from), { replace: true })
+    } catch (reason) {
+      setError(reason instanceof ApiError && reason.status === 401 ? 'Email or password was not accepted.' : reason instanceof Error ? reason.message : 'Sign in failed.')
+    } finally {
+      submitting.current = false
+      setPending(false)
+    }
   }
   return <AuthLayout title="Sign in">
     {notice && <p className="form-notice" role="status">{notice}</p>}
     <form className="auth-form" onSubmit={submit}>
-      <label htmlFor="login-email">Email</label><input id="login-email" type="email" autoComplete="email" inputMode="email" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} />
-      <label htmlFor="login-password">Password</label><input id="login-password" type="password" autoComplete="current-password" required maxLength={72} value={password} onChange={(event) => setPassword(event.target.value)} />
-      {error && <p className="form-error" role="alert">{error}</p>}
+      <label htmlFor="login-email">Email</label>
+      <input id="login-email" type="email" autoComplete="email" inputMode="email" required maxLength={254} value={email} aria-invalid={error ? true : undefined} aria-describedby={error ? 'login-error' : undefined} onChange={(event) => setEmail(event.target.value)} />
+      <PasswordField id="login-password" label="Password" autoComplete="current-password" value={password} onChange={setPassword} errorId={error ? 'login-error' : undefined} />
+      {error && <p id="login-error" className="form-error" role="alert">{error}</p>}
       <Button type="submit" disabled={pending}>{pending ? 'Signing in…' : 'Sign in'}</Button>
     </form>
     <p className="auth-switch">New here? <Link to="/register">Create an account</Link></p>
   </AuthLayout>
 }
 
+type RegisterField = 'firstName' | 'lastName' | 'email' | 'password'
+
 function RegisterPage() {
   const { register } = useAuth()
   const navigate = useNavigate()
   const [values, setValues] = useState({ firstName: '', lastName: '', email: '', password: '' })
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<RegisterField, string>>>({})
   const [error, setError] = useState('')
   const [pending, setPending] = useState(false)
+  const submitting = useRef(false)
   async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setError(''); setPending(true)
+    event.preventDefault()
+    if (submitting.current) return
+    const errors: Partial<Record<RegisterField, string>> = {}
+    if (!values.firstName.trim()) errors.firstName = 'Enter your first name.'
+    if (!values.lastName.trim()) errors.lastName = 'Enter your last name.'
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = 'Enter a valid email address.'
+    if (values.password.length < 12) errors.password = 'Use at least 12 characters.'
+    setFieldErrors(errors)
+    if (Object.values(errors).some(Boolean)) { setError('Review the highlighted fields.'); return }
+    submitting.current = true
+    setError(''); setPending(true)
     try {
       await register(values)
       navigate('/login', { replace: true, state: { notice: 'Account created. Sign in to continue.' } })
     } catch (reason) {
       setError(reason instanceof ApiError && reason.status === 409 ? 'An account with this email already exists.' : reason instanceof Error ? reason.message : 'Account creation failed.')
-    } finally { setPending(false) }
+    } finally {
+      submitting.current = false
+      setPending(false)
+    }
   }
   return <AuthLayout title="Create customer account">
-    <form className="auth-form" onSubmit={submit}>
-      <label htmlFor="register-first-name">First name</label><input id="register-first-name" autoComplete="given-name" required maxLength={80} value={values.firstName} onChange={(event) => setValues({ ...values, firstName: event.target.value })} />
-      <label htmlFor="register-last-name">Last name</label><input id="register-last-name" autoComplete="family-name" required maxLength={80} value={values.lastName} onChange={(event) => setValues({ ...values, lastName: event.target.value })} />
-      <label htmlFor="register-email">Email</label><input id="register-email" type="email" autoComplete="email" inputMode="email" required maxLength={254} value={values.email} onChange={(event) => setValues({ ...values, email: event.target.value })} />
-      <label htmlFor="register-password">Password</label><input id="register-password" type="password" autoComplete="new-password" required minLength={12} maxLength={72} value={values.password} onChange={(event) => setValues({ ...values, password: event.target.value })} /><small className="field-hint">At least 12 characters. Use a unique passphrase.</small>
+    <form className="auth-form" onSubmit={submit} noValidate>
+      <label htmlFor="register-first-name">First name</label>
+      <input id="register-first-name" autoComplete="given-name" required maxLength={80} value={values.firstName} aria-invalid={Boolean(fieldErrors.firstName)} aria-describedby={fieldErrors.firstName ? 'register-first-name-error' : undefined} onChange={(event) => setValues({ ...values, firstName: event.target.value })} />
+      {fieldErrors.firstName && <small id="register-first-name-error" className="field-error">{fieldErrors.firstName}</small>}
+      <label htmlFor="register-last-name">Last name</label>
+      <input id="register-last-name" autoComplete="family-name" required maxLength={80} value={values.lastName} aria-invalid={Boolean(fieldErrors.lastName)} aria-describedby={fieldErrors.lastName ? 'register-last-name-error' : undefined} onChange={(event) => setValues({ ...values, lastName: event.target.value })} />
+      {fieldErrors.lastName && <small id="register-last-name-error" className="field-error">{fieldErrors.lastName}</small>}
+      <label htmlFor="register-email">Email</label>
+      <input id="register-email" type="email" autoComplete="email" inputMode="email" required maxLength={254} value={values.email} aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? 'register-email-error' : undefined} onChange={(event) => setValues({ ...values, email: event.target.value })} />
+      {fieldErrors.email && <small id="register-email-error" className="field-error">{fieldErrors.email}</small>}
+      <PasswordField id="register-password" label="Password" autoComplete="new-password" value={values.password} onChange={(value) => setValues({ ...values, password: value })} hint="At least 12 characters. Use a unique passphrase." errorId={fieldErrors.password ? 'register-password-error' : undefined} />
+      {fieldErrors.password && <small id="register-password-error" className="field-error">{fieldErrors.password}</small>}
       {error && <p className="form-error" role="alert">{error}</p>}
       <Button type="submit" disabled={pending}>{pending ? 'Creating account…' : 'Create account'}</Button>
     </form>
@@ -136,8 +216,15 @@ function RegisterPage() {
 function ProtectedRoute({ children, requiredRole }: { children: ReactNode; requiredRole?: 'ADMIN' | 'CUSTOMER' }) {
   const { user, loading } = useAuth()
   const location = useLocation()
+  const [sessionExpired, setSessionExpired] = useState(false)
+  useEffect(() => {
+    const onExpired = () => setSessionExpired(true)
+    window.addEventListener('cloudresilience:session-expired', onExpired)
+    return () => window.removeEventListener('cloudresilience:session-expired', onExpired)
+  }, [])
+  const from = safeReturnPath(`${location.pathname}${location.search}${location.hash}`)
   if (loading) return <AuthLayout title="Checking your session"><p role="status">Verifying current account…</p></AuthLayout>
-  if (!user) return <Navigate to="/login" replace state={{ from: `${location.pathname}${location.search}${location.hash}` }} />
+  if (!user) return <Navigate to="/login" replace state={{ from, notice: sessionExpired ? SESSION_NOTICE : undefined }} />
   if (requiredRole && !user.roles.includes(requiredRole)) return <AuthLayout title="Access denied"><p role="alert">{requiredRole === 'ADMIN' ? 'Your account does not have administrator access.' : 'Your account does not have customer access.'}</p><Link to="/account">Return to your account</Link></AuthLayout>
   return children
 }
