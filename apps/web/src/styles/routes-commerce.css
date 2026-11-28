@@ -91,7 +91,9 @@
 .rc-cart-line { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(7rem, 9rem) auto; gap: var(--space-3); align-items: center; min-width: 0; padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-1); }
 .rc-cart-product { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
 .rc-cart-product > div { min-width: 0; }
-.rc-cart-product h2 { margin: 0; font-size: var(--text-base); overflow-wrap: anywhere; }
+.rc-cart-product h2 { margin: 0; color: var(--text); font-size: var(--text-base); overflow-wrap: anywhere; }
+.rc-cart-product small, .rc-cart-line-price small { color: var(--text-3); }
+.rc-cart-quantity { color: var(--text-2); }
 .rc-cart-product p { margin: var(--space-1) 0 0; }
 .rc-product-mark { display: grid; place-items: center; flex: 0 0 3.5rem; height: 3.5rem; border-radius: var(--radius-sm); background: var(--surface-3); color: var(--primary); font-family: var(--font-mono); font-weight: 700; }
 .rc-line-price { display: grid; justify-items: end; gap: var(--space-1); min-width: 0; font-family: var(--font-mono); }
@@ -114,7 +116,7 @@
 .rc-order-list { display: grid; gap: var(--space-4); margin-block: var(--space-5); min-width: 0; }
 .rc-order-card { display: grid; gap: var(--space-3); min-width: 0; padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: var(--shadow-sm); }
 .rc-order-card-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-3); min-width: 0; }
-.rc-order-card-heading h2 { margin: var(--space-1) 0; font-size: var(--text-lg); overflow-wrap: anywhere; }
+.rc-order-card-heading h2 { margin: var(--space-1) 0; color: var(--text); font-size: var(--text-lg); overflow-wrap: anywhere; }
 .rc-order-card-heading p, .rc-order-card-heading small { margin: 0; color: var(--text-3); font-size: var(--text-xs); }
 .rc-order-status { flex: 0 0 auto; }
 .rc-order-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-3); border-bottom: 1px solid var(--border); font-size: var(--text-sm); }

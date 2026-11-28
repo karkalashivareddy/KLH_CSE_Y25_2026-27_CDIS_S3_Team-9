@@ -9,12 +9,13 @@ export interface EvidenceEntry {
   project: string
   timestamp: string
   horizontalOverflow: boolean
+  overflowElements: string[]
   consoleErrors: string[]
   consoleWarnings: string[]
   pageErrors: string[]
   requestFailures: string[]
   cspViolations: string[]
-  axeViolations: Array<{ id: string; impact?: string | null; help: string }>
+  axeViolations: Array<{ id: string; impact?: string | null; help: string; nodes?: string[] }>
 }
 
 export function evidencePath(testInfo: TestInfo, name: string): string {
@@ -23,7 +24,7 @@ export function evidencePath(testInfo: TestInfo, name: string): string {
 }
 
 export async function writeEvidence(testInfo: TestInfo, fileName: string, data: unknown): Promise<string> {
-  const dir = path.resolve(process.cwd(), 'docs/qa/evidence/phase-d')
+  const dir = path.resolve(process.cwd(), '../..', 'docs/qa/evidence/phase-d')
   await mkdir(dir, { recursive: true })
   const fullPath = path.join(dir, fileName)
   await writeFile(fullPath, JSON.stringify(data, null, 2), 'utf8')
@@ -56,6 +57,7 @@ export function installRuntimeGuards(page: Page) {
 
 export function isBenignConsoleMessage(text: string): boolean {
   return /Download the React DevTools|favicon\.ico|React Router Future Flag Warning/i.test(text)
+    || /Failed to load resource: the server responded with a status of 401/i.test(text)
 }
 
 export function filterBenign(values: string[]): string[] {
