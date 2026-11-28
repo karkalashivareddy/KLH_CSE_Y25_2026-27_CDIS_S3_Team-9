@@ -101,6 +101,17 @@
   outline-color: var(--danger);
 }
 
+@media (max-width: 360px) {
+  .auth-form .password-field {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .auth-form .password-toggle {
+    width: 100%;
+  }
+}
+
 @media (forced-colors: active) {
   .auth-form [aria-invalid='true'] {
     border: 2px solid Highlight;
