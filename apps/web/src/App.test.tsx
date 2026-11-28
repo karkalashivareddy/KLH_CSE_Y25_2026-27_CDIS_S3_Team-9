@@ -40,5 +40,7 @@ describe('CloudResilience workspace', () => {
 
     expect(screen.getByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Reload workspace' })).toBeInTheDocument()
+    expect(screen.getByText(/Reference:/)).toBeInTheDocument()
+    expect(screen.getByText(/^ERR-/)).toBeInTheDocument()
   })
 })
