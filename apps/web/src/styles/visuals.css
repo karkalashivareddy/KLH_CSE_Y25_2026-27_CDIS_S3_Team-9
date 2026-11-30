@@ -209,6 +209,14 @@
   padding-block: var(--section-space);
 }
 
+/* Below-fold marketing sections are skipped until approached; the hero and pinned
+   order story are never deferred (ScrollTrigger must measure real layout). */
+.cr-visual-section,
+.cr-visual-final-cta {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40rem;
+}
+
 .cr-visual-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -229,6 +237,7 @@
 }
 .cr-visual-hero-lead {
   max-width: 58ch;
+  min-height: 8.25rem;
   color: var(--text-2);
   font-size: var(--text-lg);
   line-height: var(--leading-body);

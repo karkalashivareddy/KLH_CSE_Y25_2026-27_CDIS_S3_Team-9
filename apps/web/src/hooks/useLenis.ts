@@ -1,6 +1,3 @@
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useMotionGate } from './useMotionGate'
@@ -16,25 +13,43 @@ export function useLenis(): void {
   useEffect(() => {
     if (!enabled || typeof window === 'undefined') return undefined
 
-    const lenis = new Lenis({
-      autoRaf: false,
-      smoothWheel: true,
-      syncTouch: false,
-      wheelMultiplier: 1,
-      touchMultiplier: 1,
-    })
+    let active = true
+    let cleanup = () => undefined
 
-    // One global GSAP ticker drives Lenis; no private requestAnimationFrame loop.
-    // gsap.ticker reports seconds, while Lenis.raf expects milliseconds.
-    const onTick = (time: number) => lenis.raf(time * 1000)
-    const onScroll = () => ScrollTrigger.update()
-    lenis.on('scroll', onScroll)
-    gsap.ticker.add(onTick)
+    // Motion libraries are loaded after the route paints so the LCP text is not
+    // blocked by the GSAP/Lenis chunks on mobile.
+    void Promise.all([import('lenis'), import('gsap'), import('gsap/ScrollTrigger')])
+      .then(([lenisModule, gsapModule, scrollTriggerModule]) => {
+        if (!active) return
+        const Lenis = lenisModule.default
+        const gsap = gsapModule.default
+        const { ScrollTrigger } = scrollTriggerModule
+
+        const lenis = new Lenis({
+          autoRaf: false,
+          smoothWheel: true,
+          syncTouch: false,
+          wheelMultiplier: 1,
+          touchMultiplier: 1,
+        })
+
+        // One global GSAP ticker drives Lenis; no private requestAnimationFrame loop.
+        // gsap.ticker reports seconds, while Lenis.raf expects milliseconds.
+        const onTick = (time: number) => lenis.raf(time * 1000)
+        const onScroll = () => ScrollTrigger.update()
+        lenis.on('scroll', onScroll)
+        gsap.ticker.add(onTick)
+
+        cleanup = () => {
+          gsap.ticker.remove(onTick)
+          lenis.off('scroll', onScroll)
+          lenis.destroy()
+        }
+      })
 
     return () => {
-      gsap.ticker.remove(onTick)
-      lenis.off('scroll', onScroll)
-      lenis.destroy()
+      active = false
+      cleanup()
     }
   }, [enabled])
 }

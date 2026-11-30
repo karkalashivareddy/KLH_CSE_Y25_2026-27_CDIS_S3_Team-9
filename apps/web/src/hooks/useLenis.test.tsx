@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useLenis } from './useLenis'
@@ -107,9 +107,9 @@ describe('useLenis route, motion and global ticker gating', () => {
     vi.unstubAllGlobals()
   })
 
-  it('runs only on / and /platform and destroys on unmount', () => {
+  it('runs only on / and /platform and destroys on unmount', async () => {
     const home = render(<MemoryRouter initialEntries={['/']}><Harness /></MemoryRouter>)
-    expect(state.created).toBe(1)
+    await waitFor(() => expect(state.created).toBe(1))
     expect(state.tickerCallbacks).toHaveLength(1)
     expect(state.scrollListeners).toBe(1)
     home.unmount()
@@ -118,35 +118,35 @@ describe('useLenis route, motion and global ticker gating', () => {
     expect(state.scrollListeners).toBe(0)
 
     const platform = render(<MemoryRouter initialEntries={['/platform']}><Harness /></MemoryRouter>)
-    expect(state.created).toBe(2)
+    await waitFor(() => expect(state.created).toBe(2))
     expect(state.tickerCallbacks).toHaveLength(1)
     platform.unmount()
     expect(state.destroyed).toBe(2)
     expect(state.tickerCallbacks).toHaveLength(0)
 
     const catalog = render(<MemoryRouter initialEntries={['/catalog']}><Harness /></MemoryRouter>)
-    expect(state.created).toBe(2)
+    await waitFor(() => expect(state.created).toBe(2))
     expect(state.tickerCallbacks).toHaveLength(0)
     catalog.unmount()
     expect(state.destroyed).toBe(2)
   })
 
-  it('never starts when motion is paused', () => {
+  it('never starts when motion is paused', async () => {
     state.allowed = false
     render(<MemoryRouter initialEntries={['/']}><Harness /></MemoryRouter>)
-    expect(state.created).toBe(0)
+    await waitFor(() => expect(state.created).toBe(0))
     expect(state.destroyed).toBe(0)
     expect(state.tickerAdded).toBe(0)
     expect(state.scrollListeners).toBe(0)
   })
 
-  it('uses the shared GSAP ticker instead of a private animation frame loop', () => {
+  it('uses the shared GSAP ticker instead of a private animation frame loop', async () => {
     const rafSpy = vi.fn(() => 1)
     vi.stubGlobal('requestAnimationFrame', rafSpy)
     const view = render(<MemoryRouter initialEntries={['/']}><Harness /></MemoryRouter>)
 
+    await waitFor(() => expect(state.tickerCallbacks).toHaveLength(1))
     expect(rafSpy).not.toHaveBeenCalled()
-    expect(state.tickerCallbacks).toHaveLength(1)
     state.tickerCallbacks[0](1.5)
     expect(state.rafTimes.at(-1)).toBe(1500)
 
@@ -158,12 +158,14 @@ describe('useLenis route, motion and global ticker gating', () => {
     expect(rafSpy).not.toHaveBeenCalled()
   })
 
-  it('leaves no active instance, ticker callback or listener after 20 route changes', () => {
+  it('leaves no active instance, ticker callback or listener after 20 route changes', async () => {
     const animationsAtBaseline = typeof document.getAnimations === 'function' ? document.getAnimations().length : 0
     render(<MemoryRouter initialEntries={['/catalog']}><NavigationHarness /></MemoryRouter>)
 
     for (let index = 0; index < 20; index += 1) {
       fireEvent.click(screen.getByRole('button', { name: 'Toggle route' }))
+      const expectedInstances = index % 2 === 0 ? 1 : 0
+      await waitFor(() => expect(state.instances).toBe(expectedInstances))
     }
 
     expect(state.instances).toBe(0)

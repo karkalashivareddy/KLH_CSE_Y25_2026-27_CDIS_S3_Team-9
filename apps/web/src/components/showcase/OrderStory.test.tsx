@@ -1,4 +1,4 @@
-import { cleanup, render } from '@testing-library/react'
+import { cleanup, render, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { OrderStory } from './OrderStory'
@@ -13,22 +13,6 @@ const mock = vi.hoisted(() => ({
 }))
 
 vi.mock('../../hooks/useMotionGate', () => ({ useMotionGate: () => mock.motionAllowed }))
-
-vi.mock('@gsap/react', async () => {
-  const { useEffect } = await import('react')
-  return {
-    useGSAP: (callback: () => (() => void) | void, config?: { dependencies?: unknown[] }) => {
-      useEffect(() => {
-        const cleanup = callback()
-        return () => {
-          if (typeof cleanup === 'function') cleanup()
-        }
-      // Test shim for useGSAP: dependencies are supplied by the component under test.
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-      }, config?.dependencies ?? [])
-    },
-  }
-})
 
 vi.mock('gsap/ScrollTrigger', () => ({
   ScrollTrigger: {
@@ -102,10 +86,10 @@ describe('pinned order story', () => {
     vi.unstubAllGlobals()
   })
 
-  it('creates a desktop-only ScrollTrigger and reverts it on unmount', () => {
+  it('creates a desktop-only ScrollTrigger and reverts it on unmount', async () => {
     const view = render(<OrderStory />)
 
-    expect(mock.matchMediaCalls).toBe(1)
+    await waitFor(() => expect(mock.matchMediaCalls).toBe(1))
     expect(mock.queries).toEqual(['(min-width: 900px)'])
     expect(ScrollTrigger.getAll()).toHaveLength(1)
     expect(mock.activeTimelines).toHaveLength(1)
@@ -116,24 +100,24 @@ describe('pinned order story', () => {
     expect(mock.reverts).toBe(1)
   })
 
-  it('does not start GSAP when motion is paused', () => {
+  it('does not start GSAP when motion is paused', async () => {
     mock.motionAllowed = false
     render(<OrderStory />)
 
-    expect(mock.matchMediaCalls).toBe(0)
+    await waitFor(() => expect(mock.matchMediaCalls).toBe(0))
     expect(ScrollTrigger.getAll()).toHaveLength(0)
     expect(mock.activeTimelines).toHaveLength(0)
   })
 
-  it('leaves no ScrollTrigger after 20 mount/unmount cycles', () => {
+  it('leaves no ScrollTrigger after 20 mount/unmount cycles', async () => {
     const animationsAtBaseline = typeof document.getAnimations === 'function' ? document.getAnimations().length : 0
 
     for (let index = 0; index < 20; index += 1) {
       const view = render(<OrderStory />)
+      await waitFor(() => expect(mock.matchMediaCalls).toBe(index + 1))
       view.unmount()
     }
 
-    expect(mock.matchMediaCalls).toBe(20)
     expect(mock.reverts).toBe(20)
     expect(ScrollTrigger.getAll()).toHaveLength(0)
     expect(mock.activeTimelines).toHaveLength(0)

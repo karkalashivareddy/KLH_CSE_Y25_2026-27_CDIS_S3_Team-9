@@ -28,7 +28,7 @@ function ProductImage({ product, detail = false }: { product: Product; detail?: 
   const [failed, setFailed] = useState(false)
 
   if (product.image_url && !failed) {
-    return <img className={detail ? 'rc-detail-image' : 'rc-card-image'} src={product.image_url} alt={`Product photo for ${product.name}`} loading="lazy" onError={() => setFailed(true)} />
+    return <img className={detail ? 'rc-detail-image' : 'rc-card-image'} src={product.image_url} alt={`Product photo for ${product.name}`} width="640" height="400" loading="lazy" decoding="async" onError={() => setFailed(true)} />
   }
   return <ProductPlaceholder seed={product.id || product.sku} label={product.name} compact={!detail} />
 }

@@ -7,6 +7,17 @@
   padding-bottom: var(--space-8);
 }
 
+.cr-platform-intro h1 {
+  min-height: 2.1em;
+  text-wrap: balance;
+}
+
+/* Deep-dive sections below the intro are deferred from layout/paint until approached. */
+.cr-platform-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 36rem;
+}
+
 .cr-platform-scrollspy {
   position: sticky;
   top: var(--header-height);
