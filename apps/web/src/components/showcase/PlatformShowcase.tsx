@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLenis } from '../../hooks/useLenis'
 import { useScrollspy } from '../../hooks/useScrollspy'
+import { PROJECT_STATUS } from '../../content/projectStatus'
 import { Badge } from '../ui/Badge'
 import { Card } from '../ui/Card'
 import { ArchitectureDiagram, ObservabilityPreview } from './Diagrams'
@@ -25,7 +26,7 @@ export function PlatformShowcase() {
       <span className="eyebrow">PLATFORM DEEP DIVE</span>
       <h1>Design decisions, without the hand-waving.</h1>
       <p className="page-lead">A guided tour of the patterns in this repository. Diagrams are in-repo SVG/CSS, examples are labelled, and no live cloud telemetry is shown.</p>
-      <div className="cluster"><Badge tone="success">Phases 1–8 implemented</Badge><Badge tone="warning">Phases 9–10 in progress</Badge><Badge tone="neutral">No cloud resources deployed</Badge></div>
+      <div className="cluster"><Badge tone="success">{PROJECT_STATUS.implemented}</Badge><Badge tone="warning">{PROJECT_STATUS.inProgress}</Badge><Badge tone="neutral">{PROJECT_STATUS.cloudShort}</Badge></div>
     </div>
 
     <nav className="platform-scrollspy cr-platform-scrollspy" aria-label="Platform sections">

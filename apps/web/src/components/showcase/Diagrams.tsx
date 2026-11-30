@@ -1,3 +1,4 @@
+import { PROJECT_STATUS } from '../../content/projectStatus'
 import { VisualFrame } from './Effects'
 
 /** In-repo SVG only. Each visual has a visible honesty label and a text alternative. */
@@ -108,9 +109,9 @@ export function ObservabilityPreview() {
 export function CiTimeline() {
   return <VisualFrame label="Illustrative simulation" title="Phase timeline sourced from README, not a live CI badge" note="live CI badge remains the source of truth">
     <ol className="cr-visual-timeline">
-      <li><span className="cr-visual-timeline-dot cr-visual-timeline-dot--done" aria-hidden="true" /><strong>Phases 1–8</strong><span>Implemented and validated</span></li>
+      <li><span className="cr-visual-timeline-dot cr-visual-timeline-dot--done" aria-hidden="true" /><strong>{PROJECT_STATUS.implemented}</strong><span>Implemented and validated</span></li>
       <li><span className="cr-visual-timeline-dot cr-visual-timeline-dot--live" aria-hidden="true" /><strong>Local checks</strong><span>Lint, typecheck, Vitest, build</span></li>
-      <li><span className="cr-visual-timeline-dot cr-visual-timeline-dot--open" aria-hidden="true" /><strong>Phases 9–10</strong><span>In progress · RTO/RPO unmeasured</span></li>
+      <li><span className="cr-visual-timeline-dot cr-visual-timeline-dot--open" aria-hidden="true" /><strong>{PROJECT_STATUS.inProgress}</strong><span>In progress · {PROJECT_STATUS.recovery}</span></li>
     </ol>
   </VisualFrame>
 }

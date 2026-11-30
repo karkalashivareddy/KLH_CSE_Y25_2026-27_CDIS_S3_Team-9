@@ -11,6 +11,7 @@ import { Link } from 'react-router-dom'
 import { getApiHealth, type ApiHealth } from '../../api'
 import { useAnimatedCount } from '../../hooks/useAnimatedCount'
 import { useLenis } from '../../hooks/useLenis'
+import { PROJECT_STATUS } from '../../content/projectStatus'
 import { Button } from '../ui/Button'
 import {
   ArchitectureDiagram,
@@ -177,10 +178,10 @@ export function OverviewShowcase() {
 
     <section className="cr-visual-section" data-cr-section="stats" aria-labelledby="stats-title">
       <SectionHeading id="stats-title" eyebrow="VERIFIED STATS" title="Counts with a source, not a growth chart." note="Values come from README and the repository; nothing here is live telemetry." />
-      <p className="cr-visual-status-line">Phases 1–8 implemented. Phases 9–10 in progress. No AWS resources deployed. Payments are simulated. RTO/RPO not measured.</p>
+      <p className="cr-visual-status-line">{PROJECT_STATUS.overviewSummary}</p>
       <p className="cr-visual-status-line">Cloud providers: <strong>Not connected</strong>. Terraform source is statically validated only.</p>
       <div className="cr-visual-stats">
-        <CountedStat label="Phases implemented" target={8} detail="Phases 1–8 are implemented and validated (README)." testId="phases" />
+        <CountedStat label="Phases implemented" target={8} detail={PROJECT_STATUS.implementedDetail} testId="phases" />
         <CountedStat label="AWS resources deployed" target={0} detail="Terraform is statically validated; nothing is provisioned." testId="cloud" />
         <CountedStat label="Contributors named" target={3} detail="Team roster from README." testId="team" />
         <CountedStat label="Recovery measures open" target={2} detail="RTO and RPO remain unmeasured." testId="recovery" />
@@ -218,6 +219,6 @@ export function OverviewShowcase() {
       </div>
     </section>
 
-    <footer className="cr-visual-footer">CloudResilience · Team 9 <span>Local foundation · no cloud telemetry</span></footer>
+    <footer className="cr-visual-footer">CloudResilience · Team 9 <span>{PROJECT_STATUS.local}</span></footer>
   </div>
 }

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Badge } from '../components/ui/Badge'
 import { Card } from '../components/ui/Card'
+import { PROJECT_STATUS } from '../content/projectStatus'
 
 export function ArchitecturePage() {
   return <div className="page-content info-page">
@@ -8,9 +9,9 @@ export function ArchitecturePage() {
     <h1>Architecture</h1>
     <p className="page-lead">The CloudResilience workspace demonstrates secure, event-driven commerce patterns with a local API. It is an engineering demo, not a deployed cloud environment.</p>
     <div className="cluster">
-      <Badge tone="success">Phases 1–8 implemented</Badge>
-      <Badge tone="warning">Phases 9–10 in progress</Badge>
-      <Badge tone="neutral">No cloud deployment</Badge>
+      <Badge tone="success">{PROJECT_STATUS.implemented}</Badge>
+      <Badge tone="warning">{PROJECT_STATUS.inProgress}</Badge>
+      <Badge tone="neutral">{PROJECT_STATUS.cloud}</Badge>
     </div>
     <section className="info-grid" aria-label="Architecture summary">
       <Card><span className="status-icon teal" aria-hidden="true">API</span><h2>Application boundary</h2><p>React SPA, server-side sessions, CSRF-protected writes and backend authorization. Frontend role checks are UX only.</p></Card>

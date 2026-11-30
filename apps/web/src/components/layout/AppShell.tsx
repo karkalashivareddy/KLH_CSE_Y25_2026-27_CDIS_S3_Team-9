@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { LogOut, UserRound } from 'lucide-react'
 import { useAuth } from '../../auth-context'
 import { useCart } from '../../cart'
+import { PROJECT_STATUS } from '../../content/projectStatus'
 import { useDocumentMeta } from '../../lib/useDocumentMeta'
 import { BackToTop } from './BackToTop'
 import { CartBadge } from './CartBadge'
@@ -71,14 +72,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           </>}
         </nav>
         {logoutError && <p className="nav-error" role="alert">{logoutError}</p>}
-        <div className="sidebar-note"><span className="status-dot" />Phase 4 foundation<br /><small>Local development</small></div>
+        <div className="sidebar-note"><span className="status-dot" />{PROJECT_STATUS.implemented}<br /><small>{PROJECT_STATUS.inProgress}</small></div>
         <div className="profile">
           <span className="avatar" aria-hidden="true">{user ? `${user.firstName.charAt(0)}${user.lastName.charAt(0)}` : '—'}</span>
           <span><strong>{user ? `${user.firstName} ${user.lastName}` : 'Not signed in'}</strong><small>{user?.email ?? 'Guest session'}</small></span>
         </div>
       </aside>
       <div className="main-column">
-        <div className="topbar"><span className="breadcrumb">CloudResilience <span aria-hidden="true">/</span> <strong>{currentLabel}</strong></span><span className="env-pill"><span className="status-dot" /> LOCAL FOUNDATION</span></div>
+        <div className="topbar"><span className="breadcrumb">CloudResilience <span aria-hidden="true">/</span> <strong>{currentLabel}</strong></span><span className="env-pill"><span className="status-dot" /> {PROJECT_STATUS.environment}</span></div>
         <OfflineBanner onRetry={() => window.location.reload()} />
         <main className="main-area" id="main-content" tabIndex={-1}><div className="route-enter" key={location.pathname}>{children}</div></main>
         <Footer />
