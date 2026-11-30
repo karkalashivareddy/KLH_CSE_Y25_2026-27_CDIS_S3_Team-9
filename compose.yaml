@@ -2,6 +2,8 @@ name: cloudresilience
 services:
   web:
     build: ./apps/web
+    environment:
+      TRUSTED_PROXY_CIDR: ${TRUSTED_PROXY_CIDR:-10.42.0.0/16}
     ports:
       - "${WEB_PORT:-5173}:8080"
     depends_on:

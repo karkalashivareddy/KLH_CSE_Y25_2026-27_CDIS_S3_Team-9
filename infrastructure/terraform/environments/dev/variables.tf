@@ -180,3 +180,36 @@ variable "web_desired_count" {
     error_message = "web_desired_count must be between 1 and 10."
   }
 }
+
+variable "waf_rate_evaluation_window_sec" {
+  description = "AWS WAF rolling window for rate-based rules. Mirrors the 5-minute S1 Nginx rate window."
+  type        = number
+  default     = 300
+
+  validation {
+    condition     = contains([60, 120, 300, 600], var.waf_rate_evaluation_window_sec)
+    error_message = "waf_rate_evaluation_window_sec must be one of 60, 120, 300, or 600."
+  }
+}
+
+variable "waf_general_rate_limit" {
+  description = "Maximum requests per IP in the WAF evaluation window before the general rate rule blocks."
+  type        = number
+  default     = 1000
+
+  validation {
+    condition     = var.waf_general_rate_limit >= 100
+    error_message = "waf_general_rate_limit must be at least 100."
+  }
+}
+
+variable "waf_auth_checkout_rate_limit" {
+  description = "Maximum auth/checkout requests per IP in the WAF evaluation window before the stricter rule blocks."
+  type        = number
+  default     = 60
+
+  validation {
+    condition     = var.waf_auth_checkout_rate_limit >= 10 && var.waf_auth_checkout_rate_limit < var.waf_general_rate_limit
+    error_message = "waf_auth_checkout_rate_limit must be at least 10 and lower than waf_general_rate_limit."
+  }
+}
