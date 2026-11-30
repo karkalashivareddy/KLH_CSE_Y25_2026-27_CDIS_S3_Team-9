@@ -1,0 +1,489 @@
+{
+  "generatedAt": "2026-11-30T17:24:06.672Z",
+  "baseURL": "http://127.0.0.1:5174/",
+  "build": "production Nginx container (cloudresilience-web:flowshots)",
+  "motion": "off",
+  "note": "Customer routes use a disposable user registered through the real UI in the isolated TEST DB. Admin routes use a mocked ADMIN session because no admin-creation code path exists. Passwords are never persisted.",
+  "captures": [
+    {
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/catalog",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-desktop-1440x900-catalog.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/products/60000000-0000-4000-8000-000000000003",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-desktop-1440x900-product-detail.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/cart",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-desktop-1440x900-cart.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/checkout",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-desktop-1440x900-checkout.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/orders",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-desktop-1440x900-orders.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/catalog",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-tablet-820x1180-catalog.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/products/60000000-0000-4000-8000-000000000003",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-tablet-820x1180-product-detail.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/cart",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-tablet-820x1180-cart.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/checkout",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-tablet-820x1180-checkout.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/orders",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-tablet-820x1180-orders.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/catalog",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-mobile-390x844-catalog.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/products/60000000-0000-4000-8000-000000000003",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-mobile-390x844-product-detail.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/cart",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-mobile-390x844-cart.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/checkout",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-mobile-390x844-checkout.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/orders",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-mobile-390x844-orders.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/catalog",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-desktop-1440x900-catalog.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/products/60000000-0000-4000-8000-000000000003",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-desktop-1440x900-product-detail.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/cart",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-desktop-1440x900-cart.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/checkout",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-desktop-1440x900-checkout.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/orders",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-desktop-1440x900-orders.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/catalog",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-tablet-820x1180-catalog.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/products/60000000-0000-4000-8000-000000000003",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-tablet-820x1180-product-detail.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/cart",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-tablet-820x1180-cart.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/checkout",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-tablet-820x1180-checkout.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/orders",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-tablet-820x1180-orders.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/catalog",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-mobile-390x844-catalog.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/products/60000000-0000-4000-8000-000000000003",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-mobile-390x844-product-detail.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/cart",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-mobile-390x844-cart.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/checkout",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-mobile-390x844-checkout.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/orders",
+      "authMode": "real-customer-ui",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-mobile-390x844-orders.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/login",
+      "authMode": "guest",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-desktop-1440x900-login.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/register",
+      "authMode": "guest",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-desktop-1440x900-registration.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/login",
+      "authMode": "guest",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-tablet-820x1180-login.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/register",
+      "authMode": "guest",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-tablet-820x1180-registration.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/login",
+      "authMode": "guest",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-mobile-390x844-login.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/register",
+      "authMode": "guest",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-mobile-390x844-registration.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/login",
+      "authMode": "guest",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-desktop-1440x900-login.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/register",
+      "authMode": "guest",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-desktop-1440x900-registration.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/login",
+      "authMode": "guest",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-tablet-820x1180-login.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/register",
+      "authMode": "guest",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-tablet-820x1180-registration.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/login",
+      "authMode": "guest",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-mobile-390x844-login.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/register",
+      "authMode": "guest",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-mobile-390x844-registration.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/admin",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-desktop-1440x900-admin.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/admin/catalog",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-desktop-1440x900-admin-catalog.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/admin/orders",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-desktop-1440x900-admin-orders.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/admin",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-tablet-820x1180-admin.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/admin/catalog",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-tablet-820x1180-admin-catalog.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/admin/orders",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-tablet-820x1180-admin-orders.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/admin",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-mobile-390x844-admin.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/admin/catalog",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-mobile-390x844-admin-catalog.png"
+    },
+    {
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/admin/orders",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-dark-mobile-390x844-admin-orders.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/admin",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-desktop-1440x900-admin.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/admin/catalog",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-desktop-1440x900-admin-catalog.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "size": "1440x900",
+      "route": "/admin/orders",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-desktop-1440x900-admin-orders.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/admin",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-tablet-820x1180-admin.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/admin/catalog",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-tablet-820x1180-admin-catalog.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "tablet-820x1180",
+      "size": "820x1180",
+      "route": "/admin/orders",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-tablet-820x1180-admin-orders.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/admin",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-mobile-390x844-admin.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/admin/catalog",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-mobile-390x844-admin-catalog.png"
+    },
+    {
+      "theme": "light",
+      "viewport": "mobile-390x844",
+      "size": "390x844",
+      "route": "/admin/orders",
+      "authMode": "mock-admin-session",
+      "file": "docs/ui-redesign/screenshots/current/flow-light-mobile-390x844-admin-orders.png"
+    }
+  ]
+}
