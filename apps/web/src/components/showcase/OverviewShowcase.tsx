@@ -6,10 +6,10 @@ import {
   ShieldCheck,
   Workflow,
 } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { getApiHealth, type ApiHealth } from '../../api'
 import { useAnimatedCount } from '../../hooks/useAnimatedCount'
+import { useApiHealthStatus, type ApiHealthStatus } from '../../hooks/useApiHealthStatus'
 import { useLenis } from '../../hooks/useLenis'
 import { PROJECT_STATUS } from '../../content/projectStatus'
 import { Button } from '../ui/Button'
@@ -20,6 +20,7 @@ import {
   FailureDrillDiagram,
   ObservabilityPreview,
   ResilienceMap,
+  TopologyDiagram,
 } from './Diagrams'
 import {
   Aurora,
@@ -72,44 +73,25 @@ function CountedStat({ label, target, detail, testId }: { label: string; target:
   return <Stat label={label} value={value} detail={detail} testId={testId} />
 }
 
-type HealthResult = { attempt: number; state: 'loading' | 'ready' | 'error'; health: ApiHealth | null }
-
-function HealthStatus() {
-  const [attempt, setAttempt] = useState(0)
-  const [result, setResult] = useState<HealthResult>({ attempt: 0, state: 'loading', health: null })
-
-  useEffect(() => {
-    let active = true
-    getApiHealth()
-      .then((health) => {
-        if (active) setResult({ attempt, state: 'ready', health })
-      })
-      .catch(() => {
-        if (active) setResult({ attempt, state: 'error', health: null })
-      })
-    return () => { active = false }
-  }, [attempt])
-
-  const current: HealthResult = result.attempt === attempt
-    ? result
-    : { attempt, state: 'loading', health: null }
-  const message = current.state === 'loading'
+function HealthStatus({ status }: { status: ApiHealthStatus }) {
+  const message = status.state === 'loading'
     ? 'Checking local API…'
-    : current.state === 'error' ? 'API is not reachable' : `Health endpoint: ${current.health?.status ?? 'unknown'}`
+    : status.state === 'error' ? 'API is not reachable' : `Health endpoint: ${status.health?.status ?? 'unknown'}`
 
   return <div className="cr-visual-health glass">
-    <GlowPulse className={current.state === 'error' ? 'cr-visual-glow-pulse--error' : undefined} />
+    <GlowPulse className={status.state === 'error' ? 'cr-visual-glow-pulse--error' : undefined} />
     <div>
       <span className="eyebrow">LIVE CONNECTIVITY</span>
       <p role="status" aria-live="polite">{message}</p>
-      <small>{current.state === 'error' ? 'The offline banner offers another retry.' : 'Real request to the local application only.'}</small>
+      <small>{status.state === 'error' ? 'The offline banner offers another retry.' : 'Real request to the local application only.'}</small>
     </div>
-    {current.state === 'loading' ? <ShimmerLine /> : null}
-    {current.state === 'error' ? <Button variant="ghost" size="sm" onClick={() => setAttempt((value) => value + 1)}>Retry health check</Button> : null}
+    {status.state === 'loading' ? <ShimmerLine /> : null}
+    {status.state === 'error' ? <Button variant="ghost" size="sm" onClick={status.retry}>Retry health check</Button> : null}
   </div>
 }
 
 function Hero() {
+  const apiStatus = useApiHealthStatus()
   return <section className="cr-visual-hero" data-cr-section="hero" aria-labelledby="landing-title">
     <Aurora />
     <GridBackdrop />
@@ -128,10 +110,11 @@ function Hero() {
         <MagneticLink className="button button-primary button-lg" to="/catalog">Shop the demo</MagneticLink>
         <Link className="button button-secondary button-lg" to="/platform">Explore the platform</Link>
       </div>
-      <HealthStatus />
+      <HealthStatus status={apiStatus} />
     </div>
     <div className="cr-visual-hero-art">
       <CursorGlow />
+      <TopologyDiagram status={apiStatus} />
       <ResilienceMap />
       <EcgLine />
     </div>

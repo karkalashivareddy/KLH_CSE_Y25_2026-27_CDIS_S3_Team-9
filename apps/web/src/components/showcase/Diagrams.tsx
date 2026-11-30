@@ -1,4 +1,5 @@
 import { PROJECT_STATUS } from '../../content/projectStatus'
+import type { ApiHealthStatus } from '../../hooks/useApiHealthStatus'
 import { VisualFrame } from './Effects'
 
 /** In-repo SVG only. Each visual has a visible honesty label and a text alternative. */
@@ -114,6 +115,50 @@ export function CiTimeline() {
       <li><span className="cr-visual-timeline-dot cr-visual-timeline-dot--open" aria-hidden="true" /><strong>{PROJECT_STATUS.inProgress}</strong><span>In progress · {PROJECT_STATUS.recovery}</span></li>
     </ol>
   </VisualFrame>
+}
+
+/**
+ * Current topology, not a cloud diagram: solid arrows are synchronous calls,
+ * dashed arrows are asynchronous outbox publication. The live indicator reads
+ * only GET /api/v1/health; every other element is documented design.
+ */
+export function TopologyDiagram({ status }: { status: ApiHealthStatus }) {
+  const liveStatus = status.state === 'ready'
+    ? `Local API status: ${status.health?.status ?? 'unknown'}`
+    : status.state === 'error'
+      ? 'Local API status: unreachable'
+      : 'Local API status: checking…'
+
+  return <div className="cr-visual-topology">
+    <VisualFrame
+      label="Illustrative simulation"
+      title="Current topology: the browser makes synchronous requests to the Spring API, which writes PostgreSQL and an outbox record; the outbox publishes asynchronously to RabbitMQ and Redis holds sessions only"
+      note="documented design; PostgreSQL is current, MongoDB is a planned migration"
+    >
+      <svg width="700" height="230" viewBox="0 0 700 230" role="presentation" focusable="false">
+        <defs>
+          <marker id="cr-topo-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path className="cr-topo-marker" d="M0 0 L8 4 L0 8 Z" />
+          </marker>
+        </defs>
+        <text className="cr-topo-label cr-topo-label--sync" x="20" y="24">SOLID = SYNCHRONOUS</text>
+        <text className="cr-topo-label cr-topo-label--async" x="470" y="24">DASHED = ASYNCHRONOUS OUTBOX</text>
+        <g className="cr-topo-node"><rect x="18" y="76" width="124" height="62" rx="12" /><text x="80" y="113" textAnchor="middle">Browser</text></g>
+        <path className="cr-topo-arrow-sync" d="M146 107 H176" />
+        <g className="cr-topo-node"><rect x="182" y="70" width="152" height="74" rx="12" /><text x="258" y="104" textAnchor="middle">Spring API</text><text className="cr-topo-sub" x="258" y="126" textAnchor="middle">sessions · CSRF</text></g>
+        <path className="cr-topo-arrow-sync" d="M338 94 H376" />
+        <path className="cr-topo-arrow-async" d="M338 126 H376" />
+        <g className="cr-topo-node"><rect x="382" y="56" width="150" height="62" rx="12" /><text x="457" y="94" textAnchor="middle">PostgreSQL</text></g>
+        <g className="cr-topo-node"><rect x="382" y="118" width="150" height="62" rx="12" /><text x="457" y="156" textAnchor="middle">Outbox</text></g>
+        <path className="cr-topo-arrow-async" d="M536 149 H560" />
+        <g className="cr-topo-node"><rect x="564" y="118" width="118" height="62" rx="12" /><text x="623" y="156" textAnchor="middle">RabbitMQ</text></g>
+        <path className="cr-topo-arrow-quiet" d="M258 148 V180" />
+        <g className="cr-topo-node cr-topo-node--quiet"><rect x="182" y="184" width="152" height="36" rx="10" /><text x="258" y="208" textAnchor="middle">Redis · sessions only</text></g>
+      </svg>
+    </VisualFrame>
+    <p className="cr-topology-legend">Solid arrows: synchronous request/response. Dashed arrows: asynchronous outbox publication. PostgreSQL is the current source of truth; MongoDB is a planned migration, not live.</p>
+    <p className="cr-topology-status" role="status" aria-live="polite">{liveStatus}</p>
+  </div>
 }
 
 export function EventFlowDiagram() {

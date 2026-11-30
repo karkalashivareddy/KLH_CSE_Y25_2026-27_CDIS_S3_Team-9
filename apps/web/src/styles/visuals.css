@@ -248,6 +248,33 @@
 }
 .cr-visual-hero-art .cr-visual-ecg-frame { margin-top: calc(-1 * var(--space-6)); }
 
+/* Runtime topology: solid = synchronous, dashed = asynchronous outbox. */
+.cr-visual-topology { display: grid; gap: var(--space-2); min-width: 0; }
+.cr-visual-topology .cr-visual-stage svg { width: 100%; height: auto; }
+.cr-topo-node rect { fill: var(--surface-2); stroke: var(--border); stroke-width: 1.5; }
+.cr-topo-node text { fill: var(--text); font-family: var(--font-ui); font-size: 13px; font-weight: 600; }
+.cr-topo-node--quiet rect { fill: none; stroke-dasharray: 4 4; }
+.cr-topo-node .cr-topo-sub { fill: var(--text-3); font-size: 10px; font-weight: 500; }
+.cr-topo-arrow-sync, .cr-topo-arrow-async, .cr-topo-arrow-quiet {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+  marker-end: url(#cr-topo-arrowhead);
+}
+.cr-topo-arrow-async { stroke: var(--secondary); stroke-dasharray: 6 5; }
+.cr-topo-arrow-quiet { stroke: var(--text-3); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.cr-topo-marker { fill: var(--text-3); }
+.cr-topo-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; }
+.cr-topo-label--sync { fill: var(--primary); }
+.cr-topo-label--async { fill: var(--secondary); }
+.cr-topology-legend, .cr-topology-status {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+.cr-topology-status { color: var(--text); font-family: var(--font-mono); }
+
 .cr-visual-health {
   display: flex;
   align-items: flex-start;
