@@ -50,7 +50,7 @@ A staged, reversible migration in which:
 
 Deliverables:
 
-1. `docs/migration/02-invariants-and-mapping.md` with one row per table/constraint/index/lock/trigger.
+1. `docs/migration/02-m1-invariant-contract.md` (planned name: `02-invariants-and-mapping.md`) with one row per table/constraint/index/lock/trigger.
 2. Freeze of controller-verified endpoint list from `00-baseline-audit.md:2`; no new endpoint added.
 3. Explicit decision record for each invariant: MongoDB validator, unique index, atomic update, application service check, transaction, or reconciliation job.
 4. Test matrix mapping every existing E2E hook and unit/integration test to the invariant it protects.
