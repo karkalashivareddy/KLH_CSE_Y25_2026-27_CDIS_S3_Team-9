@@ -42,6 +42,7 @@ describe('customer order history', () => {
 
     expect(await screen.findByText('Desk lamp')).toBeTruthy()
     expect(screen.getByText('CR-ABC123')).toBeTruthy()
+    expect(screen.getByText(/Server-recorded status history/)).toBeTruthy()
     expect(screen.getByRole('link', { name: /view order/i }).getAttribute('href')).toBe('/orders/order-1')
     expect(fetchMock).toHaveBeenCalledWith('/api/v1/orders?page=0&size=20', expect.objectContaining({ credentials: 'same-origin' }))
   })

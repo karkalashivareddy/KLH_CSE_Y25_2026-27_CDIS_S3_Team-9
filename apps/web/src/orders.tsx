@@ -22,6 +22,7 @@ function OrderCard({ order }: { order: Order }) {
     <div><span className="eyebrow">{order.orderNumber}</span><h2>{new Date(order.createdAt).toLocaleString()}</h2></div>
     <span className={`order-status rc-order-status status-${order.status.toLowerCase().replaceAll('_', '-')}`}>{pretty(order.status)}</span>
   </div>
+    <p className="rc-order-context">Server-recorded status history · local API data</p>
     <OrderItems order={order} />
     <div className="order-card-footer rc-order-card-footer"><span>{order.items.reduce((sum, item) => sum + item.quantity, 0)} items · {money(order.totalAmount, order.currency)}</span><Link to={`/orders/${order.id}`}>View order <span aria-hidden="true">→</span></Link></div>
   </article>
@@ -328,6 +329,7 @@ export function AdminOrdersPage() {
         {statuses.map((value) => <article key={value}><strong>{summary.byStatus[value] ?? 0}</strong><span>{pretty(value)}</span></article>)}
       </> : null}
     </section>
+    <p className="rc-summary-note">Counts reflect the current API results for the active filters.</p>
     <form className="order-filters rc-filters" onSubmit={(event) => { event.preventDefault(); writeFilters({ q: query, status, page: 0 }) }}>
       <label htmlFor="admin-order-q">Search order number or customer email</label>
       <input id="admin-order-q" type="search" autoComplete="off" inputMode="search" maxLength={120} placeholder="Search orders" value={query} onChange={(event) => setQuery(event.target.value)} />

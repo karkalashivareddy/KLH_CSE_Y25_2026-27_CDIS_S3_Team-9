@@ -112,6 +112,7 @@ describe('authentication UI', () => {
     render(<MemoryRouter initialEntries={['/account']}><App /></MemoryRouter>)
 
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument()
+    expect(screen.getByText('Secure by construction.')).toBeInTheDocument()
   })
 
   it('shows the session-ended notice and a safe return path after a protected 401', async () => {
