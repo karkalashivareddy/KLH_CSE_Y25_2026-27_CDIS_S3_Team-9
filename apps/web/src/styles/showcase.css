@@ -115,6 +115,25 @@
 .cr-platform-info-card h3 { font-size: var(--text-xl); }
 .cr-platform-info-card p { font-size: var(--text-sm); }
 
+.cr-platform-decisions {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+}
+.cr-platform-decisions h3 { font-size: var(--text-lg); }
+.cr-platform-decisions dl { display: grid; gap: var(--space-3); margin: 0; }
+.cr-platform-decisions dt { color: var(--primary); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+.cr-platform-decisions dd { margin: var(--space-1) 0 0; color: var(--text-2); font-size: var(--text-sm); line-height: var(--leading-body); }
+
+.cr-platform-flow-modes { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); color: var(--text-2); font-size: var(--text-sm); }
+.cr-platform-flow-mode { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; }
+.cr-platform-flow-mode--sync { color: var(--primary); }
+.cr-platform-flow-mode--async { color: var(--secondary); }
+
 .cr-platform-cta {
   justify-items: start;
   border-bottom: 1px solid var(--border);
