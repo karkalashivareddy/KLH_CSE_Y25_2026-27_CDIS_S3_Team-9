@@ -17,3 +17,12 @@ test('architecture separates current PostgreSQL from planned MongoDB', async ({ 
   await expect(page.getByRole('heading', { name: 'Planned migration — not live' })).toBeVisible()
   await expect(page.getByText(/No MongoDB dependency, collection or cutover exists/)).toBeVisible()
 })
+
+test('recovery page shows typed evidence paths without measured objectives', async ({ page }) => {
+  await page.goto('/recovery')
+  await expect(page.getByText('RTO not measured', { exact: true })).toBeVisible()
+  await expect(page.getByText('RPO not measured', { exact: true })).toBeVisible()
+  await expect(page.getByText('Synthetic catalog and inventory restore')).toBeVisible()
+  await expect(page.getByText('docs/12-disaster-recovery/FINAL_RECOVERY_SUMMARY.md').first()).toBeVisible()
+  await expect(page.getByText(/No simulated operational data is presented as a measured result/)).toBeVisible()
+})

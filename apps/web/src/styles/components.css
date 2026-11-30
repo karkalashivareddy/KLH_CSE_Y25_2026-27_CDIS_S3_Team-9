@@ -300,6 +300,16 @@
 .cr-data-architecture { margin-block: var(--space-6) var(--space-8); }
 .cr-data-architecture h2 { font-size: var(--text-xl); }
 .cr-data-architecture p { margin-top: var(--space-2); color: var(--text-2); font-size: var(--text-sm); line-height: var(--leading-body); }
+
+.cr-recovery-objectives { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-block: var(--space-6); }
+.cr-recovery-objectives p { display: grid; gap: var(--space-1); margin: 0; padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-1); }
+.cr-recovery-objectives strong { color: var(--warning); font-family: var(--font-mono); font-size: var(--text-sm); }
+.cr-recovery-objectives span { color: var(--text-2); font-size: var(--text-sm); }
+.cr-recovery-list { display: grid; gap: var(--space-4); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.cr-recovery-list li { display: grid; gap: var(--space-1); }
+.cr-recovery-list strong { color: var(--text); }
+.cr-recovery-list span { color: var(--text-2); font-size: var(--text-sm); line-height: var(--leading-body); }
+.cr-recovery-list code { overflow-wrap: anywhere; color: var(--primary); font-family: var(--font-mono); font-size: var(--text-xs); }
 .planned-banner {
   margin-block: var(--space-6);
   padding: var(--space-4);

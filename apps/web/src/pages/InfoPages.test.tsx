@@ -25,5 +25,8 @@ describe('information pages', () => {
     expect(screen.getByText('RTO not measured')).toBeInTheDocument()
     expect(screen.getByText('RPO not measured')).toBeInTheDocument()
     expect(screen.getByText(/No simulated operational data is presented as a measured result/)).toBeInTheDocument()
+    expect(screen.getAllByText('docs/12-disaster-recovery/FINAL_RECOVERY_SUMMARY.md').length).toBeGreaterThan(0)
+    expect(screen.getByText('Synthetic catalog and inventory restore')).toBeInTheDocument()
+    expect(screen.getByText('Outbox replay and dead-letter reconciliation')).toBeInTheDocument()
   })
 })

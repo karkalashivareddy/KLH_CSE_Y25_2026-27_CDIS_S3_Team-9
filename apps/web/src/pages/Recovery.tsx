@@ -1,20 +1,43 @@
+import { RECOVERY_STATUS, type RecoveryItem } from '../content/recoveryStatus'
 import { Badge } from '../components/ui/Badge'
 import { Card } from '../components/ui/Card'
 
+function RecoveryList({ title, items }: { title: string; items: readonly RecoveryItem[] }) {
+  return <Card>
+    <h2>{title}</h2>
+    <ul className="cr-recovery-list">
+      {items.map((item) => <li key={item.id}>
+        <strong>{item.title}</strong>
+        <span>{item.detail}</span>
+        <code>{item.evidencePath}</code>
+      </li>)}
+    </ul>
+  </Card>
+}
+
 export function RecoveryPage() {
-  return <div className="page-content info-page">
+  const demonstrated = RECOVERY_STATUS.items.filter((item) => item.state === 'demonstrated')
+  const inProgress = RECOVERY_STATUS.items.filter((item) => item.state === 'in-progress')
+
+  return <div className="page-content info-page cr-recovery-page">
     <span className="eyebrow">RECOVERY PLANNING</span>
     <h1>Recovery planning</h1>
-    <p className="page-lead">Recovery objectives and runbooks are being defined. This page separates demonstrated local behaviour from work that remains open.</p>
+    <p className="page-lead">{RECOVERY_STATUS.lead}</p>
     <div className="cluster">
-      <Badge tone="warning">RTO not measured</Badge>
-      <Badge tone="warning">RPO not measured</Badge>
+      {RECOVERY_STATUS.objectives.map((objective) => <Badge key={objective.id} tone="warning">{objective.label}</Badge>)}
       <Badge tone="neutral">Illustrative simulation</Badge>
     </div>
-    <section className="info-grid" aria-label="Recovery status">
-      <Card><h2>Demonstrated locally</h2><ul><li>Compose-based startup and health checks</li><li>Session and CSRF failure handling in the UI</li><li>Scoped loading, empty and retry states</li></ul></Card>
-      <Card><h2>Still in progress</h2><ul><li>Automated failover and restore drills</li><li>Backup verification and restore timing</li><li>Measured recovery point and recovery time objectives</li></ul></Card>
+    <section className="cr-recovery-objectives" aria-label="Recovery objectives">
+      {RECOVERY_STATUS.objectives.map((objective) => <p key={objective.id}>
+        <strong>{objective.id.toUpperCase()} — NOT MEASURED</strong>
+        <span>{objective.status}</span>
+        <code>{objective.evidencePath}</code>
+      </p>)}
     </section>
-    <p className="planned-banner">No simulated operational data is presented as a measured result. Any diagrams or timelines in the showcase are labelled illustrative simulations.</p>
+    <section className="info-grid" aria-label="Recovery status">
+      <RecoveryList title="Demonstrated locally" items={demonstrated} />
+      <RecoveryList title="Still in progress" items={inProgress} />
+    </section>
+    <p className="planned-banner">{RECOVERY_STATUS.honestyNote}</p>
   </div>
 }
