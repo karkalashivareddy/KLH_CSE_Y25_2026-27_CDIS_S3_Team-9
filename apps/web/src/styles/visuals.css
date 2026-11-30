@@ -51,7 +51,7 @@
     linear-gradient(to bottom, var(--border) 1px, transparent 1px);
   background-size: 64px 64px;
   opacity: 0.18;
-  mask-image: radial-gradient(70% 60% at 50% 30%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(70% 60% at 50% 30%, var(--mask-solid) 20%, transparent 100%);
 }
 
 .cr-visual-noise {
@@ -150,7 +150,7 @@
   display: flex;
   gap: var(--space-8);
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, var(--mask-solid) 12%, var(--mask-solid) 88%, transparent);
 }
 .cr-visual-marquee ul {
   display: flex;

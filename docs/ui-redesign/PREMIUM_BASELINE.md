@@ -93,3 +93,11 @@
 | `docker compose config --quiet` | 0 | Compose parses | PASS — Local CLI only |
 
 Full commands, exit codes and logs are indexed in `docs/qa/evidence/gate1/README.md`. Blocked/not-verified items: backend build/tests (no Maven wrapper/binary), Docker daemon and full-stack E2E, Nginx runtime CSP header parity, ZAP/scanners, Firefox/WebKit local Playwright, hosted CI, Lighthouse LCP gate and field INP.
+
+## 9. Design-system consolidation pass (2026-11-30, Step 3a)
+
+**Hard-coded colour scan of `apps/web/src`:** no palette literal (`#rrggbb`, `rgb()`) appears in any `.tsx`/`.ts` component. All component colour usage already resolves through `tokens.css`. The master-prompt token values are present verbatim: dark `--bg-void #070B12`, `--bg-base #0A0F1A`, `--surface-1 #0F1626`, `--surface-2 #141C30`, `--surface-3 #1B2540`, `--border #243049`, `--text #E8EEF9`, `--text-2 #A3B1CC`, `--primary #2DD4BF`, `--secondary #4F8CFF`, `--violet #8B7CFF`, `--success #34D399`, `--warning #F5B544`, `--danger #FF5C7A`; light equivalents are at `tokens.css:37-57`. Spacing (4 pt rhythm), type scale, radii, z-index and motion durations/easings/stagger are at `tokens.css:64-124`.
+
+**Four remaining literal colour tokens** were mask paint values in CSS, not theme colours: `base.css:248,285` and `visuals.css:54,153` used bare `#000`. They now use the single `--mask-solid: #000000` token defined in `tokens.css:107-108`. No visual change is intended.
+
+**Verification after the pass:** `npm run lint` 0, `npm run typecheck` 0, `npm test` 29 files / 98 tests, `npm run check:contrast` 54 pairs / 0 failures (dark and light), `npx playwright test e2e/keyboard-motion.spec.ts e2e/links-assets.spec.ts --project=chromium-desktop --project=chromium-mobile` 8/8 passed. No dependency, route, guard, API contract or E2E hook was changed.
