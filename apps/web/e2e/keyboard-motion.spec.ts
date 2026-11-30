@@ -119,6 +119,7 @@ test.describe('keyboard and motion', () => {
       }
     })
     expect(state.htmlMotion).toBe('off')
+    await expect(page.getByText('Motion paused by system setting', { exact: true })).toBeVisible()
     const animationsDisabled = (duration: string, name: string) => name === 'none' && Number.parseFloat(duration) === 0
     expect(animationsDisabled(state.animationDuration, state.animationName)).toBe(true)
     expect(Number.parseFloat(state.bodyOpacity)).toBeGreaterThan(0.9)
@@ -130,6 +131,7 @@ test.describe('keyboard and motion', () => {
     if (await pause.isEnabled()) {
       await pause.click()
       await expect(page.locator('html')).toHaveAttribute('data-motion', 'off')
+      await expect(page.getByText('Motion paused', { exact: true })).toBeVisible()
       const afterPause = await page.evaluate(() => {
         const style = window.getComputedStyle(document.querySelector('.route-enter') as Element)
         return { duration: style.animationDuration, name: style.animationName }

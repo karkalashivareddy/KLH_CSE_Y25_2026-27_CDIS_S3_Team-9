@@ -4,6 +4,7 @@ import { LogOut, UserRound } from 'lucide-react'
 import { useAuth } from '../../auth-context'
 import { useCart } from '../../cart'
 import { PROJECT_STATUS } from '../../content/projectStatus'
+import { useTheme } from '../../theme-context'
 import { useDocumentMeta } from '../../lib/useDocumentMeta'
 import { BackToTop } from './BackToTop'
 import { CartBadge } from './CartBadge'
@@ -20,6 +21,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { cart } = useCart()
   const [menuOpen, setMenuOpen] = useState(false)
   const [logoutError, setLogoutError] = useState('')
+  const { motion, systemReducedMotion } = useTheme()
+  const motionPaused = motion === 'off' || systemReducedMotion
 
   useDocumentMeta()
 
@@ -79,7 +82,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </aside>
       <div className="main-column">
-        <div className="topbar"><span className="breadcrumb">CloudResilience <span aria-hidden="true">/</span> <strong>{currentLabel}</strong></span><span className="env-pill"><span className="status-dot" /> {PROJECT_STATUS.environment}</span></div>
+        <div className="topbar"><span className="breadcrumb">CloudResilience <span aria-hidden="true">/</span> <strong>{currentLabel}</strong></span>{motionPaused && <span className="motion-pill" role="status">Motion paused{systemReducedMotion ? ' by system setting' : ''}</span>}<span className="env-pill"><span className="status-dot" /> {PROJECT_STATUS.environment}</span></div>
         <OfflineBanner onRetry={() => window.location.reload()} />
         <main className="main-area" id="main-content" tabIndex={-1}><div className="route-enter" key={location.pathname}>{children}</div></main>
         <Footer />
