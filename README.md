@@ -24,6 +24,16 @@
 
 > **Project status — honest by default.** Phases 1–8 are implemented and validated. Phases 9–10 remain in progress: recovery has been demonstrated on a synthetic order in an isolated database, but production RTO/RPO, dependency-failure drills, and final security validation are still open. No AWS resources are provisioned and no production operation is claimed. The live CI badge above is the source of truth for the current commit. See the [project handoff](PROJECT_COMPLETION_REPORT.md) and [validation matrix](docs/09-testing/FINAL_VALIDATION_MATRIX.md).
 
+### Current verification — added 2026-11-30
+
+This section is additive; the historical status and endpoint tables below are not rewritten.
+
+- Work is on `feat/mongodb-premium-redesign` at `2357e51`, with no push, merge, PR or deploy. Hosted CI for this branch is **NOT VERIFIED** locally.
+- The frontend uses one truthful status source, `apps/web/src/content/projectStatus.ts`: Phases 1–8 implemented, 9–10 in progress, no cloud resources deployed, payments simulated, RTO/RPO not measured.
+- Local Compose maps web to `5173`, API to `8080`, and management/actuator to `8081`; the URL table under “Quick start” is a historical snapshot. Use `docs/10-deployment/LOCAL_DEVELOPMENT.md` and `compose.yaml` for current local ports.
+- Local GATE-1 evidence is indexed in `docs/qa/evidence/gate1/README.md`. Docker-backed full-stack E2E, production Nginx CSP header checks, ZAP, hosted scan reports and field INP remain **BLOCKED/NOT VERIFIED** locally.
+- No MongoDB dependency, repository or migration exists in the current source. PostgreSQL remains in place; the migration plan is gated by explicit approval before any persistence change.
+
 <details>
 <summary><strong>Table of contents</strong></summary>
 

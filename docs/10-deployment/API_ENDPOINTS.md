@@ -75,3 +75,15 @@ Order lifecycle changes write a versioned event to the PostgreSQL transactional 
 | GET | `/api/v1/admin/events/orders/{orderId}/activity` | ADMIN | Activity projection for one order |
 
 Operational health groups: `/actuator/health/readiness` includes PostgreSQL and Redis; `/actuator/health/messaging` includes the outbox backlog (`outbox`), consumer queue depth (`eventQueues`) and broker connectivity (`rabbit`). A broker outage leaves committed events `PENDING`; it does not roll back orders. Outbox backlog, queue depth, dead-letter counts, retry counts, and consumer lag (outbox oldest pending age) are the primary Phase 6 signals. See [event-driven architecture](../03-architecture/EVENT_DRIVEN_ARCHITECTURE.md) and [event catalog](../03-architecture/EVENT_CATALOG.md).
+
+## Current verification — added 2026-11-30 (additive)
+
+The endpoint tables above are preserved as the historical reference. Current controller-verified routes, methods and role evidence are indexed in `docs/migration/00-baseline-audit.md:2`. No endpoint was added or removed in this task.
+
+- **VERIFIED IN SOURCE:** public controllers are `HealthController.java:9-16`, `AuthController.java:30-78` and `CatalogController.java:31-69`; `/api/v1/admin/**` requires ADMIN and customer routes require CUSTOMER at `apps/api/src/main/java/com/cloudresilience/security/SecurityConfiguration.java:86-89`.
+- **VERIFIED IN SOURCE:** `GET /api/v1/auth/me` is authenticated at `AuthController.java:81-84` / `SecurityConfiguration.java:90`. Cart, checkout/order, notification and admin event routes are at `CartController.java:23-58`, `OrderController.java:28-65`, `AdminOrderController.java:24-49`, `NotificationController.java:19-31` and `AdminEventController.java:24-51`.
+- **VERIFIED IN SOURCE — route classification:** `POST /api/v1/auth/logout` is a Spring Security logout filter route (`SecurityConfiguration.java:73-75`), not a controller method. Actuator/docs are permitted at `:85`, Nginx proxies `/actuator/` and `/api/` at `apps/web/nginx.conf:13-28`, and unmatched `/api/v1/**` is denied at `SecurityConfiguration.java:91`.
+- **VERIFIED IN SOURCE — CSRF wording:** CSRF is enabled with a cookie repository and no ignore matcher (`SecurityConfiguration.java:54-58,66`). Treat POST, PUT, PATCH and DELETE as CSRF-protected; the historical “All browser POSTs” wording at line 3 is preserved rather than rewritten.
+- **VERIFIED BY NEGATIVE SCAN — line 45 wording:** no login lockout/throttling policy was found. The generic 401 message for disabled or “locked” accounts is UI-safe copy, not proof of a lockout implementation. The current auth statement in `docs/05-security/AUTHENTICATION_AND_SESSIONS.md:3` remains authoritative.
+- **VERIFIED IN SOURCE — local ports:** `README.md:152-154` is a historical snapshot. Current Compose maps web `5173`, API `8080` and management/actuator `8081`; use `compose.yaml:3-54` and `docs/10-deployment/LOCAL_DEVELOPMENT.md`.
+- **NOT VERIFIED locally:** hosted API instances, production Nginx header parity, ZAP results and full-stack E2E. Docker daemon access was BLOCKED; no container, network or volume was created or deleted.
