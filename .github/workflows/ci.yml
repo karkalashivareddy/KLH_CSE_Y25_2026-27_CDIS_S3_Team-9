@@ -129,9 +129,10 @@ jobs:
         run: |
           mkdir -p "${RUNNER_TEMP}/zap-results"
           chmod -R 777 "${RUNNER_TEMP}/zap-results"
+          # ghcr.io/zaproxy/zaproxy:2.17.0
           docker run --rm --network cloudresilience_application \
             --volume "${RUNNER_TEMP}/zap-results:/zap/wrk/:rw" \
-            ghcr.io/zaproxy/zaproxy:2.17.0 \
+            ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af \
             zap-baseline.py -t http://web:8080 -m 2 -I -r zap-baseline.html -J zap-baseline.json
       - name: Retain OWASP ZAP reports
         if: always()
