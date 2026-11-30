@@ -14,7 +14,7 @@
     "lint": "eslint .",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run",
-    "test:e2e:install": "playwright install chromium",
+    "test:e2e:install": "playwright install chromium firefox webkit",
     "test:e2e": "playwright test",
     "test:e2e:sweeps": "playwright test e2e/sweeps.spec.ts",
     "test:e2e:guards": "playwright test e2e/console-network.spec.ts e2e/keyboard-motion.spec.ts e2e/links-assets.spec.ts e2e/resilience.spec.ts",

@@ -8,11 +8,11 @@ async function registerAndSignIn(page: Page) {
   await page.getByLabel('First name').fill('E2E')
   await page.getByLabel('Last name').fill('Shopper')
   await page.getByLabel('Email').fill(email)
-  await page.getByLabel('Password').fill(password)
+  await page.getByLabel('Password', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Create account' }).click()
   await expect(page.getByText('Account created. Sign in to continue.')).toBeVisible()
   await page.getByLabel('Email').fill(email)
-  await page.getByLabel('Password').fill(password)
+  await page.getByLabel('Password', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Sign in' }).click()
   await expect(page.getByRole('complementary').getByText(email)).toBeVisible()
   return email

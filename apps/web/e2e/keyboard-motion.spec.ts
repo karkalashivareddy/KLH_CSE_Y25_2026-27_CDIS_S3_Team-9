@@ -1,16 +1,26 @@
 import { expect, test, type Page } from '@playwright/test'
 import { installMockApi, setTheme } from './fixtures/mockApp'
 
-async function tabUntil(page: Page, predicate: () => Promise<boolean>, maxTabs = 20): Promise<void> {
-  for (let i = 0; i < maxTabs; i += 1) {
-    await page.keyboard.press('Tab')
-    if (await predicate()) return
+const readFocus = async (page: Page) => page.evaluate(() => {
+  const el = document.activeElement as HTMLElement | null
+  if (!el || el === document.body) return { name: '', visible: false, skip: false }
+  const style = window.getComputedStyle(el)
+  const outlineWidth = Number.parseFloat(style.outlineWidth || '0')
+  const labelledBy = el.getAttribute('aria-labelledby')
+  const labelledByText = labelledBy
+    ? labelledBy.split(/\s+/).map((id) => document.getElementById(id)?.textContent ?? '').join(' ').trim()
+    : ''
+  const nativeLabel = (el as HTMLInputElement).labels?.[0]?.textContent?.replace(/\s+/g, ' ').trim() ?? ''
+  const name = el.getAttribute('aria-label') || labelledByText || nativeLabel || el.textContent?.replace(/\s+/g, ' ').trim() || el.tagName
+  return {
+    name,
+    visible: outlineWidth >= 2 && style.outlineStyle !== 'none',
+    skip: el.classList.contains('skip-link'),
   }
-  throw new Error(`Condition not reached after ${maxTabs} tabs`)
-}
+})
 
 test.describe('keyboard and motion', () => {
-  test('keyboard traversal reaches visible focus targets and skip link works', async ({ page }) => {
+  test('keyboard traversal has no trap: skip link first, visible focus, key controls reachable', async ({ page }) => {
     await setTheme(page, 'dark')
     await installMockApi(page, { role: 'guest' })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
@@ -22,15 +32,45 @@ test.describe('keyboard and motion', () => {
     await page.keyboard.press('Enter')
     await expect(page.locator('#main-content')).toBeFocused()
 
-    await tabUntil(page, async () => page.getByRole('link', { name: /CloudResilience overview/i }).evaluate((el) => el === document.activeElement))
-    const focusedHasVisibleOutline = await page.evaluate(() => {
-      const el = document.activeElement as HTMLElement | null
-      if (!el) return false
-      const style = window.getComputedStyle(el)
-      const outlineWidth = Number.parseFloat(style.outlineWidth || '0')
-      return outlineWidth >= 2 && style.outlineStyle !== 'none'
-    })
-    expect(focusedHasVisibleOutline).toBe(true)
+    // Start a fresh cycle. The brand link is the first control after the skip link,
+    // so Shift+Tab from it must return to the skip link and Tab must return to brand.
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.getByRole('heading', { name: /Build resilience/i })).toBeVisible()
+    await page.keyboard.press('Tab')
+    await expect(skip).toBeFocused()
+    await page.keyboard.press('Tab')
+    const brand = page.getByRole('link', { name: 'CloudResilience overview' })
+    await expect(brand).toBeFocused()
+    await page.keyboard.press('Shift+Tab')
+    await expect(skip).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(brand).toBeFocused()
+
+    // Continue forward from the brand link. Reaching the skip link again proves
+    // the whole cycle is traversable and contains no keyboard trap.
+    const reached = new Set<string>(['CloudResilience overview'])
+    let visibleFocusSeen = false
+    let completedCycle = false
+    for (let i = 0; i < 80; i += 1) {
+      await page.keyboard.press('Tab')
+      const state = await readFocus(page)
+      if (state.skip && reached.size > 0) {
+        completedCycle = true
+        break
+      }
+      if (!state.name) continue
+      reached.add(state.name)
+      if (state.visible) visibleFocusSeen = true
+    }
+
+    expect(completedCycle).toBe(true)
+    expect(visibleFocusSeen).toBe(true)
+    expect([...reached]).toEqual(expect.arrayContaining([
+      expect.stringMatching(/CloudResilience overview/i),
+      expect.stringMatching(/Search products/i),
+      expect.stringMatching(/Theme:/i),
+      expect.stringMatching(/Pause animations|Resume animations|Animations paused/i),
+    ]))
   })
 
   test('mobile drawer traps focus, escapes, and restores focus', async ({ page }) => {
@@ -79,7 +119,7 @@ test.describe('keyboard and motion', () => {
       }
     })
     expect(state.htmlMotion).toBe('off')
-    const animationsDisabled = (duration: string, name: string) => name === 'none' || Number.parseFloat(duration) <= 0.001
+    const animationsDisabled = (duration: string, name: string) => name === 'none' && Number.parseFloat(duration) === 0
     expect(animationsDisabled(state.animationDuration, state.animationName)).toBe(true)
     expect(Number.parseFloat(state.bodyOpacity)).toBeGreaterThan(0.9)
 
