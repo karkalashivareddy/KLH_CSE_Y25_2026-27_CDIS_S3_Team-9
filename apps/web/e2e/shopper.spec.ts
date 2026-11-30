@@ -80,6 +80,7 @@ test('checkout rejects a cart quantity that exceeds currently available stock', 
   await navigateToCart(page)
   const quantity = page.getByRole('spinbutton', { name: /Quantity for/ })
   await quantity.fill('999')
+  await quantity.press('Enter')
   await expect(page.getByText(/only \d+ currently available/)).toBeVisible()
   await page.getByRole('link', { name: 'Continue to checkout' }).click()
   await page.getByRole('button', { name: /Place order/ }).click()
