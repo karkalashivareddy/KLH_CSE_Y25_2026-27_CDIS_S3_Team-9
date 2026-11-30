@@ -32,4 +32,13 @@ Neither option is implemented. The current `img-src 'self' https: data:` stays i
 
 ### Related findings
 
-S1 (no rate limiting), S2 (no CORS configuration), S3 (no method-level authorization) and S4 (tag-pinned images) remain report-only in `docs/migration/03-security-findings.md`. This register records only the accepted decision for S5; it does not convert any other finding to PASS or remediated.
+S1–S4 were subsequently approved and implemented as separate, locally verified changes:
+
+| ID | Implementation status | Evidence |
+| --- | --- | --- |
+| S1 | Implemented — Nginx edge rate limits for auth/csrf/checkout; temporary burst test produced 429s while health stayed 200 | `docs/security/S1_RATE_LIMITING.md`, commit `3b891cf` |
+| S2 | Implemented — empty-by-default CORS allow-list driven by `APP_CORS_ALLOWED_ORIGINS`; path guards unchanged | `docs/security/S2_CORS.md`, commit `7d15014` |
+| S3 | Implemented — method security enabled with admin/customer/auth handler annotations; URL deny-by-default retained | `docs/security/S3_METHOD_AUTHORIZATION.md`, commit `9c0e81d` |
+| S4 | Implemented — all external Compose, Dockerfile and CI ZAP image references pinned to immutable sha256 digests; tags retained as comments | `docs/security/S4_DIGEST_PINNING.md`, commit `d28f551` |
+
+S5 remains **ACCEPTED RISK - pending owner decision**. This register still does not claim hosted CI, scanner, runtime header-parity or cropper/ZAP results as PASS; those items remain `NOT VERIFIED locally` in the Step 4 handoff.
