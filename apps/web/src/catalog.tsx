@@ -114,6 +114,7 @@ export function CatalogPage() {
 
   return <div className="page-content catalog-page rc-catalog" data-testid="catalog-page">
     <header className="rc-page-heading"><span className="eyebrow">PRODUCT CATALOG</span><h1>Explore products</h1><p>Live catalog data from the CloudResilience API.</p></header>
+    <p className="rc-source-note"><span className="rc-source-dot" aria-hidden="true" />Source: local API · active products only · prices are authoritative at checkout</p>
     {offline && <OfflineNotice onRetry={() => setRetryToken((value) => value + 1)} />}
     <form className="catalog-filters rc-filters" onSubmit={(event) => { event.preventDefault(); writeFilters({ q: query, categoryId, page: 0 }) }}>
       <label htmlFor="catalog-q">Search products</label>
@@ -141,6 +142,7 @@ export function CatalogPage() {
     {refreshing && page && <RefreshBadge testId="catalog-refreshing" />}
     {!loading && page?.content.length === 0 && !error && <section className="empty-state rc-empty" data-testid="catalog-empty"><h2>No products found</h2><p>Try another search or category. Active products will appear here.</p><Button variant="secondary" onClick={clearFilters}>Clear filters</Button></section>}
     <section className="product-grid rc-product-grid" aria-label="Products" aria-busy={refreshing} data-testid="catalog-results">
+      {page && <p className="rc-results-summary">{page.totalElements} live products · page {page.page + 1} of {page.totalPages}</p>}
       {products.map((product) => <ProductCard key={product.id} product={product} canAdd={Boolean(user?.roles.includes('CUSTOMER'))} />)}
     </section>
     {page && page.totalPages > 1 && <nav className="pagination rc-pagination" aria-label="Product pages">
@@ -250,8 +252,10 @@ function ProductCard({ product, canAdd }: { product: Product; canAdd: boolean })
       <small>{product.category_name} · {product.sku}</small>
       <h2><Link to={`/products/${product.id}`}>{product.name}</Link></h2>
       <p>{product.short_description ?? 'Explore product details.'}</p>
-      <strong>${Number(product.price).toFixed(2)} {product.currency}</strong>
-      <span className={product.available_quantity > 0 ? 'stock-in rc-stock-in' : 'stock-out rc-stock-out'}>{product.available_quantity > 0 ? `${product.available_quantity} available` : 'Out of stock'}</span>
+      <div className="rc-card-meta">
+        <strong>${Number(product.price).toFixed(2)} {product.currency}</strong>
+        <span className={product.available_quantity > 0 ? 'stock-in rc-stock-in' : 'stock-out rc-stock-out'}>{product.available_quantity > 0 ? `${product.available_quantity} available` : 'Out of stock'}</span>
+      </div>
       {canAdd && <Button variant="secondary" size="sm" disabled={pending} onClick={() => void addToCart()}>{pending ? 'Adding…' : 'Add to cart'}</Button>}
       {message && <span role="status">{message}</span>}
     </div>

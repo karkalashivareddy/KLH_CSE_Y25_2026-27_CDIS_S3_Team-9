@@ -216,6 +216,11 @@ export function CheckoutPage() {
       <p>{error}</p>
       <div className="rc-inline-actions"><Button variant="secondary" size="sm" onClick={() => void submit()}>Retry</Button><Button variant="ghost" size="sm" onClick={newAttempt}>New attempt</Button></div>
     </div>}
+    <section className="rc-checkout-assurance" aria-label="Checkout safeguards">
+      <div><span className="rc-source-dot" aria-hidden="true" /><strong>Server-verified</strong><p>Stock and prices are rechecked by the API when the order is placed.</p></div>
+      <div><span className="rc-source-dot" aria-hidden="true" /><strong>One key per attempt</strong><p>A fresh idempotency key is created for each submission; New attempt starts over explicitly.</p></div>
+      <div><span className="rc-source-dot" aria-hidden="true" /><strong>Simulated only</strong><p>No payment details are collected and no charge is made.</p></div>
+    </section>
     <section className="order-detail-card rc-order-card" aria-busy={pending}>
       <div className="order-items rc-order-items">{cart.items.map((item) => <article className="order-line rc-order-line" key={item.itemId}>
         <div><strong>{item.name}</strong><small>{item.sku} · {item.quantity} × {money(item.unitPrice, item.currency)}</small>{(!item.productAvailable || item.availableQuantity < item.quantity) && <small className="availability-warning">Availability will be verified at checkout.</small>}</div>

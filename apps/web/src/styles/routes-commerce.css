@@ -3,6 +3,9 @@
 .rc-page-heading { display: grid; gap: var(--space-2); margin-bottom: var(--space-6); }
 .rc-page-heading h1 { min-height: 1.15em; margin: 0; font-family: var(--font-display); font-size: var(--text-3xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); overflow-wrap: anywhere; text-wrap: balance; }
 .rc-page-heading p { margin: 0; max-width: var(--measure); color: var(--text-2); line-height: var(--leading-body); }
+.rc-source-note, .rc-summary-status { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-4); color: var(--text-2); font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.5; }
+.rc-source-dot { flex: 0 0 auto; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 16%, transparent); }
+.rc-summary-status { margin: 0 0 var(--space-2); }
 .rc-field-hint { display: block; color: var(--text-3); font-size: var(--text-xs); line-height: 1.5; }
 .rc-inline-error { display: block; color: var(--danger); font-size: var(--text-sm); line-height: 1.5; }
 .rc-inline-notice { margin-block: var(--space-2); color: var(--text-2); font-size: var(--text-sm); }
@@ -39,8 +42,10 @@
 .rc-admin-form textarea, .rc-dialog-field textarea { min-height: 5.5rem; resize: vertical; }
 .rc-filters .rc-field-hint-wide { grid-column: 1 / -1; margin-top: calc(-1 * var(--space-2)); }
 .rc-product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--space-4); min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 32rem; }
+.rc-results-summary { grid-column: 1 / -1; margin: 0; color: var(--text-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.04em; text-transform: uppercase; }
 .rc-product-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: var(--shadow-sm); transition: border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out); }
 .rc-product-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+.rc-card-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--border); }
 .rc-card-image { width: 100%; height: 10rem; object-fit: cover; background: var(--surface-2); }
 .rc-product-info { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-4); min-width: 0; }
 .rc-product-info h2 { margin: 0; font-size: var(--text-lg); overflow-wrap: anywhere; }
@@ -114,6 +119,10 @@
 .rc-count { display: inline-grid; place-items: center; min-width: 2rem; min-height: 2rem; border-radius: var(--radius-pill); background: var(--surface-3); color: var(--primary); font-family: var(--font-mono); font-size: var(--text-sm); }
 .rc-simulated-notice { margin-block: var(--space-4); padding: var(--space-3) var(--space-4); border: 1px solid var(--warning); border-radius: var(--radius-md); background: color-mix(in oklab, var(--warning) 8%, var(--surface-1)); color: var(--text); font-size: var(--text-sm); }
 .rc-simulated-notice strong { color: var(--warning); }
+.rc-checkout-assurance { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-3); margin-bottom: var(--space-4); }
+.rc-checkout-assurance > div { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--space-1) var(--space-2); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-1); }
+.rc-checkout-assurance strong { color: var(--text); font-size: var(--text-sm); }
+.rc-checkout-assurance p { grid-column: 1 / -1; margin: 0; color: var(--text-2); font-size: var(--text-xs); line-height: 1.5; }
 
 .rc-order-list { display: grid; gap: var(--space-4); margin-block: var(--space-5); min-width: 0; }
 .rc-order-card { display: grid; gap: var(--space-3); min-width: 0; padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: var(--shadow-sm); }

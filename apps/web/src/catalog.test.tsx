@@ -48,6 +48,8 @@ describe('catalog page', () => {
     expect(await screen.findByRole('link', { name: 'Desk lamp' })).toBeTruthy()
     expect(screen.getByText('2 available')).toBeTruthy()
     expect(screen.getByTestId('catalog-page')).toBeTruthy()
+    expect(screen.getByText(/Source: local API/)).toBeTruthy()
+    expect(screen.getByText('13 live products · page 1 of 2')).toBeTruthy()
     fireEvent.change(screen.getByLabelText('Search products'), { target: { value: 'lamp' } })
     fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3))

@@ -130,6 +130,8 @@ describe('simulated checkout', () => {
     renderRoute('/checkout', ['/checkout'], <CheckoutPage />, customer, true)
     expect(await screen.findByRole('heading', { name: 'Review and place order' })).toBeTruthy()
     expect(screen.getByText('Simulated payment: no real charge.')).toBeTruthy()
+    expect(screen.getByText('One key per attempt')).toBeTruthy()
+    expect(screen.getByText(/A fresh idempotency key is created for each submission/)).toBeTruthy()
 
     const placeOrder = screen.getByRole('button', { name: /Place order/ })
     await act(async () => {

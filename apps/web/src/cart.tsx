@@ -126,7 +126,7 @@ export function CartPage() {
         </div>
         <Button variant="ghost" size="sm" className="text-button remove-item rc-remove-item" disabled={pending === item.itemId} onClick={() => void run(item.itemId, () => remove(item.itemId))}>Remove</Button>
       </article>)}</section>
-      <aside className="cart-summary rc-cart-summary"><h2>Order summary</h2><div><span>Items</span><span>{cart?.itemCount ?? 0} lines · {cart?.totalQuantity ?? 0} total</span></div><div className="cart-subtotal"><strong>Current subtotal</strong><strong>{cart?.currency} {Number(cart?.subtotal ?? 0).toFixed(2)}</strong></div><p>Prices use the current catalog price.</p>
+      <aside className="cart-summary rc-cart-summary"><h2>Order summary</h2><p className="rc-summary-status"><span className="rc-source-dot" aria-hidden="true" />Live API cart · no stock reserved</p><div><span>Items</span><span>{cart?.itemCount ?? 0} lines · {cart?.totalQuantity ?? 0} total</span></div><div className="cart-subtotal"><strong>Current subtotal</strong><strong>{cart?.currency} {Number(cart?.subtotal ?? 0).toFixed(2)}</strong></div><p>Prices use the current catalog price.</p>
           <p>Availability and price will be checked again at checkout. Adding items does not reserve stock.</p><Link className="button-link rc-primary-link" to="/checkout">Continue to checkout</Link><Button variant="ghost" className="text-button clear-cart" disabled={Boolean(pending)} onClick={() => setConfirmClear(true)}>Clear cart</Button></aside>
     </div>}
     <ConfirmDialog open={confirmClear} label="Clear cart confirmation" title="Remove every item from your cart?"
