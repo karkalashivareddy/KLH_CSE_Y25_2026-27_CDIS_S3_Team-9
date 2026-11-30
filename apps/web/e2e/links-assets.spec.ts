@@ -66,17 +66,18 @@ test.describe('links and assets', () => {
       }
     }
 
-    expect(assetChecks.fonts.families).toEqual(expect.arrayContaining([
-      'Inter Variable',
-      'Space Grotesk Variable',
-      'JetBrains Mono Variable',
-    ]))
-    expect(assetChecks.fonts.checks.inter400).toBe(true)
-    expect(assetChecks.fonts.checks.inter700).toBe(true)
-    expect(assetChecks.fonts.checks.display600).toBe(true)
-    expect(assetChecks.fonts.checks.display800).toBe(true)
-    expect(assetChecks.fonts.checks.mono400).toBe(true)
-    expect(assetChecks.fonts.checks.mono700).toBe(true)
+    // Firefox does not enumerate CSS-declared @font-face entries in
+    // document.fonts until they are loaded, while Chromium does. Verify the
+    // three required families through document.fonts.check(), which is
+    // supported consistently across engines, instead of asserting iteration.
+    expect(assetChecks.fonts.checks).toEqual({
+      inter400: true,
+      inter700: true,
+      display600: true,
+      display800: true,
+      mono400: true,
+      mono700: true,
+    })
     expect(assetChecks.fonts.colorMixSupported).toBe(true)
   })
 })

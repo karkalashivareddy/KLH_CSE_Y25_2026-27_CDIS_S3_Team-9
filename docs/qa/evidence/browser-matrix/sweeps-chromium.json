@@ -1,0 +1,873 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/sweeps.spec.ts",
+      "--reporter=list,json",
+      "--workers=2"
+    ],
+    "configFile": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\playwright.config.ts",
+    "rootDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "chromium-mobile",
+        "name": "chromium-mobile",
+        "testDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "chromium-desktop",
+        "testDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\e2e",
+        "snapshotDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5174",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium-desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "chromium-mobile",
+        "testDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\e2e",
+        "snapshotDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5174",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium-mobile"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node ./node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5174",
+      "url": "http://127.0.0.1:5174",
+      "reuseExistingServer": true,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "sweeps.spec.ts",
+      "file": "sweeps.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sweep home dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8755,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:23:37.594Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-home-dark-390x844-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-home-dark-390x844-chromium-desktop\\attachments\\sweep-home-dark-390x844-chromium-desktop-json-92deed212b3f5908b799583e826e610070e2d2cb.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 10458,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:23:37.514Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-home-dark-390x844-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-home-dark-390x844-chromium-mobile\\attachments\\sweep-home-dark-390x844-chromium-mobile-json-b742384daa57d86075a9177d5d72d597acc11fee.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-2904733777de7846323c",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep home dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5963,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:23:47.010Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-home-dark-1280x720-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-home-dark-1280x720-chromium-desktop\\attachments\\sweep-home-dark-1280x720-chromium-desktop-json-1025bcf6d54816c7ab290a18de1f79be9f5c2829.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8654,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:23:48.660Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-home-dark-1280x720-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-home-dark-1280x720-chromium-mobile\\attachments\\sweep-home-dark-1280x720-chromium-mobile-json-a602bdfa033f9b6f46335108c8d61dc701390757.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-7e5ad27221d775cf1f04",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep catalog dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4853,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:23:53.018Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-catalog-dark-390x844-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-catalog-dark-390x844-chromium-desktop\\attachments\\sweep-catalog-dark-390x844-chromium-desktop-json-303564935a199b3eb4b90464e05199e3aaddbddb.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5371,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:23:57.358Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-catalog-dark-390x844-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-catalog-dark-390x844-chromium-mobile\\attachments\\sweep-catalog-dark-390x844-chromium-mobile-json-8cd5bbb71dfaae35c85d5f452947ec7fd0056052.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-91e0642779e2eacecaf8",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep catalog dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5181,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:23:57.917Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-catalog-dark-1280x720-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-catalog-dark-1280x720-chromium-desktop\\attachments\\sweep-catalog-dark-1280x720-chromium-desktop-json-ea955dd46d45d37082389c60460c2dd766b000e5.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6139,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:24:02.785Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-catalog-dark-1280x720-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-catalog-dark-1280x720-chromium-mobile\\attachments\\sweep-catalog-dark-1280x720-chromium-mobile-json-85a15fa3dde8871244397c959ac8d56e39b4f28f.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-85339c9a4db189d49c4d",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep login dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5058,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:24:03.153Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-login-dark-390x844-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-login-dark-390x844-chromium-desktop\\attachments\\sweep-login-dark-390x844-chromium-desktop-json-58f62e6131285b99bf24b9ddc0f70768e3755a20.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4944,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:24:08.971Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-login-dark-390x844-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-login-dark-390x844-chromium-mobile\\attachments\\sweep-login-dark-390x844-chromium-mobile-json-69c1aaad4d23fd20714b623624b47a88259c5c38.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-e6cb6ce04b789e7bbbf3",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep login dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5087,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:24:08.249Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-login-dark-1280x720-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-login-dark-1280x720-chromium-desktop\\attachments\\sweep-login-dark-1280x720-chromium-desktop-json-66be17116bb6e2c53f2e299590eb9018fdff84bc.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5382,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:24:13.937Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-login-dark-1280x720-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-login-dark-1280x720-chromium-mobile\\attachments\\sweep-login-dark-1280x720-chromium-mobile-json-b56a0807ae6ad726a44cd1cd255d9d9f4d4a3109.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-e75274f97fb81c0a73ce",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep cart-customer dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4147,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:24:13.364Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-cart-customer-dark-390x844-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-cart-customer-dark-390x844-chromium-desktop\\attachments\\sweep-cart-customer-dark-390x844-chromium-desktop-json-e8d1bcc20a43ad8339b26ab23064d383b2062632.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6068,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:24:19.352Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-cart-customer-dark-390x844-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-cart-customer-dark-390x844-chromium-mobile\\attachments\\sweep-cart-customer-dark-390x844-chromium-mobile-json-e93553d77b7de1541b15d82432ff6db1488ca056.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-3f6f454cd81839505f27",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep cart-customer dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5850,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:24:17.547Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-cart-customer-dark-1280x720-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-cart-customer-dark-1280x720-chromium-desktop\\attachments\\sweep-cart-customer-dark-1280x720-chromium-desktop-json-0067f6f28d9bdb16db2fbc14983220d3bca9d55c.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5165,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:24:25.454Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-cart-customer-dark-1280x720-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-cart-customer-dark-1280x720-chromium-mobile\\attachments\\sweep-cart-customer-dark-1280x720-chromium-mobile-json-9642f770e4821945c0818aa53763febfa846f128.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-53539fc73e7d9c2b6b96",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep orders-customer dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4800,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:24:23.440Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-orders-customer-dark-390x844-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-orders-customer-dark-390x844-chromium-desktop\\attachments\\sweep-orders-customer-dark-390x844-chromium-desktop-json-016a5cd19bed0c3cb57807fac6948a57b47b5202.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4929,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:24:30.634Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-orders-customer-dark-390x844-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-orders-customer-dark-390x844-chromium-mobile\\attachments\\sweep-orders-customer-dark-390x844-chromium-mobile-json-9b28c45cb7da6e06fe086c8944290522a7c1ddcc.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-4b5a59e9cdf74b1b525a",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep orders-customer dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4394,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:24:28.270Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-orders-customer-dark-1280x720-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-orders-customer-dark-1280x720-chromium-desktop\\attachments\\sweep-orders-customer-dark-1280x720-chromium-desktop-json-268678b36277072f1d9eca99552f3489b62e4a2a.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5803,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:24:35.589Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-orders-customer-dark-1280x720-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-orders-customer-dark-1280x720-chromium-mobile\\attachments\\sweep-orders-customer-dark-1280x720-chromium-mobile-json-fe2c1cf2daab4065c914047d71ad1e198677b076.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-8ffb26188c5420b557e7",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-30T16:23:32.433Z",
+    "duration": 70274.438,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

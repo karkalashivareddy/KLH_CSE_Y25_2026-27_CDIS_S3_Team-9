@@ -1,0 +1,19 @@
+
+> @cloudresilience/web@0.1.0 test:e2e:sweeps
+> playwright test e2e/sweeps.spec.ts --reporter=list,json --workers=2
+
+
+Running 10 tests using 1 worker
+
+  ok  1 [firefox-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 390x844 (11.5s)
+  ok  2 [firefox-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 1280x720 (9.9s)
+  ok  3 [firefox-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 390x844 (7.4s)
+  ok  4 [firefox-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 1280x720 (7.5s)
+  ok  5 [firefox-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 390x844 (7.9s)
+  ok  6 [firefox-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 1280x720 (6.1s)
+  ok  7 [firefox-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 390x844 (7.7s)
+  ok  8 [firefox-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 1280x720 (8.1s)
+  ok  9 [firefox-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 390x844 (6.3s)
+  ok 10 [firefox-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 1280x720 (9.1s)
+
+  10 passed (1.5m)

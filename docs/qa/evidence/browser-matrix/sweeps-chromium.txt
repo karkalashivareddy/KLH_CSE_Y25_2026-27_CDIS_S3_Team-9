@@ -1,0 +1,29 @@
+
+> @cloudresilience/web@0.1.0 test:e2e:sweeps
+> playwright test e2e/sweeps.spec.ts --reporter=list,json --workers=2
+
+
+Running 20 tests using 2 workers
+
+  ok  2 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 390x844 (8.8s)
+  ok  1 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 390x844 (10.5s)
+  ok  3 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 1280x720 (6.0s)
+  ok  4 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 1280x720 (8.7s)
+  ok  5 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 390x844 (4.9s)
+  ok  6 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 390x844 (5.4s)
+  ok  7 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 1280x720 (5.2s)
+  ok  9 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 390x844 (5.1s)
+  ok  8 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 1280x720 (6.1s)
+  ok 10 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 1280x720 (5.1s)
+  ok 11 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 390x844 (4.9s)
+  ok 12 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 390x844 (4.1s)
+  ok 13 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 1280x720 (5.4s)
+  ok 14 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 1280x720 (5.8s)
+  ok 15 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 390x844 (6.1s)
+  ok 16 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 390x844 (4.8s)
+  ok 17 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 1280x720 (5.2s)
+  ok 18 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 1280x720 (4.4s)
+  ok 19 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 390x844 (4.9s)
+  ok 20 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 1280x720 (5.8s)
+
+  20 passed (1.2m)

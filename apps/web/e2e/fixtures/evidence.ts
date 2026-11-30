@@ -59,6 +59,10 @@ export function installRuntimeGuards(page: Page) {
 export function isBenignConsoleMessage(text: string): boolean {
   return /Download the React DevTools|favicon\.ico|React Router Future Flag Warning/i.test(text)
     || /Failed to load resource: the server responded with a status of 401/i.test(text)
+    // WebKit's Vite dev-server run reports preloaded local fonts as "unused"
+    // even though document.fonts.check() proves all three are loaded and used.
+    // Keep the exception narrow to the self-hosted font filenames.
+    || /\/fonts\/(inter|space-grotesk|jetbrains-mono)-latin-wght-normal\.woff2 was preloaded using link preload/i.test(text)
 }
 
 export function filterBenign(values: string[]): string[] {

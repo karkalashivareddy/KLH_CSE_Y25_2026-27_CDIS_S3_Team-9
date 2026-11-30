@@ -138,18 +138,28 @@ textarea,
 .skip-link {
   position: fixed;
   inset-inline-start: var(--space-4);
-  inset-block-start: var(--space-2);
+  inset-block-start: 0;
   z-index: var(--z-skip);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-sm);
   background: var(--surface-3);
   color: var(--text);
   border: 1px solid var(--primary);
-  transform: translateY(-160%);
+  /* Clip inside the viewport instead of translating off-screen. WebKit omits
+     off-screen links from native Tab order, which made the skip link
+     unreachable there even though it was programmatically focusable. */
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 .skip-link:focus {
-  transform: translateY(0);
+  clip-path: none;
+  width: auto;
+  height: auto;
+  overflow: visible;
 }
 
 .visually-hidden {

@@ -1,0 +1,873 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/sweeps.spec.ts",
+      "--reporter=list,json",
+      "--workers=2"
+    ],
+    "configFile": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\playwright.config.ts",
+    "rootDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "webkit-desktop",
+        "name": "webkit-desktop",
+        "testDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "webkit-mobile",
+        "name": "webkit-mobile",
+        "testDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "webkit-desktop",
+        "testDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\e2e",
+        "snapshotDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5174",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1792,
+            "height": 1120
+          },
+          "deviceScaleFactor": 2,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit-desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "webkit-mobile",
+        "testDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\e2e",
+        "snapshotDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5174",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 390,
+            "height": 664
+          },
+          "screen": {
+            "width": 390,
+            "height": 844
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit-mobile"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node ./node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5174",
+      "url": "http://127.0.0.1:5174",
+      "reuseExistingServer": true,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "sweeps.spec.ts",
+      "file": "sweeps.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sweep home dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12145,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:26:23.677Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-home-dark-390x844-webkit-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-home-dark-390x844-webkit-desktop\\attachments\\sweep-home-dark-390x844-webkit-desktop-json-08681e5a49e469785a92a3d3df5827214860df05.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 14406,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:26:23.668Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-home-dark-390x844-webkit-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-home-dark-390x844-webkit-mobile\\attachments\\sweep-home-dark-390x844-webkit-mobile-json-edf9cca66f9b2b2a3825222bed1da86a8776f144.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-a1bebcb87f40985433b3",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep home dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14596,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:26:36.005Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-home-dark-1280x720-webkit-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-home-dark-1280x720-webkit-desktop\\attachments\\sweep-home-dark-1280x720-webkit-desktop-json-136de91cb76d5243bc52ea25936101312794f278.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 21208,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:26:38.284Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-home-dark-1280x720-webkit-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-home-dark-1280x720-webkit-mobile\\attachments\\sweep-home-dark-1280x720-webkit-mobile-json-f59f07c04f64bbbd732baee8041014845b73bb31.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-2b515a3c002b9067224a",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep catalog dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8255,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:26:50.624Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-catalog-dark-390x844-webkit-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-catalog-dark-390x844-webkit-desktop\\attachments\\sweep-catalog-dark-390x844-webkit-desktop-json-f20ff47813c70871e89e84f491eb1cd536d80ac8.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 10548,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:26:59.511Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-catalog-dark-390x844-webkit-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-catalog-dark-390x844-webkit-mobile\\attachments\\sweep-catalog-dark-390x844-webkit-mobile-json-d4f4b6b708e1a3d009e38db091aef3eadeadfa1b.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-07a576bbd3e5956b1fb4",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep catalog dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11764,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:26:58.904Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-catalog-dark-1280x720-webkit-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-catalog-dark-1280x720-webkit-desktop\\attachments\\sweep-catalog-dark-1280x720-webkit-desktop-json-a722e40f69f25b14f8dc46be3bc82d61d6293a10.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 14758,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:27:10.073Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-catalog-dark-1280x720-webkit-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-catalog-dark-1280x720-webkit-mobile\\attachments\\sweep-catalog-dark-1280x720-webkit-mobile-json-0a1ce5790dbc621cc8405d6ce931b58808923bc5.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-e562364c360dca6e4059",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep login dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8514,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:27:10.685Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-login-dark-390x844-webkit-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-login-dark-390x844-webkit-desktop\\attachments\\sweep-login-dark-390x844-webkit-desktop-json-4eedc1e2886c229cf49fa2b3b5a0819580caa0d5.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 10498,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:27:24.864Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-login-dark-390x844-webkit-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-login-dark-390x844-webkit-mobile\\attachments\\sweep-login-dark-390x844-webkit-mobile-json-3cea3aa9ca7e5d884f28e36fc39e628f32e472d4.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-f6e45d4f6d6183122a5f",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep login dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11720,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:27:19.221Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-login-dark-1280x720-webkit-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-login-dark-1280x720-webkit-desktop\\attachments\\sweep-login-dark-1280x720-webkit-desktop-json-a8e8b5200d5a24a380736dc648e651031a4b54a9.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 13735,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:27:35.455Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-login-dark-1280x720-webkit-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-login-dark-1280x720-webkit-mobile\\attachments\\sweep-login-dark-1280x720-webkit-mobile-json-57f7479ba1f23fac0e7ee340453cda9bd477f620.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-74183689f46b8b98f588",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep cart-customer dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8107,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:27:30.974Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-cart-customer-dark-390x844-webkit-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-cart-customer-dark-390x844-webkit-desktop\\attachments\\sweep-cart-customer-dark-390x844-webkit-desktop-json-bab5ef705451f91d8a80b163c75284f61c8c4071.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8641,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:27:49.230Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-cart-customer-dark-390x844-webkit-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-cart-customer-dark-390x844-webkit-mobile\\attachments\\sweep-cart-customer-dark-390x844-webkit-mobile-json-25d110c415a04ce2933420b6fdbd48823e9b1c5b.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-c096573f1dfb4bd94e38",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep cart-customer dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12087,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:27:39.117Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-cart-customer-dark-1280x720-webkit-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-cart-customer-dark-1280x720-webkit-desktop\\attachments\\sweep-cart-customer-dark-1280x720-webkit-desktop-json-18d3941bd17f2a7cee8e07b13072dd018c6f80ed.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 12747,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:27:57.889Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-cart-customer-dark-1280x720-webkit-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-cart-customer-dark-1280x720-webkit-mobile\\attachments\\sweep-cart-customer-dark-1280x720-webkit-mobile-json-679c43a241321fdc3dc7855f8727c1f6eab351f2.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-15bf2b54224dee4ba0bc",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep orders-customer dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6611,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:27:51.228Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-orders-customer-dark-390x844-webkit-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-orders-customer-dark-390x844-webkit-desktop\\attachments\\sweep-orders-customer-dark-390x844-webkit-desktop-json-4ecf7052168fec97da42d3e6a86d3f393f28cccf.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9574,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:28:10.651Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-orders-customer-dark-390x844-webkit-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-orders-customer-dark-390x844-webkit-mobile\\attachments\\sweep-orders-customer-dark-390x844-webkit-mobile-json-773a9a55261a2e602086f20276988827a7c10642.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-409d5e37de76e1724de3",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep orders-customer dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11488,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:27:57.865Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-orders-customer-dark-1280x720-webkit-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-orders-customer-dark-1280x720-webkit-desktop\\attachments\\sweep-orders-customer-dark-1280x720-webkit-desktop-json-ce1a37cc81d1747b41d4fb8e4db8e406918e4dbc.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 12650,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:28:20.245Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-orders-customer-dark-1280x720-webkit-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-orders-customer-dark-1280x720-webkit-mobile\\attachments\\sweep-orders-customer-dark-1280x720-webkit-mobile-json-1b8be614b65949996fc2773a3f7b13ac1ab911e1.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-eb022674e7b48e3ec8e9",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-30T16:26:19.014Z",
+    "duration": 134464.20299999998,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
