@@ -8,6 +8,13 @@ const state = vi.hoisted(() => ({
   created: 0,
   destroyed: 0,
   instances: 0,
+  tickerAdded: 0,
+  tickerRemoved: 0,
+  tickerCallbacks: [] as Array<(time: number) => void>,
+  rafTimes: [] as number[],
+  scrollListeners: 0,
+  scrollCallbacks: [] as Array<() => void>,
+  scrollUpdates: 0,
 }))
 
 vi.mock('lenis', () => ({
@@ -16,11 +23,50 @@ vi.mock('lenis', () => ({
       state.created += 1
       state.instances += 1
     }
-    raf(): void { /* controlled by the harness */ }
+
+    raf(time: number): void {
+      state.rafTimes.push(time)
+    }
+
+    on(_event: string, callback: () => void): void {
+      state.scrollListeners += 1
+      state.scrollCallbacks.push(callback)
+    }
+
+    off(_event: string, callback: () => void): void {
+      state.scrollListeners -= 1
+      const index = state.scrollCallbacks.indexOf(callback)
+      if (index >= 0) state.scrollCallbacks.splice(index, 1)
+    }
+
     destroy(): void {
       state.destroyed += 1
       state.instances -= 1
     }
+  },
+}))
+
+vi.mock('gsap', () => ({
+  default: {
+    ticker: {
+      add(callback: (time: number) => void): void {
+        state.tickerAdded += 1
+        state.tickerCallbacks.push(callback)
+      },
+      remove(callback: (time: number) => void): void {
+        state.tickerRemoved += 1
+        const index = state.tickerCallbacks.indexOf(callback)
+        if (index >= 0) state.tickerCallbacks.splice(index, 1)
+      },
+    },
+  },
+}))
+
+vi.mock('gsap/ScrollTrigger', () => ({
+  ScrollTrigger: {
+    update(): void {
+      state.scrollUpdates += 1
+    },
   },
 }))
 
@@ -41,14 +87,19 @@ function NavigationHarness() {
   </>
 }
 
-describe('useLenis route and motion gating', () => {
+describe('useLenis route, motion and global ticker gating', () => {
   beforeEach(() => {
     state.allowed = true
     state.created = 0
     state.destroyed = 0
     state.instances = 0
-    vi.stubGlobal('requestAnimationFrame', () => 1)
-    vi.stubGlobal('cancelAnimationFrame', () => undefined)
+    state.tickerAdded = 0
+    state.tickerRemoved = 0
+    state.tickerCallbacks.splice(0)
+    state.rafTimes.splice(0)
+    state.scrollListeners = 0
+    state.scrollCallbacks.splice(0)
+    state.scrollUpdates = 0
   })
 
   afterEach(() => {
@@ -59,16 +110,23 @@ describe('useLenis route and motion gating', () => {
   it('runs only on / and /platform and destroys on unmount', () => {
     const home = render(<MemoryRouter initialEntries={['/']}><Harness /></MemoryRouter>)
     expect(state.created).toBe(1)
+    expect(state.tickerCallbacks).toHaveLength(1)
+    expect(state.scrollListeners).toBe(1)
     home.unmount()
     expect(state.destroyed).toBe(1)
+    expect(state.tickerCallbacks).toHaveLength(0)
+    expect(state.scrollListeners).toBe(0)
 
     const platform = render(<MemoryRouter initialEntries={['/platform']}><Harness /></MemoryRouter>)
     expect(state.created).toBe(2)
+    expect(state.tickerCallbacks).toHaveLength(1)
     platform.unmount()
     expect(state.destroyed).toBe(2)
+    expect(state.tickerCallbacks).toHaveLength(0)
 
     const catalog = render(<MemoryRouter initialEntries={['/catalog']}><Harness /></MemoryRouter>)
     expect(state.created).toBe(2)
+    expect(state.tickerCallbacks).toHaveLength(0)
     catalog.unmount()
     expect(state.destroyed).toBe(2)
   })
@@ -78,9 +136,29 @@ describe('useLenis route and motion gating', () => {
     render(<MemoryRouter initialEntries={['/']}><Harness /></MemoryRouter>)
     expect(state.created).toBe(0)
     expect(state.destroyed).toBe(0)
+    expect(state.tickerAdded).toBe(0)
+    expect(state.scrollListeners).toBe(0)
   })
 
-  it('leaves no active instance or animation after 20 route changes', () => {
+  it('uses the shared GSAP ticker instead of a private animation frame loop', () => {
+    const rafSpy = vi.fn(() => 1)
+    vi.stubGlobal('requestAnimationFrame', rafSpy)
+    const view = render(<MemoryRouter initialEntries={['/']}><Harness /></MemoryRouter>)
+
+    expect(rafSpy).not.toHaveBeenCalled()
+    expect(state.tickerCallbacks).toHaveLength(1)
+    state.tickerCallbacks[0](1.5)
+    expect(state.rafTimes.at(-1)).toBe(1500)
+
+    state.scrollCallbacks[0]()
+    expect(state.scrollUpdates).toBe(1)
+
+    view.unmount()
+    expect(state.tickerRemoved).toBe(1)
+    expect(rafSpy).not.toHaveBeenCalled()
+  })
+
+  it('leaves no active instance, ticker callback or listener after 20 route changes', () => {
     const animationsAtBaseline = typeof document.getAnimations === 'function' ? document.getAnimations().length : 0
     render(<MemoryRouter initialEntries={['/catalog']}><NavigationHarness /></MemoryRouter>)
 
@@ -90,6 +168,10 @@ describe('useLenis route and motion gating', () => {
 
     expect(state.instances).toBe(0)
     expect(state.destroyed).toBe(state.created)
+    expect(state.tickerCallbacks).toHaveLength(0)
+    expect(state.tickerAdded).toBe(state.tickerRemoved)
+    expect(state.scrollListeners).toBe(0)
+    expect(state.scrollCallbacks).toHaveLength(0)
     const animationsAfter = typeof document.getAnimations === 'function' ? document.getAnimations().length : 0
     expect(animationsAfter).toBe(animationsAtBaseline)
   })

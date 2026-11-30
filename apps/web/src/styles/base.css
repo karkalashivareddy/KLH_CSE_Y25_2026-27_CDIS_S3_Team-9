@@ -39,14 +39,9 @@ body {
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
 }
 
-@supports (overflow-x: clip) {
-  body {
-    overflow-x: clip;
-  }
-}
+/* No overflow-x hidden/clip: horizontal overflow is asserted by e2e/sweeps.spec.ts. */
 
 @supports not (color: color-mix(in oklab, red, blue)) {
   body {
@@ -354,9 +349,8 @@ html[data-motion='off'] .skeleton::after {
 html[data-motion='off'] *,
 html[data-motion='off'] *::before,
 html[data-motion='off'] *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+  animation: none !important;
+  transition: none !important;
   scroll-behavior: auto !important;
 }
 

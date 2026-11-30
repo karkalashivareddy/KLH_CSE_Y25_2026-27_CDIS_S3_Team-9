@@ -7,6 +7,8 @@ import { OverviewPage } from './Overview'
 vi.mock('lenis', () => ({
   default: class MockLenis {
     raf(): void { /* no animation loop in jsdom */ }
+    on(): void { /* no scroll listener side effects in jsdom */ }
+    off(): void { /* no scroll listener side effects in jsdom */ }
     destroy(): void { /* no listeners in jsdom */ }
   },
 }))

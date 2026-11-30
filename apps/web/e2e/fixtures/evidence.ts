@@ -10,6 +10,7 @@ export interface EvidenceEntry {
   timestamp: string
   horizontalOverflow: boolean
   overflowElements: string[]
+  bodyOverflowX: string
   consoleErrors: string[]
   consoleWarnings: string[]
   pageErrors: string[]

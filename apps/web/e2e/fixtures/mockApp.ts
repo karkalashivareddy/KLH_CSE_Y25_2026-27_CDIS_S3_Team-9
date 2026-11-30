@@ -128,7 +128,7 @@ export const mockProducts: MockProduct[] = [
     currency: 'USD',
     category_id: 'cat-core',
     category_name: 'Core Kits',
-    image_url: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%231767d3%22/%3E%3Ctext x=%2232%22 y=%2237%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22white%22%3ECR%3C/text%3E%3C/svg%3E',
+    image_url: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 width=%2264%22 height=%2264%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%231767d3%22/%3E%3Ctext x=%2232%22 y=%2237%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22white%22%3ECR%3C/text%3E%3C/svg%3E',
     status: 'ACTIVE',
     available_quantity: 12,
   },

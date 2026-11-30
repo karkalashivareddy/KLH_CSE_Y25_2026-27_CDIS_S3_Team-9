@@ -256,11 +256,18 @@
   color: var(--text-3);
   font-size: var(--text-xs);
 }
-.breadcrumb { color: var(--text-3); }
+.breadcrumb {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .breadcrumb span { color: var(--text-3); }
 .breadcrumb strong { color: var(--text); }
 .env-pill {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-1) var(--space-3);
@@ -273,11 +280,11 @@
   white-space: nowrap;
 }
 
-/* Page-level animation and shared layout */
+/* Page-level animation and shared layout. Content stays painted from first frame. */
 .route-enter { animation: route-in var(--duration-normal) var(--ease-out) both; }
-@keyframes route-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes route-in { from { opacity: 1; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .reveal { animation: reveal-in var(--duration-normal) var(--ease-out) both; }
-@keyframes reveal-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes reveal-in { from { opacity: 1; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 .route-loading { display: grid; gap: var(--space-4); align-content: center; min-height: 40vh; }
 .route-loading .skeleton { height: 5rem; }
 
