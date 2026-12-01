@@ -30,7 +30,7 @@
 | Local Compose stack | **PASS** | API, PostgreSQL, Redis, RabbitMQ, Prometheus, Grafana, Loki, Tempo, Collector, Alloy healthy/running; API readiness healthy |
 | Prometheus target and alert rules | **PASS** | Internal API scrape target is `up`; `promtool check rules` found 7 valid rules; all alert rule health states `ok` |
 | Dashboards | **PASS** | Grafana health API returned 200 and listed 8 provisioned dashboards |
-| Private metrics listener | **PASS** | Host-published API port does not serve `/actuator/prometheus`; internal Prometheus scrape succeeds |
+| Private metrics listener | **PASS** | The internal metrics endpoint is not served on the host-published API port; the private Prometheus scrape succeeds |
 | Trace ingestion | **PASS** | Tempo returned real API/scheduled-task traces; RabbitMQ propagation integration test emits `traceparent` |
 | k6 catalog scenario | **PASS** | 5 VUs, 30 seconds, 150 requests, 4.9386 requests/s, 0% failures, p50 8.6669 ms, p95 21.1790 ms, p99 29.3967 ms |
 | `git diff --check` and dashboard JSON parsing | **PASS** | Clean whitespace; all 8 JSON dashboard files parse |

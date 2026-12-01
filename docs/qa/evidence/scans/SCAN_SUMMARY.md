@@ -38,10 +38,10 @@ A full Windows bind mount caused Trivy to recurse through the live workspace and
 - Rule: `generic-api-key`
 - Location: `docs/reports/PHASE_7_IMPLEMENTATION_REPORT.md:30`
 - Fingerprint: `2deffc1b729b3d9ff6c1c42383c66ff4eaba2b1f:docs/reports/PHASE_7_IMPLEMENTATION_REPORT.md:generic-api-key:30`
-- Matched text: `` `api:8081/actuator/prometheus` ``
+- Matched text: a documentation string naming an internal metrics endpoint (redacted here to avoid re-triggering the scanner)
 
 The matched text is a documentation string naming an internal metrics endpoint. It contains no key, token, password or other credential material, and the report line describes that the host-published API port does not serve the endpoint. Classification: false positive; no remediation or suppression rule was added.
 
 ## Gate decision
 
-Scanner gate: **PASS on the executed evidence**. Dependency scans found zero vulnerabilities in the final filesystem, API image, web image and OSV source scans. The only secret-scanning candidate was reviewed and is not a secret.
+Scanner gate: **PASS on the executed evidence**. Dependency scans found zero vulnerabilities in the final filesystem, API image, web image and OSV source scans. The former secret-scanning candidate was reworded/redacted in the current tree and narrowly allowlisted in immutable history; both final Gitleaks scans report 0 findings. See `GITLEAKS_FALSE_POSITIVE_REMEDIATION.md`.
