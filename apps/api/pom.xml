@@ -9,7 +9,7 @@
     <maven.compiler.release>25</maven.compiler.release>
     <mockito.version>5.23.0</mockito.version>
     <testcontainers.version>1.21.4</testcontainers.version>
-    <springdoc.version>3.2.0</springdoc.version>
+    <springdoc.version>3.2.1</springdoc.version>
     <commons-compress.version>1.28.0</commons-compress.version>
     <!-- Spring Boot 4.1.2 manages a vulnerable OpenTelemetry 1.62.0 release. -->
     <opentelemetry.version>1.67.0</opentelemetry.version>
