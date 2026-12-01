@@ -1,0 +1,16 @@
+http://127.0.0.1:5174/ run 1: performance=57.0 LCP=3890ms TBT=3801ms CLS=0.000
+http://127.0.0.1:5174/ run 2: performance=57.0 LCP=4048ms TBT=3396ms CLS=0.013
+http://127.0.0.1:5174/ run 3: performance=62.0 LCP=3921ms TBT=1460ms CLS=0.013
+http://127.0.0.1:5174/ run 4: performance=68.0 LCP=3706ms TBT=965ms CLS=0.013
+http://127.0.0.1:5174/ run 5: performance=77.0 LCP=3620ms TBT=510ms CLS=0.013
+http://127.0.0.1:5174/platform run 1: performance=67.0 LCP=3744ms TBT=1012ms CLS=0.000
+http://127.0.0.1:5174/platform run 2: performance=74.0 LCP=3348ms TBT=761ms CLS=0.000
+http://127.0.0.1:5174/platform run 3: performance=69.0 LCP=3827ms TBT=819ms CLS=0.000
+http://127.0.0.1:5174/platform run 4: performance=68.0 LCP=3430ms TBT=1167ms CLS=0.000
+http://127.0.0.1:5174/platform run 5: performance=80.0 LCP=3307ms TBT=492ms CLS=0.000
+http://127.0.0.1:5174/catalog run 1: performance=81.0 LCP=1050ms TBT=809ms CLS=0.000
+http://127.0.0.1:5174/catalog run 2: performance=81.0 LCP=1049ms TBT=783ms CLS=0.000
+http://127.0.0.1:5174/catalog run 3: performance=76.0 LCP=1094ms TBT=1172ms CLS=0.000
+http://127.0.0.1:5174/catalog run 4: performance=80.0 LCP=1043ms TBT=846ms CLS=0.000
+http://127.0.0.1:5174/catalog run 5: performance=84.0 LCP=1042ms TBT=643ms CLS=0.000
+Wrote ..\..\docs\qa\evidence\gate1\lighthouse-median/median-summary.md and median-summary.json
