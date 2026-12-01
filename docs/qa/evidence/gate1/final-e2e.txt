@@ -1,0 +1,1994 @@
+=== rerun after reseeding isolated TEST catalog fixture ===
+Prior run on the same day failed 3 checkout assertions because the screenshot capture had consumed the seeded fixture stock. The isolated TEST catalog was reseeded with `apps/web/e2e/fixtures/seed-catalog.sql` (exit 0), then the command below was rerun with a clean fixture. Final stats: expected=54, unexpected=0, skipped=0, flaky=0.
+
+> @cloudresilience/web@0.1.0 test:e2e
+> playwright test --reporter=list,json
+
+
+Running 54 tests using 6 workers
+
+  ok  1 [chromium-desktop] ΓÇ║ e2e\console-network.spec.ts:6:3 ΓÇ║ console/network guard ΓÇ║ clean page has no console/page/request/CSP/external-origin violations (3.3s)
+  ok  4 [chromium-desktop] ΓÇ║ e2e\info-pages.spec.ts:3:1 ΓÇ║ platform documents the decision ledger and sync/async flows (7.4s)
+  ok  7 [chromium-desktop] ΓÇ║ e2e\console-network.spec.ts:24:3 ΓÇ║ console/network guard ΓÇ║ intentional mocked error is scoped and does not leak unexpected failures (4.7s)
+  ok  5 [chromium-desktop] ΓÇ║ e2e\links-assets.spec.ts:5:3 ΓÇ║ links and assets ΓÇ║ internal links/assets resolve same-origin and critical assets have metadata (9.1s)
+  ok  6 [chromium-desktop] ΓÇ║ e2e\resilience.spec.ts:5:3 ΓÇ║ resilience and error states ΓÇ║ catalog shows error and retry recovers (9.6s)
+  ok  8 [chromium-desktop] ΓÇ║ e2e\info-pages.spec.ts:13:1 ΓÇ║ architecture separates current PostgreSQL from planned MongoDB (2.3s)
+  ok  3 [chromium-desktop] ΓÇ║ e2e\shopper.spec.ts:43:1 ΓÇ║ customer can register, authenticate, browse the live catalog, and inspect their cart (10.6s)
+  ok 10 [chromium-desktop] ΓÇ║ e2e\resilience.spec.ts:19:3 ΓÇ║ resilience and error states ΓÇ║ 401/session-ended is surfaced by protected route redirect behavior (2.0s)
+  ok  2 [chromium-desktop] ΓÇ║ e2e\keyboard-motion.spec.ts:36:3 ΓÇ║ keyboard and motion ΓÇ║ keyboard traversal has no trap: skip link first, visible focus, key controls reachable (12.2s)
+  ok 11 [chromium-desktop] ΓÇ║ e2e\info-pages.spec.ts:21:1 ΓÇ║ recovery page shows typed evidence paths without measured objectives (2.1s)
+  ok 13 [chromium-desktop] ΓÇ║ e2e\resilience.spec.ts:26:3 ΓÇ║ resilience and error states ΓÇ║ offline banner appears after offline event (2.3s)
+  ok  9 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 390x844 (8.1s)
+  ok 14 [chromium-desktop] ΓÇ║ e2e\keyboard-motion.spec.ts:99:3 ΓÇ║ keyboard and motion ΓÇ║ mobile drawer traps focus, escapes, and restores focus (6.7s)
+  ok 15 [chromium-desktop] ΓÇ║ e2e\resilience.spec.ts:36:3 ΓÇ║ resilience and error states ΓÇ║ cart stale/partial availability and checkout retry are observable (6.0s)
+  ok 12 [chromium-desktop] ΓÇ║ e2e\shopper.spec.ts:55:1 ΓÇ║ customer can add a seeded product and complete simulated checkout (11.0s)
+  ok 18 [chromium-desktop] ΓÇ║ e2e\resilience.spec.ts:78:3 ΓÇ║ resilience and error states ΓÇ║ simulated payment notice and order error+retry are visible (2.9s)
+  ok 17 [chromium-desktop] ΓÇ║ e2e\keyboard-motion.spec.ts:127:3 ΓÇ║ keyboard and motion ΓÇ║ reduced motion and pause control disable animations and reveal content (4.4s)
+  ok 16 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 1280x720 (6.3s)
+  ok 20 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 390x844 (2.6s)
+  ok 21 [chromium-mobile] ΓÇ║ e2e\info-pages.spec.ts:3:1 ΓÇ║ platform documents the decision ledger and sync/async flows (1.8s)
+  ok 22 [chromium-mobile] ΓÇ║ e2e\console-network.spec.ts:6:3 ΓÇ║ console/network guard ΓÇ║ clean page has no console/page/request/CSP/external-origin violations (3.2s)
+  ok 24 [chromium-mobile] ΓÇ║ e2e\info-pages.spec.ts:13:1 ΓÇ║ architecture separates current PostgreSQL from planned MongoDB (2.7s)
+  ok 25 [chromium-mobile] ΓÇ║ e2e\console-network.spec.ts:24:3 ΓÇ║ console/network guard ΓÇ║ intentional mocked error is scoped and does not leak unexpected failures (2.2s)
+  ok 19 [chromium-desktop] ΓÇ║ e2e\shopper.spec.ts:74:1 ΓÇ║ checkout rejects a cart quantity that exceeds currently available stock (11.4s)
+  ok 26 [chromium-mobile] ΓÇ║ e2e\info-pages.spec.ts:21:1 ΓÇ║ recovery page shows typed evidence paths without measured objectives (2.5s)
+  ok 23 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 1280x720 (6.1s)
+  ok 27 [chromium-mobile] ΓÇ║ e2e\resilience.spec.ts:5:3 ΓÇ║ resilience and error states ΓÇ║ catalog shows error and retry recovers (1.7s)
+  ok 30 [chromium-mobile] ΓÇ║ e2e\resilience.spec.ts:19:3 ΓÇ║ resilience and error states ΓÇ║ 401/session-ended is surfaced by protected route redirect behavior (1.0s)
+  ok 28 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 390x844 (4.4s)
+  ok 31 [chromium-mobile] ΓÇ║ e2e\resilience.spec.ts:26:3 ΓÇ║ resilience and error states ΓÇ║ offline banner appears after offline event (3.1s)
+  ok 32 [chromium-mobile] ΓÇ║ e2e\links-assets.spec.ts:5:3 ΓÇ║ links and assets ΓÇ║ internal links/assets resolve same-origin and critical assets have metadata (1.5s)
+  ok 29 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 390x844 (5.3s)
+  ok 33 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 1280x720 (3.2s)
+  ok 34 [chromium-mobile] ΓÇ║ e2e\resilience.spec.ts:36:3 ΓÇ║ resilience and error states ΓÇ║ cart stale/partial availability and checkout retry are observable (2.9s)
+  ok 37 [chromium-mobile] ΓÇ║ e2e\resilience.spec.ts:78:3 ΓÇ║ resilience and error states ΓÇ║ simulated payment notice and order error+retry are visible (2.3s)
+  ok 36 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 390x844 (3.7s)
+  ok 38 [chromium-mobile] ΓÇ║ e2e\keyboard-motion.spec.ts:36:3 ΓÇ║ keyboard and motion ΓÇ║ keyboard traversal has no trap: skip link first, visible focus, key controls reachable (3.3s)
+  ok 39 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 1280x720 (2.6s)
+  ok 35 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 1280x720 (8.7s)
+  ok 40 [chromium-mobile] ΓÇ║ e2e\keyboard-motion.spec.ts:99:3 ΓÇ║ keyboard and motion ΓÇ║ mobile drawer traps focus, escapes, and restores focus (1.9s)
+  ok 41 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 390x844 (2.9s)
+  ok 42 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 390x844 (3.5s)
+  ok 43 [chromium-mobile] ΓÇ║ e2e\keyboard-motion.spec.ts:127:3 ΓÇ║ keyboard and motion ΓÇ║ reduced motion and pause control disable animations and reveal content (4.0s)
+  ok 45 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 1280x720 (2.9s)
+  ok 46 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 1280x720 (3.5s)
+  ok 44 [chromium-mobile] ΓÇ║ e2e\shopper.spec.ts:43:1 ΓÇ║ customer can register, authenticate, browse the live catalog, and inspect their cart (5.3s)
+  ok 47 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 390x844 (2.2s)
+  ok 49 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 1280x720 (3.0s)
+  ok 50 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 390x844 (1.7s)
+  ok 48 [chromium-mobile] ΓÇ║ e2e\shopper.spec.ts:55:1 ΓÇ║ customer can add a seeded product and complete simulated checkout (6.8s)
+  ok 51 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 1280x720 (2.6s)
+  ok 53 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 390x844 (2.4s)
+  ok 52 [chromium-mobile] ΓÇ║ e2e\shopper.spec.ts:74:1 ΓÇ║ checkout rejects a cart quantity that exceeds currently available stock (6.1s)
+  ok 54 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 1280x720 (2.7s)
+
+  54 passed (1.2m)
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\playwright.config.ts",
+    "rootDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 6
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "chromium-mobile",
+        "name": "chromium-mobile",
+        "testDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "name": "chromium-desktop",
+        "testDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\e2e",
+        "snapshotDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5174",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium-desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "name": "chromium-mobile",
+        "testDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\e2e",
+        "snapshotDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5174",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium-mobile"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 6,
+    "webServer": {
+      "command": "node ./node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5174",
+      "url": "http://127.0.0.1:5174",
+      "reuseExistingServer": true,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "console-network.spec.ts",
+      "file": "console-network.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "console/network guard",
+          "file": "console-network.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "clean page has no console/page/request/CSP/external-origin violations",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3332,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:12.473Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-mobile",
+                  "projectName": "chromium-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 3194,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:39.370Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2cd737ad1d699cded616-54ce11e477c1ab66a034",
+              "file": "console-network.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "intentional mocked error is scoped and does not leak unexpected failures",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4715,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:16.404Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-mobile",
+                  "projectName": "chromium-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2195,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:43.380Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2cd737ad1d699cded616-e8c227dd53baa2e66e4b",
+              "file": "console-network.spec.ts",
+              "line": 24,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "info-pages.spec.ts",
+      "file": "info-pages.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "platform documents the decision ledger and sync/async flows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7428,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:12.588Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1780,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:38.851Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2cc1496105e41f0e2d0f-cf56220b2bdacfa8dba0",
+          "file": "info-pages.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "architecture separates current PostgreSQL from planned MongoDB",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2335,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:20.531Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2726,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:40.898Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2cc1496105e41f0e2d0f-25d21f4ed09e4750354a",
+          "file": "info-pages.spec.ts",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "recovery page shows typed evidence paths without measured objectives",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2144,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:23.225Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2504,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:43.696Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2cc1496105e41f0e2d0f-3915d3fdf6f9998bd288",
+          "file": "info-pages.spec.ts",
+          "line": 21,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "keyboard-motion.spec.ts",
+      "file": "keyboard-motion.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "keyboard and motion",
+          "file": "keyboard-motion.spec.ts",
+          "line": 35,
+          "column": 6,
+          "specs": [
+            {
+              "title": "keyboard traversal has no trap: skip link first, visible focus, key controls reachable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 12191,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:12.521Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-mobile",
+                  "projectName": "chromium-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 3290,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:55.605Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e4188cda7480d0839552-8c830fa74890a4519cfa",
+              "file": "keyboard-motion.spec.ts",
+              "line": 36,
+              "column": 3
+            },
+            {
+              "title": "mobile drawer traps focus, escapes, and restores focus",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 6745,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:25.033Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-mobile",
+                  "projectName": "chromium-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 1895,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:59.282Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e4188cda7480d0839552-005100c506627c67dd0c",
+              "file": "keyboard-motion.spec.ts",
+              "line": 99,
+              "column": 3
+            },
+            {
+              "title": "reduced motion and pause control disable animations and reveal content",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 4438,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:31.950Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-mobile",
+                  "projectName": "chromium-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 3993,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:48:01.228Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e4188cda7480d0839552-ae12e11c64a23c909283",
+              "file": "keyboard-motion.spec.ts",
+              "line": 127,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "links-assets.spec.ts",
+      "file": "links-assets.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "links and assets",
+          "file": "links-assets.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "internal links/assets resolve same-origin and critical assets have metadata",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 9137,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:12.603Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-mobile",
+                  "projectName": "chromium-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1527,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:50.009Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d95f82a6d9cf4f46abdc-74eac89a7db4fe7a6c44",
+              "file": "links-assets.spec.ts",
+              "line": 5,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "resilience.spec.ts",
+      "file": "resilience.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "resilience and error states",
+          "file": "resilience.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "catalog shows error and retry recovers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 9620,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:12.605Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-mobile",
+                  "projectName": "chromium-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1729,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:45.731Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c1cdccb29e536012e9c2-f3285db07b7d2bb9a55f",
+              "file": "resilience.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "401/session-ended is surfaced by protected route redirect behavior",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 1990,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:22.697Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-mobile",
+                  "projectName": "chromium-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1016,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:47.500Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c1cdccb29e536012e9c2-b30210c72002f1f81fcb",
+              "file": "resilience.spec.ts",
+              "line": 19,
+              "column": 3
+            },
+            {
+              "title": "offline banner appears after offline event",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 2268,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:24.835Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-mobile",
+                  "projectName": "chromium-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 3116,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:48.546Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c1cdccb29e536012e9c2-5ecabdfb5a0d7d811434",
+              "file": "resilience.spec.ts",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "cart stale/partial availability and checkout retry are observable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 5959,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:27.242Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-mobile",
+                  "projectName": "chromium-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2875,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:51.698Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c1cdccb29e536012e9c2-612ea300a90ce963afb6",
+              "file": "resilience.spec.ts",
+              "line": 36,
+              "column": 3
+            },
+            {
+              "title": "simulated payment notice and order error+retry are visible",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "passed",
+                      "duration": 2925,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:33.313Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-mobile",
+                  "projectName": "chromium-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 2257,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T02:47:54.648Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c1cdccb29e536012e9c2-6ceaa473f0d23ac8d0a7",
+              "file": "resilience.spec.ts",
+              "line": 78,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "shopper.spec.ts",
+      "file": "shopper.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "customer can register, authenticate, browse the live catalog, and inspect their cart",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 5,
+                  "status": "passed",
+                  "duration": 10590,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:12.555Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 5,
+                  "status": "passed",
+                  "duration": 5348,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:48:02.936Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e14d32dea2f68cb2f10b-9e69b2024b3de04234be",
+          "file": "shopper.spec.ts",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "customer can add a seeded product and complete simulated checkout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 5,
+                  "status": "passed",
+                  "duration": 11006,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:23.382Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 5,
+                  "status": "passed",
+                  "duration": 6758,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:48:08.737Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e14d32dea2f68cb2f10b-9cd049eb7b1506c186c8",
+          "file": "shopper.spec.ts",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "checkout rejects a cart quantity that exceeds currently available stock",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 5,
+                  "status": "passed",
+                  "duration": 11429,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:34.479Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 5,
+                  "status": "passed",
+                  "duration": 6058,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:48:15.517Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e14d32dea2f68cb2f10b-163a8119380c8028c1f2",
+          "file": "shopper.spec.ts",
+          "line": 74,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "sweeps.spec.ts",
+      "file": "sweeps.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sweep home dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8140,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:22.460Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-home-dark-390x844-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-home-dark-390x844-chromium-desktop\\attachments\\sweep-home-dark-390x844-chromium-desktop-json-92deed212b3f5908b799583e826e610070e2d2cb.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5319,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:46.524Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-home-dark-390x844-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-home-dark-390x844-chromium-mobile\\attachments\\sweep-home-dark-390x844-chromium-mobile-json-b742384daa57d86075a9177d5d72d597acc11fee.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-2904733777de7846323c",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep home dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6262,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:30.866Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-home-dark-1280x720-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-home-dark-1280x720-chromium-desktop\\attachments\\sweep-home-dark-1280x720-chromium-desktop-json-1025bcf6d54816c7ab290a18de1f79be9f5c2829.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8693,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:51.880Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-home-dark-1280x720-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-home-dark-1280x720-chromium-mobile\\attachments\\sweep-home-dark-1280x720-chromium-mobile-json-a602bdfa033f9b6f46335108c8d61dc701390757.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-7e5ad27221d775cf1f04",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep catalog dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2564,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:37.233Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-catalog-dark-390x844-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-catalog-dark-390x844-chromium-desktop\\attachments\\sweep-catalog-dark-390x844-chromium-desktop-json-303564935a199b3eb4b90464e05199e3aaddbddb.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3472,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:48:00.625Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-catalog-dark-390x844-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-catalog-dark-390x844-chromium-mobile\\attachments\\sweep-catalog-dark-390x844-chromium-mobile-json-8cd5bbb71dfaae35c85d5f452947ec7fd0056052.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-91e0642779e2eacecaf8",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep catalog dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6117,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:40.029Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-catalog-dark-1280x720-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-catalog-dark-1280x720-chromium-desktop\\attachments\\sweep-catalog-dark-1280x720-chromium-desktop-json-ea955dd46d45d37082389c60460c2dd766b000e5.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3476,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:48:04.206Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-catalog-dark-1280x720-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-catalog-dark-1280x720-chromium-mobile\\attachments\\sweep-catalog-dark-1280x720-chromium-mobile-json-85a15fa3dde8871244397c959ac8d56e39b4f28f.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-85339c9a4db189d49c4d",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep login dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4409,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:46.405Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-login-dark-390x844-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-login-dark-390x844-chromium-desktop\\attachments\\sweep-login-dark-390x844-chromium-desktop-json-58f62e6131285b99bf24b9ddc0f70768e3755a20.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2234,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:48:07.753Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-login-dark-390x844-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-login-dark-390x844-chromium-mobile\\attachments\\sweep-login-dark-390x844-chromium-mobile-json-69c1aaad4d23fd20714b623624b47a88259c5c38.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-e6cb6ce04b789e7bbbf3",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep login dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3188,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:50.863Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-login-dark-1280x720-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-login-dark-1280x720-chromium-desktop\\attachments\\sweep-login-dark-1280x720-chromium-desktop-json-66be17116bb6e2c53f2e299590eb9018fdff84bc.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3017,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:48:10.022Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-login-dark-1280x720-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-login-dark-1280x720-chromium-mobile\\attachments\\sweep-login-dark-1280x720-chromium-mobile-json-b56a0807ae6ad726a44cd1cd255d9d9f4d4a3109.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-e75274f97fb81c0a73ce",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep cart-customer dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3664,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:54.126Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-cart-customer-dark-390x844-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-cart-customer-dark-390x844-chromium-desktop\\attachments\\sweep-cart-customer-dark-390x844-chromium-desktop-json-e8d1bcc20a43ad8339b26ab23064d383b2062632.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1697,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:48:13.062Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-cart-customer-dark-390x844-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-cart-customer-dark-390x844-chromium-mobile\\attachments\\sweep-cart-customer-dark-390x844-chromium-mobile-json-e93553d77b7de1541b15d82432ff6db1488ca056.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-3f6f454cd81839505f27",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep cart-customer dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2597,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:47:57.866Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-cart-customer-dark-1280x720-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-cart-customer-dark-1280x720-chromium-desktop\\attachments\\sweep-cart-customer-dark-1280x720-chromium-desktop-json-0067f6f28d9bdb16db2fbc14983220d3bca9d55c.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2618,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:48:14.784Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-cart-customer-dark-1280x720-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-cart-customer-dark-1280x720-chromium-mobile\\attachments\\sweep-cart-customer-dark-1280x720-chromium-mobile-json-9642f770e4821945c0818aa53763febfa846f128.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-53539fc73e7d9c2b6b96",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep orders-customer dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2939,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:48:00.510Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-orders-customer-dark-390x844-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-orders-customer-dark-390x844-chromium-desktop\\attachments\\sweep-orders-customer-dark-390x844-chromium-desktop-json-016a5cd19bed0c3cb57807fac6948a57b47b5202.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2366,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:48:17.423Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-orders-customer-dark-390x844-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-orders-customer-dark-390x844-chromium-mobile\\attachments\\sweep-orders-customer-dark-390x844-chromium-mobile-json-9b28c45cb7da6e06fe086c8944290522a7c1ddcc.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-4b5a59e9cdf74b1b525a",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep orders-customer dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2909,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:48:03.499Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-orders-customer-dark-1280x720-chromium-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-orders-customer-dark-1280x720-chromium-desktop\\attachments\\sweep-orders-customer-dark-1280x720-chromium-desktop-json-268678b36277072f1d9eca99552f3489b62e4a2a.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            },
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2748,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T02:48:19.810Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-orders-customer-dark-1280x720-chromium-mobile.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-orders-customer-dark-1280x720-chromium-mobile\\attachments\\sweep-orders-customer-dark-1280x720-chromium-mobile-json-fe2c1cf2daab4065c914047d71ad1e198677b076.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-8ffb26188c5420b557e7",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-01T02:47:11.157Z",
+    "duration": 71683.755,
+    "expected": 54,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
