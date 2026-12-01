@@ -1,0 +1,4 @@
+2026-12-01T03:16:51Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-01T03:16:55Z	FATAL	Error	remote Maven repository returned 429 Too Many Requests for https://repo.maven.apache.org/maven2/org/springframework/data/spring-data-bom/2026.0.2/spring-data-bom-2026.0.2.pom. Retry-After: 1800.
+The repository blocks all subsequent requests from this IP until the block clears.
+To avoid this, populate the local Maven cache before scanning (e.g. run `mvn dependency:resolve`, or `mvn install` for a multi-module project, and cache ~/.m2 in CI).
