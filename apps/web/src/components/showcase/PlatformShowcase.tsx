@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
 import { useLenis } from '../../hooks/useLenis'
 import { useScrollspy } from '../../hooks/useScrollspy'
+import { PROJECT_STATUS } from '../../content/projectStatus'
 import { Badge } from '../ui/Badge'
 import { Card } from '../ui/Card'
-import { ArchitectureDiagram, ObservabilityPreview } from './Diagrams'
+import { ArchitectureDiagram, ObservabilityPreview } from './DeferredDiagrams'
 
 const sections = [
   { id: 'architecture', label: 'Architecture' },
@@ -25,7 +26,7 @@ export function PlatformShowcase() {
       <span className="eyebrow">PLATFORM DEEP DIVE</span>
       <h1>Design decisions, without the hand-waving.</h1>
       <p className="page-lead">A guided tour of the patterns in this repository. Diagrams are in-repo SVG/CSS, examples are labelled, and no live cloud telemetry is shown.</p>
-      <div className="cluster"><Badge tone="success">Phases 1–8 implemented</Badge><Badge tone="warning">Phases 9–10 in progress</Badge><Badge tone="neutral">No cloud resources deployed</Badge></div>
+      <div className="cluster"><Badge tone="success">{PROJECT_STATUS.implemented}</Badge><Badge tone="warning">{PROJECT_STATUS.inProgress}</Badge><Badge tone="neutral">{PROJECT_STATUS.cloudShort}</Badge></div>
     </div>
 
     <nav className="platform-scrollspy cr-platform-scrollspy" aria-label="Platform sections">
@@ -39,6 +40,14 @@ export function PlatformShowcase() {
         <p>The SPA talks only to the local API. Sessions, CSRF and authorization are enforced server-side; role checks in the client are presentation only.</p>
         <ArchitectureDiagram />
         <p className="cr-platform-note">Text alternative: browser → Spring API → PostgreSQL and outbox → RabbitMQ; Redis is used for sessions only.</p>
+        <div className="cr-platform-decisions">
+          <h3>Decision ledger</h3>
+          <dl>
+            <div><dt>State</dt><dd>PostgreSQL is the current source of truth for orders, inventory and carts. The API validates every write before it commits.</dd></div>
+            <div><dt>Propagation</dt><dd>Business state and its outbox record commit together in PostgreSQL. RabbitMQ publication and consumer effects are asynchronous and idempotent.</dd></div>
+            <div><dt>Database</dt><dd>PostgreSQL is the authoritative persistence layer for commerce, identity, inventory, orders, and outbox records.</dd></div>
+          </dl>
+        </div>
       </section>
 
       <section id="event-flow" className="platform-section cr-platform-section" data-cr-section="event-flow" aria-labelledby="event-flow-title">
@@ -52,6 +61,12 @@ export function PlatformShowcase() {
           <li><span aria-hidden="true">04</span><div><strong>Simulate payment result</strong><small>No payment provider is contacted and no card is charged.</small></div></li>
         </ol>
         <p className="cr-platform-note">Illustrative flow summary — no real payment is processed.</p>
+        <p className="cr-platform-flow-modes">
+          <span className="cr-platform-flow-mode cr-platform-flow-mode--sync">Synchronous</span>
+          cart validation → order write → status history.
+          <span className="cr-platform-flow-mode cr-platform-flow-mode--async">Asynchronous</span>
+          outbox publication → idempotent consumer → projection.
+        </p>
       </section>
 
       <section id="recovery" className="platform-section cr-platform-section" data-cr-section="recovery" aria-labelledby="recovery-title">

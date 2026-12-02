@@ -3,6 +3,7 @@ import { LogOut, UserRound, X } from 'lucide-react'
 import { Dialog } from '../ui/Dialog'
 import { Button } from '../ui/Button'
 import { CartBadge } from './CartBadge'
+import { PROJECT_STATUS } from '../../content/projectStatus'
 import { MotionToggle } from './MotionToggle'
 import { ThemeToggle } from './ThemeToggle'
 import { mainLinks } from './nav-items'
@@ -51,6 +52,6 @@ export function MobileNav({ open, onClose, user, cartCount, logoutError, onLogou
     </nav>
     {logoutError && <p className="nav-error" role="alert">{logoutError}</p>}
     <div className="drawer-actions"><ThemeToggle /><MotionToggle /></div>
-    <small className="drawer-note">Phase 4 foundation · Local development</small>
+    <small className="drawer-note">{PROJECT_STATUS.implemented} · {PROJECT_STATUS.inProgress}</small>
   </Dialog>
 }

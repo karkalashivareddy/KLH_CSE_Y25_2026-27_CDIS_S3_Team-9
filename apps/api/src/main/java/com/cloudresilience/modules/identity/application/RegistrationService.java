@@ -19,7 +19,6 @@ public class RegistrationService {
     private final UserRepository users;
     private final RoleRepository roles;
     private final PasswordEncoder passwordEncoder;
-
     public RegistrationService(UserRepository users, RoleRepository roles, PasswordEncoder passwordEncoder) {
         this.users = users;
         this.roles = roles;
@@ -43,7 +42,8 @@ public class RegistrationService {
                 .orElseThrow(() -> new IllegalStateException("Required CUSTOMER role is missing"));
         UserEntity user = UserEntity.registered(email, passwordEncoder.encode(request.password()), firstName, lastName, customerRole);
         try {
-            return toResponse(users.saveAndFlush(user));
+            UserEntity saved = users.saveAndFlush(user);
+            return toResponse(saved);
         } catch (DataIntegrityViolationException conflict) {
             throw new EmailAlreadyRegisteredException();
         }

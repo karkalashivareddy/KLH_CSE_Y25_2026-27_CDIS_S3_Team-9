@@ -6,6 +6,7 @@ import com.cloudresilience.modules.events.application.EventViews.Notification;
 import com.cloudresilience.modules.identity.application.UserPrincipal;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/v1")
+@PreAuthorize("hasRole('CUSTOMER')")
 public class NotificationController {
     private final EngagementQueryService queries;
 

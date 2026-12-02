@@ -157,6 +157,8 @@ done
 # Start a temporary API against the isolated restored DB. It is removed by the
 # EXIT trap. Existing Compose services and volumes are left untouched.
 docker compose run --detach --no-deps --rm --name "$recovery_api" \
+  --env APP_MESSAGING_ENABLED=false --env APP_OUTBOX_PUBLISHER_ENABLED=false \
+  --env "APP_SESSION_REDIS_NAMESPACE=${target_database}:sessions" \
   --publish 127.0.0.1:18080:8080 --publish 127.0.0.1:18081:8081 \
   --env "SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/${target_database}?connectTimeout=5&socketTimeout=10" api >/dev/null
 api_started=1

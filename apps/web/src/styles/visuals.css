@@ -51,7 +51,7 @@
     linear-gradient(to bottom, var(--border) 1px, transparent 1px);
   background-size: 64px 64px;
   opacity: 0.18;
-  mask-image: radial-gradient(70% 60% at 50% 30%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(70% 60% at 50% 30%, var(--mask-solid) 20%, transparent 100%);
 }
 
 .cr-visual-noise {
@@ -150,7 +150,7 @@
   display: flex;
   gap: var(--space-8);
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, var(--mask-solid) 12%, var(--mask-solid) 88%, transparent);
 }
 .cr-visual-marquee ul {
   display: flex;
@@ -183,12 +183,13 @@
 @keyframes cr-visual-shimmer {
   to { transform: translateX(100%); }
 }
+/* Text and images stay painted from first frame: motion must never hide LCP content. */
 @keyframes cr-visual-reveal {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 1; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes cr-visual-image-in {
-  from { opacity: 0; clip-path: inset(0 0 12% 0); }
+  from { opacity: 1; clip-path: inset(0 0 12% 0); }
   to { opacity: 1; clip-path: inset(0 0 0 0); }
 }
 @keyframes cr-visual-marquee {
@@ -206,6 +207,31 @@
   position: relative;
   min-width: 0;
   padding-block: var(--section-space);
+}
+
+/* Below-fold marketing sections are skipped until approached; the hero and pinned
+   order story are never deferred (ScrollTrigger must measure real layout). */
+.cr-visual-section,
+.cr-visual-final-cta {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40rem;
+}
+
+/* The gate is an IntersectionObserver sentinel with a stable placeholder so the
+   deferred chunk can load before it enters the viewport without a layout jump. */
+.cr-visual-deferred-gate { min-height: 100vh; }
+.cr-visual-deferred-gate[data-cr-deferred='active'] { min-height: 0; }
+.cr-visual-deferred-placeholder { display: block; min-height: 100vh; }
+.cr-visual-sentinel { position: absolute; width: 1px; height: 1px; pointer-events: none; }
+
+/* Heavy SVG/CSS loops only run while their deferred group is near the viewport. */
+[data-cr-animations='idle'] [class^='cr-visual-'],
+[data-cr-animations='idle'] [class^='cr-visual-']::before,
+[data-cr-animations='idle'] [class^='cr-visual-']::after,
+[data-cr-animations='idle'] [class*=' cr-visual-'],
+[data-cr-animations='idle'] [class*=' cr-visual-']::before,
+[data-cr-animations='idle'] [class*=' cr-visual-']::after {
+  animation-play-state: paused !important;
 }
 
 .cr-visual-hero {
@@ -228,6 +254,7 @@
 }
 .cr-visual-hero-lead {
   max-width: 58ch;
+  min-height: 8.25rem;
   color: var(--text-2);
   font-size: var(--text-lg);
   line-height: var(--leading-body);
@@ -237,6 +264,33 @@
   gap: var(--space-4);
 }
 .cr-visual-hero-art .cr-visual-ecg-frame { margin-top: calc(-1 * var(--space-6)); }
+
+/* Runtime topology: solid = synchronous, dashed = asynchronous outbox. */
+.cr-visual-topology { display: grid; gap: var(--space-2); min-width: 0; }
+.cr-visual-topology .cr-visual-stage svg { width: 100%; height: auto; }
+.cr-topo-node rect { fill: var(--surface-2); stroke: var(--border); stroke-width: 1.5; }
+.cr-topo-node text { fill: var(--text); font-family: var(--font-ui); font-size: 13px; font-weight: 600; }
+.cr-topo-node--quiet rect { fill: none; stroke-dasharray: 4 4; }
+.cr-topo-node .cr-topo-sub { fill: var(--text-3); font-size: 10px; font-weight: 500; }
+.cr-topo-arrow-sync, .cr-topo-arrow-async, .cr-topo-arrow-quiet {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+  marker-end: url(#cr-topo-arrowhead);
+}
+.cr-topo-arrow-async { stroke: var(--secondary); stroke-dasharray: 6 5; }
+.cr-topo-arrow-quiet { stroke: var(--text-3); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.cr-topo-marker { fill: var(--text-3); }
+.cr-topo-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; }
+.cr-topo-label--sync { fill: var(--primary); }
+.cr-topo-label--async { fill: var(--secondary); }
+.cr-topology-legend, .cr-topology-status {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+.cr-topology-status { color: var(--text); font-family: var(--font-mono); }
 
 .cr-visual-health {
   display: flex;

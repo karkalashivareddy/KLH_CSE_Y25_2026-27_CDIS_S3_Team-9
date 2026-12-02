@@ -1,0 +1,7 @@
+# Narrow allowlist for four historical generic-api-key candidates.
+# Each entry is an internal metrics endpoint documentation string, not a credential.
+# The current-tree copies were reworded or redacted; these entries only suppress the immutable historical commits.
+409aada0f90173b73f1be38e6da5017bf4fde0fb:docs/qa/evidence/scans/SCAN_SUMMARY.md:generic-api-key:41
+409aada0f90173b73f1be38e6da5017bf4fde0fb:docs/qa/evidence/scans/gitleaks.json:generic-api-key:9
+409aada0f90173b73f1be38e6da5017bf4fde0fb:docs/qa/evidence/scans/gitleaks.json:generic-api-key:10
+2deffc1b729b3d9ff6c1c42383c66ff4eaba2b1f:docs/reports/PHASE_7_IMPLEMENTATION_REPORT.md:generic-api-key:30

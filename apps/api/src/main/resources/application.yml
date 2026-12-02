@@ -123,6 +123,9 @@ info:
     name: CloudResilience API
     version: 0.1.0
 app:
+  security:
+    cors:
+      allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:}
   payment:
     simulator:
       outcome: ${APP_PAYMENT_SIMULATOR_OUTCOME:SUCCESS}

@@ -18,8 +18,6 @@ resource "aws_s3_bucket" "alb_logs" {
   #checkov:skip=CKV_AWS_18:This is the ALB access-log destination; recursive server access logging is intentionally disabled.
   #checkov:skip=CKV_AWS_144:Cross-region log replication is a separate DR choice and is intentionally disabled for the cost-controlled dev environment.
   #checkov:skip=CKV_AWS_21:Versioning is enabled via separate aws_s3_bucket_versioning resource; Checkov does not correlate provider resources.
-  #checkov:skip=CKV_AWS_19:Encryption is configured in the separate aws_s3_bucket_server_side_encryption_configuration resource below.
-  #checkov:skip=CKV_AWS_145:ALB log delivery uses S3-managed encryption; this delivery target is not configured for customer-managed KMS.
   bucket_prefix = "${local.name}-alb-logs-"
   force_destroy = false
   tags          = merge(local.common_tags, { Name = "${local.name}-alb-logs" })
@@ -38,8 +36,10 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "alb_logs" {
 
   rule {
     apply_server_side_encryption_by_default {
-      sse_algorithm = "AES256"
+      sse_algorithm     = "aws:kms"
+      kms_master_key_id = aws_kms_key.application.arn
     }
+    bucket_key_enabled = true
   }
 }
 
@@ -158,6 +158,93 @@ resource "aws_wafv2_web_acl" "application" {
     visibility_config {
       cloudwatch_metrics_enabled = true
       metric_name                = "${local.name}-known-bad-inputs"
+      sampled_requests_enabled   = false
+    }
+  }
+
+  # S1 follow-up: ALB listener rules route /api/* directly to the API target
+  # group, so Nginx limit_req does not apply in AWS. These WAF rules enforce
+  # edge throttling on the actual request path. Both aggregate on the source IP
+  # seen by WAF at the ALB; no forwarded-IP configuration is used, so a client
+  # cannot change its bucket by spoofing X-Forwarded-For.
+  rule {
+    name     = "AuthCheckoutRateLimit"
+    priority = 30
+
+    action {
+      block {}
+    }
+
+    statement {
+      rate_based_statement {
+        limit                 = var.waf_auth_checkout_rate_limit
+        evaluation_window_sec = var.waf_rate_evaluation_window_sec
+        aggregate_key_type    = "IP"
+
+        scope_down_statement {
+          or_statement {
+            statement {
+              byte_match_statement {
+                search_string         = "/api/v1/auth/"
+                positional_constraint = "STARTS_WITH"
+
+                field_to_match {
+                  uri_path {}
+                }
+
+                text_transformation {
+                  priority = 0
+                  type     = "NONE"
+                }
+              }
+            }
+
+            statement {
+              byte_match_statement {
+                search_string         = "/api/v1/checkout"
+                positional_constraint = "EXACTLY"
+
+                field_to_match {
+                  uri_path {}
+                }
+
+                text_transformation {
+                  priority = 0
+                  type     = "NONE"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    visibility_config {
+      cloudwatch_metrics_enabled = true
+      metric_name                = "${local.name}-auth-checkout-rate-limit"
+      sampled_requests_enabled   = false
+    }
+  }
+
+  rule {
+    name     = "GeneralRateLimit"
+    priority = 40
+
+    action {
+      block {}
+    }
+
+    statement {
+      rate_based_statement {
+        limit                 = var.waf_general_rate_limit
+        evaluation_window_sec = var.waf_rate_evaluation_window_sec
+        aggregate_key_type    = "IP"
+      }
+    }
+
+    visibility_config {
+      cloudwatch_metrics_enabled = true
+      metric_name                = "${local.name}-general-rate-limit"
       sampled_requests_enabled   = false
     }
   }
@@ -486,6 +573,9 @@ resource "aws_ecs_task_definition" "web" {
       hostPort      = 8080
       protocol      = "tcp"
     }]
+    environment = [
+      { name = "TRUSTED_PROXY_CIDR", value = var.vpc_cidr }
+    ]
     healthCheck = {
       command     = ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1"]
       interval    = 30

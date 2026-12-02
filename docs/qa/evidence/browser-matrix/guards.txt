@@ -1,0 +1,88 @@
+
+> @cloudresilience/web@0.1.0 test:e2e:guards
+> playwright test e2e/console-network.spec.ts e2e/keyboard-motion.spec.ts e2e/links-assets.spec.ts e2e/resilience.spec.ts --reporter=list,json --workers=3
+
+
+Running 55 tests using 3 workers
+
+  ok  1 [chromium-desktop] ΓÇ║ e2e\links-assets.spec.ts:5:3 ΓÇ║ links and assets ΓÇ║ internal links/assets resolve same-origin and critical assets have metadata (3.8s)
+  ok  3 [chromium-desktop] ΓÇ║ e2e\console-network.spec.ts:6:3 ΓÇ║ console/network guard ΓÇ║ clean page has no console/page/request/CSP/external-origin violations (4.2s)
+  ok  4 [chromium-desktop] ΓÇ║ e2e\resilience.spec.ts:5:3 ΓÇ║ resilience and error states ΓÇ║ catalog shows error and retry recovers (2.5s)
+  ok  5 [chromium-desktop] ΓÇ║ e2e\console-network.spec.ts:24:3 ΓÇ║ console/network guard ΓÇ║ intentional mocked error is scoped and does not leak unexpected failures (2.4s)
+  ok  2 [chromium-desktop] ΓÇ║ e2e\keyboard-motion.spec.ts:36:3 ΓÇ║ keyboard and motion ΓÇ║ keyboard traversal has no trap: skip link first, visible focus, key controls reachable (6.7s)
+  ok  6 [chromium-desktop] ΓÇ║ e2e\resilience.spec.ts:19:3 ΓÇ║ resilience and error states ΓÇ║ 401/session-ended is surfaced by protected route redirect behavior (1.9s)
+  ok  7 [chromium-desktop] ΓÇ║ e2e\keyboard-motion.spec.ts:99:3 ΓÇ║ keyboard and motion ΓÇ║ mobile drawer traps focus, escapes, and restores focus (2.5s)
+  ok  8 [chromium-desktop] ΓÇ║ e2e\resilience.spec.ts:26:3 ΓÇ║ resilience and error states ΓÇ║ offline banner appears after offline event (2.9s)
+  ok  9 [chromium-mobile] ΓÇ║ e2e\console-network.spec.ts:6:3 ΓÇ║ console/network guard ΓÇ║ clean page has no console/page/request/CSP/external-origin violations (4.9s)
+  ok 10 [chromium-desktop] ΓÇ║ e2e\keyboard-motion.spec.ts:127:3 ΓÇ║ keyboard and motion ΓÇ║ reduced motion and pause control disable animations and reveal content (5.6s)
+  ok 11 [chromium-desktop] ΓÇ║ e2e\resilience.spec.ts:36:3 ΓÇ║ resilience and error states ΓÇ║ cart stale/partial availability and checkout retry are observable (4.7s)
+  ok 12 [chromium-mobile] ΓÇ║ e2e\console-network.spec.ts:24:3 ΓÇ║ console/network guard ΓÇ║ intentional mocked error is scoped and does not leak unexpected failures (2.5s)
+  ok 14 [chromium-mobile] ΓÇ║ e2e\links-assets.spec.ts:5:3 ΓÇ║ links and assets ΓÇ║ internal links/assets resolve same-origin and critical assets have metadata (3.3s)
+  ok 13 [chromium-desktop] ΓÇ║ e2e\resilience.spec.ts:78:3 ΓÇ║ resilience and error states ΓÇ║ simulated payment notice and order error+retry are visible (3.8s)
+  ok 16 [chromium-mobile] ΓÇ║ e2e\resilience.spec.ts:5:3 ΓÇ║ resilience and error states ΓÇ║ catalog shows error and retry recovers (2.8s)
+  ok 15 [chromium-mobile] ΓÇ║ e2e\keyboard-motion.spec.ts:36:3 ΓÇ║ keyboard and motion ΓÇ║ keyboard traversal has no trap: skip link first, visible focus, key controls reachable (6.5s)
+  ok 18 [chromium-mobile] ΓÇ║ e2e\resilience.spec.ts:19:3 ΓÇ║ resilience and error states ΓÇ║ 401/session-ended is surfaced by protected route redirect behavior (2.4s)
+  ok 19 [chromium-mobile] ΓÇ║ e2e\keyboard-motion.spec.ts:99:3 ΓÇ║ keyboard and motion ΓÇ║ mobile drawer traps focus, escapes, and restores focus (3.0s)
+[WebServer] 9:51:18 pm [vite] (client) [Unhandled rejection] TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5174/node_modules/.vite/deps/gsap.js?v=e3b02747
+[WebServer] 
+[WebServer] 9:51:18 pm [vite] (client) [Unhandled rejection] TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5174/node_modules/.vite/deps/gsap.js?v=e3b02747
+[WebServer] 
+[WebServer] 9:51:18 pm [vite] (client) [Unhandled rejection] TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5174/node_modules/.vite/deps/gsap.js?v=e3b02747
+[WebServer] 
+[WebServer] 9:51:18 pm [vite] (client) [Unhandled rejection] TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5174/node_modules/.vite/deps/gsap.js?v=e3b02747
+[WebServer] 
+  ok 20 [chromium-mobile] ΓÇ║ e2e\resilience.spec.ts:26:3 ΓÇ║ resilience and error states ΓÇ║ offline banner appears after offline event (4.4s)
+  ok 21 [chromium-mobile] ΓÇ║ e2e\keyboard-motion.spec.ts:127:3 ΓÇ║ keyboard and motion ΓÇ║ reduced motion and pause control disable animations and reveal content (6.4s)
+  ok 22 [chromium-mobile] ΓÇ║ e2e\resilience.spec.ts:36:3 ΓÇ║ resilience and error states ΓÇ║ cart stale/partial availability and checkout retry are observable (4.2s)
+  ok 17 [firefox-desktop] ΓÇ║ e2e\console-network.spec.ts:6:3 ΓÇ║ console/network guard ΓÇ║ clean page has no console/page/request/CSP/external-origin violations (10.0s)
+  ok 23 [chromium-mobile] ΓÇ║ e2e\resilience.spec.ts:78:3 ΓÇ║ resilience and error states ΓÇ║ simulated payment notice and order error+retry are visible (4.1s)
+  ok 24 [firefox-desktop] ΓÇ║ e2e\console-network.spec.ts:24:3 ΓÇ║ console/network guard ΓÇ║ intentional mocked error is scoped and does not leak unexpected failures (3.5s)
+  ok 26 [firefox-desktop] ΓÇ║ e2e\resilience.spec.ts:5:3 ΓÇ║ resilience and error states ΓÇ║ catalog shows error and retry recovers (4.5s)
+  ok 28 [firefox-desktop] ΓÇ║ e2e\resilience.spec.ts:19:3 ΓÇ║ resilience and error states ΓÇ║ 401/session-ended is surfaced by protected route redirect behavior (4.1s)
+  ok 25 [firefox-desktop] ΓÇ║ e2e\keyboard-motion.spec.ts:36:3 ΓÇ║ keyboard and motion ΓÇ║ keyboard traversal has no trap: skip link first, visible focus, key controls reachable (13.6s)
+  ok 29 [firefox-desktop] ΓÇ║ e2e\resilience.spec.ts:26:3 ΓÇ║ resilience and error states ΓÇ║ offline banner appears after offline event (6.4s)
+  ok 27 [firefox-desktop] ΓÇ║ e2e\links-assets.spec.ts:5:3 ΓÇ║ links and assets ΓÇ║ internal links/assets resolve same-origin and critical assets have metadata (11.4s)
+  ok 30 [firefox-desktop] ΓÇ║ e2e\keyboard-motion.spec.ts:99:3 ΓÇ║ keyboard and motion ΓÇ║ mobile drawer traps focus, escapes, and restores focus (6.5s)
+  ok 31 [firefox-desktop] ΓÇ║ e2e\resilience.spec.ts:36:3 ΓÇ║ resilience and error states ΓÇ║ cart stale/partial availability and checkout retry are observable (14.1s)
+  ok 32 [firefox-desktop] ΓÇ║ e2e\keyboard-motion.spec.ts:127:3 ΓÇ║ keyboard and motion ΓÇ║ reduced motion and pause control disable animations and reveal content (11.5s)
+  ok 33 [webkit-desktop] ΓÇ║ e2e\console-network.spec.ts:6:3 ΓÇ║ console/network guard ΓÇ║ clean page has no console/page/request/CSP/external-origin violations (13.0s)
+  ok 34 [firefox-desktop] ΓÇ║ e2e\resilience.spec.ts:78:3 ΓÇ║ resilience and error states ΓÇ║ simulated payment notice and order error+retry are visible (7.8s)
+  ok 35 [webkit-desktop] ΓÇ║ e2e\console-network.spec.ts:24:3 ΓÇ║ console/network guard ΓÇ║ intentional mocked error is scoped and does not leak unexpected failures (4.5s)
+  ok 37 [webkit-desktop] ΓÇ║ e2e\resilience.spec.ts:5:3 ΓÇ║ resilience and error states ΓÇ║ catalog shows error and retry recovers (6.6s)
+  ok 36 [webkit-desktop] ΓÇ║ e2e\keyboard-motion.spec.ts:36:3 ΓÇ║ keyboard and motion ΓÇ║ keyboard traversal has no trap: skip link first, visible focus, key controls reachable (11.1s)
+  ok 38 [webkit-desktop] ΓÇ║ e2e\links-assets.spec.ts:5:3 ΓÇ║ links and assets ΓÇ║ internal links/assets resolve same-origin and critical assets have metadata (5.4s)
+  ok 39 [webkit-desktop] ΓÇ║ e2e\resilience.spec.ts:19:3 ΓÇ║ resilience and error states ΓÇ║ 401/session-ended is surfaced by protected route redirect behavior (4.3s)
+  ok 40 [webkit-desktop] ΓÇ║ e2e\keyboard-motion.spec.ts:99:3 ΓÇ║ keyboard and motion ΓÇ║ mobile drawer traps focus, escapes, and restores focus (4.8s)
+  ok 41 [webkit-mobile] ΓÇ║ e2e\console-network.spec.ts:6:3 ΓÇ║ console/network guard ΓÇ║ clean page has no console/page/request/CSP/external-origin violations (4.8s)
+[WebServer] 9:52:22 pm [vite] (client) [Unhandled rejection] TypeError: Importing a module script failed.
+[WebServer] 
+[WebServer] 9:52:22 pm [vite] (client) [Unhandled rejection] TypeError: Importing a module script failed.
+[WebServer] 
+[WebServer] 9:52:22 pm [vite] (client) [Unhandled rejection] TypeError: Importing a module script failed.
+[WebServer] 
+[WebServer] 9:52:22 pm [vite] (client) [Unhandled rejection] TypeError: Importing a module script failed.
+[WebServer] 
+  ok 42 [webkit-desktop] ΓÇ║ e2e\resilience.spec.ts:26:3 ΓÇ║ resilience and error states ΓÇ║ offline banner appears after offline event (5.2s)
+  ok 44 [webkit-mobile] ΓÇ║ e2e\console-network.spec.ts:24:3 ΓÇ║ console/network guard ΓÇ║ intentional mocked error is scoped and does not leak unexpected failures (3.4s)
+  ok 43 [webkit-desktop] ΓÇ║ e2e\keyboard-motion.spec.ts:127:3 ΓÇ║ keyboard and motion ΓÇ║ reduced motion and pause control disable animations and reveal content (9.3s)
+  ok 45 [webkit-desktop] ΓÇ║ e2e\resilience.spec.ts:36:3 ΓÇ║ resilience and error states ΓÇ║ cart stale/partial availability and checkout retry are observable (8.2s)
+  ok 46 [webkit-mobile] ΓÇ║ e2e\keyboard-motion.spec.ts:36:3 ΓÇ║ keyboard and motion ΓÇ║ keyboard traversal has no trap: skip link first, visible focus, key controls reachable (8.1s)
+  ok 47 [webkit-mobile] ΓÇ║ e2e\links-assets.spec.ts:5:3 ΓÇ║ links and assets ΓÇ║ internal links/assets resolve same-origin and critical assets have metadata (4.6s)
+  ok 48 [webkit-desktop] ΓÇ║ e2e\resilience.spec.ts:78:3 ΓÇ║ resilience and error states ΓÇ║ simulated payment notice and order error+retry are visible (6.8s)
+  ok 49 [webkit-mobile] ΓÇ║ e2e\keyboard-motion.spec.ts:99:3 ΓÇ║ keyboard and motion ΓÇ║ mobile drawer traps focus, escapes, and restores focus (5.4s)
+  ok 50 [webkit-mobile] ΓÇ║ e2e\resilience.spec.ts:5:3 ΓÇ║ resilience and error states ΓÇ║ catalog shows error and retry recovers (4.5s)
+  ok 52 [webkit-mobile] ΓÇ║ e2e\resilience.spec.ts:19:3 ΓÇ║ resilience and error states ΓÇ║ 401/session-ended is surfaced by protected route redirect behavior (4.9s)
+[WebServer] 9:52:48 pm [vite] (client) [Unhandled rejection] TypeError: Importing a module script failed.
+[WebServer] 
+[WebServer] 9:52:48 pm [vite] (client) [Unhandled rejection] TypeError: Importing a module script failed.
+[WebServer] 
+[WebServer] 9:52:48 pm [vite] (client) [Unhandled rejection] TypeError: Importing a module script failed.
+[WebServer] 
+[WebServer] 9:52:48 pm [vite] (client) [Unhandled rejection] TypeError: Importing a module script failed.
+[WebServer] 
+  ok 51 [webkit-mobile] ΓÇ║ e2e\keyboard-motion.spec.ts:127:3 ΓÇ║ keyboard and motion ΓÇ║ reduced motion and pause control disable animations and reveal content (9.6s)
+  ok 53 [webkit-mobile] ΓÇ║ e2e\resilience.spec.ts:26:3 ΓÇ║ resilience and error states ΓÇ║ offline banner appears after offline event (4.6s)
+  ok 54 [webkit-mobile] ΓÇ║ e2e\resilience.spec.ts:36:3 ΓÇ║ resilience and error states ΓÇ║ cart stale/partial availability and checkout retry are observable (8.6s)
+  ok 55 [webkit-mobile] ΓÇ║ e2e\resilience.spec.ts:78:3 ΓÇ║ resilience and error states ΓÇ║ simulated payment notice and order error+retry are visible (7.0s)
+
+  55 passed (2.3m)

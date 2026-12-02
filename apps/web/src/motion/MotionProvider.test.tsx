@@ -1,15 +1,9 @@
-import { cleanup, render, screen } from '@testing-library/react'
-import type { ReactNode } from 'react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
 import { ThemeContext } from '../theme-context'
 import { makeThemeState } from '../test-utils'
 import { MotionProvider } from './MotionProvider'
-
-vi.mock('motion/react', () => ({
-  MotionConfig: ({ children, reducedMotion }: { children: ReactNode; reducedMotion: string }) => (
-    <div data-testid="motion-config" data-reduced={reducedMotion}>{children}</div>
-  ),
-}))
+import { getMotionPolicy } from './motionPolicy'
 
 function renderProvider(systemReducedMotion: boolean, motion: 'on' | 'off' = 'on') {
   return render(<ThemeContext.Provider value={makeThemeState({ systemReducedMotion, motion })}>
@@ -18,21 +12,30 @@ function renderProvider(systemReducedMotion: boolean, motion: 'on' | 'off' = 'on
 }
 
 describe('MotionProvider', () => {
-  afterEach(cleanup)
+  afterEach(() => {
+    cleanup()
+    delete document.documentElement.dataset.motionPolicy
+  })
 
-  it('follows user motion preferences when no system reduction is requested', () => {
+  it('publishes the user preference when no system reduction is requested', async () => {
     renderProvider(false)
-    expect(screen.getByTestId('motion-config')).toHaveAttribute('data-reduced', 'user')
     expect(screen.getByText('content')).toBeInTheDocument()
+    await waitFor(() => expect(document.documentElement.dataset.motionPolicy).toBe('user'))
   })
 
-  it('forces reduced motion when the pause control is active', () => {
+  it('forces reduced motion when the pause control is active', async () => {
     renderProvider(false, 'off')
-    expect(screen.getByTestId('motion-config')).toHaveAttribute('data-reduced', 'always')
+    await waitFor(() => expect(document.documentElement.dataset.motionPolicy).toBe('always'))
   })
 
-  it('forces reduced motion when the OS requests it', () => {
+  it('forces reduced motion when the OS requests it', async () => {
     renderProvider(true)
-    expect(screen.getByTestId('motion-config')).toHaveAttribute('data-reduced', 'always')
+    await waitFor(() => expect(document.documentElement.dataset.motionPolicy).toBe('always'))
+  })
+
+  it('derives the policy without loading vendor motion code', () => {
+    expect(getMotionPolicy('on', false)).toBe('user')
+    expect(getMotionPolicy('off', false)).toBe('always')
+    expect(getMotionPolicy('on', true)).toBe('always')
   })
 })

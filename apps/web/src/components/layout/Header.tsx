@@ -8,22 +8,24 @@ import { Button } from '../ui/Button'
 export function Header({ menuOpen, onMenu }: { menuOpen: boolean; onMenu: () => void }) {
   const location = useLocation()
   const navigate = useNavigate()
-  const catalogQuery = location.pathname === '/catalog' ? new URLSearchParams(location.search).get('q') ?? '' : ''
+  const browsing = location.pathname === '/' || location.pathname === '/catalog'
+  const catalogQuery = browsing ? new URLSearchParams(location.search).get('q') ?? '' : ''
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const field = event.currentTarget.elements.namedItem('q') as HTMLInputElement | null
     const value = field?.value.trim() ?? ''
-    const params = new URLSearchParams(location.pathname === '/catalog' ? location.search : '')
+    const params = new URLSearchParams(browsing ? location.search : '')
     if (value) params.set('q', value)
     else params.delete('q')
+    params.delete('page')
     const search = params.toString()
     navigate({ pathname: '/catalog', search: search ? `?${search}` : '' })
   }
 
   return <header className="site-header">
     <div className="header-inner">
-      <Link className="brand" to="/" aria-label="CloudResilience overview">
+      <Link className="brand" to="/" aria-label="CloudResilience shop">
         <span className="brand-mark" aria-hidden="true">CR</span>
         <span>cloud<strong>resilience</strong></span>
       </Link>
@@ -37,7 +39,7 @@ export function Header({ menuOpen, onMenu }: { menuOpen: boolean; onMenu: () => 
           name="q"
           placeholder="Search products"
           defaultValue={catalogQuery}
-          maxLength={120}
+          maxLength={100}
         />
         <Button type="submit" variant="secondary" size="sm" aria-label="Search catalog">Search</Button>
       </form>

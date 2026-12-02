@@ -1,36 +1,99 @@
 import { expect, test, type Page } from '@playwright/test'
-import { installMockApi, setTheme } from './fixtures/mockApp'
+import { installMockApi, setMotion, setTheme } from './fixtures/mockApp'
 
-async function tabUntil(page: Page, predicate: () => Promise<boolean>, maxTabs = 20): Promise<void> {
-  for (let i = 0; i < maxTabs; i += 1) {
-    await page.keyboard.press('Tab')
-    if (await predicate()) return
+const readFocus = async (page: Page) => page.evaluate(() => {
+  const el = document.activeElement as HTMLElement | null
+  if (!el || el === document.body) return { name: '', visible: false, skip: false }
+  const style = window.getComputedStyle(el)
+  const outlineWidth = Number.parseFloat(style.outlineWidth || '0')
+  const labelledBy = el.getAttribute('aria-labelledby')
+  const labelledByText = labelledBy
+    ? labelledBy.split(/\s+/).map((id) => document.getElementById(id)?.textContent ?? '').join(' ').trim()
+    : ''
+  const nativeLabel = (el as HTMLInputElement).labels?.[0]?.textContent?.replace(/\s+/g, ' ').trim() ?? ''
+  const name = el.getAttribute('aria-label') || labelledByText || nativeLabel || el.textContent?.replace(/\s+/g, ' ').trim() || el.tagName
+  return {
+    name,
+    visible: outlineWidth >= 2 && style.outlineStyle !== 'none',
+    skip: el.classList.contains('skip-link'),
   }
-  throw new Error(`Condition not reached after ${maxTabs} tabs`)
+})
+
+// Headless engines differ in whether the document has keyboard focus after a
+// navigation, so Tab may produce a blank step before the first control. This
+// helper proves the skip link is the first *named* control in every engine.
+const focusFirstSkipLink = async (page: Page): Promise<boolean> => {
+  for (let i = 0; i < 6; i += 1) {
+    await page.keyboard.press('Tab')
+    const state = await readFocus(page)
+    if (state.skip) return true
+    if (state.name) return false
+  }
+  return false
 }
 
 test.describe('keyboard and motion', () => {
-  test('keyboard traversal reaches visible focus targets and skip link works', async ({ page }) => {
+  test('keyboard traversal has no trap: skip link first, visible focus, key controls reachable', async ({ page }) => {
     await setTheme(page, 'dark')
+    // Firefox/WebKit omit links still being animated into view from native tab
+    // traversal. Freeze motion so the tab order is stable in every engine.
+    await setMotion(page, 'off')
     await installMockApi(page, { role: 'guest' })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { name: /Build resilience/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Shop the collection/i })).toBeVisible()
 
-    await page.keyboard.press('Tab')
     const skip = page.getByRole('link', { name: 'Skip to main content' })
+    // WebKit ships with "Tab highlights form controls only" as the default, so
+    // anchors are absent from its native Tab cycle. The link is still in DOM
+    // order first and remains keyboard-activatable; assert that directly there.
+    const linksInTabOrder = page.context().browser()?.browserType().name() !== 'webkit'
+    if (linksInTabOrder) expect(await focusFirstSkipLink(page)).toBe(true)
+    else await skip.focus()
     await expect(skip).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page.locator('#main-content')).toBeFocused()
 
-    await tabUntil(page, async () => page.getByRole('link', { name: /CloudResilience overview/i }).evaluate((el) => el === document.activeElement))
-    const focusedHasVisibleOutline = await page.evaluate(() => {
-      const el = document.activeElement as HTMLElement | null
-      if (!el) return false
-      const style = window.getComputedStyle(el)
-      const outlineWidth = Number.parseFloat(style.outlineWidth || '0')
-      return outlineWidth >= 2 && style.outlineStyle !== 'none'
-    })
-    expect(focusedHasVisibleOutline).toBe(true)
+    // Start a fresh cycle. Navigate rather than reload: activating the skip link
+    // leaves a #main-content fragment that Firefox/WebKit restore on reload.
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(page.getByRole('heading', { name: /Shop the collection/i })).toBeVisible()
+    if (linksInTabOrder) {
+      expect(await focusFirstSkipLink(page)).toBe(true)
+      await expect(skip).toBeFocused()
+      await page.keyboard.press('Tab')
+      const brand = page.getByRole('link', { name: 'CloudResilience shop' })
+      await expect(brand).toBeFocused()
+      await page.keyboard.press('Shift+Tab')
+      await expect(skip).toBeFocused()
+      await page.keyboard.press('Tab')
+      await expect(brand).toBeFocused()
+    }
+
+    // Reaching any already-visited control proves tab order wraps and contains
+    // no keyboard trap. The wrap check is engine-neutral because WebKit omits
+    // links from Tab; skip-link reachability was asserted above in both modes.
+    const reached = new Set<string>()
+    let visibleFocusSeen = false
+    let completedCycle = false
+    for (let i = 0; i < 120; i += 1) {
+      await page.keyboard.press('Tab')
+      const state = await readFocus(page)
+      if (!state.name) continue
+      if (reached.has(state.name)) {
+        completedCycle = true
+        break
+      }
+      reached.add(state.name)
+      if (state.visible) visibleFocusSeen = true
+    }
+
+    expect(completedCycle).toBe(true)
+    expect(visibleFocusSeen).toBe(true)
+    expect([...reached]).toEqual(expect.arrayContaining([
+      expect.stringMatching(/Search products/i),
+      expect.stringMatching(/Theme:/i),
+      expect.stringMatching(/Pause animations|Resume animations|Animations paused/i),
+    ]))
   })
 
   test('mobile drawer traps focus, escapes, and restores focus', async ({ page }) => {
@@ -66,7 +129,7 @@ test.describe('keyboard and motion', () => {
     await installMockApi(page, { role: 'guest' })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { name: /Build resilience/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Shop the collection/i })).toBeVisible()
 
     const state = await page.evaluate(() => {
       const style = window.getComputedStyle(document.querySelector('.route-enter') as Element)
@@ -79,7 +142,8 @@ test.describe('keyboard and motion', () => {
       }
     })
     expect(state.htmlMotion).toBe('off')
-    const animationsDisabled = (duration: string, name: string) => name === 'none' || Number.parseFloat(duration) <= 0.001
+    await expect(page.getByText('Motion paused by system setting', { exact: true })).toBeVisible()
+    const animationsDisabled = (duration: string, name: string) => name === 'none' && Number.parseFloat(duration) === 0
     expect(animationsDisabled(state.animationDuration, state.animationName)).toBe(true)
     expect(Number.parseFloat(state.bodyOpacity)).toBeGreaterThan(0.9)
 
@@ -90,6 +154,7 @@ test.describe('keyboard and motion', () => {
     if (await pause.isEnabled()) {
       await pause.click()
       await expect(page.locator('html')).toHaveAttribute('data-motion', 'off')
+      await expect(page.getByText('Motion paused', { exact: true })).toBeVisible()
       const afterPause = await page.evaluate(() => {
         const style = window.getComputedStyle(document.querySelector('.route-enter') as Element)
         return { duration: style.animationDuration, name: style.animationName }

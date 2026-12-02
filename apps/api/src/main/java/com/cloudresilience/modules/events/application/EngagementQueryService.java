@@ -13,7 +13,6 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class EngagementQueryService {
     private final JdbcTemplate jdbc;
-
     public EngagementQueryService(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
     @Transactional(readOnly = true)

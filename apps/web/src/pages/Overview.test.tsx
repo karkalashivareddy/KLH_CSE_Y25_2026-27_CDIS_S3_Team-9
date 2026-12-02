@@ -7,6 +7,8 @@ import { OverviewPage } from './Overview'
 vi.mock('lenis', () => ({
   default: class MockLenis {
     raf(): void { /* no animation loop in jsdom */ }
+    on(): void { /* no scroll listener side effects in jsdom */ }
+    off(): void { /* no scroll listener side effects in jsdom */ }
     destroy(): void { /* no listeners in jsdom */ }
   },
 }))
@@ -28,10 +30,11 @@ describe('landing showcase', () => {
     document.documentElement.removeAttribute('data-motion')
   })
 
-  it('renders the documented sections in DOM order with the exact required strings', () => {
+  it('renders the documented sections in DOM order with the exact required strings', async () => {
     vi.stubGlobal('fetch', vi.fn().mockReturnValue(new Promise(() => undefined)))
     const { container } = renderOverview()
 
+    await waitFor(() => expect(container.querySelectorAll('[data-cr-section]')).toHaveLength(10))
     expect(Array.from(container.querySelectorAll('[data-cr-section]')).map((node) => node.getAttribute('data-cr-section'))).toEqual([
       'hero',
       'tech-marquee',
@@ -73,12 +76,12 @@ describe('landing showcase', () => {
     expect(fetchMock.mock.calls[0][0]).toContain('/api/v1/health')
   })
 
-  it('labels every illustrative visual and emits no inline styles', () => {
+  it('labels every illustrative visual and emits no inline styles', async () => {
     vi.stubGlobal('fetch', vi.fn().mockReturnValue(new Promise(() => undefined)))
     const { container } = renderOverview()
 
+    await waitFor(() => expect(container.querySelectorAll('[data-cr-illustrative]').length).toBeGreaterThan(0))
     const visuals = Array.from(container.querySelectorAll('[data-cr-illustrative]'))
-    expect(visuals.length).toBeGreaterThan(0)
     visuals.forEach((visual) => {
       expect(['Illustrative simulation', 'Sample data']).toContain(visual.getAttribute('data-cr-illustrative'))
       expect(visual.textContent).toMatch(/Illustrative simulation|Sample data/)
@@ -92,7 +95,7 @@ describe('landing showcase', () => {
     const { container } = renderOverview()
 
     for (const [key, expected] of [['phases', '8'], ['cloud', '0'], ['team', '3'], ['recovery', '2']] as const) {
-      expect(container.querySelector(`[data-cr-stat="${key}"] strong`)).toHaveTextContent(expected)
+      await waitFor(() => expect(container.querySelector(`[data-cr-stat="${key}"] strong`)).toHaveTextContent(expected))
     }
     await waitFor(() => expect(document.documentElement.getAttribute('data-motion')).toBe('off'))
   })

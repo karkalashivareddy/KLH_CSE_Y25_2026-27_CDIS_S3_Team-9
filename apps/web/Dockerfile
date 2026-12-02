@@ -1,18 +1,26 @@
-FROM node:24.22.0-alpine3.24 AS build
+# node:24.22.0-alpine3.24
+FROM node@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS build
 WORKDIR /workspace
 COPY package*.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginx:1.31.8-alpine3.24
+# nginx:1.31.8-alpine3.24
+FROM nginx@sha256:fed7e14be83cbd2661a75cdc5b872d936cf155d46c327084d30b8df19ae88d72
 RUN apk upgrade --no-cache
 RUN mkdir -p /tmp/nginx /var/cache/nginx/client_temp /var/cache/nginx/proxy_temp \
     /var/cache/nginx/fastcgi_temp /var/cache/nginx/uwsgi_temp /var/cache/nginx/scgi_temp \
     && chown -R 101:101 /tmp/nginx /var/cache/nginx
 COPY nginx-unprivileged.conf /etc/nginx/nginx.conf
+COPY nginx.conf /etc/nginx/templates/default.conf.template
+ARG TRUSTED_PROXY_CIDR=10.42.0.0/16
+RUN envsubst '${TRUSTED_PROXY_CIDR}' < /etc/nginx/templates/default.conf.template > /etc/nginx/conf.d/default.conf
+# The official Nginx entrypoint re-renders this template from the runtime
+# environment, so deployments can override the trusted proxy range without
+# rebuilding the image. The build-time file keeps nginx -t meaningful.
+ENV TRUSTED_PROXY_CIDR=10.42.0.0/16
 COPY --from=build /workspace/dist /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
 # nginx -t runs as root and leaves a root-owned PID file behind. Remove it so
 # the unprivileged runtime user can create the PID file when the container starts.
 RUN nginx -t && rm -f /var/cache/nginx/nginx.pid

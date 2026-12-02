@@ -1,0 +1,29 @@
+
+> @cloudresilience/web@0.1.0 test:e2e:sweeps
+> playwright test e2e/sweeps.spec.ts --reporter=list,json --workers=2
+
+
+Running 20 tests using 2 workers
+
+  ok  2 [webkit-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 390x844 (12.1s)
+  ok  1 [webkit-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 390x844 (14.4s)
+  ok  3 [webkit-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 1280x720 (14.6s)
+  ok  5 [webkit-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 390x844 (8.3s)
+  ok  4 [webkit-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 1280x720 (21.2s)
+  ok  7 [webkit-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 390x844 (10.5s)
+  ok  6 [webkit-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 1280x720 (11.8s)
+  ok  9 [webkit-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 390x844 (8.5s)
+  ok  8 [webkit-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 1280x720 (14.8s)
+  ok 10 [webkit-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 1280x720 (11.7s)
+  ok 11 [webkit-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 390x844 (10.5s)
+  ok 12 [webkit-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 390x844 (8.1s)
+  ok 13 [webkit-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 1280x720 (13.7s)
+  ok 14 [webkit-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 1280x720 (12.1s)
+  ok 16 [webkit-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 390x844 (6.6s)
+  ok 15 [webkit-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 390x844 (8.6s)
+  ok 17 [webkit-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 1280x720 (11.5s)
+  ok 18 [webkit-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 1280x720 (12.7s)
+  ok 19 [webkit-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 390x844 (9.6s)
+  ok 20 [webkit-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 1280x720 (12.7s)
+
+  20 passed (2.2m)

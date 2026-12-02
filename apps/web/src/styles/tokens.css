@@ -104,6 +104,9 @@
   --header-height: 4.5rem;
   --scroll-padding: 5rem;
 
+  /* Effects — mask paint token (single source for gradient mask literals) */
+  --mask-solid: #000000;
+
   /* Motion */
   --duration-instant: 0.15s;
   --duration-fast: 0.25s;

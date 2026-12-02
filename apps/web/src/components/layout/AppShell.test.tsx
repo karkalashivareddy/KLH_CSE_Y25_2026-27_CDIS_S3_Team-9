@@ -50,6 +50,6 @@ describe('application shell', () => {
     expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'Account navigation' })).toBeInTheDocument()
     expect(screen.getByText(/No cloud resources are deployed/)).toBeInTheDocument()
-    await waitFor(() => expect(document.title).toBe('Overview — CloudResilience'))
+    await waitFor(() => expect(document.title).toBe('Shop — CloudResilience'))
   })
 })

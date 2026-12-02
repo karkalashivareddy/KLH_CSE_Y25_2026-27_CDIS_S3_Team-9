@@ -54,6 +54,7 @@ describe('customer cart page', () => {
     vi.stubGlobal('fetch', fetchMock)
     mountCart()
     const input = await screen.findByLabelText('Quantity for Desk lamp')
+    expect(screen.getByText(/Live API cart · no stock reserved/)).toBeTruthy()
     fireEvent.change(input, { target: { value: '4' } })
     expect(fetchMock.mock.calls.some(([, init]) => (init as RequestInit | undefined)?.method === 'PATCH')).toBe(false)
     fireEvent.blur(input)

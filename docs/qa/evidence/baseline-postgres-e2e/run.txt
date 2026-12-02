@@ -1,0 +1,72 @@
+# Full-stack E2E baseline against isolated Compose API
+date=2026-11-30T21:18:39.8149582+05:30
+commit=76230c5e12c17b7afc4833f3789b9f7aa3f18ce7
+branch=feat/mongodb-premium-redesign
+command=E2E_CHECKOUT=1 E2E_BROWSERS=chromium E2E_API_TARGET=http://127.0.0.1:18090 npm run test:e2e -- --reporter=list,json
+api=http://127.0.0.1:18090 (cr-e2e-baseline, own postgres volume)
+node=v24.19.0
+npm=11.17.0
+
+> @cloudresilience/web@0.1.0 test:e2e
+> playwright test --reporter=list,json
+
+
+Running 54 tests using 6 workers
+
+  ok  1 [chromium-desktop] ΓÇ║ e2e\info-pages.spec.ts:3:1 ΓÇ║ platform documents the decision ledger and sync/async flows (5.5s)
+  ok  4 [chromium-desktop] ΓÇ║ e2e\resilience.spec.ts:5:3 ΓÇ║ resilience and error states ΓÇ║ catalog shows error and retry recovers (5.5s)
+  ok  6 [chromium-desktop] ΓÇ║ e2e\links-assets.spec.ts:5:3 ΓÇ║ links and assets ΓÇ║ internal links/assets resolve same-origin and critical assets have metadata (5.6s)
+  ok  2 [chromium-desktop] ΓÇ║ e2e\console-network.spec.ts:6:3 ΓÇ║ console/network guard ΓÇ║ clean page has no console/page/request/CSP/external-origin violations (6.4s)
+  ok  7 [chromium-desktop] ΓÇ║ e2e\info-pages.spec.ts:13:1 ΓÇ║ architecture separates current PostgreSQL from planned MongoDB (2.6s)
+  ok  3 [chromium-desktop] ΓÇ║ e2e\keyboard-motion.spec.ts:23:3 ΓÇ║ keyboard and motion ΓÇ║ keyboard traversal has no trap: skip link first, visible focus, key controls reachable (8.4s)
+  ok  8 [chromium-desktop] ΓÇ║ e2e\resilience.spec.ts:19:3 ΓÇ║ resilience and error states ΓÇ║ 401/session-ended is surfaced by protected route redirect behavior (3.4s)
+  ok  9 [chromium-desktop] ΓÇ║ e2e\console-network.spec.ts:24:3 ΓÇ║ console/network guard ΓÇ║ intentional mocked error is scoped and does not leak unexpected failures (2.6s)
+  ok 11 [chromium-desktop] ΓÇ║ e2e\info-pages.spec.ts:21:1 ΓÇ║ recovery page shows typed evidence paths without measured objectives (2.1s)
+  ok 12 [chromium-desktop] ΓÇ║ e2e\keyboard-motion.spec.ts:76:3 ΓÇ║ keyboard and motion ΓÇ║ mobile drawer traps focus, escapes, and restores focus (2.6s)
+  ok 13 [chromium-desktop] ΓÇ║ e2e\resilience.spec.ts:26:3 ΓÇ║ resilience and error states ΓÇ║ offline banner appears after offline event (2.5s)
+  ok 10 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 390x844 (5.9s)
+  ok 16 [chromium-desktop] ΓÇ║ e2e\resilience.spec.ts:36:3 ΓÇ║ resilience and error states ΓÇ║ cart stale/partial availability and checkout retry are observable (4.2s)
+  ok 15 [chromium-mobile] ΓÇ║ e2e\console-network.spec.ts:6:3 ΓÇ║ console/network guard ΓÇ║ clean page has no console/page/request/CSP/external-origin violations (4.1s)
+  ok 14 [chromium-desktop] ΓÇ║ e2e\keyboard-motion.spec.ts:104:3 ΓÇ║ keyboard and motion ΓÇ║ reduced motion and pause control disable animations and reveal content (4.9s)
+  ok 18 [chromium-mobile] ΓÇ║ e2e\info-pages.spec.ts:3:1 ΓÇ║ platform documents the decision ledger and sync/async flows (3.6s)
+  ok 20 [chromium-mobile] ΓÇ║ e2e\console-network.spec.ts:24:3 ΓÇ║ console/network guard ΓÇ║ intentional mocked error is scoped and does not leak unexpected failures (2.2s)
+  ok  5 [chromium-desktop] ΓÇ║ e2e\shopper.spec.ts:43:1 ΓÇ║ customer can register, authenticate, browse the live catalog, and inspect their cart (18.7s)
+  ok 21 [chromium-mobile] ΓÇ║ e2e\info-pages.spec.ts:13:1 ΓÇ║ architecture separates current PostgreSQL from planned MongoDB (2.4s)
+  ok 17 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 1280x720 (6.8s)
+  ok 19 [chromium-desktop] ΓÇ║ e2e\resilience.spec.ts:78:3 ΓÇ║ resilience and error states ΓÇ║ simulated payment notice and order error+retry are visible (4.6s)
+  ok 24 [chromium-mobile] ΓÇ║ e2e\info-pages.spec.ts:21:1 ΓÇ║ recovery page shows typed evidence paths without measured objectives (3.0s)
+  ok 22 [chromium-mobile] ΓÇ║ e2e\links-assets.spec.ts:5:3 ΓÇ║ links and assets ΓÇ║ internal links/assets resolve same-origin and critical assets have metadata (4.6s)
+  ok 25 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 390x844 (5.3s)
+  ok 26 [chromium-mobile] ΓÇ║ e2e\keyboard-motion.spec.ts:23:3 ΓÇ║ keyboard and motion ΓÇ║ keyboard traversal has no trap: skip link first, visible focus, key controls reachable (6.6s)
+  ok 29 [chromium-mobile] ΓÇ║ e2e\resilience.spec.ts:5:3 ΓÇ║ resilience and error states ΓÇ║ catalog shows error and retry recovers (4.4s)
+  ok 27 [chromium-mobile] ΓÇ║ e2e\shopper.spec.ts:43:1 ΓÇ║ customer can register, authenticate, browse the live catalog, and inspect their cart (7.7s)
+  ok 28 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 390x844 (7.1s)
+  ok 30 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 1280x720 (5.5s)
+  ok 31 [chromium-mobile] ΓÇ║ e2e\keyboard-motion.spec.ts:76:3 ΓÇ║ keyboard and motion ΓÇ║ mobile drawer traps focus, escapes, and restores focus (2.9s)
+  ok 32 [chromium-mobile] ΓÇ║ e2e\resilience.spec.ts:19:3 ΓÇ║ resilience and error states ΓÇ║ 401/session-ended is surfaced by protected route redirect behavior (2.9s)
+  ok 23 [chromium-desktop] ΓÇ║ e2e\shopper.spec.ts:55:1 ΓÇ║ customer can add a seeded product and complete simulated checkout (14.7s)
+  ok 35 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 390x844 (5.1s)
+  ok 37 [chromium-mobile] ΓÇ║ e2e\resilience.spec.ts:26:3 ΓÇ║ resilience and error states ΓÇ║ offline banner appears after offline event (6.5s)
+  ok 36 [chromium-mobile] ΓÇ║ e2e\keyboard-motion.spec.ts:104:3 ΓÇ║ keyboard and motion ΓÇ║ reduced motion and pause control disable animations and reveal content (7.9s)
+  ok 34 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep home dark 1280x720 (10.4s)
+  ok 39 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 1280x720 (5.2s)
+  ok 40 [chromium-mobile] ΓÇ║ e2e\resilience.spec.ts:36:3 ΓÇ║ resilience and error states ΓÇ║ cart stale/partial availability and checkout retry are observable (4.2s)
+  ok 33 [chromium-mobile] ΓÇ║ e2e\shopper.spec.ts:55:1 ΓÇ║ customer can add a seeded product and complete simulated checkout (13.9s)
+  ok 38 [chromium-desktop] ΓÇ║ e2e\shopper.spec.ts:74:1 ΓÇ║ checkout rejects a cart quantity that exceeds currently available stock (10.5s)
+  ok 42 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 390x844 (4.2s)
+  ok 41 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 390x844 (4.5s)
+  ok 43 [chromium-mobile] ΓÇ║ e2e\resilience.spec.ts:78:3 ΓÇ║ resilience and error states ΓÇ║ simulated payment notice and order error+retry are visible (3.5s)
+  ok 45 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 1280x720 (3.3s)
+  ok 46 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep catalog dark 1280x720 (3.7s)
+  ok 47 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 390x844 (2.6s)
+  ok 48 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 390x844 (2.5s)
+  ok 44 [chromium-mobile] ΓÇ║ e2e\shopper.spec.ts:74:1 ΓÇ║ checkout rejects a cart quantity that exceeds currently available stock (7.9s)
+  ok 49 [chromium-desktop] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 1280x720 (1.9s)
+  ok 50 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep login dark 1280x720 (2.0s)
+  ok 51 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 390x844 (1.4s)
+  ok 52 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep cart-customer dark 1280x720 (1.8s)
+  ok 53 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 390x844 (1.7s)
+  ok 54 [chromium-mobile] ΓÇ║ e2e\sweeps.spec.ts:42:7 ΓÇ║ sweep orders-customer dark 1280x720 (1.9s)
+
+  54 passed (1.0m)
+e2e_exit=0

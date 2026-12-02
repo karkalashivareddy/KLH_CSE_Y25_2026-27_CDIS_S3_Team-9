@@ -95,6 +95,22 @@ class OrderIntegrationTest {
     }
 
     @Test
+    void shippingIsImmutableAndPartOfIdempotency() {
+        var address = new com.cloudresilience.modules.orders.api.ShippingAddress(
+                "Test Shopper", "17 Sample Road", null, "Hyderabad", null, "500001", "in");
+        var payload = new CheckoutRequest(request(product, 2).items(), address);
+        var order = checkout.checkout(customer, "ship-replay", payload);
+        assertThat(queries.customerOrder(customer, order.id()).shippingAddress()).isEqualTo(address);
+        assertThat(checkout.checkout(customer, "ship-replay", payload).id()).isEqualTo(order.id());
+        assertThat(catchThrowableOfType(ResponseStatusException.class,
+                () -> checkout.checkout(customer, "ship-replay", request(product, 2))).getStatusCode().value()).isEqualTo(409);
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> jdbc.update(
+                "UPDATE order_shipping SET city='Changed' WHERE order_id=?", order.id()))
+                .isInstanceOf(org.springframework.dao.DataIntegrityViolationException.class);
+        assertThat(queries.adminOrder(order.id()).shippingAddress().countryCode()).isEqualTo("IN");
+    }
+
+    @Test
     void checkoutCreatesSnapshotsReservesAtomicallyAndClearsOnlyPurchasedCartLines() {
         var order = checkout.checkout(customer, "order-basic-0001", request(product, 2));
         assertThat(order.status()).isEqualTo(OrderStatus.CONFIRMED);

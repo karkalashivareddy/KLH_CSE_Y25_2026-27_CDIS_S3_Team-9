@@ -2,16 +2,15 @@ import { Link } from 'react-router-dom'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
+import { MagneticLink, TiltCard } from '../components/showcase/DeferredEffects'
 import {
   Aurora,
   GlowPulse,
   GridBackdrop,
-  MagneticLink,
   Noise,
   ShimmerLine,
   Spotlight,
   TextReveal,
-  TiltCard,
   VisualFrame,
 } from '../components/showcase/Effects'
 

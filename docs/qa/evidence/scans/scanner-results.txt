@@ -1,0 +1,5 @@
+trivy-fs.log exit=0 lines=7
+trivy-api-image.log exit=0 lines=5
+trivy-web-image.log exit=0 lines=4
+gitleaks.log exit=1 lines=3
+osv.log exit=0 lines=0

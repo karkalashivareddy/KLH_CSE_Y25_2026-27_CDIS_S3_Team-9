@@ -54,9 +54,11 @@ jobs:
       - name: Install web dependencies
         working-directory: apps/web
         run: npm ci
-      - name: Install Chromium
+      - name: Install Playwright browsers
         working-directory: apps/web
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Validate all Compose profiles
+        run: docker compose --profile "*" config --quiet
       - name: Start local API and dependencies
         run: docker compose up -d --build --wait --wait-timeout 180 api
       - name: Seed isolated E2E catalog fixture
@@ -65,7 +67,17 @@ jobs:
         working-directory: apps/web
         env:
           E2E_CHECKOUT: '1'
+          E2E_BROWSERS: chromium,firefox,webkit
         run: npm run test:e2e
+      - name: Retain browser E2E evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: browser-e2e-${{ github.run_id }}
+          path: |
+            apps/web/playwright-report/
+            apps/web/test-results/
+          if-no-files-found: ignore
       - name: PostgreSQL order and payment restore drill
         run: bash infrastructure/scripts/Test-PostgresE2ERecovery.sh ci-order-recovery recovery_e2e_${{ github.run_id }}_1 ${{ runner.temp }}/cloudresilience-recovery
       - name: Retain PostgreSQL recovery evidence
@@ -119,9 +131,10 @@ jobs:
         run: |
           mkdir -p "${RUNNER_TEMP}/zap-results"
           chmod -R 777 "${RUNNER_TEMP}/zap-results"
+          # ghcr.io/zaproxy/zaproxy:2.17.0
           docker run --rm --network cloudresilience_application \
             --volume "${RUNNER_TEMP}/zap-results:/zap/wrk/:rw" \
-            ghcr.io/zaproxy/zaproxy:2.17.0 \
+            ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af \
             zap-baseline.py -t http://web:8080 -m 2 -I -r zap-baseline.html -J zap-baseline.json
       - name: Retain OWASP ZAP reports
         if: always()

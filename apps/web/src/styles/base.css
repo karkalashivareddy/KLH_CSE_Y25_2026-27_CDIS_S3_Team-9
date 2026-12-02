@@ -39,14 +39,9 @@ body {
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
 }
 
-@supports (overflow-x: clip) {
-  body {
-    overflow-x: clip;
-  }
-}
+/* No overflow-x hidden/clip: horizontal overflow is asserted by e2e/sweeps.spec.ts. */
 
 @supports not (color: color-mix(in oklab, red, blue)) {
   body {
@@ -143,18 +138,28 @@ textarea,
 .skip-link {
   position: fixed;
   inset-inline-start: var(--space-4);
-  inset-block-start: var(--space-2);
+  inset-block-start: 0;
   z-index: var(--z-skip);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-sm);
   background: var(--surface-3);
   color: var(--text);
   border: 1px solid var(--primary);
-  transform: translateY(-160%);
+  /* Clip inside the viewport instead of translating off-screen. WebKit omits
+     off-screen links from native Tab order, which made the skip link
+     unreachable there even though it was programmatically focusable. */
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 .skip-link:focus {
-  transform: translateY(0);
+  clip-path: none;
+  width: auto;
+  height: auto;
+  overflow: visible;
 }
 
 .visually-hidden {
@@ -250,7 +255,7 @@ textarea,
     padding: 1px;
     border-radius: inherit;
     background: linear-gradient(140deg, var(--primary), transparent 40%, var(--secondary));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask: linear-gradient(var(--mask-solid) 0 0) content-box, linear-gradient(var(--mask-solid) 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
@@ -287,7 +292,7 @@ textarea,
     linear-gradient(to bottom, var(--border) 1px, transparent 1px);
   background-size: 64px 64px;
   opacity: 0.18;
-  mask-image: radial-gradient(70% 60% at 50% 30%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(70% 60% at 50% 30%, var(--mask-solid) 20%, transparent 100%);
 }
 
 .noise {
@@ -354,9 +359,8 @@ html[data-motion='off'] .skeleton::after {
 html[data-motion='off'] *,
 html[data-motion='off'] *::before,
 html[data-motion='off'] *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+  animation: none !important;
+  transition: none !important;
   scroll-behavior: auto !important;
 }
 

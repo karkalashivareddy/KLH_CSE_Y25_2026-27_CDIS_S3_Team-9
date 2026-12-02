@@ -1,11 +1,13 @@
-FROM maven:3.9.11-eclipse-temurin-25 AS build
+# maven:3.9.11-eclipse-temurin-25
+FROM maven@sha256:407c4423cec0cf2981055bc2c6c0dc211d9605b6669279b95997f2d1c7e91e2c AS build
 WORKDIR /workspace
 COPY pom.xml .
 RUN mvn -q -ntp dependency:go-offline
 COPY src ./src
 RUN mvn -q -ntp verify
 
-FROM eclipse-temurin:25.0.5_8-jre-alpine-3.24
+# eclipse-temurin:25.0.5_8-jre-alpine-3.24
+FROM eclipse-temurin@sha256:e1898fd6a11fc965a994d8ace186fd3585aeb636cf8f05f47a723fcfee0b0918
 RUN apk upgrade --no-cache
 RUN addgroup -S app && adduser -S -G app app
 WORKDIR /app

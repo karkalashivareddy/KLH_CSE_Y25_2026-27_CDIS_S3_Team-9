@@ -12,12 +12,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 @RestController
 @RequestMapping("/api/v1/admin/inventory")
+@PreAuthorize("hasRole('ADMIN')")
 public class InventoryController {
     private final InventoryService inventory; private final JdbcTemplate jdbc;
     public InventoryController(InventoryService inventory,JdbcTemplate jdbc) { this.inventory=inventory; this.jdbc=jdbc; }

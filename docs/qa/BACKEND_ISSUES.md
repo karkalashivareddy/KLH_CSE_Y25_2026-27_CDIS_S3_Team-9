@@ -24,3 +24,22 @@ Scope: issues observed while auditing the frontend and its supporting documentat
 ## Rule for evidence
 
 `BLOCKED`, `NOT RUN` and `NOT VERIFIED` must be preserved verbatim in reports. Do not convert any environment-blocked check into a PASS.
+
+## Current verification — added 2026-11-30 (additive)
+
+The BQ table above is preserved as the baseline observation record. Current source evidence is in `docs/migration/00-baseline-audit.md`; no backend code or API contract was changed on this branch.
+
+| ID | Current disposition | Evidence |
+|---|---|---|
+| BQ-01 | **BLOCKED locally** | Docker daemon was unreachable at `npipe:////./pipe/dockerDesktopLinuxEngine`. No container, network or volume was created or deleted. Full-stack `shopper.spec.ts` is owner-run after Docker is available; it is not PASS locally. |
+| BQ-02 | **Clarified without rewriting history** | CSRF is enabled globally with no ignore matcher (`apps/api/src/main/java/com/cloudresilience/security/SecurityConfiguration.java:66`), so POST/PUT/PATCH/DELETE mutations require the server-provided header. The historical “All browser POSTs” wording at `docs/10-deployment/API_ENDPOINTS.md:3` is preserved; current verification is appended there. |
+| BQ-03 | **Current auth doc statement retained** | No login throttling/lockout policy, MFA or rate-limit implementation was found under `apps/api/src/main/java`. The “locked” wording at `docs/10-deployment/API_ENDPOINTS.md:45` is a generic 401 copy item, not evidence of a lockout implementation. Frontend must keep the single generic credential error. |
+| BQ-04 | **Handled additively** | `README.md` keeps the historical URL table and now includes a current-verification section pointing to `compose.yaml` and `docs/10-deployment/LOCAL_DEVELOPMENT.md`: web `5173`, API `8080`, management/actuator `8081`. |
+| BQ-05 | **Source verifies outbox is implemented** | Outbox/inbox/projections are in `V5__create_event_driven_processing_schema.sql:1-119`; controller routes are in `AdminEventController.java:24-53` and `NotificationController.java:19-34`. Historical Phase 3 wording remains a snapshot. |
+| BQ-06 | **Design constraint unchanged** | Payment simulator outcomes are environment-driven; checkout copy explicitly says simulated payment, no real charge and no real refund (`apps/web/src/orders.tsx:154,162,213-214,226-227`). |
+| BQ-07 | **Design constraint unchanged** | Idempotency uniqueness and conflict behavior are represented by `CheckoutTransactionService.java:47-50` and the PostgreSQL migration constraints; no new checkout key policy was invented. |
+| BQ-08 | **Design constraint unchanged** | Cart mutations never reserve stock; checkout revalidates inventory. Row locks are at `CartService.java:38-44` and `CheckoutTransactionService.java:75-78`. |
+| BQ-09 | **Design constraint unchanged** | `/api/v1/admin/**` requires ADMIN and customer routes require CUSTOMER (`SecurityConfiguration.java:86-89`); UI guards remain UX-only. |
+| BQ-10 | **Envelope verified; runtime copy unchanged** | Generic 401/403 JSON is written by `ApiErrorWriter.java:15-20` via `SecurityConfiguration.java:76-80`. Non-JSON runtime bodies remain mapped to actionable UI copy in the frontend; no raw backend error is treated as a pass. |
+
+Historical claims that Redis is unused or disposable are stale: Spring Session Redis is configured at `apps/api/src/main/resources/application.yml:17-30`, fails closed at `RedisAvailabilityFilter.java:14-27`, and is described as the web-session store in `infrastructure/terraform/environments/dev/redis.tf:10`. Those documents are labelled, not rewritten.

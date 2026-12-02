@@ -29,7 +29,7 @@ const viewports = process.env.E2E_FULL_SWEEP === '1' ? allViewports : defaultVie
 const themes: Array<'dark' | 'light'> = process.env.E2E_FULL_SWEEP === '1' ? ['dark', 'light'] : ['dark']
 
 const routes: SweepRoute[] = [
-  { name: 'home', path: '/', mock: { role: 'guest' }, waitFor: /Build resilience/ },
+  { name: 'home', path: '/', mock: { role: 'guest' }, waitFor: /Shop the collection/ },
   { name: 'catalog', path: '/catalog', mock: { role: 'guest' }, waitFor: /Explore products/ },
   { name: 'login', path: '/login', mock: { role: 'guest' }, waitFor: /Sign in/ },
   { name: 'cart-customer', path: '/cart', mock: { role: 'customer', cartEmpty: false }, waitFor: /Cart/ },
@@ -64,7 +64,11 @@ for (const route of routes) {
             .filter((element) => element.getBoundingClientRect().right > window.innerWidth + 1)
             .slice(0, 8)
             .map((element) => `${element.tagName.toLowerCase()}.${element.className || '(no class)'}`.slice(0, 160))
-          return { detected: doc.scrollWidth > window.innerWidth + 1, elements: overflowing }
+          return {
+            detected: doc.scrollWidth > window.innerWidth + 1,
+            elements: overflowing,
+            bodyOverflowX: getComputedStyle(document.body).overflowX,
+          }
         })
 
         const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22a', 'wcag22aa']).analyze()
@@ -76,6 +80,7 @@ for (const route of routes) {
           timestamp: new Date().toISOString(),
           horizontalOverflow: overflow.detected,
           overflowElements: overflow.elements,
+          bodyOverflowX: overflow.bodyOverflowX,
           consoleErrors: filterBenign(guards.consoleErrors),
           consoleWarnings: filterBenign(guards.consoleWarnings),
           pageErrors: guards.pageErrors,
@@ -93,6 +98,7 @@ for (const route of routes) {
         await writeEvidence(testInfo, fileName, evidence)
 
         expect(evidence.horizontalOverflow, 'horizontal overflow').toBe(false)
+        expect(evidence.bodyOverflowX, 'body overflow-x masking').toBe('visible')
         expect(evidence.consoleErrors, 'console errors').toEqual([])
         expect(evidence.consoleWarnings, 'console warnings').toEqual([])
         expect(evidence.pageErrors, 'page errors').toEqual([])

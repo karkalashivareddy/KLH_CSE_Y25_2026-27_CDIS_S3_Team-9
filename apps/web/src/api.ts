@@ -11,7 +11,8 @@ export type OrderStatus = 'PENDING_PAYMENT' | 'CONFIRMED' | 'PROCESSING' | 'SHIP
 export type PaymentStatus = 'PROCESSING' | 'SUCCEEDED' | 'DECLINED' | 'TIMED_OUT' | 'FAILED' | 'VOIDED'
 export type OrderItem = { itemId: string; productId: string; sku: string; productName: string; unitPrice: number; quantity: number; lineTotal: number; createdAt: string }
 export type OrderHistory = { eventId: string; fromStatus: OrderStatus | null; toStatus: OrderStatus; reason?: string; createdAt: string }
-export type Order = { id: string; orderNumber: string; status: OrderStatus; paymentStatus: PaymentStatus; subtotal: number; discountAmount: number; taxAmount: number; shippingAmount: number; totalAmount: number; currency: string; cancellationReason?: string; createdAt: string; updatedAt: string; items: OrderItem[]; history: OrderHistory[] }
+export type ShippingAddress = { recipient: string; line1: string; line2?: string; city: string; region?: string; postalCode: string; countryCode: string }
+export type Order = { shippingAddress?: ShippingAddress | null; id: string; orderNumber: string; status: OrderStatus; paymentStatus: PaymentStatus; subtotal: number; discountAmount: number; taxAmount: number; shippingAmount: number; totalAmount: number; currency: string; cancellationReason?: string; createdAt: string; updatedAt: string; items: OrderItem[]; history: OrderHistory[] }
 export type Page<T> = { content: T[]; page: number; size: number; totalElements: number; totalPages: number }
 export type Payment = { id: string; status: PaymentStatus; amount: number; currency: string; failureCategory?: string; simulated: boolean; createdAt: string; updatedAt: string }
 export type OrderSummary = { totalOrders: number; byStatus: Record<string, number> }
@@ -104,8 +105,8 @@ async function write<T>(path: string, method: 'PUT' | 'PATCH', body: unknown): P
   return request<T>(path, { method, headers: await csrfHeader(), body: JSON.stringify(body) })
 }
 
-export function getProducts(params: { page?: number; size?: number; q?: string; categoryId?: string } = {}): Promise<ProductPage> {
-  const query = new URLSearchParams({ page: String(params.page ?? 0), size: String(params.size ?? 12), sort: 'name', direction: 'asc' })
+export function getProducts(params: { page?: number; size?: number; sort?: 'name' | 'price'; direction?: 'asc' | 'desc'; q?: string; categoryId?: string } = {}): Promise<ProductPage> {
+  const query = new URLSearchParams({ page: String(params.page ?? 0), size: String(params.size ?? 12), sort: params.sort ?? 'name', direction: params.direction ?? 'asc' })
   if (params.q) query.set('q', params.q)
   if (params.categoryId) query.set('categoryId', params.categoryId)
   return request(`/api/v1/products?${query}`)
@@ -135,9 +136,9 @@ export function updateCartItem(itemId: string, quantity: number): Promise<Cart> 
 export async function removeCartItem(itemId: string): Promise<Cart> { return request(`/api/v1/cart/items/${itemId}`, { method: 'DELETE', headers: await csrfHeader() }) }
 export async function clearCart(): Promise<Cart> { return request('/api/v1/cart/items', { method: 'DELETE', headers: await csrfHeader() }) }
 
-export function checkout(items: Array<{ productId: string; quantity: number }>, idempotencyKey: string): Promise<Order> {
+export function checkout(items: Array<{ productId: string; quantity: number }>, idempotencyKey: string, shippingAddress?: ShippingAddress): Promise<Order> {
   return csrfHeader().then((headers) => request('/api/v1/checkout', {
-    method: 'POST', headers: { ...headers, 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ items }),
+    method: 'POST', headers: { ...headers, 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ items, shippingAddress }),
   }))
 }
 
@@ -178,4 +179,13 @@ export async function logout(): Promise<void> {
 
 export function checkAdminAccess(): Promise<{ authorization: string }> {
   return request('/api/v1/admin/access-check')
+}
+
+export type OutboxSummary = { pending: number; processing: number; published: number; failed: number; oldestPendingAgeSeconds: number | null }
+export function getOutboxSummary(signal: AbortSignal): Promise<OutboxSummary> {
+  return request('/api/v1/admin/events/outbox', { signal })
+}
+
+export function getDependencyHealth(signal: AbortSignal): Promise<Record<string, string>> {
+  return request('/api/v1/admin/operations/health', { signal })
 }

@@ -1,0 +1,202 @@
+
+=== npm audit --audit-level=moderate ===
+found 0 vulnerabilities
+exit=0
+
+=== npm run lint ===
+
+> @cloudresilience/web@0.1.0 lint
+> eslint .
+
+
+C:\Users\karka\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\apps\web\scripts\extract-lcp-phases.mjs
+  13:7  error  'firstItem' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+Γ£û 1 problem (1 error, 0 warnings)
+
+exit=1
+
+=== npm run typecheck ===
+
+> @cloudresilience/web@0.1.0 typecheck
+> tsc -b --pretty false
+
+exit=0
+
+=== npm test ===
+
+> @cloudresilience/web@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.0 C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web
+
+
+ Test Files  30 passed (30)
+      Tests  100 passed (100)
+   Start at  08:13:54
+   Duration  15.94s (environment 58%, setup 16%, tests 10%, import 10%, transform 5%)
+
+Environment  jsdom was created 30 times ┬╖ 89.53s total, 58% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+exit=0
+
+=== npm run check:contrast ===
+
+> @cloudresilience/web@0.1.0 check:contrast
+> node scripts/check-contrast.mjs
+
+PASS  dark   text on bg-void                     16.92:1 (min 4.5:1)
+PASS  dark   text-2 on bg-void                   9.12:1 (min 4.5:1)
+PASS  dark   text-3 on bg-void                   6.56:1 (min 4.5:1)
+PASS  dark   text on bg-base                     16.45:1 (min 4.5:1)
+PASS  dark   text-2 on bg-base                   8.87:1 (min 4.5:1)
+PASS  dark   text-3 on bg-base                   6.38:1 (min 4.5:1)
+PASS  dark   text on surface-1                   15.50:1 (min 4.5:1)
+PASS  dark   text-2 on surface-1                 8.36:1 (min 4.5:1)
+PASS  dark   text-3 on surface-1                 6.01:1 (min 4.5:1)
+PASS  dark   text on surface-2                   14.56:1 (min 4.5:1)
+PASS  dark   text-2 on surface-2                 7.85:1 (min 4.5:1)
+PASS  dark   text-3 on surface-2                 5.64:1 (min 4.5:1)
+PASS  dark   text on surface-3                   13.01:1 (min 4.5:1)
+PASS  dark   text-2 on surface-3                 7.02:1 (min 4.5:1)
+PASS  dark   text-3 on surface-3                 5.04:1 (min 4.5:1)
+PASS  dark   primary on bg-base                  10.29:1 (min 4.5:1)
+PASS  dark   primary icon on surface-1           9.70:1 (min 3:1)
+PASS  dark   secondary icon on surface-1         5.61:1 (min 3:1)
+PASS  dark   violet icon on surface-1            5.52:1 (min 3:1)
+PASS  dark   success icon on surface-1           9.39:1 (min 3:1)
+PASS  dark   warning icon on surface-1           9.95:1 (min 3:1)
+PASS  dark   danger icon on surface-1            6.07:1 (min 3:1)
+PASS  dark   primary-contrast on primary         10.39:1 (min 4.5:1)
+PASS  dark   secondary-contrast on secondary     5.91:1 (min 4.5:1)
+PASS  dark   success-contrast on success         8.92:1 (min 4.5:1)
+PASS  dark   warning-contrast on warning         9.19:1 (min 4.5:1)
+PASS  dark   danger-contrast on danger           6.19:1 (min 4.5:1)
+PASS  light  text on bg-void                     15.61:1 (min 4.5:1)
+PASS  light  text-2 on bg-void                   7.64:1 (min 4.5:1)
+PASS  light  text-3 on bg-void                   4.84:1 (min 4.5:1)
+PASS  light  text on bg-base                     16.34:1 (min 4.5:1)
+PASS  light  text-2 on bg-base                   8.00:1 (min 4.5:1)
+PASS  light  text-3 on bg-base                   5.07:1 (min 4.5:1)
+PASS  light  text on surface-1                   16.96:1 (min 4.5:1)
+PASS  light  text-2 on surface-1                 8.30:1 (min 4.5:1)
+PASS  light  text-3 on surface-1                 5.26:1 (min 4.5:1)
+PASS  light  text on surface-2                   15.77:1 (min 4.5:1)
+PASS  light  text-2 on surface-2                 7.72:1 (min 4.5:1)
+PASS  light  text-3 on surface-2                 4.89:1 (min 4.5:1)
+PASS  light  text on surface-3                   14.79:1 (min 4.5:1)
+PASS  light  text-2 on surface-3                 7.24:1 (min 4.5:1)
+PASS  light  text-3 on surface-3                 4.58:1 (min 4.5:1)
+PASS  light  primary on bg-base                  6.00:1 (min 4.5:1)
+PASS  light  primary icon on surface-1           6.23:1 (min 3:1)
+PASS  light  secondary icon on surface-1         6.58:1 (min 3:1)
+PASS  light  violet icon on surface-1            5.44:1 (min 3:1)
+PASS  light  success icon on surface-1           5.19:1 (min 3:1)
+PASS  light  warning icon on surface-1           6.12:1 (min 3:1)
+PASS  light  danger icon on surface-1            5.24:1 (min 3:1)
+PASS  light  primary-contrast on primary         6.29:1 (min 4.5:1)
+PASS  light  secondary-contrast on secondary     6.46:1 (min 4.5:1)
+PASS  light  success-contrast on success         5.22:1 (min 4.5:1)
+PASS  light  warning-contrast on warning         5.98:1 (min 4.5:1)
+PASS  light  danger-contrast on danger           5.04:1 (min 4.5:1)
+
+Checked 54 pairs; 0 failure(s).
+exit=0
+
+=== npm run build ===
+
+> @cloudresilience/web@0.1.0 build
+> tsc -b && vite build
+
+[36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+Γ£ô 2587 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             1.87 kB Γöé gzip:  0.68 kB
+dist/assets/index-BlvBIA2B.css             93.36 kB Γöé gzip: 17.21 kB
+dist/assets/Card-CqAWyPQn.js                0.26 kB Γöé gzip:  0.18 kB
+dist/assets/rolldown-runtime-XKyaHtl9.js    0.72 kB Γöé gzip:  0.42 kB
+dist/assets/Platform-BS_kz9BF.js            0.95 kB Γöé gzip:  0.53 kB
+dist/assets/Architecture-C9aGQPij.js        3.07 kB Γöé gzip:  1.19 kB
+dist/assets/Recovery-CcqS4Arx.js            3.64 kB Γöé gzip:  1.42 kB
+dist/assets/react-DlmbjZJV.js               7.87 kB Γöé gzip:  3.00 kB
+dist/assets/PlatformShowcase-CQQS5wPA.js   10.44 kB Γöé gzip:  3.16 kB
+dist/assets/Overview-mC5MaKDg.js           13.95 kB Γöé gzip:  4.99 kB
+dist/assets/Diagrams-C-mjYVl5.js           15.87 kB Γöé gzip:  4.27 kB
+dist/assets/lenis-ndXngKKr.js              18.70 kB Γöé gzip:  5.42 kB
+dist/assets/orders-BJ6fqA_b.js             21.31 kB Γöé gzip:  5.57 kB
+dist/assets/catalog-iM4M_uXz.js            26.95 kB Γöé gzip:  7.17 kB
+dist/assets/gsap-D0La1jb1.js              113.93 kB Γöé gzip: 44.81 kB
+dist/assets/index-HJY7TyKZ.js             315.18 kB Γöé gzip: 97.72 kB
+
+[32mΓ£ô built in 1.95s[39m
+exit=0
+
+=== npm run check:bundle ===
+
+> @cloudresilience/web@0.1.0 check:bundle
+> node scripts/check-bundle-budget.mjs dist
+
+Bundle report (gzip bytes):
+INITIAL index-HJY7TyKZ.js  raw=315182 gzip=96523
+lazy    gsap-D0La1jb1.js  raw=113939 gzip=44349
+lazy    catalog-iM4M_uXz.js  raw=26955 gzip=7150
+lazy    orders-BJ6fqA_b.js  raw=21311 gzip=5546
+lazy    lenis-ndXngKKr.js  raw=18704 gzip=5387
+lazy    Overview-mC5MaKDg.js  raw=13959 gzip=4988
+lazy    Diagrams-C-mjYVl5.js  raw=15871 gzip=4249
+lazy    PlatformShowcase-CQQS5wPA.js  raw=10449 gzip=3157
+lazy    react-DlmbjZJV.js  raw=7876 gzip=3010
+lazy    Recovery-CcqS4Arx.js  raw=3647 gzip=1421
+lazy    Architecture-C9aGQPij.js  raw=3079 gzip=1193
+lazy    Platform-BS_kz9BF.js  raw=950 gzip=538
+lazy    rolldown-runtime-XKyaHtl9.js  raw=726 gzip=429
+lazy    Card-CqAWyPQn.js  raw=265 gzip=183
+Initial route JS gzip total: 96523 bytes (budget 184320)
+Bundle budget check passed.
+exit=0
+
+=== npm run check:csp ===
+
+> @cloudresilience/web@0.1.0 check:csp
+> node scripts/check-csp-source.mjs --dist=dist
+
+CSP/source check passed. Scanned 108 source files and dist C:\Users\karka\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\apps\web\dist.
+exit=0
+
+=== npm run check:deps ===
+
+> @cloudresilience/web@0.1.0 check:deps
+> node scripts/check-dependencies.mjs
+
+Dependency pin check passed (exact pins, docs reference present).
+exit=0
+
+=== npm run check:traceability ===
+
+> @cloudresilience/web@0.1.0 check:traceability
+> node scripts/check-traceability.mjs
+
+TRACEABILITY OK ΓÇö Pass=58, Blocked=5; every cell complete; blocked rows explicitly documented
+exit=0
+
+=== npm run check:evidence ===
+
+> @cloudresilience/web@0.1.0 check:evidence
+> node scripts/check-evidence.mjs
+
+EVIDENCE OK ΓÇö phase C gate logs and phase D sweep evidence present
+exit=0
+
+failures=1
+
+=== npm run lint (rerun after removing unused exploratory script) ===
+
+> @cloudresilience/web@0.1.0 lint
+> eslint .
+
+exit=0

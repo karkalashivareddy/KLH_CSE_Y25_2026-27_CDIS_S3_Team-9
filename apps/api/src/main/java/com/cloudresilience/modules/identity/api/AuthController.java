@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -45,16 +46,19 @@ public class AuthController {
         this.csrfTokenRepository = csrfTokenRepository;
     }
 
+    @PreAuthorize("permitAll()")
     @GetMapping("/auth/csrf")
     public Map<String, String> csrf(@RequestAttribute("_csrf") CsrfToken token) {
         return Map.of("headerName", token.getHeaderName(), "token", token.getToken());
     }
 
+    @PreAuthorize("permitAll()")
     @PostMapping("/auth/register")
     public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(registration.register(request));
     }
 
+    @PreAuthorize("permitAll()")
     @PostMapping("/auth/login")
     public UserResponse login(@Valid @RequestBody LoginRequest request, HttpServletRequest servletRequest,
             HttpServletResponse servletResponse) {
@@ -78,11 +82,13 @@ public class AuthController {
         return RegistrationService.toResponse((UserPrincipal) authentication.getPrincipal());
     }
 
+    @PreAuthorize("isAuthenticated()")
     @GetMapping("/auth/me")
     public UserResponse currentUser(@AuthenticationPrincipal UserPrincipal principal) {
         return RegistrationService.toResponse(principal);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/admin/access-check")
     public Map<String, String> adminAccessCheck() {
         return Map.of("authorization", "ADMIN access granted");

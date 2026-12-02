@@ -19,6 +19,7 @@ module "networking" {
   name               = local.name
   vpc_cidr           = var.vpc_cidr
   availability_zones = slice(data.aws_availability_zones.available.names, 0, 2)
+  kms_key_arn        = aws_kms_key.application.arn
   tags               = local.common_tags
 }
 

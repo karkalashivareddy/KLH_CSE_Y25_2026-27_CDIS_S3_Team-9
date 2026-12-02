@@ -1,0 +1,19 @@
+{
+  "route": "/login",
+  "theme": "dark",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "project": "webkit-desktop",
+  "timestamp": "2026-11-30T16:27:17.756Z",
+  "horizontalOverflow": false,
+  "overflowElements": [],
+  "bodyOverflowX": "visible",
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "cspViolations": [],
+  "axeViolations": []
+}

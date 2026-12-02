@@ -1,0 +1,101 @@
+{
+  "base": "http://127.0.0.1:4320",
+  "routes": [
+    "/"
+  ],
+  "runsPerRoute": 3,
+  "preset": "Lighthouse mobile: 390x844 @3x, simulate throttling, default mobile network/CPU",
+  "targets": {
+    "performance": {
+      "min": 90,
+      "unit": ""
+    },
+    "largest-contentful-paint": {
+      "max": 2500,
+      "unit": "ms"
+    },
+    "total-blocking-time": {
+      "max": 200,
+      "unit": "ms"
+    },
+    "cumulative-layout-shift": {
+      "max": 0.1,
+      "unit": ""
+    }
+  },
+  "source": "C:\\Users\\karka\\AppData\\Local\\npm-cache\\_npx\\0f94ee7615faf582\\node_modules\\lighthouse\\core\\index.js",
+  "results": [
+    {
+      "url": "http://127.0.0.1:4320/",
+      "runs": [
+        {
+          "run": 1,
+          "values": {
+            "performance": 64,
+            "largest-contentful-paint": 2972.0984000000003,
+            "total-blocking-time": 1310.6762000000003,
+            "cumulative-layout-shift": 0.0129895485794949
+          },
+          "fetchTime": "2026-11-30T17:07:48.390Z"
+        },
+        {
+          "run": 2,
+          "values": {
+            "performance": 65,
+            "largest-contentful-paint": 3767.5796,
+            "total-blocking-time": 1209.0000000000002,
+            "cumulative-layout-shift": 0.0129895485794949
+          },
+          "fetchTime": "2026-11-30T17:08:03.655Z"
+        },
+        {
+          "run": 3,
+          "values": {
+            "performance": 74,
+            "largest-contentful-paint": 3829.9672,
+            "total-blocking-time": 582.3832,
+            "cumulative-layout-shift": 0
+          },
+          "fetchTime": "2026-11-30T17:08:16.641Z"
+        }
+      ],
+      "stats": {
+        "performance": {
+          "median": 65,
+          "min": 64,
+          "max": 74,
+          "spread": 10,
+          "samples": 3
+        },
+        "largest-contentful-paint": {
+          "median": 3767.5796,
+          "min": 2972.0984000000003,
+          "max": 3829.9672,
+          "spread": 857.8687999999997,
+          "samples": 3
+        },
+        "total-blocking-time": {
+          "median": 1209.0000000000002,
+          "min": 582.3832,
+          "max": 1310.6762000000003,
+          "spread": 728.2930000000003,
+          "samples": 3
+        },
+        "cumulative-layout-shift": {
+          "median": 0.0129895485794949,
+          "min": 0,
+          "max": 0.0129895485794949,
+          "spread": 0.0129895485794949,
+          "samples": 3
+        }
+      },
+      "verdict": {
+        "performance": "FAIL",
+        "largest-contentful-paint": "FAIL",
+        "total-blocking-time": "FAIL",
+        "cumulative-layout-shift": "PASS"
+      }
+    }
+  ],
+  "note": "INP is not measured by a lab-only Lighthouse run; it remains BLOCKED locally / CI required."
+}

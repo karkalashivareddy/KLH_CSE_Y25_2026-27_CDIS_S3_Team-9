@@ -4,7 +4,7 @@ discovery.docker "containers" {
 
   filter {
     name   = "label"
-    values = ["com.docker.compose.project=cloudresilience"]
+    values = ["com.docker.compose.project=" + sys.env("COMPOSE_PROJECT_NAME")]
   }
 }
 

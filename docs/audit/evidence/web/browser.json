@@ -1,0 +1,1802 @@
+[
+  {
+    "width": 1920,
+    "path": "/",
+    "landed": "/",
+    "status": 200,
+    "heading": "Shop the collection",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/",
+    "landed": "/",
+    "status": 200,
+    "heading": "Shop the collection",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/",
+    "landed": "/",
+    "status": 200,
+    "heading": "Shop the collection",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/",
+    "landed": "/",
+    "status": 200,
+    "heading": "Shop the collection",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/",
+    "landed": "/",
+    "status": 200,
+    "heading": "Shop the collection",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/",
+    "landed": "/",
+    "status": 200,
+    "heading": "Shop the collection",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/overview",
+    "landed": "/overview",
+    "status": 200,
+    "heading": "Build resilience\nby design.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/overview",
+    "landed": "/overview",
+    "status": 200,
+    "heading": "Build resilience\nby design.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/overview",
+    "landed": "/overview",
+    "status": 200,
+    "heading": "Build resilience\nby design.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/overview",
+    "landed": "/overview",
+    "status": 200,
+    "heading": "Build resilience\nby design.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/overview",
+    "landed": "/overview",
+    "status": 200,
+    "heading": "Build resilience\nby design.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/overview",
+    "landed": "/overview",
+    "status": 200,
+    "heading": "Build resilience\nby design.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/platform",
+    "landed": "/platform",
+    "status": 200,
+    "heading": "Design decisions, without the hand-waving.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/platform",
+    "landed": "/platform",
+    "status": 200,
+    "heading": "Design decisions, without the hand-waving.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/platform",
+    "landed": "/platform",
+    "status": 200,
+    "heading": "Design decisions, without the hand-waving.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/platform",
+    "landed": "/platform",
+    "status": 200,
+    "heading": "Design decisions, without the hand-waving.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/architecture",
+    "landed": "/architecture",
+    "status": 200,
+    "heading": "Architecture",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/architecture",
+    "landed": "/architecture",
+    "status": 200,
+    "heading": "Architecture",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/platform",
+    "landed": "/platform",
+    "status": 200,
+    "heading": "Design decisions, without the hand-waving.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/architecture",
+    "landed": "/architecture",
+    "status": 200,
+    "heading": "Architecture",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/platform",
+    "landed": "/platform",
+    "status": 200,
+    "heading": "Design decisions, without the hand-waving.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/recovery",
+    "landed": "/recovery",
+    "status": 200,
+    "heading": "Recovery planning",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/architecture",
+    "landed": "/architecture",
+    "status": 200,
+    "heading": "Architecture",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/recovery",
+    "landed": "/recovery",
+    "status": 200,
+    "heading": "Recovery planning",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/architecture",
+    "landed": "/architecture",
+    "status": 200,
+    "heading": "Architecture",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/recovery",
+    "landed": "/recovery",
+    "status": 200,
+    "heading": "Recovery planning",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/architecture",
+    "landed": "/architecture",
+    "status": 200,
+    "heading": "Architecture",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/recovery",
+    "landed": "/recovery",
+    "status": 200,
+    "heading": "Recovery planning",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/catalog",
+    "landed": "/catalog",
+    "status": 200,
+    "heading": "Explore products",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/recovery",
+    "landed": "/recovery",
+    "status": 200,
+    "heading": "Recovery planning",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/catalog",
+    "landed": "/catalog",
+    "status": 200,
+    "heading": "Explore products",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/recovery",
+    "landed": "/recovery",
+    "status": 200,
+    "heading": "Recovery planning",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/products/60000000-0000-4000-8000-000000000003",
+    "landed": "/products/60000000-0000-4000-8000-000000000003",
+    "status": 200,
+    "heading": "E2E Fixture Product",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/catalog",
+    "landed": "/catalog",
+    "status": 200,
+    "heading": "Explore products",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/products/60000000-0000-4000-8000-000000000003",
+    "landed": "/products/60000000-0000-4000-8000-000000000003",
+    "status": 200,
+    "heading": "E2E Fixture Product",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/catalog",
+    "landed": "/catalog",
+    "status": 200,
+    "heading": "Explore products",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/catalog",
+    "landed": "/catalog",
+    "status": 200,
+    "heading": "Explore products",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/catalog",
+    "landed": "/catalog",
+    "status": 200,
+    "heading": "Explore products",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/products/60000000-0000-4000-8000-000000000003",
+    "landed": "/products/60000000-0000-4000-8000-000000000003",
+    "status": 200,
+    "heading": "E2E Fixture Product",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/products/60000000-0000-4000-8000-000000000003",
+    "landed": "/products/60000000-0000-4000-8000-000000000003",
+    "status": 200,
+    "heading": "E2E Fixture Product",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/cart",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/cart",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/products/60000000-0000-4000-8000-000000000003",
+    "landed": "/products/60000000-0000-4000-8000-000000000003",
+    "status": 200,
+    "heading": "E2E Fixture Product",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/products/60000000-0000-4000-8000-000000000003",
+    "landed": "/products/60000000-0000-4000-8000-000000000003",
+    "status": 200,
+    "heading": "E2E Fixture Product",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/cart",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/checkout",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/cart",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/checkout",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/cart",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/cart",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/checkout",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/orders",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/checkout",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/orders",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/checkout",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/checkout",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/orders",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/orders/60000000-0000-4000-8000-000000000003",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/orders/60000000-0000-4000-8000-000000000003",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/orders",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/orders",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/orders",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/orders/60000000-0000-4000-8000-000000000003",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/admin/catalog",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/orders/60000000-0000-4000-8000-000000000003",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/orders/60000000-0000-4000-8000-000000000003",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/orders/60000000-0000-4000-8000-000000000003",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/admin/catalog",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/admin/catalog",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/admin/orders",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/admin/catalog",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/admin/orders",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/admin/orders/60000000-0000-4000-8000-000000000003",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/admin/catalog",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/admin/catalog",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/admin/orders",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/login",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/admin/orders",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/admin/orders",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/admin/orders/60000000-0000-4000-8000-000000000003",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/admin/orders/60000000-0000-4000-8000-000000000003",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/admin/orders/60000000-0000-4000-8000-000000000003",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/admin/orders",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/admin/orders/60000000-0000-4000-8000-000000000003",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/login",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/register",
+    "landed": "/register",
+    "status": 200,
+    "heading": "Create customer account",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/admin/orders/60000000-0000-4000-8000-000000000003",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/login",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/login",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/login",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/register",
+    "landed": "/register",
+    "status": 200,
+    "heading": "Create customer account",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/login",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/account",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/register",
+    "landed": "/register",
+    "status": 200,
+    "heading": "Create customer account",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/register",
+    "landed": "/register",
+    "status": 200,
+    "heading": "Create customer account",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/register",
+    "landed": "/register",
+    "status": 200,
+    "heading": "Create customer account",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/admin",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/register",
+    "landed": "/register",
+    "status": 200,
+    "heading": "Create customer account",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/account",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/account",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/account",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/account",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/__design",
+    "landed": "/__design",
+    "status": 200,
+    "heading": "Resilience Control Room gallery",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/account",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/admin",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/admin",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/admin",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1024,
+    "path": "/missing-audit",
+    "landed": "/missing-audit",
+    "status": 200,
+    "heading": "That route is outside the map.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/admin",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/__design",
+    "landed": "/__design",
+    "status": 200,
+    "heading": "Resilience Control Room gallery",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/__design",
+    "landed": "/__design",
+    "status": 200,
+    "heading": "Resilience Control Room gallery",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/admin",
+    "landed": "/login",
+    "status": 200,
+    "heading": "Sign in",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/__design",
+    "landed": "/__design",
+    "status": 200,
+    "heading": "Resilience Control Room gallery",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/__design",
+    "landed": "/__design",
+    "status": 200,
+    "heading": "Resilience Control Room gallery",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/__design",
+    "landed": "/__design",
+    "status": 200,
+    "heading": "Resilience Control Room gallery",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/missing-audit",
+    "landed": "/missing-audit",
+    "status": 200,
+    "heading": "That route is outside the map.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/missing-audit",
+    "landed": "/missing-audit",
+    "status": 200,
+    "heading": "That route is outside the map.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 360,
+    "path": "/missing-audit",
+    "landed": "/missing-audit",
+    "status": 200,
+    "heading": "That route is outside the map.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/missing-audit",
+    "landed": "/missing-audit",
+    "status": 200,
+    "heading": "That route is outside the map.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  {
+    "width": 1920,
+    "path": "/missing-audit",
+    "landed": "/missing-audit",
+    "status": 200,
+    "heading": "That route is outside the map.",
+    "overflow": 0,
+    "brokenImages": 0,
+    "errors": [
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "401 /api/v1/auth/me",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  }
+]

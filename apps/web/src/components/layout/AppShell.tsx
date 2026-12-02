@@ -2,7 +2,9 @@ import { useCallback, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { LogOut, UserRound } from 'lucide-react'
 import { useAuth } from '../../auth-context'
-import { useCart } from '../../cart'
+import { useCart } from '../../cart-context'
+import { PROJECT_STATUS } from '../../content/projectStatus'
+import { useTheme } from '../../theme-context'
 import { useDocumentMeta } from '../../lib/useDocumentMeta'
 import { BackToTop } from './BackToTop'
 import { CartBadge } from './CartBadge'
@@ -19,6 +21,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { cart } = useCart()
   const [menuOpen, setMenuOpen] = useState(false)
   const [logoutError, setLogoutError] = useState('')
+  const { motion, systemReducedMotion } = useTheme()
+  const motionPaused = motion === 'off' || systemReducedMotion
 
   useDocumentMeta()
 
@@ -33,7 +37,15 @@ export function AppShell({ children }: { children: ReactNode }) {
     ? location.pathname === href
     : location.pathname === href || location.pathname.startsWith(`${href}/`)
   const currentLabel = mainLinks.find((item) => isActive(item.href))?.label
-    ?? (location.pathname.startsWith('/admin') ? 'Administration' : 'Account')
+    ?? (location.pathname === '/platform'
+      ? 'Platform'
+      : location.pathname.startsWith('/admin')
+        ? 'Administration'
+        : location.pathname.startsWith('/orders')
+          ? 'Orders'
+          : location.pathname.startsWith('/products')
+            ? 'Product details'
+            : 'Account')
 
   return <>
     <a className="skip-link" href="#main-content">Skip to main content</a>
@@ -71,14 +83,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           </>}
         </nav>
         {logoutError && <p className="nav-error" role="alert">{logoutError}</p>}
-        <div className="sidebar-note"><span className="status-dot" />Phase 4 foundation<br /><small>Local development</small></div>
+        <div className="sidebar-note"><span className="status-dot" />{PROJECT_STATUS.implemented}<br /><small>{PROJECT_STATUS.inProgress}</small></div>
         <div className="profile">
           <span className="avatar" aria-hidden="true">{user ? `${user.firstName.charAt(0)}${user.lastName.charAt(0)}` : '—'}</span>
           <span><strong>{user ? `${user.firstName} ${user.lastName}` : 'Not signed in'}</strong><small>{user?.email ?? 'Guest session'}</small></span>
         </div>
       </aside>
       <div className="main-column">
-        <div className="topbar"><span className="breadcrumb">CloudResilience <span aria-hidden="true">/</span> <strong>{currentLabel}</strong></span><span className="env-pill"><span className="status-dot" /> LOCAL FOUNDATION</span></div>
+        <div className="topbar"><span className="breadcrumb">CloudResilience <span aria-hidden="true">/</span> <strong>{currentLabel}</strong></span>{motionPaused && <span className="motion-pill" role="status">Motion paused{systemReducedMotion ? ' by system setting' : ''}</span>}<span className="env-pill" title={PROJECT_STATUS.environment}><span className="status-dot" aria-hidden="true" /><span className="env-pill-label">{PROJECT_STATUS.environment}</span></span></div>
         <OfflineBanner onRetry={() => window.location.reload()} />
         <main className="main-area" id="main-content" tabIndex={-1}><div className="route-enter" key={location.pathname}>{children}</div></main>
         <Footer />

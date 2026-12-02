@@ -1,0 +1,21 @@
+{
+  "route": "/",
+  "theme": "dark",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "project": "webkit-desktop",
+  "timestamp": "2026-12-02T03:57:24.541Z",
+  "horizontalOverflow": false,
+  "overflowElements": [
+    "span.cr-visual-aurora"
+  ],
+  "bodyOverflowX": "visible",
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "cspViolations": [],
+  "axeViolations": []
+}

@@ -1,7 +1,5 @@
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import { useDeferredGate } from '../../hooks/useDeferredGate'
 import { useMotionGate } from '../../hooks/useMotionGate'
 import { VisualFrame } from './Effects'
 
@@ -14,49 +12,77 @@ const steps = [
 
 /**
  * The only GSAP/ScrollTrigger use in the app: a desktop-only pinned order story.
- * Everything is created inside useGSAP + gsap.matchMedia and reverted on unmount.
+ * GSAP is imported only when this section approaches, inside gsap.matchMedia,
+ * and reverted on unmount. The text list is always available.
  */
-export function OrderStory() {
-  const rootRef = useRef<HTMLElement>(null)
+export function OrderStory({ onNear }: { onNear?: () => void } = {}) {
   const stageRef = useRef<HTMLDivElement>(null)
+  const rootRef = useRef<HTMLElement>(null)
+  const [sentinelRef, activated, visible] = useDeferredGate<HTMLSpanElement>('300px 0px')
   const motionAllowed = useMotionGate()
 
-  useGSAP(() => {
-    if (!motionAllowed || typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined
-    const root = rootRef.current
-    const stage = stageRef.current
-    if (!root || !stage) return undefined
+  useEffect(() => {
+    if (activated) onNear?.()
+  }, [activated, onNear])
 
-    gsap.registerPlugin(ScrollTrigger)
-    const media = gsap.matchMedia()
-    media.add('(min-width: 900px)', () => {
-      const nodes = Array.from(root.querySelectorAll<SVGGElement>('[data-order-step]'))
-      const timeline = gsap.timeline({ paused: true })
-      nodes.forEach((node, index) => {
-        timeline.to(node, { attr: { 'data-active': 'true' }, duration: 0.2 }, index * 0.5)
-        if (index > 0) timeline.to(nodes[index - 1], { attr: { 'data-active': 'false' }, duration: 0.2 }, index * 0.5)
+  useEffect(() => {
+    if (!motionAllowed || !activated || typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined
+
+    let active = true
+    let cleanup: () => void = () => undefined
+
+    void Promise.all([import('gsap'), import('gsap/ScrollTrigger')])
+      .then(([gsapModule, scrollTriggerModule]) => {
+        if (!active) return
+        const gsap = gsapModule.default
+        const { ScrollTrigger } = scrollTriggerModule
+        const root = rootRef.current
+        const stage = stageRef.current
+        if (!root || !stage) return
+
+        gsap.registerPlugin(ScrollTrigger)
+        const media = gsap.matchMedia()
+        media.add('(min-width: 900px)', () => {
+          const nodes = Array.from(root.querySelectorAll<SVGGElement>('[data-order-step]'))
+          const timeline = gsap.timeline({ paused: true })
+          nodes.forEach((node, index) => {
+            timeline.to(node, { attr: { 'data-active': 'true' }, duration: 0.2 }, index * 0.5)
+            if (index > 0) timeline.to(nodes[index - 1], { attr: { 'data-active': 'false' }, duration: 0.2 }, index * 0.5)
+          })
+
+          const trigger = ScrollTrigger.create({
+            trigger: root,
+            start: 'top top',
+            end: '+=1600',
+            pin: stage,
+            scrub: 0.8,
+            anticipatePin: 1,
+            animation: timeline,
+          })
+
+          return () => {
+            trigger.kill()
+            timeline.kill()
+          }
+        })
+
+        cleanup = () => media.revert()
       })
 
-      const trigger = ScrollTrigger.create({
-        trigger: root,
-        start: 'top top',
-        end: '+=1600',
-        pin: stage,
-        scrub: 0.8,
-        anticipatePin: 1,
-        animation: timeline,
-      })
+    return () => {
+      active = false
+      cleanup()
+    }
+  }, [motionAllowed, activated])
 
-      return () => {
-        trigger.kill()
-        timeline.kill()
-      }
-    })
-
-    return () => media.revert()
-  }, { scope: rootRef, dependencies: [motionAllowed] })
-
-  return <section className="cr-visual-order-story" data-cr-section="order-story" ref={rootRef} aria-labelledby="order-story-title">
+  return <section
+    className="cr-visual-order-story"
+    data-cr-section="order-story"
+    data-cr-animations={visible ? 'active' : 'idle'}
+    ref={rootRef}
+    aria-labelledby="order-story-title"
+  >
+    <span ref={sentinelRef} className="cr-visual-sentinel" aria-hidden="true" />
     <div className="cr-visual-section-head">
       <span className="eyebrow">LIFE OF AN ORDER</span>
       <h2 id="order-story-title">A deterministic path, step by step.</h2>

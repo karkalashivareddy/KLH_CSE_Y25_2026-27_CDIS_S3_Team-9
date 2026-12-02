@@ -19,7 +19,9 @@ public class CartService {
     public record CartSummary(int itemCount, long totalQuantity, BigDecimal subtotal, String currency) {}
 
     private final JdbcTemplate jdbc;
-    public CartService(JdbcTemplate jdbc) { this.jdbc = jdbc; }
+    public CartService(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
 
     @Transactional
     public CartView get(UUID userId) {

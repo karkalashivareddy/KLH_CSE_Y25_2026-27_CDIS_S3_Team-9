@@ -1,0 +1,19 @@
+{
+  "route": "/orders",
+  "theme": "dark",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "project": "webkit-desktop",
+  "timestamp": "2026-12-02T03:58:04.560Z",
+  "horizontalOverflow": false,
+  "overflowElements": [],
+  "bodyOverflowX": "visible",
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "cspViolations": [],
+  "axeViolations": []
+}

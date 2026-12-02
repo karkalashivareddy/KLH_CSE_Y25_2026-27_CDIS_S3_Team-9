@@ -6,9 +6,10 @@
     "height": 844
   },
   "project": "chromium-desktop",
-  "timestamp": "2026-11-28T17:16:07.880Z",
+  "timestamp": "2026-12-02T03:55:53.839Z",
   "horizontalOverflow": false,
   "overflowElements": [],
+  "bodyOverflowX": "visible",
   "consoleErrors": [],
   "consoleWarnings": [],
   "pageErrors": [],

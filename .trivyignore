@@ -1,0 +1,5 @@
+# Intentional public edge: CloudResilience dev ALB is internet-facing by design.
+# Compensating controls: WAFv2 association, HTTP->HTTPS redirect listener, HTTPS listener,
+# SG ingress restricted to 80/443 public, egress only to app SG target port, deletion protection,
+# drop_invalid_header_fields, access logs. See infrastructure/terraform/environments/dev/app.tf and security.tf.
+AVD-AWS-0053

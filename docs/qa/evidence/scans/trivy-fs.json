@@ -1,0 +1,782 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a22d7a-b5f7-7054-81ff-5af06493da50",
+  "CreatedAt": "2026-11-30T17:22:26.423030927Z",
+  "ArtifactName": "/repo",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "apps/api/pom.xml",
+      "Class": "lang-pkgs",
+      "Type": "pom",
+      "Packages": [
+        {
+          "ID": "com.cloudresilience:cloudresilience-api:0.1.0-SNAPSHOT::4065d021",
+          "Name": "com.cloudresilience:cloudresilience-api",
+          "Identifier": {
+            "PURL": "pkg:maven/com.cloudresilience/cloudresilience-api@0.1.0-SNAPSHOT",
+            "UID": "8c4244acbe0c6d36"
+          },
+          "Version": "0.1.0-SNAPSHOT",
+          "Relationship": "root",
+          "DependsOn": [
+            "org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0::2e68a139"
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "io.micrometer:micrometer-registry-prometheus::7eb08a0d",
+          "Name": "io.micrometer:micrometer-registry-prometheus",
+          "Identifier": {
+            "PURL": "pkg:maven/io.micrometer/micrometer-registry-prometheus",
+            "UID": "13cb6c1a9b894d0d"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 34,
+              "EndLine": 34
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.flywaydb:flyway-database-postgresql::badccd39",
+          "Name": "org.flywaydb:flyway-database-postgresql",
+          "Identifier": {
+            "PURL": "pkg:maven/org.flywaydb/flyway-database-postgresql",
+            "UID": "69f81831d50bb0f"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 36,
+              "EndLine": 36
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.postgresql:postgresql::528327eb",
+          "Name": "org.postgresql:postgresql",
+          "Identifier": {
+            "PURL": "pkg:maven/org.postgresql/postgresql",
+            "UID": "2d415c5f72aaa827"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 37,
+              "EndLine": 37
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0::2e68a139",
+          "Name": "org.springdoc:springdoc-openapi-starter-webmvc-ui",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springdoc/springdoc-openapi-starter-webmvc-ui@3.2.0",
+            "UID": "7b59d8e655b51e7a"
+          },
+          "Version": "3.2.0",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 38,
+              "EndLine": 38
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-actuator::9cc7fd7d",
+          "Name": "org.springframework.boot:spring-boot-starter-actuator",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-actuator",
+            "UID": "380d121ba84e1ef8"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 32,
+              "EndLine": 32
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-amqp::7626977b",
+          "Name": "org.springframework.boot:spring-boot-starter-amqp",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-amqp",
+            "UID": "41e3ba41d47f63c9"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 31,
+              "EndLine": 31
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-data-jpa::6b7718ac",
+          "Name": "org.springframework.boot:spring-boot-starter-data-jpa",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-data-jpa",
+            "UID": "459515b26fa23fcd"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 26,
+              "EndLine": 26
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-data-redis::455161b4",
+          "Name": "org.springframework.boot:spring-boot-starter-data-redis",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-data-redis",
+            "UID": "ab7d1fca99b66dce"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 28,
+              "EndLine": 28
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-flyway::51dba225",
+          "Name": "org.springframework.boot:spring-boot-starter-flyway",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-flyway",
+            "UID": "9400c5cf5b932453"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 35,
+              "EndLine": 35
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-opentelemetry::26f49525",
+          "Name": "org.springframework.boot:spring-boot-starter-opentelemetry",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-opentelemetry",
+            "UID": "5b36e4ecbe48937b"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 33,
+              "EndLine": 33
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-security::62df7fcc",
+          "Name": "org.springframework.boot:spring-boot-starter-security",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-security",
+            "UID": "35f8ba958ad325b0"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 27,
+              "EndLine": 27
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-session-data-redis::1894ef28",
+          "Name": "org.springframework.boot:spring-boot-starter-session-data-redis",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-session-data-redis",
+            "UID": "476e19c79e9eee70"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 29,
+              "EndLine": 29
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-validation::1952aeb7",
+          "Name": "org.springframework.boot:spring-boot-starter-validation",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-validation",
+            "UID": "d72739ed8e1fdac"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 30,
+              "EndLine": 30
+            }
+          ],
+          "AnalyzedBy": "pom"
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-web::7a1b04f9",
+          "Name": "org.springframework.boot:spring-boot-starter-web",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-web",
+            "UID": "f518aa2dfaa256e5"
+          },
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 25,
+              "EndLine": 25
+            }
+          ],
+          "AnalyzedBy": "pom"
+        }
+      ]
+    },
+    {
+      "Target": "apps/web/package-lock.json",
+      "Class": "lang-pkgs",
+      "Type": "npm",
+      "Packages": [
+        {
+          "ID": "@fontsource-variable/inter@5.3.0",
+          "Name": "@fontsource-variable/inter",
+          "Identifier": {
+            "PURL": "pkg:npm/%40fontsource-variable/inter@5.3.0",
+            "UID": "560b846715cc1b75"
+          },
+          "Version": "5.3.0",
+          "Licenses": [
+            "OFL-1.1"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 527,
+              "EndLine": 535
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@fontsource-variable/jetbrains-mono@5.3.0",
+          "Name": "@fontsource-variable/jetbrains-mono",
+          "Identifier": {
+            "PURL": "pkg:npm/%40fontsource-variable/jetbrains-mono@5.3.0",
+            "UID": "75c4bad1991ea9a4"
+          },
+          "Version": "5.3.0",
+          "Licenses": [
+            "OFL-1.1"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 536,
+              "EndLine": 544
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@fontsource-variable/space-grotesk@5.3.0",
+          "Name": "@fontsource-variable/space-grotesk",
+          "Identifier": {
+            "PURL": "pkg:npm/%40fontsource-variable/space-grotesk@5.3.0",
+            "UID": "ef6e3eaa49ec6b80"
+          },
+          "Version": "5.3.0",
+          "Licenses": [
+            "OFL-1.1"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 545,
+              "EndLine": 553
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@gsap/react@2.1.2",
+          "Name": "@gsap/react",
+          "Identifier": {
+            "PURL": "pkg:npm/%40gsap/react@2.1.2",
+            "UID": "497349af84fff12e"
+          },
+          "Version": "2.1.2",
+          "Licenses": [
+            "SEE LICENSE AT https://gsap.com/standard-license"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "gsap@3.15.1",
+            "react@19.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 554,
+              "EndLine": 563
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/react@19.3.0",
+          "Name": "@types/react",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/react@19.3.0",
+            "UID": "2079b463bdbf78b9"
+          },
+          "Version": "19.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "csstype@3.2.3"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1211,
+              "EndLine": 1220
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "class-variance-authority@0.7.1",
+          "Name": "class-variance-authority",
+          "Identifier": {
+            "PURL": "pkg:npm/class-variance-authority@0.7.1",
+            "UID": "36e76a77bbf53cd4"
+          },
+          "Version": "0.7.1",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "clsx@2.1.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1779,
+              "EndLine": 1790
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "clsx@2.1.1",
+          "Name": "clsx",
+          "Identifier": {
+            "PURL": "pkg:npm/clsx@2.1.1",
+            "UID": "a517e7ea1f34d01c"
+          },
+          "Version": "2.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 1791,
+              "EndLine": 1799
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "gsap@3.15.1",
+          "Name": "gsap",
+          "Identifier": {
+            "PURL": "pkg:npm/gsap@3.15.1",
+            "UID": "33afe7d231804b5"
+          },
+          "Version": "3.15.1",
+          "Licenses": [
+            "Standard 'no charge' license: https://gsap.com/standard-license."
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 2341,
+              "EndLine": 2346
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "lenis@1.3.27",
+          "Name": "lenis",
+          "Identifier": {
+            "PURL": "pkg:npm/lenis@1.3.27",
+            "UID": "f531a0c621b9ef57"
+          },
+          "Version": "1.3.27",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "react@19.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2606,
+              "EndLine": 2636
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "lucide-react@1.72.0",
+          "Name": "lucide-react",
+          "Identifier": {
+            "PURL": "pkg:npm/lucide-react@1.72.0",
+            "UID": "42feb2a67c3f3af4"
+          },
+          "Version": "1.72.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@types/react@19.3.0",
+            "react@19.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2950,
+              "EndLine": 2964
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "motion@14.14.0",
+          "Name": "motion",
+          "Identifier": {
+            "PURL": "pkg:npm/motion@14.14.0",
+            "UID": "9adceb9b8bf50639"
+          },
+          "Version": "14.14.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "framer-motion@14.14.0",
+            "react-dom@19.3.1",
+            "react@19.3.1",
+            "tslib@2.9.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3013,
+              "EndLine": 3038
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react@19.3.1",
+          "Name": "react",
+          "Identifier": {
+            "PURL": "pkg:npm/react@19.3.1",
+            "UID": "eee2721cf536d557"
+          },
+          "Version": "19.3.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 3341,
+              "EndLine": 3349
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-dom@19.3.1",
+          "Name": "react-dom",
+          "Identifier": {
+            "PURL": "pkg:npm/react-dom@19.3.1",
+            "UID": "7ecdf64b0fae8707"
+          },
+          "Version": "19.3.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "react@19.3.1",
+            "scheduler@0.28.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3350,
+              "EndLine": 3361
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-router-dom@7.18.5",
+          "Name": "react-router-dom",
+          "Identifier": {
+            "PURL": "pkg:npm/react-router-dom@7.18.5",
+            "UID": "aa22279d1b18bf7"
+          },
+          "Version": "7.18.5",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "react-dom@19.3.1",
+            "react-router@7.18.5",
+            "react@19.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3392,
+              "EndLine": 3407
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "cookie@1.1.1",
+          "Name": "cookie",
+          "Identifier": {
+            "PURL": "pkg:npm/cookie@1.1.1",
+            "UID": "1d2160064bca4e49"
+          },
+          "Version": "1.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1807,
+              "EndLine": 1819
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "csstype@3.2.3",
+          "Name": "csstype",
+          "Identifier": {
+            "PURL": "pkg:npm/csstype@3.2.3",
+            "UID": "5c5dcd9f668838f7"
+          },
+          "Version": "3.2.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1842,
+              "EndLine": 1848
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "framer-motion@14.14.0",
+          "Name": "framer-motion",
+          "Identifier": {
+            "PURL": "pkg:npm/framer-motion@14.14.0",
+            "UID": "51804456fd3c1e5d"
+          },
+          "Version": "14.14.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "motion-dom@14.14.0",
+            "motion-utils@14.7.0",
+            "react-dom@19.3.1",
+            "react@19.3.1",
+            "tslib@2.9.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2263,
+              "EndLine": 2289
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "motion-dom@14.14.0",
+          "Name": "motion-dom",
+          "Identifier": {
+            "PURL": "pkg:npm/motion-dom@14.14.0",
+            "UID": "9242bf2f8cd54c81"
+          },
+          "Version": "14.14.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "motion-utils@14.7.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3039,
+              "EndLine": 3047
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "motion-utils@14.7.0",
+          "Name": "motion-utils",
+          "Identifier": {
+            "PURL": "pkg:npm/motion-utils@14.7.0",
+            "UID": "ee60232694038e16"
+          },
+          "Version": "14.7.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3048,
+              "EndLine": 3053
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-router@7.18.5",
+          "Name": "react-router",
+          "Identifier": {
+            "PURL": "pkg:npm/react-router@7.18.5",
+            "UID": "3dcb084e177e28f0"
+          },
+          "Version": "7.18.5",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "cookie@1.1.1",
+            "react-dom@19.3.1",
+            "react@19.3.1",
+            "set-cookie-parser@2.7.3"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3370,
+              "EndLine": 3391
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "scheduler@0.28.0",
+          "Name": "scheduler",
+          "Identifier": {
+            "PURL": "pkg:npm/scheduler@0.28.0",
+            "UID": "eaf35cc8d0d27f70"
+          },
+          "Version": "0.28.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3470,
+              "EndLine": 3475
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "set-cookie-parser@2.7.3",
+          "Name": "set-cookie-parser",
+          "Identifier": {
+            "PURL": "pkg:npm/set-cookie-parser@2.7.3",
+            "UID": "cb1aea7fdbc9cf37"
+          },
+          "Version": "2.7.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3486,
+              "EndLine": 3491
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "tslib@2.9.1",
+          "Name": "tslib",
+          "Identifier": {
+            "PURL": "pkg:npm/tslib@2.9.1",
+            "UID": "bf5ecb437becbcea"
+          },
+          "Version": "2.9.1",
+          "Licenses": [
+            "0BSD"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3641,
+              "EndLine": 3646
+            }
+          ],
+          "AnalyzedBy": "npm"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 import clsx from 'clsx'
 import { useState, type ReactNode } from 'react'
-import { Link, type LinkProps } from 'react-router-dom'
 import { useScrollProgress } from '../../hooks/useScrollProgress'
 
 export type VisualLabel = 'Illustrative simulation' | 'Sample data'
@@ -52,31 +51,8 @@ export function ParallaxField({ className }: { className?: string }) {
   return <span className={clsx('cr-visual-parallax', className)} aria-hidden="true" />
 }
 
-export function TiltCard({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={clsx('cr-visual-tilt', className)}>{children}</div>
-}
-
 export function TextReveal({ children, className }: { className?: string; children: ReactNode }) {
   return <span className={clsx('cr-visual-text-reveal', className)}>{children}</span>
-}
-
-export function ImageReveal({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={clsx('cr-visual-image-reveal', className)}>{children}</div>
-}
-
-export function MagneticLink({ className, children, ...props }: LinkProps & { children: ReactNode }) {
-  return <Link className={clsx('cr-visual-magnetic', className)} {...props}>{children}</Link>
-}
-
-export function Marquee({ items, label }: { items: readonly string[]; label: string }) {
-  return <div className="cr-visual-marquee">
-    <ul aria-label={label}>
-      {items.map((item) => <li key={item}>{item}</li>)}
-    </ul>
-    <ul aria-hidden="true">
-      {items.map((item) => <li key={`echo-${item}`}>{item}</li>)}
-    </ul>
-  </div>
 }
 
 /** Pointer glow uses SVG attributes; no inline style property is emitted. */

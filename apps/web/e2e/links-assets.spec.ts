@@ -16,6 +16,7 @@ test.describe('links and assets', () => {
       expect(response.status(), `link ${href}`).toBeLessThan(400)
     }
 
+    await page.evaluate(() => document.fonts.ready)
     const assetChecks = await page.evaluate(() => {
       const imgs = Array.from(document.images).map((img) => ({
         src: img.currentSrc || img.src,
@@ -26,7 +27,18 @@ test.describe('links and assets', () => {
       const manifest = document.querySelector('link[rel="manifest"]')?.getAttribute('href')
       const icon = document.querySelector('link[rel="icon"]')?.getAttribute('href')
       const og = document.querySelector('meta[property="og:image"]')?.getAttribute('content')
-      const fonts = Array.from(document.fonts.values()).map((font) => font.family)
+      const fonts = {
+        families: Array.from(document.fonts.values()).map((font) => font.family),
+        checks: {
+          inter400: document.fonts.check('400 16px "Inter Variable"'),
+          inter700: document.fonts.check('700 16px "Inter Variable"'),
+          display600: document.fonts.check('600 16px "Space Grotesk Variable"'),
+          display800: document.fonts.check('800 16px "Space Grotesk Variable"'),
+          mono400: document.fonts.check('400 16px "JetBrains Mono Variable"'),
+          mono700: document.fonts.check('700 16px "JetBrains Mono Variable"'),
+        },
+        colorMixSupported: CSS.supports('color', 'color-mix(in oklab, red, blue)'),
+      }
       return { imgs, manifest, icon, og, fonts }
     })
 
@@ -54,6 +66,18 @@ test.describe('links and assets', () => {
       }
     }
 
-    expect(assetChecks.fonts.length).toBeGreaterThan(0)
+    // Firefox does not enumerate CSS-declared @font-face entries in
+    // document.fonts until they are loaded, while Chromium does. Verify the
+    // three required families through document.fonts.check(), which is
+    // supported consistently across engines, instead of asserting iteration.
+    expect(assetChecks.fonts.checks).toEqual({
+      inter400: true,
+      inter700: true,
+      display600: true,
+      display800: true,
+      mono400: true,
+      mono700: true,
+    })
+    expect(assetChecks.fonts.colorMixSupported).toBe(true)
   })
 })

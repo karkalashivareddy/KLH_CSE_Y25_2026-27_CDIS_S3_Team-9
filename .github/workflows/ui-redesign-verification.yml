@@ -106,8 +106,8 @@ jobs:
             docs/qa/evidence/phase-d/lighthouse/
             apps/web/preview.log
 
-  full-stack-e2e:
-    name: Full-stack E2E (requires services)
+  ui-smoke-mocked:
+    name: UI smoke (mocked API, non-gating)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -121,16 +121,16 @@ jobs:
           cache-dependency-path: apps/web/package-lock.json
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Run checkout E2E when the API service is available
-        run: npx playwright test e2e/shopper.spec.ts --project=chromium-desktop
+      # Non-gating mock-backed smoke only. The gating full-stack checkout path is in ci.yml.
+      - name: Run mock-backed UI smoke on Chromium
+        run: npx playwright test e2e/console-network.spec.ts e2e/keyboard-motion.spec.ts e2e/links-assets.spec.ts e2e/resilience.spec.ts --project=chromium-desktop
         env:
-          E2E_CHECKOUT: '1'
           E2E_BROWSERS: chromium
         continue-on-error: true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: full-stack-e2e-evidence
+          name: ui-smoke-mocked-evidence
           path: |
             apps/web/playwright-report/
             apps/web/test-results/

@@ -1,0 +1,28 @@
+{
+  "route": "/",
+  "theme": "dark",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "project": "firefox-desktop",
+  "timestamp": "2026-11-30T16:25:02.882Z",
+  "horizontalOverflow": false,
+  "overflowElements": [
+    "span.cr-visual-aurora",
+    "ul.(no class)",
+    "li.(no class)",
+    "li.(no class)",
+    "li.(no class)",
+    "li.(no class)",
+    "li.(no class)",
+    "ul.(no class)"
+  ],
+  "bodyOverflowX": "visible",
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "cspViolations": [],
+  "axeViolations": []
+}

@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
@@ -30,14 +31,17 @@ public class CatalogController {
 
     @GetMapping("/categories")
     List<Map<String,Object>> categories() { return jdbc.queryForList("SELECT id,name,slug,description,active,created_at,updated_at FROM categories WHERE active ORDER BY name,id"); }
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/admin/categories")
     List<Map<String,Object>> adminCategories() { return jdbc.queryForList("SELECT id,name,slug,description,active,created_at,updated_at FROM categories ORDER BY name,id"); }
     @GetMapping("/categories/{id}")
     Map<String,Object> category(@PathVariable UUID id) { return jdbc.query("SELECT id,name,slug,description,active,created_at,updated_at FROM categories WHERE id=? AND active", (rs, n) -> row(rs), id).stream().findFirst().orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND)); }
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/admin/categories") @ResponseStatus(HttpStatus.CREATED)
     Map<String,Object> createCategory(@Valid @RequestBody CategoryInput input) {
         var id=UUID.randomUUID(); jdbc.update("INSERT INTO categories(id,name,slug,description,active) VALUES(?,?,?,?,?)",id,input.name().trim(),input.slug(),input.description(),input.active()==null||input.active()); return jdbc.queryForMap("SELECT id,name,slug,description,active,created_at,updated_at FROM categories WHERE id=?",id);
     }
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/admin/categories/{id}")
     Map<String,Object> updateCategory(@PathVariable UUID id,@Valid @RequestBody CategoryInput input) {
         if (jdbc.update("UPDATE categories SET name=?,slug=?,description=?,active=?,updated_at=CURRENT_TIMESTAMP WHERE id=?",input.name().trim(),input.slug(),input.description(),input.active()==null||input.active(),id)==0) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
@@ -58,6 +62,7 @@ public class CatalogController {
         args.add(size); args.add((long)page*size);
         List<Map<String,Object>> content=jdbc.queryForList(sql,args.toArray()); return new PageResult<>(content,page,size,count,(int)((count+size-1)/size));
     }
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/admin/products")
     List<Map<String,Object>> adminProducts() {
         return jdbc.queryForList("SELECT p.id,p.sku,p.name,p.slug,p.short_description,p.description,p.price,p.currency,p.category_id,c.name category_name,p.image_url,p.status,p.created_at,COALESCE(i.quantity_on_hand-i.quantity_reserved,0) available_quantity FROM products p JOIN categories c ON c.id=p.category_id LEFT JOIN inventory i ON i.product_id=p.id ORDER BY p.created_at DESC,p.id LIMIT 200");
@@ -67,15 +72,18 @@ public class CatalogController {
         var row=jdbc.queryForList("SELECT p.id,COALESCE(i.quantity_on_hand-i.quantity_reserved,0) available_quantity FROM products p JOIN categories c ON c.id=p.category_id LEFT JOIN inventory i ON i.product_id=p.id WHERE p.id=? AND p.status='ACTIVE' AND c.active",id);
         return row.stream().findFirst().orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/admin/products") @ResponseStatus(HttpStatus.CREATED)
     Map<String,Object> createProduct(@Valid @RequestBody ProductInput in) {
         validateImage(in.imageUrl()); requireActiveCategory(in.categoryId()); UUID id=UUID.randomUUID();
         jdbc.update("INSERT INTO products(id,sku,name,slug,short_description,description,price,category_id,image_url) VALUES(?,?,?,?,?,?,?,?,?)",id,in.sku().trim().toUpperCase(),in.name().trim(),in.slug(),in.shortDescription(),in.description(),in.price(),in.categoryId(),in.imageUrl());
         return adminProduct(id);
     }
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/admin/products/{id}") Map<String,Object> updateProduct(@PathVariable UUID id,@Valid @RequestBody ProductInput in) {
         validateImage(in.imageUrl()); requireActiveCategory(in.categoryId()); if(jdbc.update("UPDATE products SET sku=?,name=?,slug=?,short_description=?,description=?,price=?,category_id=?,image_url=?,updated_at=CURRENT_TIMESTAMP WHERE id=?",in.sku().trim().toUpperCase(),in.name().trim(),in.slug(),in.shortDescription(),in.description(),in.price(),in.categoryId(),in.imageUrl(),id)==0) throw new ResponseStatusException(HttpStatus.NOT_FOUND); return adminProduct(id);
     }
+    @PreAuthorize("hasRole('ADMIN')")
     @PatchMapping("/admin/products/{id}/status") Map<String,Object> status(@PathVariable UUID id,@Valid @RequestBody StatusInput in) {
         if(!List.of("DRAFT","ACTIVE","ARCHIVED").contains(in.status())) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid status");
         String current=jdbc.query("SELECT status FROM products WHERE id=?",rs->rs.next()?rs.getString(1):null,id); if(current==null)throw new ResponseStatusException(HttpStatus.NOT_FOUND);

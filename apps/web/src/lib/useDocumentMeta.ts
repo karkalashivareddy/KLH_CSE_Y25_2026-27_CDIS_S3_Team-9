@@ -9,7 +9,8 @@ const defaultMeta: RouteMeta = {
 }
 
 const routes: Array<{ match: (pathname: string) => boolean; meta: RouteMeta }> = [
-  { match: (p) => p === '/', meta: { title: 'Overview — CloudResilience', description: 'Explore the CloudResilience engineering workspace: secure commerce foundations, honest recovery evidence and a simulated product catalog.' } },
+  { match: (p) => p === '/', meta: { title: 'Shop — CloudResilience', description: 'Browse products by category, name and price.' } },
+  { match: (p) => p === '/overview', meta: { title: 'Overview — CloudResilience', description: 'Explore the CloudResilience engineering workspace: secure commerce foundations, honest recovery evidence and a simulated product catalog.' } },
   { match: (p) => p === '/platform', meta: { title: 'Platform — CloudResilience', description: 'A deep dive into the CloudResilience architecture, event flow, recovery drills, observability and cost-conscious design.' } },
   { match: (p) => p === '/architecture', meta: { title: 'Architecture — CloudResilience', description: 'Architecture summary for the CloudResilience local demo, with implemented and planned capability clearly separated.' } },
   { match: (p) => p === '/recovery', meta: { title: 'Recovery planning — CloudResilience', description: 'Recovery planning status for the CloudResilience local demo. No recovery time or recovery point objective has been measured.' } },

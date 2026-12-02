@@ -1,0 +1,6 @@
+date=2026-11-30T22:52:11.7174717+05:30
+commit=a964022591f2f0941e451f9673ae1660418b5110
+trivy=aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+gitleaks=zricethezav/gitleaks@sha256:b5918eb91b8d2473cec722f066abb4352e4ffdc4ec9f4283ec143aba9ec9ebc4
+osv=ghcr.io/google/osv-scanner@sha256:9be0f77070b6b7f554287884a4f8dcc492a8add085c8c663f2e8e3627e8cbb03
+trivy_snapshot=C:\Users\karka\AppData\Local\Temp\opencode\cr-trivy-src

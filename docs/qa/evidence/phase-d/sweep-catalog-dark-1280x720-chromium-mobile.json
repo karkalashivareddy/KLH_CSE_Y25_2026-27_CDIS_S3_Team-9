@@ -6,9 +6,10 @@
     "height": 720
   },
   "project": "chromium-mobile",
-  "timestamp": "2026-11-28T17:16:39.337Z",
+  "timestamp": "2026-12-02T03:56:18.102Z",
   "horizontalOverflow": false,
   "overflowElements": [],
+  "bodyOverflowX": "visible",
   "consoleErrors": [],
   "consoleWarnings": [],
   "pageErrors": [],

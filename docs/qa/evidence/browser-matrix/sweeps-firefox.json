@@ -1,0 +1,529 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/sweeps.spec.ts",
+      "--reporter=list,json",
+      "--workers=2"
+    ],
+    "configFile": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\playwright.config.ts",
+    "rootDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox-desktop",
+        "name": "firefox-desktop",
+        "testDir": "C:/Users/karka/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "firefox-desktop",
+        "testDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\e2e",
+        "snapshotDir": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5174",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "firefox"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "firefox-desktop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node ./node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5174",
+      "url": "http://127.0.0.1:5174",
+      "reuseExistingServer": true,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "sweeps.spec.ts",
+      "file": "sweeps.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sweep home dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11547,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:24:49.861Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-home-dark-390x844-firefox-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-home-dark-390x844-firefox-desktop\\attachments\\sweep-home-dark-390x844-firefox-desktop-json-659d2e537a91c10011cd68a4f61c2840c76b6153.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-7c320d940162533ea724",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep home dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9874,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:25:03.400Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-home-dark-1280x720-firefox-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-home-dark-1280x720-firefox-desktop\\attachments\\sweep-home-dark-1280x720-firefox-desktop-json-f9db80f09f33be8b06bc0ca901fb1bb696002919.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-35bb44d6a7c1746fdef6",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep catalog dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7427,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:25:13.311Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-catalog-dark-390x844-firefox-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-catalog-dark-390x844-firefox-desktop\\attachments\\sweep-catalog-dark-390x844-firefox-desktop-json-e48a789d58a86bee9622c31e9670abf479c75ea3.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-5e8248f0dc9f820ea703",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep catalog dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7477,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:25:20.757Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-catalog-dark-1280x720-firefox-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-catalog-dark-1280x720-firefox-desktop\\attachments\\sweep-catalog-dark-1280x720-firefox-desktop-json-58145d1df7178360acbd4658e8ad416864daefda.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-c5d16cf8141bf51208d0",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep login dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7858,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:25:28.264Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-login-dark-390x844-firefox-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-login-dark-390x844-firefox-desktop\\attachments\\sweep-login-dark-390x844-firefox-desktop-json-fd0f91eb1a2bc6429cd104f488a68b3d1b18d4a9.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-6fe0fc637a7e5a029851",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep login dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6119,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:25:36.152Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-login-dark-1280x720-firefox-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-login-dark-1280x720-firefox-desktop\\attachments\\sweep-login-dark-1280x720-firefox-desktop-json-13c7c78ea8e78dd93942ecdf62d14d71ddfe094c.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-6870c73e845925cdd17b",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep cart-customer dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7713,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:25:42.302Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-cart-customer-dark-390x844-firefox-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-cart-customer-dark-390x844-firefox-desktop\\attachments\\sweep-cart-customer-dark-390x844-firefox-desktop-json-405c118a2a86b22f2f5898068193f5b756b17983.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-d6ef713ac5863f84ee2f",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep cart-customer dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8083,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:25:50.133Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-cart-customer-dark-1280x720-firefox-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-cart-customer-dark-1280x720-firefox-desktop\\attachments\\sweep-cart-customer-dark-1280x720-firefox-desktop-json-8d2ac132c0309f0705afb5556465611d610b263a.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-d67c3cd57eca6d70f2b2",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep orders-customer dark 390x844",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6350,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:25:58.259Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-orders-customer-dark-390x844-firefox-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-orders-customer-dark-390x844-firefox-desktop\\attachments\\sweep-orders-customer-dark-390x844-firefox-desktop-json-f257e101a8994bcd75e3b1a4c9bc976765f5905a.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-95969b8c737118197f05",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        },
+        {
+          "title": "sweep orders-customer dark 1280x720",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9058,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T16:26:04.655Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "sweep-orders-customer-dark-1280x720-firefox-desktop.json",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\karka\\KLH_CSE_Y25_2026-27_CDIS_S3_Team-9\\apps\\web\\test-results\\artifacts\\sweeps-sweep-orders-customer-dark-1280x720-firefox-desktop\\attachments\\sweep-orders-customer-dark-1280x720-firefox-desktop-json-1fb3458dae23eb9b50974f219950865024977662.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5605dcd859c935d629bd-1b2a4abc0b6e2e09a531",
+          "file": "sweeps.spec.ts",
+          "line": 42,
+          "column": 7
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-30T16:24:47.097Z",
+    "duration": 88984.11899999999,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

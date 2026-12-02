@@ -7,6 +7,8 @@ import { PlatformPage } from './Platform'
 vi.mock('lenis', () => ({
   default: class MockLenis {
     raf(): void { /* no animation loop in jsdom */ }
+    on(): void { /* no scroll listener side effects in jsdom */ }
+    off(): void { /* no scroll listener side effects in jsdom */ }
     destroy(): void { /* no listeners in jsdom */ }
   },
 }))
@@ -41,6 +43,10 @@ describe('platform deep dive', () => {
     expect(screen.getByText('Illustrative simulation')).toBeInTheDocument()
     expect(screen.getByText('Sample data')).toBeInTheDocument()
     expect(screen.getAllByText('RTO not measured').length).toBeGreaterThan(0)
+    expect(screen.getByRole('heading', { name: 'Decision ledger' })).toBeInTheDocument()
+    expect(screen.getByText(/PostgreSQL is the authoritative persistence layer for commerce/)).toBeInTheDocument()
+    expect(screen.getByText('Synchronous')).toBeInTheDocument()
+    expect(screen.getByText('Asynchronous')).toBeInTheDocument()
   })
 
   it('has a labelled scrollspy for every section', async () => {
