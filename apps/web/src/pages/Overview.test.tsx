@@ -32,6 +32,18 @@ describe('landing showcase', () => {
 
   it('renders the documented sections in DOM order with the exact required strings', async () => {
     vi.stubGlobal('fetch', vi.fn().mockReturnValue(new Promise(() => undefined)))
+    class ImmediateIntersectionObserver {
+      constructor(private readonly callback: IntersectionObserverCallback) {}
+      observe(target: Element): void {
+        if (target.classList.contains('cr-visual-sentinel')) {
+          this.callback([{ isIntersecting: true, intersectionRatio: 1, target } as unknown as IntersectionObserverEntry], this as unknown as IntersectionObserver)
+        }
+      }
+      unobserve(): void {}
+      disconnect(): void {}
+      takeRecords(): IntersectionObserverEntry[] { return [] }
+    }
+    vi.stubGlobal('IntersectionObserver', ImmediateIntersectionObserver)
     const { container } = renderOverview()
 
     await waitFor(() => expect(container.querySelectorAll('[data-cr-section]')).toHaveLength(10))

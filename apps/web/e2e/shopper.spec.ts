@@ -45,7 +45,7 @@ test('customer can register, authenticate, browse the live catalog, and inspect 
   await registerAndSignIn(page)
   await page.goto('/catalog')
   await expect(page.getByRole('heading', { name: 'Explore products' })).toBeVisible()
-  await expect(page.getByText('Live catalog data from the CloudResilience API.')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'E2E Fixture Product' })).toBeVisible()
   await expect(page.getByText('Products could not be loaded. Please retry.')).toHaveCount(0)
 
   await navigateToCart(page)

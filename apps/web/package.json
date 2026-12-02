@@ -24,7 +24,7 @@
     "check:deps": "node scripts/check-dependencies.mjs",
     "check:traceability": "node scripts/check-traceability.mjs",
     "check:evidence": "node scripts/check-evidence.mjs",
-    "check:lighthouse": "node scripts/run-lighthouse.mjs http://127.0.0.1:4320 --routes=/,/platform,/catalog,/cart,/checkout",
+    "check:lighthouse": "node scripts/run-lighthouse.mjs http://127.0.0.1:5174 --routes=/,/platform,/catalog,/cart,/checkout",
     "capture:screenshots": "node scripts/capture-ui-screenshots.mjs"
   },
   "dependencies": {
@@ -63,6 +63,6 @@
     "vitest": "5.1.0"
   },
   "overrides": {
-    "minimatch": "11.0.1"
+    "minimatch": "11.0.8"
   }
 }

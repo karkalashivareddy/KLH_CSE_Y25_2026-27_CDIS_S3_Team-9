@@ -95,6 +95,8 @@ resource "aws_flow_log" "this" {
 }
 
 resource "aws_s3_bucket" "flow_logs" {
+  #checkov:skip=CKV_AWS_19:Encryption is applied by aws_s3_bucket_server_side_encryption_configuration.flow_logs using the supplied KMS key.
+  #checkov:skip=CKV_AWS_145:Encryption is applied by aws_s3_bucket_server_side_encryption_configuration.flow_logs using the supplied KMS key.
   #checkov:skip=CKV_AWS_18:This is the VPC flow-log destination; recursive server access logging is intentionally disabled.
   #checkov:skip=CKV_AWS_144:Cross-region log replication is a separate DR choice and is intentionally disabled for the cost-controlled dev environment.
   #checkov:skip=CKV_AWS_21:Versioning is enabled via separate aws_s3_bucket_versioning resource; Checkov does not correlate provider resources.

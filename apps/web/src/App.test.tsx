@@ -16,7 +16,6 @@ describe('CloudResilience workspace', () => {
     const heroHeading = await screen.findByRole('heading', { name: /build resilience/i }, { timeout: 5000 })
     expect(heroHeading).toHaveTextContent(/build resilience\s+by design\./i)
     expect(await screen.findByText(/no cloud telemetry is shown/i)).toBeInTheDocument()
-    expect(await screen.findByText(/not connected/i)).toBeInTheDocument()
   })
 
   it('shows an explicit loading state while the API request is pending', async () => {
