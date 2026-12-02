@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
+import './styles/routes-commerce.css'
 import { ApiError, adjustInventory, createCategory, createProduct, getAdminCategories, getAdminProducts, getCategories, getInventory, getProduct, getProducts, initializeInventory, releaseInventory, reserveInventory, updateCategory, updateProduct, updateProductStatus, type Category, type Product, type ProductPage } from './api'
 import { useAuth } from './auth-context'
 import { useCart } from './cart-context'

@@ -7,10 +7,12 @@ import './styles/fonts.css'
 import './styles/tokens.css'
 import './styles/base.css'
 import './styles/components.css'
-import './styles/auth.css'
-import './styles/routes-commerce.css'
-import './styles/visuals.css'
-import './styles/showcase.css'
+
+const pathname = window.location.pathname
+if (pathname === '/') void import('./catalog')
+if (pathname === '/cart') void import('./cart')
+if (pathname === '/checkout') void import('./orders')
+if (pathname === '/platform') void import('./pages/Platform')
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

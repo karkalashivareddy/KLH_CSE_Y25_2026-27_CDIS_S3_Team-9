@@ -7,7 +7,7 @@
 | Web | npm lockfile reproducible install, ESLint, strict TypeScript, Vitest, Vite production build |
 | API | Java 25, Maven verify, unit/integration tests; no skipped test silently counted |
 | Local stack | Compose config valid; PostgreSQL/Redis/API/web health, Redis-private networking, readiness, API replica/restart and Redis outage where daemon available |
-| Security | secret scan; dependency review/scanning; container and Terraform scans when files/images exist; triage findings |
+| Security | secret scan; dependency review/scanning; container scans; triage findings |
 | Docs | internal links, Mermaid review, requirement IDs/ADR completeness, honest status and evidence |
 | Workflow | minimal `GITHUB_TOKEN`, actions pinned by immutable SHA when available, no cloud credentials |
 

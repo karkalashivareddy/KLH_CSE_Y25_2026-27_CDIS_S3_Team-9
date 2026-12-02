@@ -42,9 +42,6 @@ test-results/
 *.tsbuildinfo
 playwright-report/
 test-results/
-.terraform/
-*.tfstate
-*.tfstate.*
 crash.log
 compose.override.yaml
 .DS_Store

@@ -29,6 +29,7 @@ describe('platform deep dive', () => {
   it('renders every section with honest labels', async () => {
     renderPlatform()
     expect(await screen.findByRole('heading', { level: 1, name: /Design decisions/i }, { timeout: 5000 })).toBeInTheDocument()
+    await screen.findByRole('heading', { level: 2, name: /Separate the boundary from the state/ }, { timeout: 5000 })
 
     const headings = [
       /Separate the boundary from the state/,
@@ -51,7 +52,7 @@ describe('platform deep dive', () => {
 
   it('has a labelled scrollspy for every section', async () => {
     renderPlatform()
-    await screen.findByRole('heading', { level: 1, name: /Design decisions/i }, { timeout: 5000 })
+    await screen.findByRole('navigation', { name: 'Platform sections' }, { timeout: 5000 })
 
     const nav = screen.getByRole('navigation', { name: 'Platform sections' })
     expect(nav.querySelectorAll('a')).toHaveLength(6)
@@ -60,7 +61,7 @@ describe('platform deep dive', () => {
 
   it('keeps section ids in order and exposes no inline styles', async () => {
     const { container } = renderPlatform()
-    await screen.findByRole('heading', { level: 1, name: /Design decisions/i }, { timeout: 5000 })
+    await screen.findByRole('heading', { level: 2, name: /Separate the boundary from the state/ }, { timeout: 5000 })
 
     expect(Array.from(container.querySelectorAll('[data-cr-section]')).map((node) => node.getAttribute('data-cr-section'))).toEqual([
       'architecture',
@@ -86,7 +87,7 @@ describe('platform deep dive', () => {
     vi.stubGlobal('IntersectionObserver', MockIntersectionObserver)
 
     const view = renderPlatform()
-    await screen.findByRole('heading', { level: 1, name: /Design decisions/i }, { timeout: 5000 })
+    await screen.findByRole('navigation', { name: 'Platform sections' }, { timeout: 5000 })
     const target = document.getElementById('security')
 
     act(() => {

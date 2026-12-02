@@ -5,9 +5,9 @@
  * not live CI telemetry; the hosted CI badge remains the source of truth.
  */
 export const PROJECT_STATUS = {
-  implemented: 'Phases 1–8 implemented',
+  implemented: 'Phases 1–7 implemented',
   inProgress: 'Phases 9–10 in progress',
-  implementedDetail: 'Phases 1–8 are implemented and validated (README).',
+  implementedDetail: 'Phases 1–7 are implemented and validated (README).',
   cloud: 'No cloud resources are deployed',
   cloudShort: 'No cloud resources deployed',
   aws: 'No AWS resources deployed',
@@ -16,7 +16,7 @@ export const PROJECT_STATUS = {
   local: 'Local demo · no cloud telemetry',
   environment: 'LOCAL DEMO · NO CLOUD',
   footerSummary:
-    'Phases 1–8 implemented; 9–10 in progress. No cloud resources are deployed. Payments are simulated. RTO/RPO not measured.',
+    'Phases 1–7 implemented; 9–10 in progress. Cloud provisioning is out of scope. Payments are simulated. RTO/RPO not measured.',
   overviewSummary:
-    'Phases 1–8 implemented. Phases 9–10 in progress. No AWS resources deployed. Payments are simulated. RTO/RPO not measured.',
+    'Phases 1–7 implemented. Phases 9–10 in progress. Cloud provisioning is out of scope. Payments are simulated. RTO/RPO not measured.',
 } as const

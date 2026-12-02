@@ -10,7 +10,7 @@ describe('information pages', () => {
   it('separates implemented phases from in-progress work on architecture', () => {
     render(<MemoryRouter><ArchitecturePage /></MemoryRouter>)
     expect(screen.getByRole('heading', { name: 'Architecture', level: 1 })).toBeInTheDocument()
-    expect(screen.getByText('Phases 1–8 implemented')).toBeInTheDocument()
+    expect(screen.getByText('Phases 1–7 implemented')).toBeInTheDocument()
     expect(screen.getByText('Phases 9–10 in progress')).toBeInTheDocument()
     expect(screen.getByText(/No AWS resources are deployed/)).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Current data architecture' })).toBeInTheDocument()

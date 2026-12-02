@@ -16,7 +16,6 @@
 ![Spring Boot 4](https://img.shields.io/badge/Spring%20Boot-4-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white)
 ![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Terraform](https://img.shields.io/badge/Terraform-validated-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
 
 [Repository dashboard](#repository-dashboard) · [Architecture](#architecture) · [Capabilities](#capabilities) · [Quick start](#quick-start) · [Documentation](#documentation) · [Team](#team) · [Engineering handoff](PROJECT_COMPLETION_REPORT.md)
 
@@ -63,7 +62,7 @@ PostgreSQL stores users, catalog, inventory, carts, orders, simulated payments a
 | Web quality | ESLint, TypeScript, Vitest, Vite | Lint, typecheck, unit tests, production build |
 | API quality | Maven, JUnit, Testcontainers, PostgreSQL | Unit and integration verification |
 | Container security | Trivy | HIGH and CRITICAL OS/library findings fail the build |
-| Infrastructure | Terraform, TFLint, Checkov | Format, backend-free init, validate, lint and IaC scan |
+| Deployment scope | Docker Compose | Local services only; cloud provisioning is out of scope |
 | Browser journeys | Playwright | Shopper, checkout and insufficient-stock flows |
 | Recovery | PostgreSQL restore drill | Isolated order/payment recovery plus API smoke |
 | Runtime web security | Nginx headers, OWASP ZAP | CSP and browser-hardening headers, passive baseline scan |
@@ -91,16 +90,16 @@ flowchart LR
     G -->|/api| A
 ```
 
-The system deliberately starts as a **modular monolith**. PostgreSQL is the source of truth, checkout writes business state and an outbox record in one transaction, and RabbitMQ provides at-least-once delivery to idempotent consumers. Redis is used for shared sessions, not as a cart or catalog database. The AWS Terraform in this repository is statically validated only; it is not an applied or operated cloud environment.
+The system deliberately starts as a **modular monolith**. PostgreSQL is the source of truth, checkout writes business state and an outbox record in one transaction, and RabbitMQ provides at-least-once delivery to idempotent consumers. Redis is used for shared sessions, not as a cart or catalog database. This repository supports local development and CI; it does not provision cloud infrastructure.
 
 ## Status snapshot
 
 | Area | State |
 |---|---|
-| Phases | 1–8 implemented; Phases 9–10 in progress |
+| Phases | 1–7 implemented; later cloud provisioning is out of scope |
 | Architecture | Spring Boot modular monolith; React web app |
 | Data and events | PostgreSQL source of truth; transactional outbox; RabbitMQ at-least-once delivery; Redis sessions only |
-| Cloud | AWS Terraform implemented and statically validated; no cloud resources deployed |
+| Cloud | No cloud infrastructure implementation or resources |
 | Recovery | CI restored a synthetic order/payment into an isolated database; actual RTO/RPO not measured |
 | Open gates | Final security validation, dependency-failure drills, monthly cloud estimates, and a high-severity development-toolchain advisory |
 
@@ -121,15 +120,15 @@ The latest hosted evidence lives in the [CI workflow](https://github.com/karkala
 | Orders and checkout | Phase 5: cart-asserted checkout, snapshots, atomic inventory reservation, customer idempotency, state history and order APIs/UI |
 | Event-driven order processing | Phase 6: transactional outbox, versioned events, RabbitMQ retry/DLQ topology, idempotent notification/activity consumers, operator replay APIs |
 | Observability | Phase 7 local profile: Prometheus, Grafana, Loki, Tempo, OpenTelemetry Collector and Alloy; metrics scrape and traces verified locally, with a bounded catalog load test |
-| AWS infrastructure | Phase 8 Terraform source validated locally and by hosted CI; no AWS resources provisioned |
+| Cloud infrastructure | Not included; no cloud resources provisioned |
 | Disaster recovery | Empty-state and synthetic catalog/inventory restores passed locally; hosted isolated order/payment restore and API smoke passed; RTO/RPO remain unmeasured |
 | E2E test setup | Hosted Playwright registration/catalog/cart/checkout and insufficient-stock journeys passed 3/3 using a synthetic fixture |
 | Simulated payments | Deterministic simulator only; no real provider, payment data, or charges |
 | Order and event runtime verification | Phase 6 regression suite passed 64 tests; Phase 7 full backend suite passed 66 tests, 0 skipped |
-| AWS/Azure/GCP provisioning | Not started; no resources authorized or deployed |
+| Cloud provisioning | Out of scope; no resources deployed |
 | Automatic reservation expiry, remote payment provider and recovery automation | Not implemented; payment simulator only |
 
-See [project handoff](PROJECT_COMPLETION_REPORT.md), [Phase 1 closure](docs/reports/PHASE_1_CLOSURE_VERIFICATION.md), [Phase 2 implementation report](docs/reports/PHASE_2_IMPLEMENTATION_REPORT.md), [Phase 3 implementation report](docs/reports/PHASE_3_IMPLEMENTATION_REPORT.md), [Phase 4 implementation report](docs/reports/PHASE_4_IMPLEMENTATION_REPORT.md), [Phase 5 implementation report](docs/reports/PHASE_5_IMPLEMENTATION_REPORT.md), [Phase 6 implementation report](docs/reports/PHASE_6_IMPLEMENTATION_REPORT.md), [Phase 8 implementation report](docs/reports/PHASE_8_IMPLEMENTATION_REPORT.md), [Phase 9 implementation report](docs/reports/PHASE_9_IMPLEMENTATION_REPORT.md), [Phase 10 implementation report](docs/reports/PHASE_10_IMPLEMENTATION_REPORT.md), [AWS deployment guide](docs/10-deployment/AWS_DEPLOYMENT_GUIDE.md), [event-driven architecture](docs/03-architecture/EVENT_DRIVEN_ARCHITECTURE.md), [DR restore runbook](docs/07-disaster-recovery/RESTORE_RUNBOOK.md), [multi-cloud architecture comparison](docs/03-architecture/MULTI_CLOUD_PORTABILITY.md), and [multi-cloud cost estimate worksheet](docs/08-finops/MULTI_CLOUD_COST_COMPARISON.md) for evidence and scope.
+See [project handoff](PROJECT_COMPLETION_REPORT.md), [Phase 1 closure](docs/reports/PHASE_1_CLOSURE_VERIFICATION.md), [Phase 2 implementation report](docs/reports/PHASE_2_IMPLEMENTATION_REPORT.md), [Phase 3 implementation report](docs/reports/PHASE_3_IMPLEMENTATION_REPORT.md), [Phase 4 implementation report](docs/reports/PHASE_4_IMPLEMENTATION_REPORT.md), [Phase 5 implementation report](docs/reports/PHASE_5_IMPLEMENTATION_REPORT.md), [Phase 6 implementation report](docs/reports/PHASE_6_IMPLEMENTATION_REPORT.md), [Phase 9 implementation report](docs/reports/PHASE_9_IMPLEMENTATION_REPORT.md), [Phase 10 implementation report](docs/reports/PHASE_10_IMPLEMENTATION_REPORT.md), [historical AWS target design](docs/03-architecture/AWS_TARGET_ARCHITECTURE.md), [event-driven architecture](docs/03-architecture/EVENT_DRIVEN_ARCHITECTURE.md), [DR restore runbook](docs/07-disaster-recovery/RESTORE_RUNBOOK.md), [multi-cloud architecture comparison](docs/03-architecture/MULTI_CLOUD_PORTABILITY.md), and [multi-cloud cost estimate worksheet](docs/08-finops/MULTI_CLOUD_COST_COMPARISON.md) for evidence and scope.
 
 ## Quick start
 
@@ -161,7 +160,7 @@ Do not treat a command as verified unless the validation report records its resu
 ```text
 apps/web/                 React + TypeScript frontend
 apps/api/                 Spring Boot modular-monolith API
-infrastructure/           Terraform modules and local recovery scripts
+infrastructure/           Local recovery scripts
 docs/                     Product, architecture, security, testing, operations
 .github/workflows/        CI checks; no cloud credentials
 ```
@@ -208,7 +207,7 @@ docs/                     Product, architecture, security, testing, operations
 - [API endpoint reference](docs/10-deployment/API_ENDPOINTS.md)
 - [Toolchain versions](docs/10-deployment/TOOLCHAIN_VERSIONS.md)
 - [Final deployment guide](docs/10-deployment/FINAL_DEPLOYMENT_GUIDE.md)
-- [AWS deployment guide](docs/10-deployment/AWS_DEPLOYMENT_GUIDE.md)
+- [Historical AWS target design](docs/03-architecture/AWS_TARGET_ARCHITECTURE.md)
 - [DR restore runbook](docs/07-disaster-recovery/RESTORE_RUNBOOK.md)
 - [Final recovery summary](docs/12-disaster-recovery/FINAL_RECOVERY_SUMMARY.md)
 - [Multi-cloud cost comparison](docs/08-finops/MULTI_CLOUD_COST_COMPARISON.md)
@@ -222,7 +221,7 @@ docs/                     Product, architecture, security, testing, operations
 
 | Roll number | Name | Initial focus |
 |---|---|---|
-| 2520030105 | Karkala Shiva Reddy | Architecture, cloud, Terraform, DevSecOps, CI/CD, resilience, integration |
+| 2520030105 | Karkala Shiva Reddy | Architecture, DevSecOps, CI/CD, resilience, integration |
 | 2520030203 | Harivikash Katta | Backend, APIs, data, distributed systems, backend testing |
 | 2520030286 | Kari Prudhi Sai | Frontend, dashboard, observability UI, E2E, documentation support |
 
@@ -231,7 +230,7 @@ Responsibilities are collaborative; see [team responsibilities](docs/11-team-wor
 ## Engineering and security
 
 - **Secure defaults:** CSP, referrer policy, nosniff, frame denial and permissions policy are asserted against the deployable Nginx image.
-- **Scan before shipping:** secret history, dependency audit, container images, Terraform and IaC are checked in CI.
+- **Scan before shipping:** secret history, dependency audit and container images are checked in CI.
 - **Evidence over claims:** each validation record names the exact command, environment and result; unmeasured RTO/RPO and unrun failure drills stay open.
 - **No hidden cloud spend:** no cloud resources, paid services or production deployment have been created. `.env` is ignored; `.env.example` contains local-only defaults.
 - **Direct-to-main delivery:** work is integrated on `main` without pull requests for this course execution, per repository-owner direction.

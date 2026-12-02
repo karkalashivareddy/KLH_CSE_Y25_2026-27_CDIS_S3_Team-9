@@ -36,11 +36,9 @@ S1–S4 were subsequently approved and implemented as separate, locally verified
 
 | ID | Implementation status | Evidence |
 | --- | --- | --- |
-| S1 | **Effective locally; NOT effective in the AWS design as written.** Nginx `limit_req` protects local/Compose traffic only because ALB listener rules route `/api/*` directly to the API target group. Nginx real-IP handling is now config-driven; WAF rate rules were added as the AWS edge fix (static validation only) | `docs/security/S1_RATE_LIMITING.md`, `docs/security/S1_WAF_RATE_LIMITS.md`, commits `3b891cf` plus follow-up |
+| S1 | Effective for local/Compose traffic only; cloud ingress is out of scope. Nginx real-IP handling is configuration-driven. | `docs/security/S1_RATE_LIMITING.md`, commit `3b891cf` |
 | S2 | Implemented — empty-by-default CORS allow-list driven by `APP_CORS_ALLOWED_ORIGINS`; path guards unchanged | `docs/security/S2_CORS.md`, commit `7d15014` |
 | S3 | Implemented — method security enabled with admin/customer/auth handler annotations; URL deny-by-default retained | `docs/security/S3_METHOD_AUTHORIZATION.md`, commit `9c0e81d` |
 | S4 | Implemented — all external Compose, Dockerfile and CI ZAP image references pinned to immutable sha256 digests; tags retained as comments | `docs/security/S4_DIGEST_PINNING.md`, commit `d28f551` |
-
-**S1 topology finding (recorded 2026-11-30):** the deployed Terraform routes `/api/*` from the ALB listener directly to the API target group, bypassing the Nginx web task. Therefore the Nginx `limit_req` zones cannot throttle auth/csrf/checkout traffic in AWS. Their status is explicitly **effective locally; NOT effective in the AWS design as written**. The follow-up adds AWS WAF rate-based rules as the actual edge control and documents that no application-level rate limiting or new dependency was added.
 
 S5 remains **ACCEPTED RISK - pending owner decision**. This register still does not claim hosted CI, scanner, runtime header-parity or cropper/ZAP results as PASS; those items remain `NOT VERIFIED locally` in the Step 4 handoff.

@@ -28,7 +28,7 @@ No dependency was added. `docs/migration/03-security-findings.md` remains the or
 | Item | Status |
 | --- | --- |
 | Hosted GitHub Actions results for these commits | NOT VERIFIED locally |
-| Current Trivy / TFLint / Checkov / Gitleaks / OSV results | NOT VERIFIED locally (configuration only) |
+| Current Trivy / Gitleaks / OSV results | NOT VERIFIED locally (configuration only) |
 | OWASP ZAP baseline result | NOT VERIFIED locally (image now digest-pinned, scan not rerun) |
 | Runtime Nginx CSP/security-header parity | NOT VERIFIED locally |
 | Per-client rate limiting behind a trusted ALB | NOT VERIFIED locally; deployment must supply a validated client address |

@@ -8,7 +8,7 @@
 - Use `infrastructure/scripts/Get-Recovery-Status.ps1 -TargetDatabase recovery_<id>` after a restore to report Flyway, product, order, payment, inventory, outbox and dead-letter counts plus inventory-invariant and missing-payment counts. It is read-only. Its queries have syntax validation only and have not yet run against PostgreSQL in this environment.
 - Store production backup artifacts encrypted, access-controlled and separate from the source failure domain. Do not put credentials, `.env` files, session cookies or secret values in the archive or metadata.
 - Retention target: seven daily restore points for the non-production reference environment. Business owners must approve production retention, legal hold and deletion controls before deployment.
-- Phase 8 Terraform configures RDS automated backups with seven-day retention and PITR capability through RDS. This is source configuration only, not evidence that backups exist. Confirm AWS retention/PITR settings and test restore after approved provisioning.
+- Cloud backup services are not configured in this project. Any future cloud deployment must confirm provider retention/PITR settings and test restore before claiming recoverability.
 - Periodically restore into a new isolated database, verify checksum before restore, run Flyway validation and data invariants, then record measured results.
 
 Example PowerShell invocation (syntax-validated, not executed because Docker is unavailable locally):
@@ -23,7 +23,7 @@ The script runs `pg_dump --format=custom` inside the local Compose PostgreSQL co
 
 - **RabbitMQ:** durable queues/messages and a persistent local volume are configured, but volume persistence is not a broker backup. Capture topology and use a broker-supported export/backup procedure after selecting a production broker; reconcile deliveries with PostgreSQL after recovery.
 - **Redis:** session data is ephemeral. Do not back it up as business data; empty-store recovery causes session re-authentication. Local Redis AOF is for container restart behavior only.
-- **Images/configuration:** retain immutable container images and reviewed source commit SHAs. Keep Terraform state encrypted and access-restricted; state is not a data backup.
+- **Images/configuration:** retain immutable container images and reviewed source commit SHAs. Configuration records are not a data backup.
 - **Observability:** define separate retention based on incident evidence needs. Redact secrets/PII and restrict access.
 - **Secrets and keys:** never archive plaintext secrets. Ensure authorized key access and secret rotation runbooks are available to the recovery team.
 

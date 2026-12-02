@@ -2,9 +2,11 @@
 
 Date: 2026-12-01. This file is a working gate record, not the protected `docs/09-testing/FINAL_VALIDATION_MATRIX.md`, which remains modified/uncommitted by the user and untouched here.
 
+**Current scope update:** Following this historical gate snapshot, the project owner explicitly authorized removing cloud infrastructure code and its CI validation. The current working tree removes that implementation; the dated results below remain historical evidence.
+
 | Step | Gate | Evidence | Status |
 | --- | --- | --- | --- |
-| 1 | Nginx client-address fix | `docs/qa/evidence/scans/terraform-*.log`, Step 1 commit `9213f6b` | **PASS with documented design gap**: effective locally; NOT effective in the AWS design as written |
+| 1 | Nginx client-address fix | Step 1 commit `9213f6b`; historical local verification | **PASS with documented design gap at that time**: effective locally; cloud behavior was not verified |
 | 2 | Full-stack E2E | `final-e2e.txt` | **PASS**: 54 expected, 0 unexpected, 0 skipped, 0 flaky against `cr-e2e-baseline` / `http://127.0.0.1:18090` after reseeding the isolated TEST catalog fixture |
 | 3 | Real browser matrix | commit `a964022`, `docs/qa/evidence/browser-matrix/SUMMARY.md` | **PASS**: guards 55 passed; sweeps chromium 20 / firefox 10 / webkit 20 |
 | 4 | Scanners via Docker | `docs/qa/evidence/scans/SCAN_SUMMARY.md`, commit `409aada` | **PASS**: Trivy fs/API image/web image 0 findings, OSV 0, one Gitleaks false positive reviewed |
@@ -17,14 +19,14 @@ Final static gates, executed after the last source change and recorded in `final
 
 ## Explicit user decisions (2026-12-01)
 
-- M2 remains **design-only**; the phrase "mongodb and removing hcl" did not override the earlier NOT APPROVED implementation boundary.
+- M2 remained **design-only** under the earlier decision; a later project-scope update removed cloud infrastructure.
 - The branch stays **local**; do not push or claim hosted CI success while the Lighthouse gate fails.
-- WAF and trusted-proxy decisions are **accepted as documented**: 60/1000 requests per IP per 300 s, dev CIDR `10.42.0.0/16`, deployed value `NOT VERIFIED`, no `terraform apply`.
+- WAF and trusted-proxy decisions were **accepted as documented** at that time: 60/1000 requests per IP per 300 s, dev CIDR `10.42.0.0/16`, deployed value `NOT VERIFIED`.
 
 ## Not done
 
 - No push to `origin` and no hosted CI verification, per the explicit keep-local decision above.
-- No `terraform apply`, no state/tfvars, no persistence change, no new repository dependency, no app-level rate limiting.
+- No cloud deployment, persistence change, new repository dependency, or app-level rate limiting occurred in the historical gate task.
 - No change to `docs/09-testing/FINAL_VALIDATION_MATRIX.md`.
 
 ## Deployment/topology caveat

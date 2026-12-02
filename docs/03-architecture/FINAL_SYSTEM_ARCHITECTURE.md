@@ -32,9 +32,9 @@ Redis stores shared HTTP sessions. It is not a cart, order or inventory source. 
 
 ## Deployable boundary and portability
 
-The local Compose environment supplies PostgreSQL, Redis, RabbitMQ, the API and static Nginx frontend. Optional observability services are local-only. Docker Compose integration tests run in hosted CI. Image and Terraform checks run in CI.
+The local Compose environment supplies PostgreSQL, Redis, RabbitMQ, the API and static Nginx frontend. Optional observability services are local-only. Docker Compose integration tests run in hosted CI. Container images and application dependencies are checked in CI.
 
-The AWS target is described in [AWS target architecture](AWS_TARGET_ARCHITECTURE.md) and Terraform modules. Terraform fmt, init without a backend, validate, TFLint and Checkov run in CI. No AWS resource, account-backed plan, or deployment was executed. Azure and Google Cloud are semantic mappings in [multi-cloud portability](MULTI_CLOUD_PORTABILITY.md), without provider infrastructure or adapters.
+Cloud provisioning is out of scope: no AWS, Azure or Google Cloud resources, account-backed plans, or deployments are implemented. The [multi-cloud portability](MULTI_CLOUD_PORTABILITY.md) document is a conceptual comparison, not provider infrastructure or an adapter.
 
 ## State ownership and recovery
 

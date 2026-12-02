@@ -1,5 +1,7 @@
 import { lazy, Suspense, useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
+import '../../styles/showcase.css'
+import '../../styles/visuals.css'
 import { useApiHealthStatus, type ApiHealthStatus } from '../../hooks/useApiHealthStatus'
 import { useDeferredGate } from '../../hooks/useDeferredGate'
 import { useLenis } from '../../hooks/useLenis'

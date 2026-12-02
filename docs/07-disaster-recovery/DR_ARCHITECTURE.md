@@ -1,6 +1,6 @@
 # Disaster recovery architecture
 
-**Status (2026-11-18):** recovery design and local PostgreSQL backup/isolated-restore tooling are implemented; scripts have PowerShell syntax validation only. Backup/restore scripts and consistency reporting have not been executed against Docker/PostgreSQL. Phase 8 Terraform defines RDS automated backups with seven-day retention, but no cloud resources or recovery drill exist.
+**Status:** recovery design and local PostgreSQL backup/isolated-restore tooling are documented; cloud provisioning is out of scope. Backup/restore scripts and consistency reporting have not been executed against Docker/PostgreSQL.
 
 ## Data classification and recovery order
 
@@ -9,7 +9,7 @@
 | PostgreSQL identity, catalog, inventory, carts, orders, payments, reservations, ledger, outbox, inbox | Critical durable source of truth | Restore a consistent backup or PITR point into isolation; validate invariants before application traffic |
 | RabbitMQ | Durable asynchronous transport; downstream of PostgreSQL | Restore broker persistence if available, then reconcile against outbox/inbox; republish only through controlled idempotent processing |
 | Redis | Shared HTTP session cache; not business authority | Losing it invalidates sessions and requires re-authentication; carts and orders remain in PostgreSQL |
-| Application images and Terraform | Reproducible deployment artifacts | Redeploy exact immutable image SHA and reviewed infrastructure source |
+| Application images and configuration | Reproducible deployment artifacts | Redeploy exact immutable image SHA and reviewed application source |
 | Observability volumes | Operational evidence | Retain independently where required; telemetry loss must not change business recovery correctness |
 | Secrets and encryption keys | Recovery dependency | Restore access through authorized secret/key systems; never include plaintext credentials in backups |
 
@@ -30,4 +30,4 @@
 
 The outbox is in the same PostgreSQL transaction as its business change. Restoring PostgreSQL therefore restores both committed business state and the corresponding pending event record. RabbitMQ and PostgreSQL are not a distributed transaction; duplicates are expected and inbox uniqueness/idempotent handlers are required. A broker backup alone is not authoritative. A Redis loss is a session outage, not a cart/order restore event.
 
-The Phase 8 Terraform target uses RDS PostgreSQL, ElastiCache Redis OSS and Amazon MQ RabbitMQ, but it has not been applied. Region failover, cross-region backup replication, provider failover, and cloud recovery have not been tested.
+The former cloud target described managed PostgreSQL, Redis and RabbitMQ services, but is not deployable from this repository. Region failover, cross-region backup replication, provider failover, and cloud recovery have not been tested.

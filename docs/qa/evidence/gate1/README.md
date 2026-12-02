@@ -46,7 +46,7 @@ Earlier failed runs are retained as `e2e-sweeps.log` (10 × 320 px overflow), `e
 | Firefox / WebKit Playwright projects | BLOCKED locally | Only Chromium browser directories exist under `C:\Users\karka\AppData\Local\ms-playwright`; CI installs all three |
 | Nginx production CSP header parity | NOT VERIFIED locally | Requires hosted/production-like Nginx; source policy is verified, runtime header is not |
 | ZAP baseline/full scan | NOT VERIFIED locally | Scanner configuration is in source; no local ZAP result |
-| Trivy / TFLint / Checkov / Gitleaks / OSV current results | NOT VERIFIED locally | Binaries NOT FOUND locally; scanner configuration was verified in source only |
+| Trivy / Gitleaks / OSV current results | NOT VERIFIED locally | Binaries NOT FOUND locally; scanner configuration was verified in source only |
 | Lighthouse performance/LCP gate | BLOCKED locally | `docs/qa/evidence/phase-d/lighthouse/summary.json` records mobile LCP failures on `/` (3079.7892 ms), `/platform` (3556.6545 ms) and `/catalog` (3462.4218 ms) |
 | Field INP | BLOCKED locally / CI required | `apps/web/scripts/run-lighthouse.mjs:113-118` explicitly marks it blocked locally |
 | `cdis webpage.docx` filename/content search | NOT FOUND | Case-insensitive repository search completed; not a blocked check |

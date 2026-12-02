@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff } from 'lucide-react'
+import '../styles/auth.css'
 import { ApiError, getDependencyHealth, getOutboxSummary, type OutboxSummary } from '../api'
 import { useAuth } from '../auth-context'
 import { AuthLayout } from '../components/layout/AuthLayout'

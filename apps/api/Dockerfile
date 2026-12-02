@@ -2,7 +2,11 @@
 FROM maven@sha256:407c4423cec0cf2981055bc2c6c0dc211d9605b6669279b95997f2d1c7e91e2c AS build
 WORKDIR /workspace
 COPY pom.xml .
-RUN mvn -q -ntp dependency:go-offline
+RUN for attempt in 1 2 3 4 5; do \
+      mvn -B -ntp dependency:go-offline && exit 0; \
+      if [ "$attempt" -eq 5 ]; then exit 1; fi; \
+      sleep $((attempt * 10)); \
+    done
 COPY src ./src
 RUN mvn -q -ntp verify
 

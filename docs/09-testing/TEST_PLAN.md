@@ -14,4 +14,4 @@
 | SEC-001 | source secret scan | no live credentials | gitleaks/scanner |
 | CI-001 | workflow syntax and permissions | YAML valid; read-only baseline; no credentials | review/linter |
 
-Known environment constraints at inspection: Maven and Terraform absent; Docker binary exists but daemon/Compose plugin must be tested. Do not mark skipped/blocked cases pass.
+Known environment constraints at inspection: Maven was absent; Docker binary exists but daemon/Compose plugin must be tested. Do not mark skipped/blocked cases pass.

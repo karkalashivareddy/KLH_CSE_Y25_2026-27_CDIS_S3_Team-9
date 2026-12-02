@@ -19,7 +19,7 @@ See [repository audit](REPOSITORY_AUDIT.md). At start: clean `main` at `d5ca594`
 
 ## 4. Architecture decisions
 
-ADR-001 modular monolith; ADR-002 Java 25/Spring Boot; ADR-003 PostgreSQL; ADR-004 Terraform planned/no stub; ADR-005 AWS target only; ADR-006 ECS Fargate before EKS; ADR-007 narrow provider ports; ADR-008 restore-first recovery; ADR-009 GitHub OIDC later; ADR-010 OpenTelemetry planned. Full alternatives/trade-offs are in `docs/04-architecture-decisions/`.
+ADR-001 modular monolith; ADR-002 Java 25/Spring Boot; ADR-003 PostgreSQL; ADR-005 AWS target only; ADR-006 ECS Fargate before EKS; ADR-007 narrow provider ports; ADR-008 restore-first recovery; ADR-009 GitHub OIDC later; ADR-010 OpenTelemetry planned. Full alternatives/trade-offs are in `docs/04-architecture-decisions/`.
 
 ## 5. Requirements and security foundation
 

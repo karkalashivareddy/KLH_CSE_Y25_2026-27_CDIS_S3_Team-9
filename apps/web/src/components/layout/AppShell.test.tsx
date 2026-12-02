@@ -49,7 +49,7 @@ describe('application shell', () => {
     expect(screen.getByRole('button', { name: 'Pause animations' })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'Account navigation' })).toBeInTheDocument()
-    expect(screen.getByText(/No cloud resources are deployed/)).toBeInTheDocument()
+    expect(screen.getByText(/Cloud provisioning is out of scope/)).toBeInTheDocument()
     await waitFor(() => expect(document.title).toBe('Shop — CloudResilience'))
   })
 })

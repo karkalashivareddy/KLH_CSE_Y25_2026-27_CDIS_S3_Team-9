@@ -4,7 +4,7 @@
 
 | Roll | Member | Initial focus |
 |---|---|---|
-| 2520030105 | Karkala Shiva Reddy | Architecture, cloud infrastructure, Terraform, DevSecOps, CI/CD, disaster recovery, integration |
+| 2520030105 | Karkala Shiva Reddy | Architecture, DevSecOps, CI/CD, disaster recovery, integration |
 | 2520030203 | Harivikash Katta | Backend modules, APIs, database, distributed systems, backend testing |
 | 2520030286 | Kari Prudhi Sai | Frontend, dashboard, observability UI, E2E testing, documentation support |
 

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import { useLenis } from '../../hooks/useLenis'
+import '../../styles/showcase.css'
+import '../../styles/visuals.css'
 import { useScrollspy } from '../../hooks/useScrollspy'
-import { PROJECT_STATUS } from '../../content/projectStatus'
 import { Badge } from '../ui/Badge'
 import { Card } from '../ui/Card'
 import { ArchitectureDiagram, ObservabilityPreview } from './DeferredDiagrams'
@@ -18,17 +18,9 @@ const sections = [
 const sectionIds = sections.map(({ id }) => id)
 
 export function PlatformShowcase() {
-  useLenis()
   const active = useScrollspy(sectionIds)
 
-  return <div className="platform-page cr-platform-page">
-    <div className="page-content cr-platform-intro">
-      <span className="eyebrow">PLATFORM DEEP DIVE</span>
-      <h1>Design decisions, without the hand-waving.</h1>
-      <p className="page-lead">A guided tour of the patterns in this repository. Diagrams are in-repo SVG/CSS, examples are labelled, and no live cloud telemetry is shown.</p>
-      <div className="cluster"><Badge tone="success">{PROJECT_STATUS.implemented}</Badge><Badge tone="warning">{PROJECT_STATUS.inProgress}</Badge><Badge tone="neutral">{PROJECT_STATUS.cloudShort}</Badge></div>
-    </div>
-
+  return <>
     <nav className="platform-scrollspy cr-platform-scrollspy" aria-label="Platform sections">
       {sections.map(({ id, label }) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>)}
     </nav>
@@ -106,7 +98,7 @@ export function PlatformShowcase() {
         <div className="cr-platform-grid">
           <Card className="cr-platform-info-card"><h3>Assets</h3><p>Local fonts and in-repo SVGs; no CDN requests.</p></Card>
           <Card className="cr-platform-info-card"><h3>Delivery</h3><p>Lazy route chunks keep the marketing shell small.</p></Card>
-          <Card className="cr-platform-info-card"><h3>Cloud</h3><p>Terraform source is statically validated; nothing is provisioned.</p></Card>
+          <Card className="cr-platform-info-card"><h3>Cloud</h3><p>Cloud deployment is out of scope; no cloud resources are provisioned.</p></Card>
         </div>
       </section>
 
@@ -117,5 +109,5 @@ export function PlatformShowcase() {
         <div className="cluster"><Link className="button button-primary button-md" to="/catalog">Shop the demo</Link><Link className="button button-secondary button-md" to="/recovery">Recovery status</Link></div>
       </section>
     </div>
-  </div>
+  </>
 }

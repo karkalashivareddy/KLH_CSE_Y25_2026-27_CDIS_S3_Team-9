@@ -64,7 +64,7 @@ describe('landing showcase', () => {
     expect(screen.getAllByRole('link', { name: 'Shop the demo' })).toHaveLength(1)
     expect(screen.getByText('Checking local API…')).toBeInTheDocument()
     expect(screen.getByText(/Real application connectivity only; no cloud telemetry is shown\./)).toBeInTheDocument()
-    expect(screen.getByText(/Phases 1–8 implemented\. Phases 9–10 in progress\. No AWS resources deployed\. Payments are simulated\. RTO\/RPO not measured\./)).toBeInTheDocument()
+    expect(screen.getByText(/Phases 1–7 implemented\. Phases 9–10 in progress\. Cloud provisioning is out of scope\. Payments are simulated\. RTO\/RPO not measured\./)).toBeInTheDocument()
     expect(screen.getAllByText('CloudResilience · Team 9').length).toBeGreaterThan(0)
     expect(screen.getByText('Not connected')).toBeInTheDocument()
     for (const name of ['Karkala Shiva Reddy', 'Harivikash Katta', 'Kari Prudhi Sai']) {
@@ -106,7 +106,7 @@ describe('landing showcase', () => {
     vi.stubGlobal('fetch', vi.fn().mockReturnValue(new Promise(() => undefined)))
     const { container } = renderOverview()
 
-    for (const [key, expected] of [['phases', '8'], ['cloud', '0'], ['team', '3'], ['recovery', '2']] as const) {
+    for (const [key, expected] of [['phases', '7'], ['cloud', '0'], ['team', '3'], ['recovery', '2']] as const) {
       await waitFor(() => expect(container.querySelector(`[data-cr-stat="${key}"] strong`)).toHaveTextContent(expected))
     }
     await waitFor(() => expect(document.documentElement.getAttribute('data-motion')).toBe('off'))

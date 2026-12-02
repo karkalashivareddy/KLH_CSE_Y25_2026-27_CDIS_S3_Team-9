@@ -153,7 +153,7 @@ Scanner configuration is verified in source. Actual current hosted scan results 
 | “Order/payment/audit/recovery entities conceptual” — `DATABASE_DESIGN.md:3` | Implemented in `V4__create_order_checkout_payment_schema.sql:1-143` and `V5__create_event_driven_processing_schema.sql:1-119` |
 | “API receives no DB credentials until persistence implemented” — `CONTAINER_ARCHITECTURE.md:3` | Compose supplies DB URL/user/password (`compose.yaml:18-20`); datasource config `application.yml:56-63` |
 
-Current deployment guides correctly state no AWS apply/deployment (`FINAL_DEPLOYMENT_GUIDE.md:3,47`; `AWS_DEPLOYMENT_GUIDE.md:3,44`).
+The historical deployment guide stated that no AWS deployment had occurred; the current project scope excludes cloud provisioning.
 
 ## 9. Local verification results
 

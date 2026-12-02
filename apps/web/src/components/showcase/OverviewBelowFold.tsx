@@ -87,10 +87,10 @@ export function OverviewBelowFold({ onOrderStoryNear }: { onOrderStoryNear?: () 
     <section className="cr-visual-section" data-cr-section="stats" aria-labelledby="stats-title">
       <SectionHeading id="stats-title" eyebrow="VERIFIED STATS" title="Counts with a source, not a growth chart." note="Values come from README and the repository; nothing here is live telemetry." />
       <p className="cr-visual-status-line">{PROJECT_STATUS.overviewSummary}</p>
-      <p className="cr-visual-status-line">Cloud providers: <strong>Not connected</strong>. Terraform source is statically validated only.</p>
+      <p className="cr-visual-status-line">Cloud providers: <strong>Not connected</strong>. Cloud deployment is out of scope.</p>
       <div className="cr-visual-stats">
-        <CountedStat label="Phases implemented" target={8} detail={PROJECT_STATUS.implementedDetail} testId="phases" />
-        <CountedStat label="AWS resources deployed" target={0} detail="Terraform is statically validated; nothing is provisioned." testId="cloud" />
+        <CountedStat label="Phases implemented" target={7} detail={PROJECT_STATUS.implementedDetail} testId="phases" />
+        <CountedStat label="AWS resources deployed" target={0} detail="Cloud infrastructure is not part of this project." testId="cloud" />
         <CountedStat label="Contributors named" target={3} detail="Team roster from README." testId="team" />
         <CountedStat label="Recovery measures open" target={2} detail="RTO and RPO remain unmeasured." testId="recovery" />
       </div>
@@ -110,7 +110,7 @@ export function OverviewBelowFold({ onOrderStoryNear }: { onOrderStoryNear?: () 
       <span className="eyebrow">TEAM</span>
       <h2 id="team-title">CloudResilience · Team 9</h2>
       <ul>
-        <li><strong>Karkala Shiva Reddy</strong><span>Architecture, cloud, Terraform, DevSecOps, CI/CD, resilience, integration</span></li>
+        <li><strong>Karkala Shiva Reddy</strong><span>Architecture, DevSecOps, CI/CD, resilience, integration</span></li>
         <li><strong>Harivikash Katta</strong><span>Backend, APIs, data, distributed systems, backend testing</span></li>
         <li><strong>Kari Prudhi Sai</strong><span>Frontend, dashboard, observability UI, E2E, documentation support</span></li>
       </ul>

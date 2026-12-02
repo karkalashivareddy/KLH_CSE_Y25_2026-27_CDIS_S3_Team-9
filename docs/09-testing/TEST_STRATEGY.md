@@ -10,6 +10,6 @@
 6. **Security:** negative authorization, malformed input, dependency/secrets/image/IaC scans.
 7. **Performance:** repeatable workload, data volume, hardware, duration, p95 and error budget; do not infer from unit tests.
 8. **Resilience:** dependency outage, retry/idempotency, backup restore, timed recovery, rollback and evidence.
-9. **Infrastructure:** Compose validation/health; later Terraform fmt/validate/plan policy without provisioning.
+9. **Deployment scope:** Compose validation/health. Cloud provisioning and provider-specific deployment validation are out of scope.
 
 Phase 2–4: run `mvn -B -ntp -f apps/api/pom.xml clean verify` for independent API unit/MockMvc checks. PostgreSQL/Flyway/Redis-session/cart integration tests are explicitly opt-in with `-DrunIntegrationTests=true`; CI enables them on Docker-capable GitHub runners. Without Docker they must be reported BLOCKED/SKIPPED, never as database/Redis integration PASS. The frontend suite covers registration, sign-in, session state, logout, access denial and customer cart states. Keep environment-dependent Docker/network results in the implementation report.

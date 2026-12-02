@@ -1,6 +1,6 @@
 # AWS target architecture
 
-**Status (2026-11-17):** AWS target design and Terraform source are implemented locally; hosted validation is pending. No AWS resources have been provisioned.
+**Status:** retained as historical design context only. Cloud provisioning and provider-specific deployment implementation are out of scope; no AWS resources have been provisioned.
 
 ## Design
 
@@ -22,7 +22,7 @@ flowchart TB
   KMS --> SM
 ```
 
-Terraform currently runs the built React assets in an unprivileged Nginx container on ECS. The ALB routes `/api/*` to the API and all other paths to the web service, preserving same-origin Spring Session/CSRF behavior. CloudFront with an S3 origin remains an optional future optimization, not an implemented resource. The ALB is the only internet-facing application target. API/web tasks and all data services use private address space; database subnets have no direct internet route.
+The former target design ran the built React assets in an unprivileged Nginx container on ECS. The ALB routed `/api/*` to the API and all other paths to the web service, preserving same-origin Spring Session/CSRF behavior. This is historical design context only and is not deployable from the current repository.
 
 | Responsibility | AWS target | Boundary and decision |
 |---|---|---|
@@ -31,7 +31,7 @@ Terraform currently runs the built React assets in an unprivileged Nginx contain
 | Database | RDS for PostgreSQL | Durable orders, inventory, carts, outbox, inbox and identity. Private DB subnet group; encryption, backups/PITR, deletion protection and explicit maintenance settings. |
 | Sessions | ElastiCache for Valkey or Redis OSS | Ephemeral shared HTTP session store only. Loss requires reauthentication; it does not lose business records. Validate Spring Data Redis/TLS and chosen engine behavior before deployment. |
 | Messaging | Amazon MQ for RabbitMQ | Existing AMQP publisher/consumer ports. Confirm supported RabbitMQ version, queue types, topology, TLS, confirms, DLX/retry behavior and quotas in the selected region. AWS states Amazon MQ does not support RabbitMQ streams; the current project uses queues, not streams. |
-| Secrets and keys | Secrets Manager + KMS | Inject references at task runtime; never place values in Terraform state, outputs, images or user data. |
+| Secrets and keys | Secrets Manager + KMS | A future deployment would inject references at task runtime and keep secret values out of images and user data. |
 | Telemetry | CloudWatch plus OpenTelemetry Collector/export | Keep application telemetry provider-neutral; review ingestion, retention and egress costs. |
 | Network | VPC, public edge subnets, private app subnets, isolated data subnets | Narrow security-group references; VPC endpoints where their fixed cost is lower than NAT/egress. |
 
@@ -54,4 +54,4 @@ Use ECS container health checks for liveness, ALB target checks for traffic read
 - [RDS encryption](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html) and [automated backup retention](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html).
 - [ElastiCache TLS](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/in-transit-encryption.html) and [IAM authentication](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth-iam.html).
 
-These pages establish documented service capability, not account enablement, regional availability, compatibility testing, Terraform validation, or deployment.
+This page describes service capabilities, not account enablement, regional availability, compatibility testing, or deployment.

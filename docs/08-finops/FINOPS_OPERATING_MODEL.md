@@ -4,7 +4,7 @@
 
 ## Principles and ownership
 
-- Tag every provisioned resource with `Project=CloudResilience`, `Environment`, `Owner`, and `ManagedBy=Terraform`; add `CostCenter` when an owner defines one.
+- Tag every future provisioned resource with `Project=CloudResilience`, `Environment`, and `Owner`; add `CostCenter` when an owner defines one.
 - Assign a named environment owner to approve sizing, retention, budgets and teardown. Review spend and untagged resources monthly after deployment.
 - Distinguish design estimates, calculator estimates, invoices and measured utilization. Never present estimates as actual bills or savings.
 - Set budget alerts before deployment; alerts notify, they do not cap spending. Do not assume free-tier eligibility or promotional credits.

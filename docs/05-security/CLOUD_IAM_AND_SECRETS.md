@@ -1,6 +1,6 @@
 # Cloud IAM and secrets
 
-**Status:** controls implemented in Terraform source; no AWS account, IAM role, secret or KMS key has been created.
+**Status:** conceptual guidance only; no AWS account, IAM role, secret or KMS key has been created. Cloud infrastructure is out of scope.
 
 ## Human and workload identities
 
@@ -11,7 +11,7 @@
 
 ## Secret lifecycle
 
-Store database, broker, and cache credentials in AWS Secrets Manager, encrypted by KMS. Terraform uses ephemeral password generation and write-only RDS, ElastiCache, and Secrets Manager arguments; the Amazon MQ CloudFormation template contains a Secrets Manager dynamic reference instead of a password. Secret values are not written to Terraform state or plans. Applications receive only the secret references required by the API task execution role. Do not log secret values or environment dumps. Verify these provider/service semantics again before upgrades; the Amazon MQ password reference is resolved by CloudFormation during broker create/update.
+For a future, separately approved cloud deployment, store database, broker, and cache credentials in a managed secrets service and encrypt them with provider-managed keys. Applications should receive only the secret references they require. Do not log secret values or environment dumps. Verify provider/service semantics before deployment.
 
 Define an owner, scope, rotation interval, expiry/rotation method, revocation procedure, audit trail and incident response for each credential. Test rotation in a non-production environment, including connection pool refresh/reconnect behavior. Prefer temporary IAM credentials for AWS API calls. ElastiCache supports IAM authentication for compatible Valkey/Redis OSS versions with TLS, but the application client and Spring configuration must be verified before adopting it; password-based AUTH through Secrets Manager is the fallback target.
 

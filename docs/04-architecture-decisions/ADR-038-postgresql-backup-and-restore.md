@@ -5,7 +5,7 @@
 
 ## Context
 
-PostgreSQL stores identity, catalog, inventory, cart, orders, payments, reservations, outbox and inbox. A persistent Docker volume is not a recoverable backup. Cloud target Terraform defines RDS automated backups, but no cloud system is provisioned and no restore evidence exists.
+PostgreSQL stores identity, catalog, inventory, cart, orders, payments, reservations, outbox and inbox. A persistent Docker volume is not a recoverable backup. Managed cloud backups are a future design option; no cloud system is provisioned and no cloud restore evidence exists.
 
 ## Decision
 

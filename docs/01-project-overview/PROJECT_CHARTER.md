@@ -20,6 +20,6 @@ Real payments or card data; production customer accounts; public cloud deploymen
 
 ## Constraints and success measures
 
-Local-first; no paid cloud resources without explicit authorization; Java 25/Spring Boot 4.x, React/TypeScript/Vite, PostgreSQL/Redis, Docker Compose, Terraform planned. Proposed Phase 1 acceptance: frontend lint/typecheck/unit/build pass; API Maven tests/package and health route pass; Compose config and service health validated where Docker is available; no credentials committed; docs label future capabilities and state actual validation truthfully.
+Local-first; cloud provisioning is out of scope; Java 25/Spring Boot 4.x, React/TypeScript/Vite, PostgreSQL/Redis and Docker Compose. Proposed Phase 1 acceptance: frontend lint/typecheck/unit/build pass; API Maven tests/package and health route pass; Compose config and service health validated where Docker is available; no credentials committed; docs label future capabilities and state actual validation truthfully.
 
 **Risks:** Java 25/new Spring major dependency compatibility, unavailable Maven/Docker, academic timeline, and fabricated telemetry risk. Mitigations: pin and test; document blockers; avoid premature services; show no invented ops values. Related: [requirements](../02-requirements/REQUIREMENTS_SPECIFICATION.md), ADR-001/002/005.

@@ -1,14 +1,10 @@
 # S1 — edge rate limiting (status updated)
 
-**Implemented:** 2026-11-30 on `feat/mongodb-premium-redesign`. **Status:** **effective locally; NOT effective in the AWS design as written.** No application dependency, route, guard, API contract or E2E hook was changed. The CSP header in `apps/web/nginx.conf` remains exactly `img-src 'self' https: data:`; S5 is unchanged.
+**Implemented:** 2026-11-30 on `feat/mongodb-premium-redesign`. **Status:** local/Compose only; cloud ingress is out of scope. No application dependency, route, guard, API contract or E2E hook was changed. The CSP header in `apps/web/nginx.conf` remains exactly `img-src 'self' https: data:`; S5 is unchanged.
 
-## Critical topology finding
+## Deployment boundary
 
-Terraform inspection showed that the ALB listener routes `/api/*` directly to the API target group (`infrastructure/terraform/environments/dev/app.tf:266-280`) and `/actuator*` to a fixed 404 (`:282-300`). The web target group receives only the default HTTPS action (`:252-264`) and health checks on `/`.
-
-Therefore the Nginx `limit_req` locations for `/api/v1/auth/login|register`, `/api/v1/auth/csrf` and `/api/v1/checkout` **do not apply to AWS traffic**. They protect local/Compose traffic only, where Nginx proxies `/api/` to the API (`apps/web/nginx.conf`). The status is explicitly **effective locally; NOT effective in the AWS design as written**.
-
-The AWS edge fix is a separate WAF change documented in `docs/security/S1_WAF_RATE_LIMITS.md`. No application-level rate limiting and no new dependency was added.
+The Nginx `limit_req` locations for `/api/v1/auth/login|register`, `/api/v1/auth/csrf` and `/api/v1/checkout` protect local/Compose traffic, where Nginx proxies `/api/` to the API (`apps/web/nginx.conf`). Cloud ingress and edge controls are not implemented.
 
 ## Nginx policy (local / Compose only)
 
@@ -30,14 +26,14 @@ real_ip_recursive on;
 
 Defaults and wiring:
 
-- Default value: `10.42.0.0/16`, from the Terraform dev `vpc_cidr` default (`infrastructure/terraform/environments/dev/variables.tf:24-28`).
+- Default value: `10.42.0.0/16`, configured for the local Compose network.
 - `apps/web/Dockerfile`: `ARG`/`ENV TRUSTED_PROXY_CIDR=10.42.0.0/16`; template copied to `/etc/nginx/templates/default.conf.template`; build-time render keeps `nginx -t` meaningful.
 - `compose.yaml`: `TRUSTED_PROXY_CIDR: ${TRUSTED_PROXY_CIDR:-10.42.0.0/16}` on the `web` service.
-- `infrastructure/terraform/environments/dev/app.tf`: ECS web task environment sets `TRUSTED_PROXY_CIDR = var.vpc_cidr`.
+- No cloud task or deployment configuration exists in this repository.
 
-With `real_ip_recursive on`, Nginx walks the XFF chain right-to-left, skips addresses inside the configured trusted range, and uses the rightmost untrusted address. An ALB appends the real client IP to the chain, so a client-supplied leading XFF entry cannot choose the bucket. If a request arrives from outside the trusted range, its XFF is ignored entirely and the direct peer is used.
+With `real_ip_recursive on`, Nginx walks the XFF chain right-to-left, skips addresses inside the configured trusted range, and uses the rightmost untrusted address. If a request arrives from outside the trusted range, its XFF is ignored entirely and the direct peer is used.
 
-**Deployed value NOT VERIFIED.** No AWS resources are deployed and no tfvars/state exists in the repo. The user directed use of the default dev VPC CIDR. Deployment must confirm the actual VPC CIDR / ALB subnets and set `TRUSTED_PROXY_CIDR` accordingly. Trusting the whole VPC range is broader than trusting only ALB subnet IPs; it remains safe only while the security group restricts web port `8080` to the ALB security group.
+This setting only applies to local Compose. There is no cloud deployment or deployed value to verify.
 
 ## Verification actually run
 
@@ -67,6 +63,5 @@ Full evidence: `docs/qa/evidence/s1-real-ip/README.md`.
 
 ## Not claimed
 
-- No deployed ALB/WAF behaviour is claimed.
+- No cloud ingress behaviour is claimed.
 - No hosted CI or runtime Nginx header-parity result is claimed.
-- The WAF rules in `docs/security/S1_WAF_RATE_LIMITS.md` were statically validated only; no `terraform apply` was run.

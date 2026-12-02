@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import './styles/routes-commerce.css'
 import { type CartItem } from './api'
 import { useAuth } from './auth-context'
 import { useCart } from './cart-context'
