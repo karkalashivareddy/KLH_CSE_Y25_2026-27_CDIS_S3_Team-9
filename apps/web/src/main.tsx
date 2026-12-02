@@ -9,7 +9,7 @@ import './styles/base.css'
 import './styles/components.css'
 
 const pathname = window.location.pathname
-if (pathname === '/') void import('./catalog')
+if (pathname === '/' || pathname === '/catalog') void import('./catalog')
 if (pathname === '/cart') void import('./cart')
 if (pathname === '/checkout') void import('./orders')
 if (pathname === '/platform') void import('./pages/Platform')
