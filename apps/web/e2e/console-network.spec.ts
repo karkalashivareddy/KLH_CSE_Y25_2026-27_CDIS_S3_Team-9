@@ -7,7 +7,7 @@ test.describe('console/network guard', () => {
     const guards = installRuntimeGuards(page)
     await installMockApi(page, { role: 'guest' })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { name: /Build resilience/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Shop the collection/i })).toBeVisible()
 
     const origin = new URL(baseURL ?? 'http://127.0.0.1:5174').origin
     const externalRequests = guards.requestFailures.filter((entry) => !entry.includes(origin))

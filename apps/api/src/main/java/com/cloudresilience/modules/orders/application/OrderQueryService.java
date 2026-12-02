@@ -8,7 +8,7 @@ import com.cloudresilience.modules.orders.application.OrderViews.Page;
 import com.cloudresilience.modules.orders.application.OrderViews.Payment;
 import com.cloudresilience.modules.orders.domain.OrderStatus;
 import com.cloudresilience.modules.orders.domain.PaymentStatus;
-import java.time.Instant;
+import com.cloudresilience.modules.orders.api.ShippingAddress;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -21,12 +21,16 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class OrderQueryService {
+    private static final String ORDER_BY_ID = """
+            SELECT o.*,s.recipient,s.line1,s.line2,s.city,s.region,s.postal_code,s.country_code
+            FROM customer_orders o LEFT JOIN order_shipping s ON s.order_id=o.id WHERE o.id=?
+            """;
     private final JdbcTemplate jdbc;
     public OrderQueryService(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
     @Transactional(readOnly = true)
     public Order customerOrder(UUID customerId, UUID orderId) {
-        return load("SELECT * FROM customer_orders WHERE id=? AND customer_id=?", orderId, customerId);
+        return load(ORDER_BY_ID + " AND o.customer_id=?", orderId, customerId);
     }
 
     @Transactional(readOnly = true)
@@ -37,11 +41,11 @@ public class OrderQueryService {
                 SELECT id FROM customer_orders WHERE customer_id=?
                 ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?
                 """, (rs, row) -> rs.getObject(1, UUID.class), customerId, size, Math.multiplyExact(page, size));
-        return page(ids.stream().map(id -> load("SELECT * FROM customer_orders WHERE id=? AND customer_id=?", id, customerId)).toList(), page, size, total);
+        return page(ids.stream().map(id -> load(ORDER_BY_ID + " AND o.customer_id=?", id, customerId)).toList(), page, size, total);
     }
 
     @Transactional(readOnly = true)
-    public Order adminOrder(UUID orderId) { return load("SELECT * FROM customer_orders WHERE id=?", orderId); }
+    public Order adminOrder(UUID orderId) { return load(ORDER_BY_ID, orderId); }
 
     @Transactional(readOnly = true)
     public Page<Order> adminOrders(int page, int size, OrderStatus status, String query) {
@@ -101,7 +105,7 @@ public class OrderQueryService {
                 rs.getTimestamp("created_at").toInstant()), order.id());
         return new Order(order.id(), order.orderNumber(), order.status(), order.paymentStatus(), order.subtotal(),
                 order.discountAmount(), order.taxAmount(), order.shippingAmount(), order.totalAmount(), order.currency(),
-                order.cancellationReason(), order.createdAt(), order.updatedAt(), List.copyOf(items), List.copyOf(history));
+                order.cancellationReason(), order.createdAt(), order.updatedAt(), List.copyOf(items), List.copyOf(history), order.shippingAddress());
     }
 
     private Order mapOrder(java.sql.ResultSet rs) throws java.sql.SQLException {
@@ -110,7 +114,10 @@ public class OrderQueryService {
                 rs.getBigDecimal("subtotal"), rs.getBigDecimal("discount_amount"), rs.getBigDecimal("tax_amount"),
                 rs.getBigDecimal("shipping_amount"), rs.getBigDecimal("total_amount"), rs.getString("currency").trim(),
                 rs.getString("cancellation_reason"), rs.getTimestamp("created_at").toInstant(),
-                rs.getTimestamp("updated_at").toInstant(), List.of(), List.of());
+                rs.getTimestamp("updated_at").toInstant(), List.of(), List.of(),
+                rs.getString("recipient") == null ? null : new ShippingAddress(rs.getString("recipient"),
+                        rs.getString("line1"), rs.getString("line2"), rs.getString("city"), rs.getString("region"),
+                        rs.getString("postal_code"), rs.getString("country_code")));
     }
 
     private void validatePage(int page, int size) {

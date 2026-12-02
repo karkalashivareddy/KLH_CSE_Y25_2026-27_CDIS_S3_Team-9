@@ -91,6 +91,11 @@ try {
   await page.goto(new URL('/cart', baseURL).toString(), { waitUntil: 'domcontentloaded' })
   await page.getByRole('link', { name: 'Continue to checkout' }).waitFor()
   await page.getByRole('link', { name: 'Continue to checkout' }).click()
+  await page.getByLabel('Recipient name').fill('Test Shopper')
+  await page.getByLabel('Street address').fill('17 Sample Road')
+  await page.getByLabel('City').fill('Hyderabad')
+  await page.getByLabel('Postal code').fill('500001')
+  await page.getByLabel('Two-letter country code').fill('IN')
   await page.getByRole('button', { name: /Place order/ }).click()
   await page.getByRole('heading', { name: 'Order details' }).waitFor()
 

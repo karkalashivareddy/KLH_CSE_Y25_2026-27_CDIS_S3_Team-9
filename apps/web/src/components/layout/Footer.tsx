@@ -13,7 +13,7 @@ export function Footer() {
         {PROJECT_STATUS.footerSummary}
       </p>
       <nav aria-label="Footer navigation">
-        <Link to="/">Overview</Link>
+        <Link to="/overview">Overview</Link>
         <Link to="/platform">Platform</Link>
         <Link to="/catalog">Catalog</Link>
         <Link to="/architecture">Architecture</Link>

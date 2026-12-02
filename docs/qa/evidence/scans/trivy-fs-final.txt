@@ -1,0 +1,24 @@
+
+infrastructure/terraform/environments/dev/app.tf (terraform)
+============================================================
+Tests: 1 (SUCCESSES: 0, FAILURES: 1)
+Failures: 1 (HIGH: 1, CRITICAL: 0)
+
+AVD-AWS-0053 (HIGH): Load balancer is exposed publicly.
+════════════════════════════════════════
+There are many scenarios in which you would want to expose a load balancer to the wider internet, but this check exists as a warning to prevent accidental exposure of internal assets. You should ensure that this resource should be exposed publicly.
+
+
+See https://avd.aquasec.com/misconfig/avd-aws-0053
+────────────────────────────────────────
+ infrastructure/terraform/environments/dev/app.tf:101
+   via infrastructure/terraform/environments/dev/app.tf:99-115 (aws_lb.application)
+────────────────────────────────────────
+  99   resource "aws_lb" "application" {
+ ...   
+ 101 [   internal                   = false
+ ...   
+ 115   }
+────────────────────────────────────────
+
+

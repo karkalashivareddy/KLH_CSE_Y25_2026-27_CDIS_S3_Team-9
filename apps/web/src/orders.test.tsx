@@ -120,6 +120,7 @@ describe('simulated checkout', () => {
       if (url.includes('/auth/csrf')) return json({ headerName: 'X-XSRF-TOKEN', token: 'csrf-token' })
       if (url === '/api/v1/cart') return json(cart)
       if (url.includes('/checkout')) {
+        expect(JSON.parse(String(init?.body)).shippingAddress.line1).toBe('17 Sample Road')
         attempts += 1
         const headers = init?.headers as Record<string, string> | undefined
         keys.push(headers?.['Idempotency-Key'] ?? '')
@@ -134,6 +135,11 @@ describe('simulated checkout', () => {
     expect(screen.getByText('One key per attempt')).toBeTruthy()
     expect(screen.getByText(/A fresh idempotency key is created for each submission/)).toBeTruthy()
 
+    fireEvent.change(screen.getByLabelText('Recipient name'), { target: { value: 'Test Shopper' } })
+    fireEvent.change(screen.getByLabelText('Street address'), { target: { value: '17 Sample Road' } })
+    fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Hyderabad' } })
+    fireEvent.change(screen.getByLabelText('Postal code'), { target: { value: '500001' } })
+    fireEvent.change(screen.getByLabelText('Two-letter country code'), { target: { value: 'IN' } })
     const placeOrder = screen.getByRole('button', { name: /Place order/ })
     await act(async () => {
       placeOrder.dispatchEvent(new MouseEvent('click', { bubbles: true }))

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { ApiError, cancelOrder, checkout, getAdminOrder, getAdminOrderSummary, getAdminOrders, getOrder, getOrders, updateOrderStatus, type Order, type OrderStatus, type OrderSummary } from './api'
-import { useCart } from './cart'
+import { ApiError, cancelOrder, checkout, getAdminOrder, getAdminOrderSummary, getAdminOrders, getOrder, getOrders, updateOrderStatus, type Order, type OrderStatus, type OrderSummary, type ShippingAddress } from './api'
+import { useCart } from './cart-context'
 import { Button } from './components/ui/Button'
 import { ConfirmDialog, ErrorPanel, OfflineNotice, RefreshBadge, SkeletonLines } from './components/commerce/CommerceStates'
 import { useOffline } from './components/commerce/useOffline'
@@ -9,6 +9,14 @@ import { useOffline } from './components/commerce/useOffline'
 const statuses: OrderStatus[] = ['PENDING_PAYMENT', 'CONFIRMED', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED', 'PAYMENT_FAILED']
 const money = (value: number, currency: string) => `${currency} ${Number(value).toFixed(2)}`
 const pretty = (value: string) => value.toLowerCase().replaceAll('_', ' ')
+
+function ShipTo({ address }: { address: Order['shippingAddress'] }) {
+  if (!address) return null
+  return <section><h2>Ship to</h2><address>{address.recipient}<br />{address.line1}<br />
+    {address.line2 && <>{address.line2}<br /></>}
+    {[address.city, address.region, address.postalCode].filter(Boolean).join(', ')}<br />{address.countryCode}
+  </address></section>
+}
 
 function OrderItems({ order }: { order: Order }) {
   return <div className="order-items rc-order-items">{order.items.map((item) => <article className="order-line rc-order-line" key={item.itemId}>
@@ -145,6 +153,7 @@ export function OrderDetailPage() {
         <span className="order-status rc-order-status">{order.paymentStatus === 'SUCCEEDED' ? 'Payment succeeded' : `Payment ${pretty(order.paymentStatus)}`}</span>
       </div>
       <OrderItems order={order} />
+      <ShipTo address={order.shippingAddress} />
       <dl className="order-totals rc-order-totals">
         <div><dt>Subtotal</dt><dd>{money(order.subtotal, order.currency)}</dd></div>
         <div><dt>Discount</dt><dd>−{money(order.discountAmount, order.currency)}</dd></div>
@@ -176,7 +185,16 @@ export function CheckoutPage() {
   const pendingRef = useRef(false)
   const idempotencyKey = useRef('')
 
+  const addressForm = useRef<HTMLFormElement>(null)
   async function submit() {
+    const form = addressForm.current
+    if (!form || !form.reportValidity()) return
+    const fields = new FormData(form)
+    const field = (name: keyof ShippingAddress) => String(fields.get(name) ?? '').trim()
+    const address: ShippingAddress = {
+      recipient: field('recipient'), line1: field('line1'), line2: field('line2'), city: field('city'),
+      region: field('region'), postalCode: field('postalCode'), countryCode: field('countryCode').toUpperCase(),
+    }
     if (!cart?.items.length || pendingRef.current) return
     pendingRef.current = true
     setPending(true)
@@ -186,7 +204,7 @@ export function CheckoutPage() {
     }
     const key = idempotencyKey.current
     try {
-      const order = await checkout(cart.items.map(({ productId, quantity }) => ({ productId, quantity })), key)
+      const order = await checkout(cart.items.map(({ productId, quantity }) => ({ productId, quantity })), key, address)
       await refresh()
       navigate(`/orders/${order.id}`, { replace: true, state: { checkoutComplete: true } })
     } catch (failure) {
@@ -222,6 +240,18 @@ export function CheckoutPage() {
       <div><span className="rc-source-dot" aria-hidden="true" /><strong>One key per attempt</strong><p>A fresh idempotency key is created for each submission; New attempt starts over explicitly.</p></div>
       <div><span className="rc-source-dot" aria-hidden="true" /><strong>Simulated only</strong><p>No payment details are collected and no charge is made.</p></div>
     </section>
+    <form ref={addressForm} id="checkout-shipping" className="order-detail-card rc-order-card"
+      onSubmit={(event) => { event.preventDefault(); void submit() }}>
+      <fieldset disabled={pending}><legend>Shipping address</legend>
+        <label>Recipient name<input name="recipient" autoComplete="shipping name" maxLength={120} required pattern=".*\S.*" /></label>
+        <label>Street address<input name="line1" autoComplete="shipping address-line1" maxLength={200} required pattern=".*\S.*" /></label>
+        <label>Apartment or suite (optional)<input name="line2" autoComplete="shipping address-line2" maxLength={200} /></label>
+        <label>City<input name="city" autoComplete="shipping address-level2" maxLength={100} required pattern=".*\S.*" /></label>
+        <label>State or region (optional)<input name="region" autoComplete="shipping address-level1" maxLength={100} /></label>
+        <label>Postal code<input name="postalCode" autoComplete="shipping postal-code" maxLength={20} required pattern=".*\S.*" /></label>
+        <label>Two-letter country code<input name="countryCode" autoComplete="shipping country" maxLength={2} required pattern="[A-Za-z]{2}" /></label>
+      </fieldset>
+    </form>
     <section className="order-detail-card rc-order-card" aria-busy={pending}>
       <div className="order-items rc-order-items">{cart.items.map((item) => <article className="order-line rc-order-line" key={item.itemId}>
         <div><strong>{item.name}</strong><small>{item.sku} · {item.quantity} × {money(item.unitPrice, item.currency)}</small>{(!item.productAvailable || item.availableQuantity < item.quantity) && <small className="availability-warning">Availability will be verified at checkout.</small>}</div>
@@ -230,7 +260,7 @@ export function CheckoutPage() {
       <div className="checkout-total rc-checkout-total"><strong>Current estimated total</strong><strong>{money(cart.subtotal, cart.currency)}</strong></div>
       <p className="field-hint rc-field-hint">The amount is calculated from the current catalog at checkout. Taxes, discounts, and shipping are currently zero.</p>
       {pending && <p role="status" className="rc-refresh">Checking stock and simulating payment…</p>}
-      <Button disabled={pending} onClick={() => void submit()}>{pending ? 'Processing simulated payment…' : `Place order · ${money(cart.subtotal, cart.currency)}`}</Button>
+      <Button disabled={pending} type="submit" form="checkout-shipping">{pending ? 'Processing simulated payment…' : `Place order · ${money(cart.subtotal, cart.currency)}`}</Button>
     </section>
   </div>
 }
@@ -402,6 +432,7 @@ export function AdminOrderDetailPage() {
       <h1>{order.orderNumber}</h1>
       <p>{pretty(order.status)} · {money(order.totalAmount, order.currency)}</p>
       <OrderItems order={order} />
+      <ShipTo address={order.shippingAddress} />
       <section className="order-timeline rc-order-timeline"><h2>Status history</h2>{order.history.map((event) => <p key={event.eventId}>{pretty(event.toStatus)} · {new Date(event.createdAt).toLocaleString()}</p>)}</section>
     </>}
   </div>

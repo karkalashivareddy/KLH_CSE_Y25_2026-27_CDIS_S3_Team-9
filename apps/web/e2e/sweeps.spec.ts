@@ -29,7 +29,7 @@ const viewports = process.env.E2E_FULL_SWEEP === '1' ? allViewports : defaultVie
 const themes: Array<'dark' | 'light'> = process.env.E2E_FULL_SWEEP === '1' ? ['dark', 'light'] : ['dark']
 
 const routes: SweepRoute[] = [
-  { name: 'home', path: '/', mock: { role: 'guest' }, waitFor: /Build resilience/ },
+  { name: 'home', path: '/', mock: { role: 'guest' }, waitFor: /Shop the collection/ },
   { name: 'catalog', path: '/catalog', mock: { role: 'guest' }, waitFor: /Explore products/ },
   { name: 'login', path: '/login', mock: { role: 'guest' }, waitFor: /Sign in/ },
   { name: 'cart-customer', path: '/cart', mock: { role: 'customer', cartEmpty: false }, waitFor: /Cart/ },

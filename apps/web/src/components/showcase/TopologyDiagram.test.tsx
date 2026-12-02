@@ -12,7 +12,7 @@ describe('TopologyDiagram', () => {
     expect(screen.getByRole('group', { name: /browser makes synchronous requests/i })).toBeInTheDocument()
     expect(screen.getByText(/Solid arrows: synchronous request\/response/)).toBeInTheDocument()
     expect(screen.getByText(/Dashed arrows: asynchronous outbox publication/)).toBeInTheDocument()
-    expect(screen.getByText(/PostgreSQL is the current source of truth; MongoDB is a planned migration/)).toBeInTheDocument()
+    expect(screen.getByText(/PostgreSQL is the sole authoritative persistence layer for application data/)).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent('Local API status: UP')
     expect(container.querySelectorAll('.cr-topo-arrow-sync').length).toBeGreaterThan(0)
     expect(container.querySelectorAll('.cr-topo-arrow-async').length).toBeGreaterThan(0)

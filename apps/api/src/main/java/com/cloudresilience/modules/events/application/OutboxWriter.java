@@ -17,7 +17,6 @@ import org.springframework.stereotype.Service;
 public class OutboxWriter {
     private final JdbcTemplate jdbc;
     private final EventEnvelopeCodec codec;
-
     public OutboxWriter(JdbcTemplate jdbc, EventEnvelopeCodec codec) {
         this.jdbc = jdbc;
         this.codec = codec;

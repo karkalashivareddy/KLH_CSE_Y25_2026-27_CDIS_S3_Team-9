@@ -4,7 +4,7 @@ import { useScrollspy } from '../../hooks/useScrollspy'
 import { PROJECT_STATUS } from '../../content/projectStatus'
 import { Badge } from '../ui/Badge'
 import { Card } from '../ui/Card'
-import { ArchitectureDiagram, ObservabilityPreview } from './Diagrams'
+import { ArchitectureDiagram, ObservabilityPreview } from './DeferredDiagrams'
 
 const sections = [
   { id: 'architecture', label: 'Architecture' },
@@ -45,7 +45,7 @@ export function PlatformShowcase() {
           <dl>
             <div><dt>State</dt><dd>PostgreSQL is the current source of truth for orders, inventory and carts. The API validates every write before it commits.</dd></div>
             <div><dt>Propagation</dt><dd>Business state and its outbox record commit together in PostgreSQL. RabbitMQ publication and consumer effects are asynchronous and idempotent.</dd></div>
-            <div><dt>Planned migration</dt><dd>MongoDB is a planned, gated migration only. It is not live and not authoritative; the design is recorded in <code>docs/migration/01-mongodb-migration-plan.md</code>.</dd></div>
+            <div><dt>Database</dt><dd>PostgreSQL is the authoritative persistence layer for commerce, identity, inventory, orders, and outbox records.</dd></div>
           </dl>
         </div>
       </section>

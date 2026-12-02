@@ -10,8 +10,8 @@ VALUES ('60000000-0000-4000-8000-000000000003','E2E-FIXTURE-001','E2E Fixture Pr
 ON CONFLICT (id) DO NOTHING;
 WITH inserted_inventory AS (
     INSERT INTO inventory(id,product_id,quantity_on_hand,quantity_reserved,version)
-    VALUES ('60000000-0000-4000-8000-000000000004','60000000-0000-4000-8000-000000000003',5,0,1)
-    ON CONFLICT (product_id) DO NOTHING
+    VALUES ('60000000-0000-4000-8000-000000000004','60000000-0000-4000-8000-000000000003',100,0,1)
+    ON CONFLICT (product_id) DO UPDATE SET quantity_on_hand=100, quantity_reserved=0, updated_at=CURRENT_TIMESTAMP
     RETURNING product_id, quantity_on_hand, quantity_reserved
 )
 INSERT INTO inventory_movements(

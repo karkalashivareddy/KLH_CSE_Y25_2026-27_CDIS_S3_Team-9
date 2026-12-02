@@ -1,0 +1,19 @@
+{
+  "route": "/login",
+  "theme": "dark",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "project": "firefox-desktop",
+  "timestamp": "2026-12-02T03:57:07.720Z",
+  "horizontalOverflow": false,
+  "overflowElements": [],
+  "bodyOverflowX": "visible",
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "cspViolations": [],
+  "axeViolations": []
+}

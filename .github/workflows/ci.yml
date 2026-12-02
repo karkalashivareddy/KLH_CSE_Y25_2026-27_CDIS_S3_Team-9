@@ -57,6 +57,8 @@ jobs:
       - name: Install Playwright browsers
         working-directory: apps/web
         run: npx playwright install --with-deps chromium firefox webkit
+      - name: Validate all Compose profiles
+        run: docker compose --profile "*" config --quiet
       - name: Start local API and dependencies
         run: docker compose up -d --build --wait --wait-timeout 180 api
       - name: Seed isolated E2E catalog fixture

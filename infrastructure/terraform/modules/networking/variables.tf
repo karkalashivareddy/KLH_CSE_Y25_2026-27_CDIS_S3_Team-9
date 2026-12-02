@@ -23,3 +23,10 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+
+variable "kms_key_arn" {
+  description = "Customer-managed KMS key ARN used for flow log bucket encryption."
+  type        = string
+  nullable    = false
+}

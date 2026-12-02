@@ -10,7 +10,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class OutboxRepository {
     private final JdbcTemplate jdbc;
-
     public OutboxRepository(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
     /**
@@ -19,7 +18,7 @@ public class OutboxRepository {
      * are reclaimed so a crashed publisher cannot strand an event.
      */
     public List<OutboxEvent> claimDue(int batchSize, String owner, int leaseSeconds) {
-        return jdbc.query("""
+        List<OutboxEvent> claimed = jdbc.query("""
                 WITH claimed AS (
                     SELECT id FROM outbox_events
                     WHERE (status = 'PENDING' AND next_attempt_at <= CURRENT_TIMESTAMP)
@@ -39,6 +38,7 @@ public class OutboxRepository {
                 rs.getString("event_type"), rs.getInt("event_version"), rs.getString("payload"),
                 rs.getInt("attempt_count"), rs.getObject("correlation_id", UUID.class)),
                 batchSize, owner, leaseSeconds);
+        return claimed;
     }
 
     public boolean markPublished(UUID id, String owner) {

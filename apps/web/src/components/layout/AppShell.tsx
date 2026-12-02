@@ -2,7 +2,7 @@ import { useCallback, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { LogOut, UserRound } from 'lucide-react'
 import { useAuth } from '../../auth-context'
-import { useCart } from '../../cart'
+import { useCart } from '../../cart-context'
 import { PROJECT_STATUS } from '../../content/projectStatus'
 import { useTheme } from '../../theme-context'
 import { useDocumentMeta } from '../../lib/useDocumentMeta'
@@ -37,7 +37,15 @@ export function AppShell({ children }: { children: ReactNode }) {
     ? location.pathname === href
     : location.pathname === href || location.pathname.startsWith(`${href}/`)
   const currentLabel = mainLinks.find((item) => isActive(item.href))?.label
-    ?? (location.pathname.startsWith('/admin') ? 'Administration' : 'Account')
+    ?? (location.pathname === '/platform'
+      ? 'Platform'
+      : location.pathname.startsWith('/admin')
+        ? 'Administration'
+        : location.pathname.startsWith('/orders')
+          ? 'Orders'
+          : location.pathname.startsWith('/products')
+            ? 'Product details'
+            : 'Account')
 
   return <>
     <a className="skip-link" href="#main-content">Skip to main content</a>
@@ -82,7 +90,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </aside>
       <div className="main-column">
-        <div className="topbar"><span className="breadcrumb">CloudResilience <span aria-hidden="true">/</span> <strong>{currentLabel}</strong></span>{motionPaused && <span className="motion-pill" role="status">Motion paused{systemReducedMotion ? ' by system setting' : ''}</span>}<span className="env-pill"><span className="status-dot" /> {PROJECT_STATUS.environment}</span></div>
+        <div className="topbar"><span className="breadcrumb">CloudResilience <span aria-hidden="true">/</span> <strong>{currentLabel}</strong></span>{motionPaused && <span className="motion-pill" role="status">Motion paused{systemReducedMotion ? ' by system setting' : ''}</span>}<span className="env-pill" title={PROJECT_STATUS.environment}><span className="status-dot" aria-hidden="true" /><span className="env-pill-label">{PROJECT_STATUS.environment}</span></span></div>
         <OfflineBanner onRetry={() => window.location.reload()} />
         <main className="main-area" id="main-content" tabIndex={-1}><div className="route-enter" key={location.pathname}>{children}</div></main>
         <Footer />

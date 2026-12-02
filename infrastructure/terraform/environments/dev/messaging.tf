@@ -1,6 +1,6 @@
 resource "aws_sns_topic" "rabbitmq_stack_events" {
   name              = "${local.name}-rabbitmq-stack-events"
-  kms_master_key_id = "alias/aws/sns"
+  kms_master_key_id = aws_kms_key.application.arn
   tags              = local.common_tags
 }
 

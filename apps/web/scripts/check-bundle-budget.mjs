@@ -7,8 +7,18 @@ const distDir = path.resolve(root, process.argv[2] ?? 'dist')
 const assetsDir = path.join(distDir, 'assets')
 const maxInitialGzipBytes = 180 * 1024
 
-function isInitialJs(name) {
-  return /^index-.*\.js$/.test(name)
+function initialScriptNames(html) {
+  const names = new Set()
+  for (const tag of html.match(/<script[^>]*>/g) ?? []) {
+    const match = tag.match(/src="([^"]+\.js)"/)
+    if (match) names.add(path.basename(match[1]))
+  }
+  for (const tag of html.match(/<link[^>]*>/g) ?? []) {
+    if (!/rel="modulepreload"/.test(tag)) continue
+    const match = tag.match(/href="([^"]+\.js)"/)
+    if (match) names.add(path.basename(match[1]))
+  }
+  return names
 }
 
 async function main() {
@@ -20,9 +30,11 @@ async function main() {
     process.exit(2)
   }
 
+  const html = await readFile(path.join(distDir, 'index.html'), 'utf8')
+  const initialNames = initialScriptNames(html)
   const jsFiles = entries.filter((entry) => entry.isFile() && entry.name.endsWith('.js'))
   if (jsFiles.length === 0) {
-    console.error(`BLOCKED locally / CI required: no JS assets found in ${assetsDir}`)
+    console.error('BLOCKED locally / CI required: no JS assets found in dist/assets')
     process.exit(2)
   }
 
@@ -33,7 +45,7 @@ async function main() {
     const content = await readFile(fullPath)
     const gzipBytes = gzipSync(content, { level: 9 }).length
     const info = await stat(fullPath)
-    const initial = isInitialJs(file.name)
+    const initial = initialNames.has(file.name)
     if (initial) initialTotal += gzipBytes
     report.push({ name: file.name, bytes: info.size, gzipBytes, initial })
   }

@@ -6,18 +6,12 @@
     "height": 844
   },
   "project": "chromium-desktop",
-  "timestamp": "2026-11-28T17:15:25.665Z",
+  "timestamp": "2026-12-02T03:55:43.427Z",
   "horizontalOverflow": false,
   "overflowElements": [
-    "span.cr-visual-aurora",
-    "ul.(no class)",
-    "li.(no class)",
-    "li.(no class)",
-    "li.(no class)",
-    "li.(no class)",
-    "li.(no class)",
-    "ul.(no class)"
+    "span.cr-visual-aurora"
   ],
+  "bodyOverflowX": "visible",
   "consoleErrors": [],
   "consoleWarnings": [],
   "pageErrors": [],

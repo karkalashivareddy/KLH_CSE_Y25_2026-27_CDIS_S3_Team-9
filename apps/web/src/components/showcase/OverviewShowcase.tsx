@@ -1,77 +1,24 @@
-import {
-  Activity,
-  Database,
-  GitBranch,
-  Network,
-  ShieldCheck,
-  Workflow,
-} from 'lucide-react'
-import type { ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useAnimatedCount } from '../../hooks/useAnimatedCount'
 import { useApiHealthStatus, type ApiHealthStatus } from '../../hooks/useApiHealthStatus'
+import { useDeferredGate } from '../../hooks/useDeferredGate'
 import { useLenis } from '../../hooks/useLenis'
-import { PROJECT_STATUS } from '../../content/projectStatus'
 import { Button } from '../ui/Button'
-import {
-  ArchitectureDiagram,
-  CiTimeline,
-  EcgLine,
-  FailureDrillDiagram,
-  ObservabilityPreview,
-  ResilienceMap,
-  TopologyDiagram,
-} from './Diagrams'
 import {
   Aurora,
   CursorGlow,
   GlowPulse,
   GridBackdrop,
-  ImageReveal,
-  MagneticLink,
-  Marquee,
   Noise,
   ParallaxField,
   ScrollProgressLine,
   ShimmerLine,
   Spotlight,
   TextReveal,
-  TiltCard,
 } from './Effects'
-import { OrderStory } from './OrderStory'
+import { EcgLine, ResilienceMap, TopologyDiagram } from './HeroDiagrams'
 
-const stack = ['React', 'Spring Boot', 'PostgreSQL', 'RabbitMQ', 'Redis', 'TypeScript', 'Vitest', 'Nginx']
-
-const capabilities = [
-  { icon: ShieldCheck, title: 'Security posture', body: 'Server-managed sessions, backend authorization and CSRF-protected writes. Client role checks are presentation only.' },
-  { icon: Network, title: 'Runtime topology', body: 'A modular monolith with an outbox, idempotent consumers and Redis reserved for shared sessions.' },
-  { icon: Activity, title: 'Honest observability', body: 'GET /api/v1/health is the only live signal shown. Every other preview is explicitly labelled.' },
-  { icon: Workflow, title: 'Event flow', body: 'Checkout records business state and status history with a deterministic, auditable path.' },
-  { icon: Database, title: 'Durable state', body: 'PostgreSQL owns orders, inventory and carts; no browser storage holds a token or session ID.' },
-  { icon: GitBranch, title: 'Validated delivery', body: 'Lint, typecheck, Vitest and the production build run locally and in hosted CI.' },
-]
-
-function SectionHeading({ eyebrow, title, note, id }: { eyebrow: string; title: string; note?: string; id: string }) {
-  return <div className="cr-visual-section-head">
-    <span className="eyebrow">{eyebrow}</span>
-    <h2 id={id}>{title}</h2>
-    {note ? <p>{note}</p> : null}
-    <span className="cr-visual-label">Illustrative simulation</span>
-  </div>
-}
-
-function Stat({ label, value, detail, testId }: { label: string; value: number; detail: string; testId: string }) {
-  return <article className="cr-visual-stat" data-cr-stat={testId}>
-    <strong>{value}</strong>
-    <h3>{label}</h3>
-    <p>{detail}</p>
-  </article>
-}
-
-function CountedStat({ label, target, detail, testId }: { label: string; target: number; detail: string; testId: string }) {
-  const value = useAnimatedCount(target)
-  return <Stat label={label} value={value} detail={detail} testId={testId} />
-}
+const OverviewBelowFold = lazy(() => import('./OverviewBelowFold').then((module) => ({ default: module.OverviewBelowFold })))
 
 function HealthStatus({ status }: { status: ApiHealthStatus }) {
   const message = status.state === 'loading'
@@ -107,7 +54,7 @@ function Hero() {
       </h1>
       <p className="cr-visual-hero-lead">A secure, cost-conscious foundation for exploring cloud-native commerce and disaster recovery. Real application connectivity only; no cloud telemetry is shown.</p>
       <div className="cluster">
-        <MagneticLink className="button button-primary button-lg" to="/catalog">Shop the demo</MagneticLink>
+        <Link className="button button-primary button-lg cr-visual-magnetic" to="/catalog">Shop the demo</Link>
         <Link className="button button-secondary button-lg" to="/platform">Explore the platform</Link>
       </div>
       <HealthStatus status={apiStatus} />
@@ -121,87 +68,27 @@ function Hero() {
   </section>
 }
 
-function Bento({ icon: Icon, title, body }: { icon: typeof ShieldCheck; title: string; body: ReactNode }) {
-  return <TiltCard className="cr-visual-bento-card glass gradient-border">
-    <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
-    <h3>{title}</h3>
-    <p>{body}</p>
-  </TiltCard>
-}
-
 export function OverviewShowcase() {
-  useLenis()
+  const [gsapReady, setGsapReady] = useState(false)
+  const onOrderStoryNear = useCallback(() => setGsapReady(true), [])
+  useLenis(gsapReady)
+  const [sentinelRef, activated, visible] = useDeferredGate<HTMLSpanElement>()
 
   return <div className="cr-visual-landing">
     <ScrollProgressLine />
 
     <Hero />
 
-    <section className="cr-visual-marquee-section" data-cr-section="tech-marquee" aria-label="Technology stack marquee">
-      <span className="cr-visual-label">Illustrative simulation</span>
-      <Marquee items={stack} label="Technologies used in this repository" />
-    </section>
-
-    <section className="cr-visual-section" data-cr-section="capabilities" aria-labelledby="capabilities-title">
-      <SectionHeading id="capabilities-title" eyebrow="CAPABILITIES" title="Built to be inspected, not just admired." note="Each card maps to implemented repository work." />
-      <div className="cr-visual-bento">
-        {capabilities.map((item) => <Bento key={item.title} {...item} />)}
-      </div>
-    </section>
-
-    <section className="cr-visual-section" data-cr-section="architecture-drill" aria-labelledby="architecture-drill-title">
-      <SectionHeading id="architecture-drill-title" eyebrow="ARCHITECTURE + FAILURE DRILL" title="Find the seam before the failure does." note="Topology and drill are in-repo SVG/CSS, not cloud telemetry." />
-      <div className="cr-visual-diagram-pair">
-        <ImageReveal><ArchitectureDiagram /></ImageReveal>
-        <ImageReveal><FailureDrillDiagram /></ImageReveal>
-      </div>
-    </section>
-
-    <OrderStory />
-
-    <section className="cr-visual-section" data-cr-section="stats" aria-labelledby="stats-title">
-      <SectionHeading id="stats-title" eyebrow="VERIFIED STATS" title="Counts with a source, not a growth chart." note="Values come from README and the repository; nothing here is live telemetry." />
-      <p className="cr-visual-status-line">{PROJECT_STATUS.overviewSummary}</p>
-      <p className="cr-visual-status-line">Cloud providers: <strong>Not connected</strong>. Terraform source is statically validated only.</p>
-      <div className="cr-visual-stats">
-        <CountedStat label="Phases implemented" target={8} detail={PROJECT_STATUS.implementedDetail} testId="phases" />
-        <CountedStat label="AWS resources deployed" target={0} detail="Terraform is statically validated; nothing is provisioned." testId="cloud" />
-        <CountedStat label="Contributors named" target={3} detail="Team roster from README." testId="team" />
-        <CountedStat label="Recovery measures open" target={2} detail="RTO and RPO remain unmeasured." testId="recovery" />
-      </div>
-    </section>
-
-    <section className="cr-visual-section" data-cr-section="observability" aria-labelledby="observability-title">
-      <SectionHeading id="observability-title" eyebrow="OBSERVABILITY PREVIEW" title="A preview is a preview, never a live metric." note="Only the health card above reads the local API." />
-      <ObservabilityPreview />
-    </section>
-
-    <section className="cr-visual-section" data-cr-section="ci-timeline" aria-labelledby="ci-title">
-      <SectionHeading id="ci-title" eyebrow="CI + STATUS TIMELINE" title="Where the work actually stands." note="The hosted CI badge remains the source of truth for the current commit." />
-      <CiTimeline />
-    </section>
-
-    <section className="cr-visual-section cr-visual-team" data-cr-section="team" aria-labelledby="team-title">
-      <span className="eyebrow">TEAM</span>
-      <h2 id="team-title">CloudResilience · Team 9</h2>
-      <ul>
-        <li><strong>Karkala Shiva Reddy</strong><span>Architecture, cloud, Terraform, DevSecOps, CI/CD, resilience, integration</span></li>
-        <li><strong>Harivikash Katta</strong><span>Backend, APIs, data, distributed systems, backend testing</span></li>
-        <li><strong>Kari Prudhi Sai</strong><span>Frontend, dashboard, observability UI, E2E, documentation support</span></li>
-      </ul>
-    </section>
-
-    <section className="cr-visual-final-cta" data-cr-section="final-cta" aria-labelledby="final-cta-title">
-      <Aurora className="cr-visual-aurora--subtle" />
-      <span className="eyebrow">KEEP EXPLORING</span>
-      <h2 id="final-cta-title">Inspect the decisions behind the demo.</h2>
-      <p>Read the platform deep dive or the honest recovery status. No cloud account is connected in this phase.</p>
-      <div className="cluster">
-        <Link className="button button-secondary button-md" to="/platform">Explore the platform</Link>
-        <Link className="button button-ghost button-md" to="/recovery">Recovery status</Link>
-      </div>
-    </section>
-
-    <footer className="cr-visual-footer">CloudResilience · Team 9 <span>{PROJECT_STATUS.local}</span></footer>
+    <div
+      className="cr-visual-deferred-gate"
+      data-cr-deferred={activated ? 'active' : 'pending'}
+      data-cr-animations={visible ? 'active' : 'idle'}
+      aria-hidden={activated ? undefined : true}
+    >
+      <span ref={sentinelRef} className="cr-visual-sentinel" aria-hidden="true" />
+      {activated
+        ? <Suspense fallback={<div className="cr-visual-deferred-placeholder" aria-hidden="true" />}><OverviewBelowFold onOrderStoryNear={onOrderStoryNear} /></Suspense>
+        : <div className="cr-visual-deferred-placeholder" aria-hidden="true" />}
+    </div>
   </div>
 }

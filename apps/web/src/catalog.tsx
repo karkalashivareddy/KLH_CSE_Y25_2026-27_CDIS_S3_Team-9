@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ApiError, adjustInventory, createCategory, createProduct, getAdminCategories, getAdminProducts, getCategories, getInventory, getProduct, getProducts, initializeInventory, releaseInventory, reserveInventory, updateCategory, updateProduct, updateProductStatus, type Category, type Product, type ProductPage } from './api'
 import { useAuth } from './auth-context'
-import { useCart } from './cart'
+import { useCart } from './cart-context'
 import { Button } from './components/ui/Button'
 import { ConfirmDialog, ErrorPanel, OfflineNotice, RefreshBadge, SkeletonGrid, SkeletonLines } from './components/commerce/CommerceStates'
 import { ProductPlaceholder } from './components/commerce/ProductPlaceholder'
@@ -33,7 +33,7 @@ function ProductImage({ product, detail = false }: { product: Product; detail?: 
   return <ProductPlaceholder seed={product.id || product.sku} label={product.name} compact={!detail} />
 }
 
-export function CatalogPage() {
+export function CatalogPage({ storefront = false }: { storefront?: boolean } = {}) {
   const { user } = useAuth()
   const offline = useOffline()
   const [params, setParams] = useSearchParams()
@@ -69,7 +69,7 @@ export function CatalogPage() {
     let active = true
     if (hasData.current) setRefreshing(true)
     else setLoading(true)
-    getProducts({ page: filters.page, q: filters.q || undefined, categoryId: filters.categoryId || undefined })
+    getProducts({ page: filters.page, sort: filters.sort, direction: filters.direction, q: filters.q || undefined, categoryId: filters.categoryId || undefined })
       .then((result) => {
         if (!active) return
         setPage(result)
@@ -83,17 +83,9 @@ export function CatalogPage() {
         setRefreshing(false)
       })
     return () => { active = false }
-  }, [filters.page, filters.q, filters.categoryId, retryToken])
+  }, [filters.sort, filters.direction, filters.page, filters.q, filters.categoryId, retryToken])
 
-  const products = useMemo(() => {
-    const items = [...(page?.content ?? [])]
-    const direction = filters.direction === 'asc' ? 1 : -1
-    return items.sort((left, right) => {
-      const a = filters.sort === 'price' ? Number(left.price) : left.name.toLowerCase()
-      const b = filters.sort === 'price' ? Number(right.price) : right.name.toLowerCase()
-      return a < b ? -direction : a > b ? direction : 0
-    })
-  }, [page, filters.sort, filters.direction])
+  const products = page?.content ?? []
 
   function writeFilters(next: Partial<ReturnType<typeof readFilters>>) {
     const merged = { ...filters, ...next }
@@ -113,27 +105,43 @@ export function CatalogPage() {
   }
 
   return <div className="page-content catalog-page rc-catalog" data-testid="catalog-page">
-    <header className="rc-page-heading"><span className="eyebrow">PRODUCT CATALOG</span><h1>Explore products</h1><p>Live catalog data from the CloudResilience API.</p></header>
-    <p className="rc-source-note"><span className="rc-source-dot" aria-hidden="true" />Source: local API · active products only · prices are authoritative at checkout</p>
+    {storefront ? <header className="store-cover">
+      <div className="store-cover-copy">
+        <span className="store-wordmark">CloudResilience Store</span>
+        <h1>Shop the collection</h1>
+        <p>Explore desk accessories and everyday carry essentials.</p>
+        <a href="#catalog-q">Browse products <span aria-hidden="true">↘</span></a>
+      </div>
+      <div className="store-still-life" aria-hidden="true">
+        <div className="store-felt" /><div className="store-tray"><i /><i /></div><div className="store-notebook" />
+      </div>
+    </header> : <header className="rc-page-heading"><span className="eyebrow">Product catalog</span><h1>Explore products</h1></header>}
     {offline && <OfflineNotice onRetry={() => setRetryToken((value) => value + 1)} />}
     <form className="catalog-filters rc-filters" onSubmit={(event) => { event.preventDefault(); writeFilters({ q: query, categoryId, page: 0 }) }}>
-      <label htmlFor="catalog-q">Search products</label>
-      <input id="catalog-q" aria-label="Search products" type="search" autoComplete="off" inputMode="search" maxLength={120} value={query} placeholder="Name or SKU" onChange={(event) => setQuery(event.target.value)} />
-      <small className="rc-field-hint" id="catalog-q-hint">Matches product names and SKUs in the live catalog.</small>
-      <label htmlFor="catalog-category">Category</label>
-      <select id="catalog-category" aria-label="Category" value={categoryId} onChange={(event) => setCategoryId(event.target.value)}>
-        <option value="">All categories</option>
-        {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
-      </select>
-      <label htmlFor="catalog-sort">Sort by</label>
-      <select id="catalog-sort" value={filters.sort} aria-describedby="catalog-sort-hint" onChange={(event) => writeFilters({ sort: event.target.value as SortField, page: 0 })}>
-        <option value="name">Name</option><option value="price">Price</option>
-      </select>
-      <label htmlFor="catalog-direction">Direction</label>
-      <select id="catalog-direction" value={filters.direction} aria-describedby="catalog-sort-hint" onChange={(event) => writeFilters({ direction: event.target.value as Direction, page: 0 })}>
-        <option value="asc">Ascending</option><option value="desc">Descending</option>
-      </select>
-      <small className="rc-field-hint rc-field-hint-wide" id="catalog-sort-hint">Sorting applies to the current page of live API results.</small>
+      <div className="catalog-filter-field">
+        <label htmlFor="catalog-q">Search products</label>
+        <input id="catalog-q" aria-label="Search products" type="search" autoComplete="off" inputMode="search" maxLength={100} value={query} placeholder="Name or SKU" onChange={(event) => setQuery(event.target.value)} />
+      </div>
+      <div className="catalog-filter-field">
+        <label htmlFor="catalog-category">Category</label>
+        <select id="catalog-category" aria-label="Category" value={categoryId} onChange={(event) => setCategoryId(event.target.value)}>
+          <option value="">All categories</option>
+          {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+        </select>
+      </div>
+      <div className="catalog-filter-field">
+        <label htmlFor="catalog-sort">Sort by</label>
+        <select id="catalog-sort" value={filters.sort} onChange={(event) => writeFilters({ q: query, categoryId, sort: event.target.value as SortField, page: 0 })}>
+          <option value="name">Name</option><option value="price">Price</option>
+        </select>
+      </div>
+      <div className="catalog-filter-field">
+        <label htmlFor="catalog-direction">Direction</label>
+        <select id="catalog-direction" value={filters.direction} onChange={(event) => writeFilters({ q: query, categoryId, direction: event.target.value as Direction, page: 0 })}>
+          <option value="asc">Ascending</option><option value="desc">Descending</option>
+        </select>
+      </div>
+      {(filters.q || filters.categoryId) && <Button type="button" variant="secondary" onClick={clearFilters}>Reset search</Button>}
       <Button type="submit">Apply filters</Button>
     </form>
     {categoriesError && <p className="rc-inline-error rc-inline-notice" id="catalog-category-error">{categoriesError} <Button variant="ghost" size="sm" onClick={() => setRetryToken((value) => value + 1)}>Retry</Button></p>}
@@ -142,7 +150,7 @@ export function CatalogPage() {
     {refreshing && page && <RefreshBadge testId="catalog-refreshing" />}
     {!loading && page?.content.length === 0 && !error && <section className="empty-state rc-empty" data-testid="catalog-empty"><h2>No products found</h2><p>Try another search or category. Active products will appear here.</p><Button variant="secondary" onClick={clearFilters}>Clear filters</Button></section>}
     <section className="product-grid rc-product-grid" aria-label="Products" aria-busy={refreshing} data-testid="catalog-results">
-      {page && <p className="rc-results-summary">{page.totalElements} live products · page {page.page + 1} of {page.totalPages}</p>}
+      {page && page.totalPages > 0 && <p className="rc-results-summary">{page.totalElements} live products · page {page.page + 1} of {page.totalPages}</p>}
       {products.map((product) => <ProductCard key={product.id} product={product} canAdd={Boolean(user?.roles.includes('CUSTOMER'))} />)}
     </section>
     {page && page.totalPages > 1 && <nav className="pagination rc-pagination" aria-label="Product pages">

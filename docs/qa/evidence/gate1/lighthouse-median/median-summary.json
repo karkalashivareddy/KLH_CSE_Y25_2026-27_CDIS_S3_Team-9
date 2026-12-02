@@ -33,81 +33,81 @@
         {
           "run": 1,
           "values": {
-            "performance": 56.99999999999999,
-            "largest-contentful-paint": 3889.8142499999994,
-            "total-blocking-time": 3801.437149999999,
-            "cumulative-layout-shift": 0
+            "performance": 74,
+            "largest-contentful-paint": 3170.2422500000002,
+            "total-blocking-time": 772,
+            "cumulative-layout-shift": 0.0002855947710756698
           },
-          "fetchTime": "2026-11-30T17:25:58.486Z"
+          "fetchTime": "2026-12-01T08:54:56.021Z"
         },
         {
           "run": 2,
           "values": {
-            "performance": 56.99999999999999,
-            "largest-contentful-paint": 4047.9431999999997,
-            "total-blocking-time": 3396.0142000000005,
-            "cumulative-layout-shift": 0.0129895485794949
+            "performance": 86,
+            "largest-contentful-paint": 3047.3517500000003,
+            "total-blocking-time": 356,
+            "cumulative-layout-shift": 0
           },
-          "fetchTime": "2026-11-30T17:26:13.029Z"
+          "fetchTime": "2026-12-01T08:55:08.907Z"
         },
         {
           "run": 3,
           "values": {
-            "performance": 62,
-            "largest-contentful-paint": 3920.5082,
-            "total-blocking-time": 1460.37295,
-            "cumulative-layout-shift": 0.0129895485794949
+            "performance": 92,
+            "largest-contentful-paint": 3095.7262499999997,
+            "total-blocking-time": 147,
+            "cumulative-layout-shift": 0.013246307634138664
           },
-          "fetchTime": "2026-11-30T17:26:26.976Z"
+          "fetchTime": "2026-12-01T08:55:19.899Z"
         },
         {
           "run": 4,
           "values": {
-            "performance": 68,
-            "largest-contentful-paint": 3705.5175999999997,
-            "total-blocking-time": 964.5,
-            "cumulative-layout-shift": 0.0129895485794949
+            "performance": 89,
+            "largest-contentful-paint": 3006.969,
+            "total-blocking-time": 267,
+            "cumulative-layout-shift": 0.013228266594444914
           },
-          "fetchTime": "2026-11-30T17:26:39.487Z"
+          "fetchTime": "2026-12-01T08:55:31.313Z"
         },
         {
           "run": 5,
           "values": {
-            "performance": 77,
-            "largest-contentful-paint": 3619.5197499999995,
-            "total-blocking-time": 509.99604999999997,
-            "cumulative-layout-shift": 0.0129895485794949
+            "performance": 85,
+            "largest-contentful-paint": 3107.7904999999996,
+            "total-blocking-time": 377.3580999999998,
+            "cumulative-layout-shift": 0.0002748000943375036
           },
-          "fetchTime": "2026-11-30T17:26:52.732Z"
+          "fetchTime": "2026-12-01T08:55:41.670Z"
         }
       ],
       "stats": {
         "performance": {
-          "median": 62,
-          "min": 56.99999999999999,
-          "max": 77,
-          "spread": 20.000000000000007,
+          "median": 86,
+          "min": 74,
+          "max": 92,
+          "spread": 18,
           "samples": 5
         },
         "largest-contentful-paint": {
-          "median": 3889.8142499999994,
-          "min": 3619.5197499999995,
-          "max": 4047.9431999999997,
-          "spread": 428.42345000000023,
+          "median": 3095.7262499999997,
+          "min": 3006.969,
+          "max": 3170.2422500000002,
+          "spread": 163.2732500000002,
           "samples": 5
         },
         "total-blocking-time": {
-          "median": 1460.37295,
-          "min": 509.99604999999997,
-          "max": 3801.437149999999,
-          "spread": 3291.441099999999,
+          "median": 356,
+          "min": 147,
+          "max": 772,
+          "spread": 625,
           "samples": 5
         },
         "cumulative-layout-shift": {
-          "median": 0.0129895485794949,
+          "median": 0.0002855947710756698,
           "min": 0,
-          "max": 0.0129895485794949,
-          "spread": 0.0129895485794949,
+          "max": 0.013246307634138664,
+          "spread": 0.013246307634138664,
           "samples": 5
         }
       },
@@ -124,78 +124,78 @@
         {
           "run": 1,
           "values": {
-            "performance": 67,
-            "largest-contentful-paint": 3743.6962500000004,
-            "total-blocking-time": 1012.2607500000004,
-            "cumulative-layout-shift": 0
+            "performance": 83,
+            "largest-contentful-paint": 3225.666625,
+            "total-blocking-time": 426,
+            "cumulative-layout-shift": 0.0002748000943375036
           },
-          "fetchTime": "2026-11-30T17:27:06.432Z"
+          "fetchTime": "2026-12-01T08:55:51.693Z"
         },
         {
           "run": 2,
           "values": {
-            "performance": 74,
-            "largest-contentful-paint": 3348.186,
-            "total-blocking-time": 761,
+            "performance": 66,
+            "largest-contentful-paint": 3544.375799999999,
+            "total-blocking-time": 1219,
             "cumulative-layout-shift": 0
           },
-          "fetchTime": "2026-11-30T17:27:17.001Z"
+          "fetchTime": "2026-12-01T08:56:02.138Z"
         },
         {
           "run": 3,
           "values": {
-            "performance": 69,
-            "largest-contentful-paint": 3827.4976000000006,
-            "total-blocking-time": 819.3751999999997,
-            "cumulative-layout-shift": 0
+            "performance": 94,
+            "largest-contentful-paint": 3011.4964000000004,
+            "total-blocking-time": 66,
+            "cumulative-layout-shift": 0.0002748000943375036
           },
-          "fetchTime": "2026-11-30T17:27:28.053Z"
+          "fetchTime": "2026-12-01T08:56:13.208Z"
         },
         {
           "run": 4,
           "values": {
-            "performance": 68,
-            "largest-contentful-paint": 3430.0802999999996,
-            "total-blocking-time": 1166.5000000000002,
-            "cumulative-layout-shift": 0
+            "performance": 95,
+            "largest-contentful-paint": 2997.9729000000007,
+            "total-blocking-time": 22,
+            "cumulative-layout-shift": 0.0002748000943375036
           },
-          "fetchTime": "2026-11-30T17:27:39.496Z"
+          "fetchTime": "2026-12-01T08:56:20.382Z"
         },
         {
           "run": 5,
           "values": {
-            "performance": 80,
-            "largest-contentful-paint": 3307.2404999999994,
-            "total-blocking-time": 491.5,
+            "performance": 94,
+            "largest-contentful-paint": 3023.3897999999995,
+            "total-blocking-time": 34,
             "cumulative-layout-shift": 0.0002748000943375036
           },
-          "fetchTime": "2026-11-30T17:27:50.851Z"
+          "fetchTime": "2026-12-01T08:56:27.410Z"
         }
       ],
       "stats": {
         "performance": {
-          "median": 69,
-          "min": 67,
-          "max": 80,
-          "spread": 13,
+          "median": 94,
+          "min": 66,
+          "max": 95,
+          "spread": 29,
           "samples": 5
         },
         "largest-contentful-paint": {
-          "median": 3430.0802999999996,
-          "min": 3307.2404999999994,
-          "max": 3827.4976000000006,
-          "spread": 520.2571000000012,
+          "median": 3023.3897999999995,
+          "min": 2997.9729000000007,
+          "max": 3544.375799999999,
+          "spread": 546.4028999999982,
           "samples": 5
         },
         "total-blocking-time": {
-          "median": 819.3751999999997,
-          "min": 491.5,
-          "max": 1166.5000000000002,
-          "spread": 675.0000000000002,
+          "median": 66,
+          "min": 22,
+          "max": 1219,
+          "spread": 1197,
           "samples": 5
         },
         "cumulative-layout-shift": {
-          "median": 0,
+          "median": 0.0002748000943375036,
           "min": 0,
           "max": 0.0002748000943375036,
           "spread": 0.0002748000943375036,
@@ -203,9 +203,9 @@
         }
       },
       "verdict": {
-        "performance": "FAIL",
+        "performance": "PASS",
         "largest-contentful-paint": "FAIL",
-        "total-blocking-time": "FAIL",
+        "total-blocking-time": "PASS",
         "cumulative-layout-shift": "PASS"
       }
     },
@@ -215,88 +215,88 @@
         {
           "run": 1,
           "values": {
-            "performance": 81,
-            "largest-contentful-paint": 1050.0234,
-            "total-blocking-time": 809.4883,
-            "cumulative-layout-shift": 0
+            "performance": 100,
+            "largest-contentful-paint": 907.6866,
+            "total-blocking-time": 10,
+            "cumulative-layout-shift": 0.0002748000943375036
           },
-          "fetchTime": "2026-11-30T17:28:02.151Z"
+          "fetchTime": "2026-12-01T08:56:34.425Z"
         },
         {
           "run": 2,
           "values": {
-            "performance": 81,
-            "largest-contentful-paint": 1049.3528000000001,
-            "total-blocking-time": 783.3235999999999,
-            "cumulative-layout-shift": 0
+            "performance": 100,
+            "largest-contentful-paint": 907.6822,
+            "total-blocking-time": 30.999999999999773,
+            "cumulative-layout-shift": 0.0002748000943375036
           },
-          "fetchTime": "2026-11-30T17:28:12.376Z"
+          "fetchTime": "2026-12-01T08:56:41.071Z"
         },
         {
           "run": 3,
           "values": {
-            "performance": 76,
-            "largest-contentful-paint": 1093.5715,
-            "total-blocking-time": 1172.21425,
-            "cumulative-layout-shift": 0
+            "performance": 87,
+            "largest-contentful-paint": 960.7302999999999,
+            "total-blocking-time": 501.13485000000037,
+            "cumulative-layout-shift": 0.0002748000943375036
           },
-          "fetchTime": "2026-11-30T17:28:22.713Z"
+          "fetchTime": "2026-12-01T08:56:48.884Z"
         },
         {
           "run": 4,
           "values": {
-            "performance": 80,
-            "largest-contentful-paint": 1042.5411,
-            "total-blocking-time": 845.5000000000002,
-            "cumulative-layout-shift": 0
+            "performance": 95,
+            "largest-contentful-paint": 2975.2825,
+            "total-blocking-time": 26,
+            "cumulative-layout-shift": 0.0002748000943375036
           },
-          "fetchTime": "2026-11-30T17:28:32.864Z"
+          "fetchTime": "2026-12-01T08:56:57.587Z"
         },
         {
           "run": 5,
           "values": {
-            "performance": 84,
-            "largest-contentful-paint": 1041.9131,
-            "total-blocking-time": 642.5434500000003,
-            "cumulative-layout-shift": 0
+            "performance": 93,
+            "largest-contentful-paint": 1044.1502,
+            "total-blocking-time": 326.9249,
+            "cumulative-layout-shift": 0.0002748000943375036
           },
-          "fetchTime": "2026-11-30T17:28:42.755Z"
+          "fetchTime": "2026-12-01T08:57:06.638Z"
         }
       ],
       "stats": {
         "performance": {
-          "median": 81,
-          "min": 76,
-          "max": 84,
-          "spread": 8,
+          "median": 95,
+          "min": 87,
+          "max": 100,
+          "spread": 13,
           "samples": 5
         },
         "largest-contentful-paint": {
-          "median": 1049.3528000000001,
-          "min": 1041.9131,
-          "max": 1093.5715,
-          "spread": 51.65840000000003,
+          "median": 960.7302999999999,
+          "min": 907.6822,
+          "max": 2975.2825,
+          "spread": 2067.6003,
           "samples": 5
         },
         "total-blocking-time": {
-          "median": 809.4883,
-          "min": 642.5434500000003,
-          "max": 1172.21425,
-          "spread": 529.6707999999996,
+          "median": 30.999999999999773,
+          "min": 10,
+          "max": 501.13485000000037,
+          "spread": 491.13485000000037,
           "samples": 5
         },
         "cumulative-layout-shift": {
-          "median": 0,
-          "min": 0,
-          "max": 0,
+          "median": 0.0002748000943375036,
+          "min": 0.0002748000943375036,
+          "max": 0.0002748000943375036,
           "spread": 0,
           "samples": 5
         }
       },
       "verdict": {
-        "performance": "FAIL",
+        "performance": "PASS",
         "largest-contentful-paint": "PASS",
-        "total-blocking-time": "FAIL",
+        "total-blocking-time": "PASS",
         "cumulative-layout-shift": "PASS"
       }
     }

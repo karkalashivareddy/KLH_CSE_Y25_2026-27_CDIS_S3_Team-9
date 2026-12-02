@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>A secure, cost-conscious e-commerce platform and cloud resilience engineering project.</strong><br>
-  Event-driven by design. Recovery-tested in CI. Built as a modular monolith, not a premature microservice estate.
+  Event-driven by design. Local recovery evidence is recorded with its limits. Built as a modular monolith, not a premature microservice estate.
 </p>
 
 <div align="center">
@@ -22,17 +22,7 @@
 
 </div>
 
-> **Project status — honest by default.** Phases 1–8 are implemented and validated. Phases 9–10 remain in progress: recovery has been demonstrated on a synthetic order in an isolated database, but production RTO/RPO, dependency-failure drills, and final security validation are still open. No AWS resources are provisioned and no production operation is claimed. The live CI badge above is the source of truth for the current commit. See the [project handoff](PROJECT_COMPLETION_REPORT.md) and [validation matrix](docs/09-testing/FINAL_VALIDATION_MATRIX.md).
-
-### Current verification — added 2026-11-30
-
-This section is additive; the historical status and endpoint tables below are not rewritten.
-
-- Work is on `feat/mongodb-premium-redesign` at `2357e51`, with no push, merge, PR or deploy. Hosted CI for this branch is **NOT VERIFIED** locally.
-- The frontend uses one truthful status source, `apps/web/src/content/projectStatus.ts`: Phases 1–8 implemented, 9–10 in progress, no cloud resources deployed, payments simulated, RTO/RPO not measured.
-- Local Compose maps web to `5173`, API to `8080`, and management/actuator to `8081`; the URL table under “Quick start” is a historical snapshot. Use `docs/10-deployment/LOCAL_DEVELOPMENT.md` and `compose.yaml` for current local ports.
-- Local GATE-1 evidence is indexed in `docs/qa/evidence/gate1/README.md`. Docker-backed full-stack E2E, production Nginx CSP header checks, ZAP, hosted scan reports and field INP remain **BLOCKED/NOT VERIFIED** locally.
-- No MongoDB dependency, repository or migration exists in the current source. PostgreSQL remains in place; the migration plan is gated by explicit approval before any persistence change.
+PostgreSQL stores users, catalog, inventory, carts, orders, simulated payments and durable events. Redis stores sessions. RabbitMQ delivers events published from the transactional outbox. Local verification for the current working tree is tracked in the [engineering ledger](docs/implementation/ENGINEERING_ACCEPTANCE.md).
 
 <details>
 <summary><strong>Table of contents</strong></summary>
@@ -146,12 +136,12 @@ See [project handoff](PROJECT_COMPLETION_REPORT.md), [Phase 1 closure](docs/repo
 Prerequisites and exact commands are maintained in [Local development](docs/10-deployment/LOCAL_DEVELOPMENT.md). The frontend requires Node.js 24 LTS and npm. The backend requires Java 25 and Maven 3.9.9+. Docker Desktop is needed for Compose, the web container and Testcontainers.
 
 ```powershell
-Copy-Item .env.example .env
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 docker compose up --build
 ```
 
 ```bash
-cp .env.example .env
+test -e .env || cp .env.example .env
 docker compose up --build
 ```
 
@@ -159,10 +149,10 @@ Useful local endpoints after Compose starts:
 
 | Surface | URL |
 |---|---|
-| Web application | `http://localhost:8080` |
-| API health | `http://localhost:8081/actuator/health` |
-| Grafana | `http://localhost:3000` |
-| Prometheus | `http://localhost:9090` |
+| Web application | `http://localhost:5173` |
+| API | `http://localhost:8080` |
+| Grafana (observability profile) | `http://localhost:3000` |
+| Prometheus (observability profile) | `http://localhost:9090` |
 
 Do not treat a command as verified unless the validation report records its result. A Compose setup is not a cloud deployment. Never commit `.env` or real credentials.
 
@@ -171,12 +161,8 @@ Do not treat a command as verified unless the validation report records its resu
 ```text
 apps/web/                 React + TypeScript frontend
 apps/api/                 Spring Boot modular-monolith API
-services/                 Future worker boundaries (not implemented)
-packages/                 Future shared contracts (not implemented)
 infrastructure/           Terraform modules and local recovery scripts
-platform/                 Local/container/observability tooling
 docs/                     Product, architecture, security, testing, operations
-tests/                    Cross-application tests (as introduced)
 .github/workflows/        CI checks; no cloud credentials
 ```
 

@@ -8,24 +8,19 @@ const state = vi.hoisted(() => ({
   created: 0,
   destroyed: 0,
   instances: 0,
-  tickerAdded: 0,
-  tickerRemoved: 0,
-  tickerCallbacks: [] as Array<(time: number) => void>,
-  rafTimes: [] as number[],
+  autoRaf: [] as Array<boolean | undefined>,
   scrollListeners: 0,
   scrollCallbacks: [] as Array<() => void>,
   scrollUpdates: 0,
+  gsapImports: 0,
 }))
 
 vi.mock('lenis', () => ({
   default: class MockLenis {
-    constructor() {
+    constructor(options?: { autoRaf?: boolean }) {
       state.created += 1
       state.instances += 1
-    }
-
-    raf(time: number): void {
-      state.rafTimes.push(time)
+      state.autoRaf.push(options?.autoRaf)
     }
 
     on(_event: string, callback: () => void): void {
@@ -48,17 +43,8 @@ vi.mock('lenis', () => ({
 
 vi.mock('gsap', () => ({
   default: {
-    ticker: {
-      add(callback: (time: number) => void): void {
-        state.tickerAdded += 1
-        state.tickerCallbacks.push(callback)
-      },
-      remove(callback: (time: number) => void): void {
-        state.tickerRemoved += 1
-        const index = state.tickerCallbacks.indexOf(callback)
-        if (index >= 0) state.tickerCallbacks.splice(index, 1)
-      },
-    },
+    registerPlugin: () => { state.gsapImports += 1 },
+    ticker: { add: () => undefined, remove: () => undefined },
   },
 }))
 
@@ -72,8 +58,8 @@ vi.mock('gsap/ScrollTrigger', () => ({
 
 vi.mock('./useMotionGate', () => ({ useMotionGate: () => state.allowed }))
 
-function Harness() {
-  useLenis()
+function Harness({ ready = false }: { ready?: boolean }) {
+  useLenis(ready)
   return <output data-testid="harness">ready</output>
 }
 
@@ -87,19 +73,17 @@ function NavigationHarness() {
   </>
 }
 
-describe('useLenis route, motion and global ticker gating', () => {
+describe('useLenis route, motion and deferred GSAP gating', () => {
   beforeEach(() => {
     state.allowed = true
     state.created = 0
     state.destroyed = 0
     state.instances = 0
-    state.tickerAdded = 0
-    state.tickerRemoved = 0
-    state.tickerCallbacks.splice(0)
-    state.rafTimes.splice(0)
+    state.autoRaf.splice(0)
     state.scrollListeners = 0
     state.scrollCallbacks.splice(0)
     state.scrollUpdates = 0
+    state.gsapImports = 0
   })
 
   afterEach(() => {
@@ -110,55 +94,56 @@ describe('useLenis route, motion and global ticker gating', () => {
   it('runs only on / and /platform and destroys on unmount', async () => {
     const home = render(<MemoryRouter initialEntries={['/']}><Harness /></MemoryRouter>)
     await waitFor(() => expect(state.created).toBe(1))
-    expect(state.tickerCallbacks).toHaveLength(1)
-    expect(state.scrollListeners).toBe(1)
+    expect(state.autoRaf).toEqual([true])
+    expect(state.scrollListeners).toBe(0)
     home.unmount()
     expect(state.destroyed).toBe(1)
-    expect(state.tickerCallbacks).toHaveLength(0)
     expect(state.scrollListeners).toBe(0)
 
     const platform = render(<MemoryRouter initialEntries={['/platform']}><Harness /></MemoryRouter>)
     await waitFor(() => expect(state.created).toBe(2))
-    expect(state.tickerCallbacks).toHaveLength(1)
     platform.unmount()
     expect(state.destroyed).toBe(2)
-    expect(state.tickerCallbacks).toHaveLength(0)
 
     const catalog = render(<MemoryRouter initialEntries={['/catalog']}><Harness /></MemoryRouter>)
     await waitFor(() => expect(state.created).toBe(2))
-    expect(state.tickerCallbacks).toHaveLength(0)
     catalog.unmount()
     expect(state.destroyed).toBe(2)
   })
 
   it('never starts when motion is paused', async () => {
     state.allowed = false
-    render(<MemoryRouter initialEntries={['/']}><Harness /></MemoryRouter>)
+    render(<MemoryRouter initialEntries={['/']}><Harness ready /></MemoryRouter>)
     await waitFor(() => expect(state.created).toBe(0))
     expect(state.destroyed).toBe(0)
-    expect(state.tickerAdded).toBe(0)
     expect(state.scrollListeners).toBe(0)
+    expect(state.gsapImports).toBe(0)
   })
 
-  it('uses the shared GSAP ticker instead of a private animation frame loop', async () => {
+  it('imports GSAP only when the pinned story is near, then updates ScrollTrigger on scroll', async () => {
     const rafSpy = vi.fn(() => 1)
     vi.stubGlobal('requestAnimationFrame', rafSpy)
     const view = render(<MemoryRouter initialEntries={['/']}><Harness /></MemoryRouter>)
 
-    await waitFor(() => expect(state.tickerCallbacks).toHaveLength(1))
+    await waitFor(() => expect(state.created).toBe(1))
+    expect(state.gsapImports).toBe(0)
+    expect(state.scrollListeners).toBe(0)
     expect(rafSpy).not.toHaveBeenCalled()
-    state.tickerCallbacks[0](1.5)
-    expect(state.rafTimes.at(-1)).toBe(1500)
+
+    view.rerender(<MemoryRouter initialEntries={['/']}><Harness ready /></MemoryRouter>)
+    await waitFor(() => expect(state.gsapImports).toBe(1))
+    expect(state.scrollListeners).toBe(1)
 
     state.scrollCallbacks[0]()
     expect(state.scrollUpdates).toBe(1)
+    expect(rafSpy).not.toHaveBeenCalled()
 
     view.unmount()
-    expect(state.tickerRemoved).toBe(1)
-    expect(rafSpy).not.toHaveBeenCalled()
+    expect(state.scrollListeners).toBe(0)
+    expect(state.destroyed).toBe(1)
   })
 
-  it('leaves no active instance, ticker callback or listener after 20 route changes', async () => {
+  it('leaves no active instance or listener after 20 route changes', async () => {
     const animationsAtBaseline = typeof document.getAnimations === 'function' ? document.getAnimations().length : 0
     render(<MemoryRouter initialEntries={['/catalog']}><NavigationHarness /></MemoryRouter>)
 
@@ -170,10 +155,9 @@ describe('useLenis route, motion and global ticker gating', () => {
 
     expect(state.instances).toBe(0)
     expect(state.destroyed).toBe(state.created)
-    expect(state.tickerCallbacks).toHaveLength(0)
-    expect(state.tickerAdded).toBe(state.tickerRemoved)
     expect(state.scrollListeners).toBe(0)
     expect(state.scrollCallbacks).toHaveLength(0)
+    expect(state.gsapImports).toBe(0)
     const animationsAfter = typeof document.getAnimations === 'function' ? document.getAnimations().length : 0
     expect(animationsAfter).toBe(animationsAtBaseline)
   })

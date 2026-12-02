@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useDeferredGate } from '../../hooks/useDeferredGate'
 import { useMotionGate } from '../../hooks/useMotionGate'
 import { VisualFrame } from './Effects'
 
@@ -11,21 +12,25 @@ const steps = [
 
 /**
  * The only GSAP/ScrollTrigger use in the app: a desktop-only pinned order story.
- * The library is loaded after paint, created inside gsap.matchMedia and reverted on unmount.
+ * GSAP is imported only when this section approaches, inside gsap.matchMedia,
+ * and reverted on unmount. The text list is always available.
  */
-export function OrderStory() {
-  const rootRef = useRef<HTMLElement>(null)
+export function OrderStory({ onNear }: { onNear?: () => void } = {}) {
   const stageRef = useRef<HTMLDivElement>(null)
+  const rootRef = useRef<HTMLElement>(null)
+  const [sentinelRef, activated, visible] = useDeferredGate<HTMLSpanElement>('300px 0px')
   const motionAllowed = useMotionGate()
 
   useEffect(() => {
-    if (!motionAllowed || typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined
+    if (activated) onNear?.()
+  }, [activated, onNear])
+
+  useEffect(() => {
+    if (!motionAllowed || !activated || typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined
 
     let active = true
     let cleanup: () => void = () => undefined
 
-    // Load GSAP only after the route has painted. The section is below the fold,
-    // so its animation chunk must not compete with the route LCP element.
     void Promise.all([import('gsap'), import('gsap/ScrollTrigger')])
       .then(([gsapModule, scrollTriggerModule]) => {
         if (!active) return
@@ -68,9 +73,16 @@ export function OrderStory() {
       active = false
       cleanup()
     }
-  }, [motionAllowed])
+  }, [motionAllowed, activated])
 
-  return <section className="cr-visual-order-story" data-cr-section="order-story" ref={rootRef} aria-labelledby="order-story-title">
+  return <section
+    className="cr-visual-order-story"
+    data-cr-section="order-story"
+    data-cr-animations={visible ? 'active' : 'idle'}
+    ref={rootRef}
+    aria-labelledby="order-story-title"
+  >
+    <span ref={sentinelRef} className="cr-visual-sentinel" aria-hidden="true" />
     <div className="cr-visual-section-head">
       <span className="eyebrow">LIFE OF AN ORDER</span>
       <h2 id="order-story-title">A deterministic path, step by step.</h2>

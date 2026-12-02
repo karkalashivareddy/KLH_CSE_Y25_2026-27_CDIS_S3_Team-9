@@ -40,7 +40,7 @@ test.describe('keyboard and motion', () => {
     await setMotion(page, 'off')
     await installMockApi(page, { role: 'guest' })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { name: /Build resilience/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Shop the collection/i })).toBeVisible()
 
     const skip = page.getByRole('link', { name: 'Skip to main content' })
     // WebKit ships with "Tab highlights form controls only" as the default, so
@@ -56,12 +56,12 @@ test.describe('keyboard and motion', () => {
     // Start a fresh cycle. Navigate rather than reload: activating the skip link
     // leaves a #main-content fragment that Firefox/WebKit restore on reload.
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { name: /Build resilience/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Shop the collection/i })).toBeVisible()
     if (linksInTabOrder) {
       expect(await focusFirstSkipLink(page)).toBe(true)
       await expect(skip).toBeFocused()
       await page.keyboard.press('Tab')
-      const brand = page.getByRole('link', { name: 'CloudResilience overview' })
+      const brand = page.getByRole('link', { name: 'CloudResilience shop' })
       await expect(brand).toBeFocused()
       await page.keyboard.press('Shift+Tab')
       await expect(skip).toBeFocused()
@@ -129,7 +129,7 @@ test.describe('keyboard and motion', () => {
     await installMockApi(page, { role: 'guest' })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { name: /Build resilience/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Shop the collection/i })).toBeVisible()
 
     const state = await page.evaluate(() => {
       const style = window.getComputedStyle(document.querySelector('.route-enter') as Element)

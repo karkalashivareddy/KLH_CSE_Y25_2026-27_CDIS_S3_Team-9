@@ -16,8 +16,8 @@ import org.springframework.stereotype.Service;
 @Service
 public class OrderNotificationProjection {
     private final JdbcTemplate jdbc;
-
     public OrderNotificationProjection(JdbcTemplate jdbc) { this.jdbc = jdbc; }
+
 
     public void project(EventEnvelope envelope) {
         Map<String, Object> payload = envelope.payload();

@@ -44,7 +44,7 @@ describe('platform deep dive', () => {
     expect(screen.getByText('Sample data')).toBeInTheDocument()
     expect(screen.getAllByText('RTO not measured').length).toBeGreaterThan(0)
     expect(screen.getByRole('heading', { name: 'Decision ledger' })).toBeInTheDocument()
-    expect(screen.getByText(/MongoDB is a planned, gated migration only/)).toBeInTheDocument()
+    expect(screen.getByText(/PostgreSQL is the authoritative persistence layer for commerce/)).toBeInTheDocument()
     expect(screen.getByText('Synchronous')).toBeInTheDocument()
     expect(screen.getByText('Asynchronous')).toBeInTheDocument()
   })

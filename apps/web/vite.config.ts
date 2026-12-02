@@ -15,6 +15,9 @@ export default defineConfig({
         manualChunks(id) {
           if (id.includes('node_modules/gsap') || id.includes('node_modules/@gsap')) return 'gsap'
           if (id.includes('node_modules/lenis')) return 'lenis'
+          if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/') || id.includes('node_modules/scheduler')) return 'react-vendor'
+          if (id.includes('node_modules/react-router') || id.includes('node_modules/@remix-run')) return 'router-vendor'
+          if (id.includes('node_modules/lucide-react')) return 'icons-vendor'
         },
       },
     },

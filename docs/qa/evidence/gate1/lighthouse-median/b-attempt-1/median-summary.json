@@ -1,0 +1,305 @@
+{
+  "base": "http://127.0.0.1:5174",
+  "routes": [
+    "/",
+    "/platform",
+    "/catalog"
+  ],
+  "runsPerRoute": 5,
+  "preset": "Lighthouse mobile: 390x844 @3x, simulate throttling, default mobile network/CPU",
+  "targets": {
+    "performance": {
+      "min": 90,
+      "unit": ""
+    },
+    "largest-contentful-paint": {
+      "max": 2500,
+      "unit": "ms"
+    },
+    "total-blocking-time": {
+      "max": 200,
+      "unit": "ms"
+    },
+    "cumulative-layout-shift": {
+      "max": 0.1,
+      "unit": ""
+    }
+  },
+  "source": "C:\\Users\\karka\\AppData\\Local\\npm-cache\\_npx\\0f94ee7615faf582\\node_modules\\lighthouse\\core\\index.js",
+  "results": [
+    {
+      "url": "http://127.0.0.1:5174/",
+      "runs": [
+        {
+          "run": 1,
+          "values": {
+            "performance": 67,
+            "largest-contentful-paint": 3372.39225,
+            "total-blocking-time": 1308.42155,
+            "cumulative-layout-shift": 0.013275486916950088
+          },
+          "fetchTime": "2026-12-01T08:38:17.793Z"
+        },
+        {
+          "run": 2,
+          "values": {
+            "performance": 82,
+            "largest-contentful-paint": 3133.3385000000003,
+            "total-blocking-time": 456.93229999999994,
+            "cumulative-layout-shift": 0
+          },
+          "fetchTime": "2026-12-01T08:38:31.282Z"
+        },
+        {
+          "run": 3,
+          "values": {
+            "performance": 66,
+            "largest-contentful-paint": 3516.50525,
+            "total-blocking-time": 1295.49895,
+            "cumulative-layout-shift": 0.0129895485794949
+          },
+          "fetchTime": "2026-12-01T08:38:43.484Z"
+        },
+        {
+          "run": 4,
+          "values": {
+            "performance": 65,
+            "largest-contentful-paint": 3524.70375,
+            "total-blocking-time": 1498.679625,
+            "cumulative-layout-shift": 0.0129895485794949
+          },
+          "fetchTime": "2026-12-01T08:38:55.859Z"
+        },
+        {
+          "run": 5,
+          "values": {
+            "performance": 68,
+            "largest-contentful-paint": 3223.1659999999997,
+            "total-blocking-time": 1276.3501999999999,
+            "cumulative-layout-shift": 0.0129895485794949
+          },
+          "fetchTime": "2026-12-01T08:39:07.619Z"
+        }
+      ],
+      "stats": {
+        "performance": {
+          "median": 67,
+          "min": 65,
+          "max": 82,
+          "spread": 17,
+          "samples": 5
+        },
+        "largest-contentful-paint": {
+          "median": 3372.39225,
+          "min": 3133.3385000000003,
+          "max": 3524.70375,
+          "spread": 391.36524999999983,
+          "samples": 5
+        },
+        "total-blocking-time": {
+          "median": 1295.49895,
+          "min": 456.93229999999994,
+          "max": 1498.679625,
+          "spread": 1041.747325,
+          "samples": 5
+        },
+        "cumulative-layout-shift": {
+          "median": 0.0129895485794949,
+          "min": 0,
+          "max": 0.013275486916950088,
+          "spread": 0.013275486916950088,
+          "samples": 5
+        }
+      },
+      "verdict": {
+        "performance": "FAIL",
+        "largest-contentful-paint": "FAIL",
+        "total-blocking-time": "FAIL",
+        "cumulative-layout-shift": "PASS"
+      }
+    },
+    {
+      "url": "http://127.0.0.1:5174/platform",
+      "runs": [
+        {
+          "run": 1,
+          "values": {
+            "performance": 75,
+            "largest-contentful-paint": 3315.8544,
+            "total-blocking-time": 686.3576,
+            "cumulative-layout-shift": 0
+          },
+          "fetchTime": "2026-12-01T08:39:19.289Z"
+        },
+        {
+          "run": 2,
+          "values": {
+            "performance": 70,
+            "largest-contentful-paint": 3725.0863000000004,
+            "total-blocking-time": 815.3189499999999,
+            "cumulative-layout-shift": 0
+          },
+          "fetchTime": "2026-12-01T08:39:30.157Z"
+        },
+        {
+          "run": 3,
+          "values": {
+            "performance": 67,
+            "largest-contentful-paint": 3857.1133,
+            "total-blocking-time": 931.9999999999998,
+            "cumulative-layout-shift": 0
+          },
+          "fetchTime": "2026-12-01T08:39:41.332Z"
+        },
+        {
+          "run": 4,
+          "values": {
+            "performance": 74,
+            "largest-contentful-paint": 3566.7569000000003,
+            "total-blocking-time": 645.37385,
+            "cumulative-layout-shift": 0
+          },
+          "fetchTime": "2026-12-01T08:39:52.848Z"
+        },
+        {
+          "run": 5,
+          "values": {
+            "performance": 66,
+            "largest-contentful-paint": 3624.0802000000003,
+            "total-blocking-time": 1211.6533,
+            "cumulative-layout-shift": 0
+          },
+          "fetchTime": "2026-12-01T08:40:04.044Z"
+        }
+      ],
+      "stats": {
+        "performance": {
+          "median": 70,
+          "min": 66,
+          "max": 75,
+          "spread": 9,
+          "samples": 5
+        },
+        "largest-contentful-paint": {
+          "median": 3624.0802000000003,
+          "min": 3315.8544,
+          "max": 3857.1133,
+          "spread": 541.2588999999998,
+          "samples": 5
+        },
+        "total-blocking-time": {
+          "median": 815.3189499999999,
+          "min": 645.37385,
+          "max": 1211.6533,
+          "spread": 566.27945,
+          "samples": 5
+        },
+        "cumulative-layout-shift": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "spread": 0,
+          "samples": 5
+        }
+      },
+      "verdict": {
+        "performance": "FAIL",
+        "largest-contentful-paint": "FAIL",
+        "total-blocking-time": "FAIL",
+        "cumulative-layout-shift": "PASS"
+      }
+    },
+    {
+      "url": "http://127.0.0.1:5174/catalog",
+      "runs": [
+        {
+          "run": 1,
+          "values": {
+            "performance": 74,
+            "largest-contentful-paint": 3191.5366,
+            "total-blocking-time": 823,
+            "cumulative-layout-shift": 0
+          },
+          "fetchTime": "2026-12-01T08:40:15.895Z"
+        },
+        {
+          "run": 2,
+          "values": {
+            "performance": 84,
+            "largest-contentful-paint": 1088.1822,
+            "total-blocking-time": 624.4089000000001,
+            "cumulative-layout-shift": 0.0002748000943375036
+          },
+          "fetchTime": "2026-12-01T08:40:26.175Z"
+        },
+        {
+          "run": 3,
+          "values": {
+            "performance": 85,
+            "largest-contentful-paint": 1070.6104,
+            "total-blocking-time": 594.1948,
+            "cumulative-layout-shift": 0
+          },
+          "fetchTime": "2026-12-01T08:40:36.860Z"
+        },
+        {
+          "run": 4,
+          "values": {
+            "performance": 98,
+            "largest-contentful-paint": 1710.408,
+            "total-blocking-time": 110.5,
+            "cumulative-layout-shift": 0.0002748000943375036
+          },
+          "fetchTime": "2026-12-01T08:40:46.592Z"
+        },
+        {
+          "run": 5,
+          "values": {
+            "performance": 95,
+            "largest-contentful-paint": 969.8839,
+            "total-blocking-time": 249.5580500000001,
+            "cumulative-layout-shift": 0.0002748000943375036
+          },
+          "fetchTime": "2026-12-01T08:40:55.739Z"
+        }
+      ],
+      "stats": {
+        "performance": {
+          "median": 85,
+          "min": 74,
+          "max": 98,
+          "spread": 24,
+          "samples": 5
+        },
+        "largest-contentful-paint": {
+          "median": 1088.1822,
+          "min": 969.8839,
+          "max": 3191.5366,
+          "spread": 2221.6526999999996,
+          "samples": 5
+        },
+        "total-blocking-time": {
+          "median": 594.1948,
+          "min": 110.5,
+          "max": 823,
+          "spread": 712.5,
+          "samples": 5
+        },
+        "cumulative-layout-shift": {
+          "median": 0.0002748000943375036,
+          "min": 0,
+          "max": 0.0002748000943375036,
+          "spread": 0.0002748000943375036,
+          "samples": 5
+        }
+      },
+      "verdict": {
+        "performance": "FAIL",
+        "largest-contentful-paint": "PASS",
+        "total-blocking-time": "FAIL",
+        "cumulative-layout-shift": "PASS"
+      }
+    }
+  ],
+  "note": "INP is not measured by a lab-only Lighthouse run; it remains BLOCKED locally / CI required."
+}

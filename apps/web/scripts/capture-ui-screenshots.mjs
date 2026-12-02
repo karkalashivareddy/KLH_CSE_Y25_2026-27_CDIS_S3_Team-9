@@ -28,7 +28,7 @@ const manifest = {
   generatedAt: new Date().toISOString(),
   baseURL,
   motion: 'off',
-  note: 'Viewport screenshots of the current production build. Diagrams are labelled illustrative; PostgreSQL is current and MongoDB is planned.',
+  note: 'Viewport screenshots of the current production build. Diagrams are labelled illustrative; PostgreSQL is the application database.',
   captures: [],
 }
 

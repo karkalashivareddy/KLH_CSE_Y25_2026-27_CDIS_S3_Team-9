@@ -4,6 +4,7 @@ import com.cloudresilience.modules.events.application.OutboxWriter;
 import com.cloudresilience.modules.events.domain.EventType;
 import com.cloudresilience.modules.events.domain.OrderEventPayloads;
 import com.cloudresilience.modules.orders.api.CheckoutRequest;
+import com.cloudresilience.modules.orders.api.ShippingAddress;
 import com.cloudresilience.modules.orders.domain.OrderStatus;
 import com.cloudresilience.modules.orders.domain.PaymentStatus;
 import java.math.BigDecimal;
@@ -43,7 +44,7 @@ public class CheckoutTransactionService {
     @Transactional
     public PreparedCheckout prepare(UUID customerId, String idempotencyKey, CheckoutRequest request) {
         Map<UUID, Integer> expected = canonicalItems(request);
-        String requestHash = fingerprint(expected);
+        String requestHash = fingerprint(expected, request.shippingAddress());
         jdbc.update("""
                 INSERT INTO checkout_idempotency(id,customer_id,idempotency_key,request_hash,order_id)
                 VALUES(?,?,?,?,NULL) ON CONFLICT (customer_id,idempotency_key) DO NOTHING
@@ -72,11 +73,7 @@ public class CheckoutTransactionService {
 
         // Product/category locks prevent deactivation or repricing until the snapshot transaction commits.
         for (CartLine line : cartLines) {
-            List<UUID> active = jdbc.query("""
-                    SELECT p.id FROM products p JOIN categories c ON c.id=p.category_id
-                    WHERE p.id=? AND p.status='ACTIVE' AND c.active FOR SHARE OF p,c
-                    """, (rs, row) -> rs.getObject(1, UUID.class), line.productId());
-            if (active.isEmpty()) throw conflict("A cart product is no longer available");
+            if (!"ACTIVE".equals(line.status()) || !line.categoryActive()) throw conflict("A cart product is no longer available");
         }
 
         List<PricingCalculator.PricedLine> priced = pricing.price(cartLines.stream()
@@ -93,6 +90,14 @@ public class CheckoutTransactionService {
                 """, orderId, orderNumber, customerId, cartId, totals.subtotal(), totals.discount(), totals.tax(),
                 totals.shipping(), totals.total(), idempotencyKey, requestHash);
 
+        ShippingAddress address = request.shippingAddress();
+        if (address != null) {
+            jdbc.update("""
+                    INSERT INTO order_shipping(order_id,recipient,line1,line2,city,region,postal_code,country_code)
+                    VALUES(?,?,?,?,?,?,?,?)
+                    """, orderId, address.recipient(), address.line1(), address.line2(), address.city(),
+                    address.region(), address.postalCode(), address.countryCode());
+        }
         List<PricingCalculator.PricedLine> priceLines = priced;
         for (int index = 0; index < cartLines.size(); index++) {
             CartLine line = cartLines.get(index);
@@ -196,7 +201,7 @@ public class CheckoutTransactionService {
         return jdbc.query("""
                 SELECT ci.product_id,ci.quantity,p.sku,p.name,p.price,p.currency,p.status,c.active
                 FROM cart_items ci JOIN products p ON p.id=ci.product_id JOIN categories c ON c.id=p.category_id
-                WHERE ci.cart_id=? ORDER BY ci.product_id
+                WHERE ci.cart_id=? ORDER BY ci.product_id FOR SHARE OF p,c
                 """, (rs, row) -> new CartLine(rs.getObject("product_id", UUID.class), rs.getInt("quantity"),
                 rs.getString("sku"), rs.getString("name"), rs.getBigDecimal("price"), rs.getString("currency").trim(),
                 rs.getString("status"), rs.getBoolean("active")), cartId);
@@ -305,9 +310,18 @@ public class CheckoutTransactionService {
         return values;
     }
 
-    private String fingerprint(Map<UUID, Integer> items) {
+    private String fingerprint(Map<UUID, Integer> items, ShippingAddress address) {
         String canonical = items.entrySet().stream().sorted(Map.Entry.comparingByKey())
                 .map(entry -> entry.getKey() + ":" + entry.getValue()).collect(java.util.stream.Collectors.joining("\n"));
+        if (address != null) {
+            // Length prefixes keep punctuation and embedded separators unambiguous.
+            var encoded = new StringBuilder(canonical).append("|shipping|");
+            for (String field : List.of(address.recipient(), address.line1(), address.line2(), address.city(),
+                    address.region(), address.postalCode(), address.countryCode())) {
+                encoded.append(field.length()).append(':').append(field);
+            }
+            canonical = encoded.toString();
+        }
         try {
             return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical.getBytes(StandardCharsets.UTF_8)));
         } catch (NoSuchAlgorithmException impossible) {

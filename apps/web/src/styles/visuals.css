@@ -217,6 +217,23 @@
   contain-intrinsic-size: auto 40rem;
 }
 
+/* The gate is an IntersectionObserver sentinel with a stable placeholder so the
+   deferred chunk can load before it enters the viewport without a layout jump. */
+.cr-visual-deferred-gate { min-height: 100vh; }
+.cr-visual-deferred-gate[data-cr-deferred='active'] { min-height: 0; }
+.cr-visual-deferred-placeholder { display: block; min-height: 100vh; }
+.cr-visual-sentinel { position: absolute; width: 1px; height: 1px; pointer-events: none; }
+
+/* Heavy SVG/CSS loops only run while their deferred group is near the viewport. */
+[data-cr-animations='idle'] [class^='cr-visual-'],
+[data-cr-animations='idle'] [class^='cr-visual-']::before,
+[data-cr-animations='idle'] [class^='cr-visual-']::after,
+[data-cr-animations='idle'] [class*=' cr-visual-'],
+[data-cr-animations='idle'] [class*=' cr-visual-']::before,
+[data-cr-animations='idle'] [class*=' cr-visual-']::after {
+  animation-play-state: paused !important;
+}
+
 .cr-visual-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);

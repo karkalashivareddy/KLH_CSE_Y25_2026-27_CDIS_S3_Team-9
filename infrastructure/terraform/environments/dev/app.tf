@@ -18,8 +18,6 @@ resource "aws_s3_bucket" "alb_logs" {
   #checkov:skip=CKV_AWS_18:This is the ALB access-log destination; recursive server access logging is intentionally disabled.
   #checkov:skip=CKV_AWS_144:Cross-region log replication is a separate DR choice and is intentionally disabled for the cost-controlled dev environment.
   #checkov:skip=CKV_AWS_21:Versioning is enabled via separate aws_s3_bucket_versioning resource; Checkov does not correlate provider resources.
-  #checkov:skip=CKV_AWS_19:Encryption is configured in the separate aws_s3_bucket_server_side_encryption_configuration resource below.
-  #checkov:skip=CKV_AWS_145:ALB log delivery uses S3-managed encryption; this delivery target is not configured for customer-managed KMS.
   bucket_prefix = "${local.name}-alb-logs-"
   force_destroy = false
   tags          = merge(local.common_tags, { Name = "${local.name}-alb-logs" })
@@ -38,8 +36,10 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "alb_logs" {
 
   rule {
     apply_server_side_encryption_by_default {
-      sse_algorithm = "AES256"
+      sse_algorithm     = "aws:kms"
+      kms_master_key_id = aws_kms_key.application.arn
     }
+    bucket_key_enabled = true
   }
 }
 

@@ -1,0 +1,21 @@
+{
+  "route": "/",
+  "theme": "dark",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "project": "firefox-desktop",
+  "timestamp": "2026-12-02T03:56:41.013Z",
+  "horizontalOverflow": false,
+  "overflowElements": [
+    "span.cr-visual-aurora"
+  ],
+  "bodyOverflowX": "visible",
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "cspViolations": [],
+  "axeViolations": []
+}

@@ -15,8 +15,8 @@ describe('information pages', () => {
     expect(screen.getByText(/No AWS resources are deployed/)).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Current data architecture' })).toBeInTheDocument()
     expect(screen.getByText(/PostgreSQL is the current source of truth/)).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Planned migration — not live' })).toBeInTheDocument()
-    expect(screen.getByText(/MongoDB is a planned, gated migration/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Event delivery and recovery' })).toBeInTheDocument()
+    expect(screen.getByText(/Consumers record processed event IDs in PostgreSQL/)).toBeInTheDocument()
   })
 
   it('does not claim measured recovery objectives', () => {

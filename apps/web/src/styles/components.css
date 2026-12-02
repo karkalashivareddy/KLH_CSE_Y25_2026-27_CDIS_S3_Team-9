@@ -292,6 +292,7 @@
   letter-spacing: 0.06em;
   white-space: nowrap;
 }
+.env-pill-label { display: inline; }
 
 /* Page-level animation and shared layout. Content stays painted from first frame. */
 .route-enter { animation: route-in var(--duration-normal) var(--ease-out) both; }
@@ -315,9 +316,10 @@
 .cr-data-architecture p { margin-top: var(--space-2); color: var(--text-2); font-size: var(--text-sm); line-height: var(--leading-body); }
 
 .cr-recovery-objectives { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-block: var(--space-6); }
-.cr-recovery-objectives p { display: grid; gap: var(--space-1); margin: 0; padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-1); }
+.cr-recovery-objectives p { display: grid; min-width: 0; gap: var(--space-1); margin: 0; padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-1); }
 .cr-recovery-objectives strong { color: var(--warning); font-family: var(--font-mono); font-size: var(--text-sm); }
 .cr-recovery-objectives span { color: var(--text-2); font-size: var(--text-sm); }
+.cr-recovery-objectives code { overflow-wrap: anywhere; }
 .cr-recovery-list { display: grid; gap: var(--space-4); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
 .cr-recovery-list li { display: grid; gap: var(--space-1); }
 .cr-recovery-list strong { color: var(--text); }
@@ -331,7 +333,7 @@
   background: color-mix(in oklab, var(--warning) 8%, var(--surface-1));
   color: var(--text-2);
 }
-.planned-banner code { font-family: var(--font-mono); color: var(--text); }
+.planned-banner code { overflow-wrap: anywhere; font-family: var(--font-mono); color: var(--text); }
 
 /* Designed 404 */
 .not-found-page { display: grid; justify-items: center; text-align: center; gap: var(--space-4); min-height: 60vh; align-content: center; }
@@ -508,8 +510,20 @@
   .header-search .button { min-width: 44px; padding-inline: var(--space-2); font-size: 0; }
   .header-search .button::after { content: 'Go'; font-size: var(--text-sm); }
   .page-content { width: min(100% - 2 * var(--space-4), var(--container-marketing)); padding-block: var(--space-8); }
-  .topbar { padding-inline: var(--space-4); }
-  .env-pill { font-size: var(--text-xs) !important; }
+  .topbar { flex-wrap: wrap; min-height: 3.25rem; height: auto; padding: var(--space-2) var(--space-4); gap: var(--space-2); }
+  .motion-pill { padding: var(--space-1) var(--space-2); font-size: 0.65rem; white-space: normal; text-align: center; }
+  .env-pill { padding: var(--space-1); font-size: var(--text-xs) !important; }
+  .env-pill-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
   .dialog-panel .nav-link { font-size: var(--text-sm) !important; }
   .offline-banner { flex-wrap: wrap; padding-inline: var(--space-4); }
   .info-grid { grid-template-columns: minmax(0, 1fr); }
