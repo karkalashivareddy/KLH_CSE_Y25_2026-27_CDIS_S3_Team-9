@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom'
 export function ScrollProgress() {
   const { pathname } = useLocation()
   const lineRef = useRef<SVGLineElement>(null)
-  const enabled = pathname === '/' || pathname === '/platform'
+  const enabled = pathname === '/'
 
   useEffect(() => {
     if (!enabled) return undefined

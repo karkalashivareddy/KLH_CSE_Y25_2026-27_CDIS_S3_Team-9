@@ -16,8 +16,8 @@ describe('scroll progress', () => {
     expect(container.querySelector('.scroll-progress line')).toHaveAttribute('stroke-dashoffset', '1')
   })
 
-  it('is absent from the platform deep dive and shop routes', () => {
-    expect(renderAt('/platform').container.querySelector('.scroll-progress')).toBeInTheDocument()
+  it('is absent from non-store routes', () => {
+    expect(renderAt('/platform').container.querySelector('.scroll-progress')).not.toBeInTheDocument()
   })
 
   it('does not render on transactional routes', () => {

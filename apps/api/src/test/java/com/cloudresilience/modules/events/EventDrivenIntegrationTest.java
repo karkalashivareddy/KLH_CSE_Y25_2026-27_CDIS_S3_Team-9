@@ -107,7 +107,7 @@ class EventDrivenIntegrationTest {
         cartId = UUID.randomUUID();
         String suffix = UUID.randomUUID().toString().substring(0, 8);
         jdbc.update("INSERT INTO categories(id,name,slug,active) VALUES(?,?,?,true)", category, "Event test", "event-test-" + suffix);
-        jdbc.update("INSERT INTO products(id,sku,name,slug,price,currency,category_id,status) VALUES(?,?,?,?,?,'USD',?,'ACTIVE')",
+        jdbc.update("INSERT INTO products(id,sku,name,slug,price,currency,category_id,status) VALUES(?,?,?,?,?,'INR',?,'ACTIVE')",
                 product, "EVT-" + suffix.toUpperCase(), "Event lamp", "event-lamp-" + suffix, new BigDecimal("15.00"), category);
         jdbc.update("INSERT INTO inventory(id,product_id,quantity_on_hand,quantity_reserved) VALUES(?,?,50,0)", UUID.randomUUID(), product);
         jdbc.update("INSERT INTO carts(id,user_id,status) VALUES(?,?,'ACTIVE')", cartId, customer);
@@ -247,7 +247,7 @@ class EventDrivenIntegrationTest {
     }
 
     private UUID checkoutOrder(String key) {
-        checkout.checkout(customer, key, new CheckoutRequest(List.of(new CheckoutRequest.Line(product, 2))));
+        checkout.checkout(customer, key, new CheckoutRequest(List.of(new CheckoutRequest.Line(product, 2)), shippingAddress()));
         return jdbc.queryForObject("SELECT id FROM customer_orders WHERE customer_id=? AND idempotency_key=?",
                 UUID.class, customer, key);
     }
@@ -268,5 +268,9 @@ class EventDrivenIntegrationTest {
                 id, label + "-" + id + "@example.test", "unused-test-hash");
         jdbc.update("INSERT INTO user_roles(user_id,role_id) SELECT ?,id FROM roles WHERE name=?", id, role);
         return id;
+    }
+    private static com.cloudresilience.modules.orders.api.ShippingAddress shippingAddress() {
+        return new com.cloudresilience.modules.orders.api.ShippingAddress(
+                "Fixture Shopper", "10 Market Road", "", "Hyderabad", "", "500001", "IN");
     }
 }

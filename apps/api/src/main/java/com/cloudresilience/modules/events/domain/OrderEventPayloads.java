@@ -32,14 +32,14 @@ public final class OrderEventPayloads {
     }
 
     public static Map<String, Object> transition(UUID orderId, UUID customerId, String orderNumber,
-            OrderStatus status, PaymentStatus paymentStatus, int itemCount, String reason) {
+            OrderStatus status, PaymentStatus paymentStatus, String currency, int itemCount, String reason) {
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("orderId", orderId.toString());
         payload.put("customerId", customerId.toString());
         payload.put("orderNumber", orderNumber);
         payload.put("status", status.name());
         payload.put("paymentStatus", paymentStatus.name());
-        payload.put("currency", "USD");
+        payload.put("currency", currency);
         payload.put("itemCount", itemCount);
         if (reason != null && !reason.isBlank()) payload.put("reason", truncate(reason, 200));
         return payload;

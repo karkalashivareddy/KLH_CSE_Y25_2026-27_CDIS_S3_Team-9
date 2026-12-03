@@ -7,8 +7,8 @@ describe('designed 404', () => {
   it('has one heading and links home and to the catalog', () => {
     render(<MemoryRouter><NotFound /></MemoryRouter>)
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
-    expect(screen.getByRole('heading', { name: /outside the map/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Back to overview' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('heading', { name: /this page/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Back to the shop' })).toHaveAttribute('href', '/')
     expect(screen.getByRole('link', { name: 'Browse products' })).toHaveAttribute('href', '/catalog')
   })
 })

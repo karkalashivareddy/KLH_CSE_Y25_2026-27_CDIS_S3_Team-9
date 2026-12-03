@@ -48,14 +48,14 @@ class MethodSecurityAnnotationInventoryTest {
         assertThat(preAuthorize("adminCategories")).isEqualTo(ADMIN);
         assertThat(preAuthorize("createCategory", CatalogController.CategoryInput.class)).isEqualTo(ADMIN);
         assertThat(preAuthorize("updateCategory", UUID.class, CatalogController.CategoryInput.class)).isEqualTo(ADMIN);
-        assertThat(preAuthorize("adminProducts")).isEqualTo(ADMIN);
+        assertThat(preAuthorize("adminProducts", int.class, int.class, String.class, String.class, UUID.class, String.class, String.class)).isEqualTo(ADMIN);
         assertThat(preAuthorize("createProduct", CatalogController.ProductInput.class)).isEqualTo(ADMIN);
         assertThat(preAuthorize("updateProduct", UUID.class, CatalogController.ProductInput.class)).isEqualTo(ADMIN);
         assertThat(preAuthorize("status", UUID.class, CatalogController.StatusInput.class)).isEqualTo(ADMIN);
 
         assertThat(CatalogController.class.getDeclaredMethod("categories").getAnnotation(PreAuthorize.class)).isNull();
         assertThat(CatalogController.class.getDeclaredMethod("products", int.class, int.class, String.class,
-                String.class, UUID.class, String.class).getAnnotation(PreAuthorize.class)).isNull();
+                String.class, UUID.class, String.class, java.math.BigDecimal.class, java.math.BigDecimal.class, boolean.class).getAnnotation(PreAuthorize.class)).isNull();
         assertThat(CatalogController.class.getDeclaredMethod("product", UUID.class)
                 .getAnnotation(PreAuthorize.class)).isNull();
         assertThat(CatalogController.class.getDeclaredMethod("availability", UUID.class)

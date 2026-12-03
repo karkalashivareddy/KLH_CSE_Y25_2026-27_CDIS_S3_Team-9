@@ -30,6 +30,8 @@ public class CheckoutService {
     public Order checkout(UUID customerId, String idempotencyKey, CheckoutRequest request) {
         if (idempotencyKey == null || !IDEMPOTENCY_KEY.matcher(idempotencyKey).matches())
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A valid Idempotency-Key header is required");
+        if (request.shippingAddress() == null)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Shipping address is required");
         CheckoutTransactionService.PreparedCheckout prepared = transactions.prepare(customerId, idempotencyKey, request);
         try {
             if (prepared.paymentStatus() == PaymentStatus.PROCESSING) {

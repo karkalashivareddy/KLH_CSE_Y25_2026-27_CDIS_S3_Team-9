@@ -29,7 +29,7 @@ describe('application shell', () => {
     vi.unstubAllGlobals()
   })
 
-  it('provides skip link and landmarks with one main and one h1', async () => {
+  it('provides a clean storefront shell without an engineering sidebar', async () => {
     vi.stubGlobal('fetch', vi.fn((input: RequestInfo | URL) => {
       const url = String(input)
       if (url.endsWith('/auth/me')) return Promise.resolve(response(401, { message: 'Authentication required' }))
@@ -43,13 +43,10 @@ describe('application shell', () => {
     expect(screen.getAllByRole('banner')).toHaveLength(1)
     expect(screen.getAllByRole('main')).toHaveLength(1)
     expect(screen.getAllByRole('contentinfo')).toHaveLength(1)
-    expect(screen.getAllByRole('complementary')).toHaveLength(1)
+    expect(screen.queryByRole('complementary')).not.toBeInTheDocument()
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
-    expect(screen.getByRole('button', { name: /Theme: dark/ })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Pause animations' })).toBeInTheDocument()
-    expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument()
-    expect(screen.getByRole('navigation', { name: 'Account navigation' })).toBeInTheDocument()
-    expect(screen.getByText(/Cloud provisioning is out of scope/)).toBeInTheDocument()
+    expect(screen.getByRole('navigation', { name: 'Shop departments' })).toBeInTheDocument()
+    expect(screen.queryByText(/Engineering workspace|Cloud provisioning is out of scope|Team 9/)).not.toBeInTheDocument()
     await waitFor(() => expect(document.title).toBe('Shop — CloudResilience'))
   })
 })

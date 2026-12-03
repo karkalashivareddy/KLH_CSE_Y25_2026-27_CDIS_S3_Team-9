@@ -6,9 +6,10 @@ import { useCart } from './cart-context'
 import { Button } from './components/ui/Button'
 import { ConfirmDialog, ErrorPanel, OfflineNotice, RefreshBadge, SkeletonLines } from './components/commerce/CommerceStates'
 import { useOffline } from './components/commerce/useOffline'
+import { formatCurrency } from './lib/formatCurrency'
 
 const statuses: OrderStatus[] = ['PENDING_PAYMENT', 'CONFIRMED', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED', 'PAYMENT_FAILED']
-const money = (value: number, currency: string) => `${currency} ${Number(value).toFixed(2)}`
+const money = formatCurrency
 const pretty = (value: string) => value.toLowerCase().replaceAll('_', ' ')
 
 function ShipTo({ address }: { address: Order['shippingAddress'] }) {

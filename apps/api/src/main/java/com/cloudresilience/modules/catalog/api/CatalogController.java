@@ -49,23 +49,44 @@ public class CatalogController {
     }
 
     @GetMapping("/products")
-    PageResult<Map<String,Object>> products(@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size,@RequestParam(defaultValue="name") String sort,@RequestParam(defaultValue="asc") String direction,@RequestParam(required=false) UUID categoryId,@RequestParam(required=false) @Size(max=100) String q) {
-        if(page<0||size<1||size>100) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid pagination");
-        var columns=Map.of("name","p.name","sku","p.sku","price","p.price","createdAt","p.created_at"); String column=columns.get(sort);
-        if(column==null||!(direction.equalsIgnoreCase("asc")||direction.equalsIgnoreCase("desc"))) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Unsupported sort");
-        StringBuilder filter=new StringBuilder(" AND c.active"); var args=new java.util.ArrayList<Object>();
-        if(categoryId!=null){filter.append(" AND p.category_id=?");args.add(categoryId);}
-        if(q!=null&&!q.isBlank()) { String pattern="%"+q.replace("\\","\\\\").replace("%","\\%").replace("_","\\_")+"%"; filter.append(" AND (lower(p.name) LIKE lower(?) ESCAPE '\\' OR lower(p.sku) LIKE lower(?) ESCAPE '\\')");args.add(pattern);args.add(pattern); }
-        String where=" WHERE p.status='ACTIVE'"+filter;
-        long count=jdbc.queryForObject("SELECT count(*) FROM products p JOIN categories c ON c.id=p.category_id"+where,args.toArray(),Long.class);
-        String sql="SELECT p.id,p.sku,p.name,p.slug,p.short_description,p.description,p.price,p.currency,p.category_id,c.name category_name,p.image_url,p.status,p.created_at,p.updated_at,COALESCE(i.quantity_on_hand-i.quantity_reserved,0) available_quantity FROM products p JOIN categories c ON c.id=p.category_id LEFT JOIN inventory i ON i.product_id=p.id"+where+" ORDER BY "+column+" "+direction.toUpperCase()+",p.id ASC LIMIT ? OFFSET ?";
-        args.add(size); args.add((long)page*size);
-        List<Map<String,Object>> content=jdbc.queryForList(sql,args.toArray()); return new PageResult<>(content,page,size,count,(int)((count+size-1)/size));
+    PageResult<Map<String,Object>> products(@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="20") int size,@RequestParam(defaultValue="name") String sort,@RequestParam(defaultValue="asc") String direction,@RequestParam(required=false) UUID categoryId,@RequestParam(required=false) @Size(max=100) String q,
+            @RequestParam(required=false) @DecimalMin("0") @Digits(integer=10,fraction=2) BigDecimal minPrice,
+            @RequestParam(required=false) @DecimalMin("0") @Digits(integer=10,fraction=2) BigDecimal maxPrice,
+            @RequestParam(defaultValue="false") boolean availableOnly) {
+        return list(page,size,sort,direction,categoryId,q,minPrice,maxPrice,availableOnly,false,null);
     }
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/admin/products")
-    List<Map<String,Object>> adminProducts() {
-        return jdbc.queryForList("SELECT p.id,p.sku,p.name,p.slug,p.short_description,p.description,p.price,p.currency,p.category_id,c.name category_name,p.image_url,p.status,p.created_at,COALESCE(i.quantity_on_hand-i.quantity_reserved,0) available_quantity FROM products p JOIN categories c ON c.id=p.category_id LEFT JOIN inventory i ON i.product_id=p.id ORDER BY p.created_at DESC,p.id LIMIT 200");
+    PageResult<Map<String,Object>> adminProducts(@RequestParam(defaultValue="0") int page,
+            @RequestParam(defaultValue="20") int size, @RequestParam(defaultValue="createdAt") String sort,
+            @RequestParam(defaultValue="desc") String direction, @RequestParam(required=false) UUID categoryId,
+            @RequestParam(required=false) @Size(max=100) String q, @RequestParam(required=false) String status) {
+        return list(page,size,sort,direction,categoryId,q,null,null,false,true,status);
+    }
+
+    private PageResult<Map<String,Object>> list(int page,int size,String sort,String direction,UUID categoryId,
+            String q,BigDecimal minPrice,BigDecimal maxPrice,boolean availableOnly,boolean admin,String status) {
+        if(page<0||size<1||size>100) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid pagination");
+        var columns=Map.of("name","p.name","sku","p.sku","price","p.price","createdAt","p.created_at"); String column=columns.get(sort);
+        if(column==null||!(direction.equalsIgnoreCase("asc")||direction.equalsIgnoreCase("desc"))) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Unsupported sort");
+        StringBuilder filter=new StringBuilder(admin ? "" : " AND c.active AND p.status='ACTIVE'"); var args=new java.util.ArrayList<Object>();
+        if (minPrice != null && maxPrice != null && minPrice.compareTo(maxPrice) > 0)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Minimum price exceeds maximum price");
+        if (minPrice != null) { filter.append(" AND p.price >= ?"); args.add(minPrice); }
+        if (maxPrice != null) { filter.append(" AND p.price <= ?"); args.add(maxPrice); }
+        if (availableOnly) filter.append(" AND i.quantity_on_hand > i.quantity_reserved");
+        if(categoryId!=null){filter.append(" AND p.category_id=?");args.add(categoryId);}
+        if(q!=null&&!q.isBlank()) { String pattern="%"+q.replace("\\","\\\\").replace("%","\\%").replace("_","\\_")+"%"; filter.append(" AND (lower(p.name) LIKE lower(?) ESCAPE '\\' OR lower(p.sku) LIKE lower(?) ESCAPE '\\')");args.add(pattern);args.add(pattern); }
+        if (status != null) {
+            if (!java.util.Set.of("ACTIVE","ARCHIVED","DRAFT").contains(status))
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid status");
+            filter.append(" AND p.status=?"); args.add(status);
+        }
+        String where=" WHERE TRUE"+filter;
+        long count=jdbc.queryForObject("SELECT count(*) FROM products p JOIN categories c ON c.id=p.category_id LEFT JOIN inventory i ON i.product_id=p.id"+where,args.toArray(),Long.class);
+        String sql="SELECT p.id,p.sku,p.name,p.slug,p.short_description,p.description,p.price,p.currency,p.category_id,c.name category_name,p.image_url,p.status,p.created_at,p.updated_at,COALESCE(i.quantity_on_hand-i.quantity_reserved,0) available_quantity FROM products p JOIN categories c ON c.id=p.category_id LEFT JOIN inventory i ON i.product_id=p.id"+where+" ORDER BY "+column+" "+direction.toUpperCase()+",p.id ASC LIMIT ? OFFSET ?";
+        args.add(size); args.add((long)page*size);
+        List<Map<String,Object>> content=jdbc.queryForList(sql,args.toArray()); return new PageResult<>(content,page,size,count,(int)((count+size-1)/size));
     }
     @GetMapping("/products/{id}") Map<String,Object> product(@PathVariable UUID id) { return publicProduct(id); }
     @GetMapping("/products/{id}/availability") Map<String,Object> availability(@PathVariable UUID id) {

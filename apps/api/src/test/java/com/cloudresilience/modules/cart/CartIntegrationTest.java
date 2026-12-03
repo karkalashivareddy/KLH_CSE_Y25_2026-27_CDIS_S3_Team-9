@@ -76,7 +76,7 @@ class CartIntegrationTest {
         UUID category = UUID.randomUUID();
         productId = UUID.randomUUID();
         jdbc.update("INSERT INTO categories(id,name,slug,active) VALUES(?,?,?,true)", category, "Test items", "test-items");
-        jdbc.update("INSERT INTO products(id,sku,name,slug,price,currency,category_id,status) VALUES(?,?,?, ?,?,'USD',?,'ACTIVE')",
+        jdbc.update("INSERT INTO products(id,sku,name,slug,price,currency,category_id,status) VALUES(?,?,?, ?,?,'INR',?,'ACTIVE')",
                 productId, "TEST-1", "Test item", "test-item", new BigDecimal("12.50"), category);
     }
 

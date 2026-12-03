@@ -38,6 +38,22 @@ describe('catalog page', () => {
     Object.defineProperty(window.navigator, 'onLine', { configurable: true, get: () => true })
   })
 
+  it('renders the storefront hero and its real API product collection', async () => {
+    const featuredProduct = { ...product, id: 'featured-1', sku: 'CR-DESK-MAT', name: 'Felt desk mat' }
+    vi.stubGlobal('fetch', vi.fn(async (input: unknown) => {
+      const url = String(input)
+      if (url.includes('/categories')) return json(categories)
+      if (url.includes('q=CR-DESK-MAT')) return json({ ...page, content: [featuredProduct] })
+      return json({ ...page, content: [], totalElements: 0, totalPages: 0 })
+    }))
+    render(<AuthContext.Provider value={anonymous}><CartProvider><MemoryRouter initialEntries={['/']}><CatalogPage storefront /></MemoryRouter></CartProvider></AuthContext.Provider>)
+
+    expect(await screen.findByRole('heading', { name: /make room/i })).toBeTruthy()
+    expect(screen.getByRole('link', { name: /explore the collection/i })).toHaveAttribute('href', '/catalog')
+    expect(await screen.findByRole('link', { name: 'Felt desk mat' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: /view details/i })).toHaveAttribute('href', '/products/featured-1')
+  })
+
   it('renders API products, category filters, availability and database pagination', async () => {
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(json(categories))
@@ -46,10 +62,11 @@ describe('catalog page', () => {
     vi.stubGlobal('fetch', fetchMock)
     renderCatalog()
     expect(await screen.findByRole('link', { name: 'Desk lamp' })).toBeTruthy()
-    expect(screen.getByText('2 available')).toBeTruthy()
+    expect(screen.getByText('In stock')).toBeTruthy()
     expect(screen.getByTestId('catalog-page')).toBeTruthy()
+    fireEvent.click(screen.getByText('Filter and sort'))
     expect(screen.getByRole('heading', { name: 'Explore products' })).toBeVisible()
-    expect(screen.getByText('13 live products · page 1 of 2')).toBeTruthy()
+    expect(screen.getByText('13 products · page 1 of 2')).toBeTruthy()
     fireEvent.change(screen.getByLabelText('Search products'), { target: { value: 'lamp' } })
     fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3))
@@ -101,6 +118,7 @@ describe('catalog page', () => {
     }))
     renderCatalog()
     expect(await screen.findByText('Desk lamp')).toBeTruthy()
+    fireEvent.click(screen.getByText('Filter and sort'))
     fireEvent.change(screen.getByLabelText('Search products'), { target: { value: 'old' } })
     fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
     fireEvent.change(screen.getByLabelText('Search products'), { target: { value: 'new' } })
@@ -119,10 +137,10 @@ describe('catalog page', () => {
       <HistoryControls /><CatalogPage />
     </MemoryRouter></CartProvider></AuthContext.Provider>)
     expect(await screen.findByText('Desk lamp')).toBeTruthy()
+    fireEvent.click(screen.getByText('Filter and sort'))
     expect(screen.getByLabelText('Search products')).toHaveValue('lamp')
     expect(screen.getByLabelText('Category')).toHaveValue('c-1')
-    expect(screen.getByLabelText('Sort by')).toHaveValue('price')
-    expect(screen.getByLabelText('Direction')).toHaveValue('desc')
+    expect(screen.getByLabelText('Sort products')).toHaveValue('price:desc')
     expect(vi.mocked(fetch).mock.calls.some(([url]) => String(url).includes('sort=price&direction=desc'))).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: 'History back' }))
     await waitFor(() => expect(screen.getByTestId('current-search').textContent).toBe(''))
@@ -146,7 +164,7 @@ describe('product detail page', () => {
     vi.unstubAllGlobals()
   })
 
-  it('loads a real product, uses a deterministic placeholder and adds to cart', async () => {
+  it('loads a product, labels missing product photography honestly and adds to cart', async () => {
     const fetchMock = vi.fn(async (input: unknown) => {
       const url = String(input)
       if (url.includes('/auth/csrf')) return json({ headerName: 'X-XSRF-TOKEN', token: 'csrf-token' })
@@ -157,8 +175,7 @@ describe('product detail page', () => {
     vi.stubGlobal('fetch', fetchMock)
     renderDetail('/products/:id', ['/products/p-1'])
     expect(await screen.findByRole('heading', { name: 'Desk lamp' })).toBeTruthy()
-    expect(screen.getByText('Illustrative simulation')).toBeTruthy()
-    expect(screen.getByRole('img', { name: `Illustrative placeholder for Desk lamp` })).toBeTruthy()
+    expect(screen.getByRole('img', { name: 'Illustrated concept artwork for Desk lamp' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Add to cart' }))
     expect(await screen.findByText('Added to your cart.')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Back to catalog' })).toBeTruthy()
@@ -190,7 +207,7 @@ describe('admin catalog', () => {
       const url = String(input)
       if (url.includes('/auth/csrf')) return json({ headerName: 'X-XSRF-TOKEN', token: 'csrf-token' })
       if (url.endsWith('/admin/categories')) return json(categories)
-      if (url.endsWith('/admin/products') && !init?.method) return json([product])
+      if (url.includes('/admin/products?') && !init?.method) return json({ content: [product], totalElements: 1, totalPages: 1, page: 0, size: 20 })
       if (url.endsWith('/admin/products') && init?.method === 'POST') { created.push(JSON.parse(String(init.body))); return json(product) }
       if (url.endsWith('/admin/inventory/p-1')) return json({ inventory: { quantity_on_hand: 10, quantity_reserved: 2, available_quantity: 8 }, movements: [{ id: 'm-1', movement_type: 'INITIAL', quantity_delta: 10, reserved_delta: 0, reason: 'Seed' }] })
       if (url.includes('/admin/products/p-1/status')) { statusUpdates.push(JSON.parse(String(init?.body))); return json(product) }

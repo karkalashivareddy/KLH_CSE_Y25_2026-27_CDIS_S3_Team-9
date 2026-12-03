@@ -36,10 +36,12 @@ describe('header search', () => {
     expect(screen.getByTestId('location')).toHaveTextContent('/catalog?categoryId=c1&sort=name&direction=asc&q=switch')
   })
 
-  it('exposes theme, motion and navigation controls', () => {
+  it('exposes shared storefront departments and mobile navigation controls', () => {
     renderHeader('/catalog')
-    expect(screen.getByRole('button', { name: /Theme: dark/ })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Pause animations' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'CloudResilience shop' }).querySelector('.cr-brand-symbol')).toBeInTheDocument()
+    expect(screen.getByText('AURORA SIGNATURE')).toBeInTheDocument()
+    expect(screen.getByRole('navigation', { name: 'Shop departments' })).toBeInTheDocument()
+    expect(screen.getByText('All departments')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Open navigation' })).toHaveAttribute('aria-expanded', 'false')
   })
 })

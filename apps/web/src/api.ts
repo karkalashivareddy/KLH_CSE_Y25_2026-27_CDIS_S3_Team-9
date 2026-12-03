@@ -31,7 +31,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-function assertPayload(path: string, payload: unknown): void {
+function assertPayload(path: string, payload: unknown, method: string): void {
   const pathname = path.split('?')[0]
   const invalid = (): never => { throw new ApiError(200, 'The server returned an unexpected response.') }
 
@@ -51,11 +51,15 @@ function assertPayload(path: string, payload: unknown): void {
     if (!isRecord(payload) || !Array.isArray(payload.items)) invalid()
     return
   }
-  if (pathname === '/api/v1/products' || pathname === '/api/v1/orders' || pathname === '/api/v1/admin/orders') {
+  if (method === 'POST' && (pathname === '/api/v1/admin/products' || pathname === '/api/v1/admin/categories')) {
+    if (!isRecord(payload) || typeof payload.id !== 'string') invalid()
+    return
+  }
+  if (pathname === '/api/v1/admin/products' || pathname === '/api/v1/products' || pathname === '/api/v1/orders' || pathname === '/api/v1/admin/orders') {
     if (!isRecord(payload) || !Array.isArray(payload.content)) invalid()
     return
   }
-  if (pathname === '/api/v1/admin/products' || pathname === '/api/v1/admin/categories' || pathname === '/api/v1/categories') {
+  if (pathname === '/api/v1/admin/categories' || pathname === '/api/v1/categories') {
     if (!Array.isArray(payload)) invalid()
     return
   }
@@ -88,7 +92,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   } catch {
     throw new ApiError(response.status, 'The server returned malformed JSON.')
   }
-  assertPayload(path, payload)
+  assertPayload(path, payload, init.method ?? 'GET')
   return payload as T
 }
 
@@ -105,13 +109,21 @@ async function write<T>(path: string, method: 'PUT' | 'PATCH', body: unknown): P
   return request<T>(path, { method, headers: await csrfHeader(), body: JSON.stringify(body) })
 }
 
-export function getProducts(params: { page?: number; size?: number; sort?: 'name' | 'price'; direction?: 'asc' | 'desc'; q?: string; categoryId?: string } = {}): Promise<ProductPage> {
+export function getProducts(params: { page?: number; size?: number; sort?: 'name' | 'price'; direction?: 'asc' | 'desc'; q?: string; categoryId?: string; minPrice?: string; maxPrice?: string; availableOnly?: boolean } = {}): Promise<ProductPage> {
   const query = new URLSearchParams({ page: String(params.page ?? 0), size: String(params.size ?? 12), sort: params.sort ?? 'name', direction: params.direction ?? 'asc' })
   if (params.q) query.set('q', params.q)
+  if (params.minPrice) query.set('minPrice', params.minPrice)
+  if (params.maxPrice) query.set('maxPrice', params.maxPrice)
+  if (params.availableOnly) query.set('availableOnly', 'true')
   if (params.categoryId) query.set('categoryId', params.categoryId)
   return request(`/api/v1/products?${query}`)
 }
-export function getAdminProducts(): Promise<Product[]> { return request('/api/v1/admin/products') }
+export function getAdminProducts(page: number, q: string, status: string): Promise<ProductPage> {
+  const params = new URLSearchParams({ page: String(page), size: '20', sort: 'name', direction: 'asc' })
+  if (q) params.set('q', q)
+  if (status) params.set('status', status)
+  return request(`/api/v1/admin/products?${params}`)
+}
 export function getAdminCategories(): Promise<Category[]> { return request('/api/v1/admin/categories') }
 export function getProduct(id: string): Promise<Product> { return request(`/api/v1/products/${id}`) }
 export function getCategories(): Promise<Category[]> { return request('/api/v1/categories') }

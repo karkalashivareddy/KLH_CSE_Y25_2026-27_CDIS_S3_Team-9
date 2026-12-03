@@ -98,7 +98,7 @@ public class CartService {
     }
 
     private CartView view(UUID cartId) {
-        if (cartId == null) return new CartView(null, List.of(), 0, 0, BigDecimal.ZERO, "USD");
+        if (cartId == null) return new CartView(null, List.of(), 0, 0, BigDecimal.ZERO, "INR");
         List<CartItemView> items = jdbc.query("""
                 SELECT ci.id item_id,p.id product_id,p.sku,p.name,p.status,p.price,p.currency,ci.quantity,
                        (p.price * ci.quantity) line_total,COALESCE(i.quantity_on_hand-i.quantity_reserved,0) available_quantity,
@@ -112,16 +112,16 @@ public class CartService {
                 rs.getBoolean("product_available")), cartId);
         BigDecimal subtotal = items.stream().map(CartItemView::lineTotal).reduce(BigDecimal.ZERO, BigDecimal::add);
         long quantity = items.stream().mapToLong(CartItemView::quantity).sum();
-        return new CartView(cartId, List.copyOf(items), items.size(), quantity, subtotal, "USD");
+        return new CartView(cartId, List.copyOf(items), items.size(), quantity, subtotal, "INR");
     }
 
     private CartSummary calculateSummary(UUID cartId) {
-        if (cartId == null) return new CartSummary(0, 0, BigDecimal.ZERO, "USD");
+        if (cartId == null) return new CartSummary(0, 0, BigDecimal.ZERO, "INR");
         return jdbc.query("""
                 SELECT count(*) item_count,COALESCE(sum(quantity),0) total_quantity,
                 COALESCE(sum(p.price*ci.quantity),0) subtotal FROM cart_items ci JOIN products p ON p.id=ci.product_id WHERE ci.cart_id=?
                 """,
-                rs -> { rs.next(); return new CartSummary(rs.getInt("item_count"), rs.getLong("total_quantity"), rs.getBigDecimal("subtotal"), "USD"); }, cartId);
+                rs -> { rs.next(); return new CartSummary(rs.getInt("item_count"), rs.getLong("total_quantity"), rs.getBigDecimal("subtotal"), "INR"); }, cartId);
     }
 
     private void touch(UUID cartId) { jdbc.update("UPDATE carts SET updated_at=CURRENT_TIMESTAMP WHERE id=?", cartId); }

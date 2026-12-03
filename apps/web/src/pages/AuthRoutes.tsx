@@ -74,7 +74,7 @@ export function LoginPage() {
       setPending(false)
     }
   }
-  return <AuthLayout title="Sign in">
+  return <AuthLayout title="Sign in" image="/images/stock/workspace-stationery.webp" imageAlt="A quiet workspace with stationery and an organized desk" imageKicker="AURORA SIGNATURE" imageTitle={<>Make room<br/>for focus.</>}>
     {notice && <p className="form-notice" role="status">{notice}</p>}
     <form className="auth-form" onSubmit={submit}>
       <label htmlFor="login-email">Email</label>
@@ -119,7 +119,7 @@ export function RegisterPage() {
       setPending(false)
     }
   }
-  return <AuthLayout title="Create customer account">
+  return <AuthLayout title="Create customer account" image="/images/stock/travel-tote-editorial.webp" imageAlt="Travel essentials arranged inside a canvas tote" imageKicker="AURORA SIGNATURE" imageTitle={<>Ready for<br/>everyday.</>}>
     <form className="auth-form" onSubmit={submit} noValidate>
       <label htmlFor="register-first-name">First name</label>
       <input id="register-first-name" autoComplete="given-name" required maxLength={80} value={values.firstName} aria-invalid={Boolean(fieldErrors.firstName)} aria-describedby={fieldErrors.firstName ? 'register-first-name-error' : undefined} onChange={(event) => setValues({ ...values, firstName: event.target.value })} />
@@ -140,12 +140,27 @@ export function RegisterPage() {
 }
 
 export function AccountPage() {
-  const { user } = useAuth()
+  const { user, logout } = useAuth()
+  const [logoutPending, setLogoutPending] = useState(false)
+  const [logoutError, setLogoutError] = useState('')
   if (!user) return null
+  async function signOut() {
+    setLogoutPending(true)
+    setLogoutError('')
+    try {
+      await logout()
+    } catch {
+      setLogoutError('Your session could not be ended. Please try again.')
+      setLogoutPending(false)
+    }
+  }
   return <AuthLayout title="Your account">
-    <p className="account-lead">You are signed in with an active server-managed session.</p>
-    <dl className="account-details"><div><dt>Name</dt><dd>{user.firstName} {user.lastName}</dd></div><div><dt>Email</dt><dd>{user.email}</dd></div><div><dt>Roles</dt><dd>{user.roles.join(', ')}</dd></div></dl>
-    <p className="field-hint">Client role checks are UX only. The backend remains authoritative for every protected request.</p>
+    <p className="account-greeting">Welcome, {user.firstName}.</p>
+    {user.roles.includes('CUSTOMER') && <nav className="account-shopping" aria-label="Account shopping links"><Link to="/orders">Order history</Link><Link to="/cart">Shopping bag</Link></nav>}
+    <dl className="account-details"><div><dt>Name</dt><dd>{user.firstName} {user.lastName}</dd></div><div><dt>Email</dt><dd>{user.email}</dd></div></dl>
+    {user.roles.includes('ADMIN') && <Link to="/admin">Open administration</Link>}
+    {logoutError && <p role="alert" className="form-error">{logoutError}</p>}
+    <Button variant="secondary" disabled={logoutPending} onClick={() => void signOut()}>{logoutPending ? 'Signing out…' : 'Sign out'}</Button>
   </AuthLayout>
 }
 
@@ -195,6 +210,5 @@ export function AdminPage() {
       <dl className="account-details">{Object.entries({ readiness: 'API readiness', db: 'PostgreSQL', redis: 'Redis sessions', rabbit: 'RabbitMQ' }).map(([key, label]) =>
         <div key={key}><dt>{label}</dt><dd>{health[key] ?? 'Unavailable'}</dd></div>)}</dl>
     </section>
-    <Link to="/recovery">Recovery procedures</Link>
   </div>
 }

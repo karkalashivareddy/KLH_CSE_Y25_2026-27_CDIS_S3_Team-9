@@ -86,7 +86,7 @@ public class CheckoutTransactionService {
         jdbc.update("""
                 INSERT INTO customer_orders(id,order_number,customer_id,cart_id,status,payment_status,subtotal,
                     discount_amount,tax_amount,shipping_amount,total_amount,currency,idempotency_key,request_hash)
-                VALUES(?,?,?,?,'PENDING_PAYMENT','PROCESSING',?,?,?,?,?,'USD',?,?)
+                VALUES(?,?,?,?,'PENDING_PAYMENT','PROCESSING',?,?,?,?,?,'INR',?,?)
                 """, orderId, orderNumber, customerId, cartId, totals.subtotal(), totals.discount(), totals.tax(),
                 totals.shipping(), totals.total(), idempotencyKey, requestHash);
 
@@ -111,14 +111,14 @@ public class CheckoutTransactionService {
         }
         jdbc.update("""
                 INSERT INTO payments(id,order_id,request_id,provider,status,amount,currency)
-                VALUES(?,?,?,'SIMULATED','PROCESSING',?,'USD')
+                VALUES(?,?,?,'SIMULATED','PROCESSING',?,'INR')
                 """, paymentId, orderId, paymentRequestId, totals.total());
         jdbc.update("""
                 INSERT INTO order_status_history(id,order_id,from_status,to_status,actor_user_id,reason)
                 VALUES(?,?,NULL,'PENDING_PAYMENT',?,'Checkout submitted; simulated payment processing')
                 """, UUID.randomUUID(), orderId, customerId);
         jdbc.update("UPDATE checkout_idempotency SET order_id=? WHERE id=? AND order_id IS NULL", orderId, claim.id());
-        return new PreparedCheckout(orderId, paymentId, paymentRequestId, orderNumber, totals.total(), "USD",
+        return new PreparedCheckout(orderId, paymentId, paymentRequestId, orderNumber, totals.total(), "INR",
                 OrderStatus.PENDING_PAYMENT, PaymentStatus.PROCESSING);
     }
 
@@ -180,11 +180,11 @@ public class CheckoutTransactionService {
 
     private PreparedCheckout existing(UUID orderId) {
         var rows = jdbc.query("""
-                SELECT o.id order_id,o.status order_status,o.payment_status,o.order_number,o.total_amount,p.id payment_id,
+                SELECT o.id order_id,o.status order_status,o.payment_status,o.order_number,o.total_amount,o.currency,p.id payment_id,
                        p.request_id,p.status payment_state
                 FROM customer_orders o JOIN payments p ON p.order_id=o.id WHERE o.id=?
                 """, (rs, row) -> new PreparedCheckout(rs.getObject("order_id", UUID.class), rs.getObject("payment_id", UUID.class),
-                rs.getObject("request_id", UUID.class), rs.getString("order_number"), rs.getBigDecimal("total_amount"), "USD",
+                rs.getObject("request_id", UUID.class), rs.getString("order_number"), rs.getBigDecimal("total_amount"), rs.getString("currency").trim(),
                 OrderStatus.valueOf(rs.getString("order_status")), PaymentStatus.valueOf(rs.getString("payment_state"))), orderId);
         if (rows.isEmpty()) throw new IllegalStateException("Idempotent order or payment is missing");
         return rows.getFirst();

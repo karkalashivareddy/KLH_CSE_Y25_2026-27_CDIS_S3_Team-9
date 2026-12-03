@@ -16,7 +16,14 @@ test.describe('links and assets', () => {
       expect(response.status(), `link ${href}`).toBeLessThan(400)
     }
 
-    await page.evaluate(() => document.fonts.ready)
+    const loadedFaces = await page.evaluate(async () => {
+      const families = ['Inter Variable', 'Space Grotesk Variable', 'JetBrains Mono Variable']
+      return Promise.all(families.map(async family => {
+        const faces = await document.fonts.load(`400 16px "${family}"`, 'Catalog')
+        return faces.some(face => face.status === 'loaded')
+      }))
+    })
+    expect(loadedFaces).toEqual([true, true, true])
     const assetChecks = await page.evaluate(() => {
       const imgs = Array.from(document.images).map((img) => ({
         src: img.currentSrc || img.src,

@@ -16,7 +16,7 @@ describe('route metadata', () => {
     expect(screen.getByText('metadata probe')).toBeInTheDocument()
     expect(document.title).toBe('Checkout — CloudResilience')
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toContain('/checkout')
-    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain('Simulated checkout')
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain('Payments are simulated')
     expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe('Checkout — CloudResilience')
     expect(document.querySelector('meta[name="twitter:title"]')?.getAttribute('content')).toBe('Checkout — CloudResilience')
   })

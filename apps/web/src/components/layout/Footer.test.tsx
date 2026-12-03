@@ -4,11 +4,10 @@ import { describe, expect, it } from 'vitest'
 import { Footer } from './Footer'
 
 describe('footer', () => {
-  it('shows the honest status line without claiming deployment or measured objectives', () => {
+  it('shows the CloudResilience identity and removes engineering-only content', () => {
     render(<MemoryRouter><Footer /></MemoryRouter>)
-    expect(screen.getByText(/Phases 1–7 implemented; 9–10 in progress/)).toBeInTheDocument()
-    expect(screen.getByText(/Cloud provisioning is out of scope/)).toBeInTheDocument()
-    expect(screen.getByText(/Payments are simulated/)).toBeInTheDocument()
-    expect(screen.getByText(/RTO\/RPO not measured/)).toBeInTheDocument()
+    expect(screen.getByText('Karkala Shiva Reddy')).toBeInTheDocument()
+    expect(screen.getByText('Architecture · DevSecOps · Cloud resilience')).toBeInTheDocument()
+    expect(screen.queryByText(/Engineering workspace|Team 9|telemetry|Payments are simulated/)).not.toBeInTheDocument()
   })
 })

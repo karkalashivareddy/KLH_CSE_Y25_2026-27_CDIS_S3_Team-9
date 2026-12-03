@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { merchandiseImage } from './lib/merchandiseImage'
+import { formatCurrency } from './lib/formatCurrency'
+import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import './styles/routes-commerce.css'
 import { ApiError, adjustInventory, createCategory, createProduct, getAdminCategories, getAdminProducts, getCategories, getInventory, getProduct, getProducts, initializeInventory, releaseInventory, reserveInventory, updateCategory, updateProduct, updateProductStatus, type Category, type Product, type ProductPage } from './api'
@@ -6,11 +8,13 @@ import { useAuth } from './auth-context'
 import { useCart } from './cart-context'
 import { Button } from './components/ui/Button'
 import { ConfirmDialog, ErrorPanel, OfflineNotice, RefreshBadge, SkeletonGrid, SkeletonLines } from './components/commerce/CommerceStates'
-import { ProductPlaceholder } from './components/commerce/ProductPlaceholder'
+import { ProductPlaceholder } from './components/commerce/ProductArtwork'
 import { useOffline } from './components/commerce/useOffline'
 
 type SortField = 'name' | 'price'
 type Direction = 'asc' | 'desc'
+const featuredDepartmentSlugs = ['audio', 'technology-computing', 'workspace-desk', 'travel', 'everyday-carry', 'fitness-lifestyle']
+const featuredProductSkus = ['CR-DESK-MAT', 'CR-DESK-TRAY', 'CR-TRAVEL-POUCH', 'CR-TRAVEL-TOTE']
 type InventoryData = Awaited<ReturnType<typeof getInventory>>
 type FormErrors = Record<string, string>
 
@@ -18,6 +22,9 @@ function readFilters(params: URLSearchParams) {
   const pageValue = Number(params.get('page'))
   return {
     q: params.get('q') ?? '',
+    minPrice: params.get('minPrice') ?? '',
+    maxPrice: params.get('maxPrice') ?? '',
+    availableOnly: params.get('availableOnly') === 'true',
     categoryId: params.get('categoryId') ?? '',
     page: Number.isInteger(pageValue) && pageValue >= 0 ? pageValue : 0,
     sort: (params.get('sort') === 'price' ? 'price' : 'name') as SortField,
@@ -28,10 +35,22 @@ function readFilters(params: URLSearchParams) {
 function ProductImage({ product, detail = false }: { product: Product; detail?: boolean }) {
   const [failed, setFailed] = useState(false)
 
-  if (product.image_url && !failed) {
-    return <img className={detail ? 'rc-detail-image' : 'rc-card-image'} src={product.image_url} alt={`Product photo for ${product.name}`} width="640" height="400" loading="lazy" decoding="async" onError={() => setFailed(true)} />
+  // Only approved photography mapped to the exact SKU is shown. Catalog SVGs
+  // currently contain generic demo artwork; treating those as product photos
+  // would misrepresent the items. Missing photography remains explicit.
+  const image = merchandiseImage(product.sku)
+  if (image && !failed) {
+    return <img className={detail ? 'rc-detail-image' : 'rc-card-image'} src={image} alt={`${product.name}`} width="640" height="640" loading="lazy" decoding="async" onError={() => setFailed(true)} />
   }
-  return <ProductPlaceholder seed={product.id || product.sku} label={product.name} compact={!detail} />
+  return <ProductPlaceholder label={product.name} sku={product.sku} compact={!detail} />
+}
+
+function customerDescription(product: Product) {
+  const description = product.description ?? product.short_description ?? ''
+  if (description.toLowerCase().includes('fictional cloudresilience demo design')) {
+    return 'Product details such as materials, dimensions and compatibility have not been provided.'
+  }
+  return description
 }
 
 export function CatalogPage({ storefront = false }: { storefront?: boolean } = {}) {
@@ -44,11 +63,14 @@ export function CatalogPage({ storefront = false }: { storefront?: boolean } = {
   const [categories, setCategories] = useState<Category[]>([])
   const [categoriesError, setCategoriesError] = useState('')
   const [page, setPage] = useState<ProductPage | null>(null)
+  const [featuredProducts, setFeaturedProducts] = useState<Product[]>([])
+  const [featuredLoading, setFeaturedLoading] = useState(storefront)
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [error, setError] = useState('')
   const [retryToken, setRetryToken] = useState(0)
   const hasData = useRef(false)
+  const revealRoot = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     void Promise.resolve().then(() => {
@@ -70,7 +92,7 @@ export function CatalogPage({ storefront = false }: { storefront?: boolean } = {
     let active = true
     if (hasData.current) setRefreshing(true)
     else setLoading(true)
-    getProducts({ page: filters.page, sort: filters.sort, direction: filters.direction, q: filters.q || undefined, categoryId: filters.categoryId || undefined })
+    getProducts({ size: storefront ? 8 : 12, minPrice: filters.minPrice, maxPrice: filters.maxPrice, availableOnly: filters.availableOnly, page: filters.page, sort: filters.sort, direction: filters.direction, q: filters.q || undefined, categoryId: filters.categoryId || undefined })
       .then((result) => {
         if (!active) return
         setPage(result)
@@ -84,13 +106,57 @@ export function CatalogPage({ storefront = false }: { storefront?: boolean } = {
         setRefreshing(false)
       })
     return () => { active = false }
-  }, [filters.sort, filters.direction, filters.page, filters.q, filters.categoryId, retryToken])
+  }, [filters.minPrice, filters.maxPrice, filters.availableOnly, filters.sort, filters.direction, filters.page, filters.q, filters.categoryId, retryToken, storefront])
+
+  useEffect(() => {
+    if (!storefront) return undefined
+    let active = true
+    void Promise.all(featuredProductSkus.map(sku => getProducts({ q: sku, size: 1 })))
+      .then(results => {
+        if (!active) return
+        const exactSkuProducts = results.map(result => result.content.find(product => featuredProductSkus.includes(product.sku) && merchandiseImage(product.sku)))
+          .filter((product): product is Product => Boolean(product))
+        setFeaturedProducts(exactSkuProducts)
+      })
+      .catch(() => { if (active) setFeaturedProducts([]) })
+      .finally(() => { if (active) setFeaturedLoading(false) })
+    return () => { active = false }
+  }, [storefront, retryToken])
+
+  useEffect(() => {
+    const root = revealRoot.current
+    if (!storefront || !root) return undefined
+    const targets = [...root.querySelectorAll<HTMLElement>('[data-reveal]')]
+    if (!targets.length) return undefined
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off'
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      targets.forEach(target => target.classList.add('is-revealed'))
+      return undefined
+    }
+    root.dataset.revealReady = 'true'
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('is-revealed')
+        observer.unobserve(entry.target)
+      })
+    }, { threshold: 0.06, rootMargin: '0px' })
+    targets.forEach(target => observer.observe(target))
+    return () => {
+      observer.disconnect()
+      delete root.dataset.revealReady
+      targets.forEach(target => target.classList.remove('is-revealed'))
+    }
+  }, [storefront, categories.length, page?.content.length, featuredProducts.length])
 
   const products = page?.content ?? []
 
   function writeFilters(next: Partial<ReturnType<typeof readFilters>>) {
     const merged = { ...filters, ...next }
     const updated = new URLSearchParams()
+    if (merged.minPrice) updated.set('minPrice', merged.minPrice)
+    if (merged.maxPrice) updated.set('maxPrice', merged.maxPrice)
+    if (merged.availableOnly) updated.set('availableOnly', 'true')
     if (merged.q.trim()) updated.set('q', merged.q.trim())
     if (merged.categoryId) updated.set('categoryId', merged.categoryId)
     updated.set('page', String(merged.page))
@@ -102,23 +168,24 @@ export function CatalogPage({ storefront = false }: { storefront?: boolean } = {
   function clearFilters() {
     setQuery('')
     setCategoryId('')
-    writeFilters({ q: '', categoryId: '', page: 0 })
+    writeFilters({ q: '', categoryId: '', minPrice: '', maxPrice: '', availableOnly: false, page: 0 })
   }
 
-  return <div className="page-content catalog-page rc-catalog" data-testid="catalog-page">
-    {storefront ? <header className="store-cover">
-      <div className="store-cover-copy">
-        <span className="store-wordmark">CloudResilience Store</span>
-        <h1>Shop the collection</h1>
-        <p>Explore desk accessories and everyday carry essentials.</p>
-        <a href="#catalog-q">Browse products <span aria-hidden="true">↘</span></a>
-      </div>
-      <div className="store-still-life" aria-hidden="true">
-        <div className="store-felt" /><div className="store-tray"><i /><i /></div><div className="store-notebook" />
-      </div>
-    </header> : <header className="rc-page-heading"><span className="eyebrow">Product catalog</span><h1>Explore products</h1></header>}
+  const visibleProducts = storefront ? featuredProducts : products
+
+  return <div ref={revealRoot} className={`page-content catalog-page rc-catalog ${storefront ? "store-home" : "shop-listing"}`} data-testid="catalog-page">
+    {storefront ? <>
+      <section className="home-campaign" aria-labelledby="home-title">
+        <div className="home-campaign-image"><img src="/images/hero/aurora-studio-1200.webp" width="1200" height="800" fetchPriority="high" alt="A canvas tote, travel pouch, wooden desk tray and felt desk mat arranged on a sage tabletop" /><span className="campaign-index">AURORA SIGNATURE · WORK & EVERYDAY</span></div>
+        <div className="home-campaign-copy"><span className="home-kicker"><i aria-hidden="true"/> AURORA SIGNATURE</span><h1 id="home-title">Make room<br/>for <em>better.</em></h1><p>A considered edit of everyday essentials for work, travel and home.</p><div className="home-actions"><Link className="home-primary-cta" to="/catalog">Explore the collection <span aria-hidden="true">↗</span></Link><a className="home-text-cta" href="#home-departments">Explore departments <span aria-hidden="true">↓</span></a></div><div className="home-campaign-foot"><span>WORK · TRAVEL · HOME</span>{page && categories.length > 0 && <span>{page.totalElements.toLocaleString()} products · {categories.length} departments</span>}</div></div>
+      </section>
+      {categories.length > 0 && <section className="home-departments" id="home-departments" aria-labelledby="departments-title" data-reveal><div className="home-section-heading"><div><span className="home-kicker">A GOOD PLACE TO BEGIN</span><h2 id="departments-title">Find your <em>everyday.</em></h2></div><Link to="/catalog">View all departments <span aria-hidden="true">↗</span></Link></div><nav className="department-cards" aria-label="Shop by department">{categories.filter(category => featuredDepartmentSlugs.includes(category.slug)).sort((a,b) => featuredDepartmentSlugs.indexOf(a.slug) - featuredDepartmentSlugs.indexOf(b.slug)).map((category,index) => { const label=category.name.toLowerCase(); const scene=label.includes('audio')?'/images/stock/headphones-studio-white.webp':label.includes('technology')?'/images/photography/desk-tech.webp':label.includes('travel')?'/images/stock/travel-backpack-black.webp':label.includes('home')?'/images/stock/home-organizer-drawer.webp':label.includes('everyday')?'/images/stock/wallet-card-holder.webp':label.includes('stationery')?'/images/stock/workspace-stationery.webp':label.includes('drinkware')?'/images/stock/drinkware-bottle.webp':label.includes('mobile')?'/images/stock/phone-stand.webp':label.includes('lighting')?'/images/stock/desk-lamp.webp':label.includes('fitness')?'/images/stock/yoga-mat.webp':label.includes('creative')?'/images/stock/creative-organized-desk.webp':'/images/stock/workspace-accessories.webp'; return <Link className={`department-card department-card-${index + 1}`} key={category.id} to={`/catalog?categoryId=${category.id}`}><img src={scene} alt="" loading="lazy" width="640" height="480"/><span className="department-card-shade"/><span className="department-card-copy"><small>0{index + 1} / DEPARTMENT</small><strong>{category.name}</strong><b>Explore <span aria-hidden="true">↗</span></b></span></Link> })}</nav></section>}
+      <div className="home-featured-heading" data-reveal><div><span className="home-kicker">AURORA SIGNATURE COLLECTION</span><h2 id="featured">Objects worth <em>keeping.</em></h2></div><Link to="/catalog">Explore all products <span aria-hidden="true">↗</span></Link></div>
+    </> : <header className="rc-page-heading"><nav aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true"> / </span><Link to="/catalog">Shop</Link>{filters.categoryId && <span> / {categories.find(c => c.id === filters.categoryId)?.name}</span>}</nav><h1>{filters.q ? `Results for “${filters.q}”` : categories.find(c => c.id === filters.categoryId)?.name ?? 'Explore products'}</h1><p>Products for work, travel and everyday use.</p></header>}
     {offline && <OfflineNotice onRetry={() => setRetryToken((value) => value + 1)} />}
-    <form className="catalog-filters rc-filters" onSubmit={(event) => { event.preventDefault(); writeFilters({ q: query, categoryId, page: 0 }) }}>
+    {!storefront && <details className="aurora-filter-panel"><summary>Filter and sort</summary><form key={params.toString()} className="catalog-filters rc-filters" onSubmit={(event) => { event.preventDefault()
+      const fields = new FormData(event.currentTarget)
+      writeFilters({ q: query, categoryId, minPrice: String(fields.get('minPrice') ?? ''), maxPrice: String(fields.get('maxPrice') ?? ''), availableOnly: fields.has('availableOnly'), page: 0 }) }}>
       <div className="catalog-filter-field">
         <label htmlFor="catalog-q">Search products</label>
         <input id="catalog-q" aria-label="Search products" type="search" autoComplete="off" inputMode="search" maxLength={100} value={query} placeholder="Name or SKU" onChange={(event) => setQuery(event.target.value)} />
@@ -131,30 +198,43 @@ export function CatalogPage({ storefront = false }: { storefront?: boolean } = {
         </select>
       </div>
       <div className="catalog-filter-field">
-        <label htmlFor="catalog-sort">Sort by</label>
-        <select id="catalog-sort" value={filters.sort} onChange={(event) => writeFilters({ q: query, categoryId, sort: event.target.value as SortField, page: 0 })}>
-          <option value="name">Name</option><option value="price">Price</option>
+        <label htmlFor="catalog-sort">Sort products</label>
+        <select id="catalog-sort" value={`${filters.sort}:${filters.direction}`} onChange={(event) => {
+          const [sort, direction] = event.target.value.split(':') as [SortField, Direction]
+          writeFilters({ q: query, categoryId, sort, direction, page: 0 })
+        }}>
+          <option value="name:asc">Name: A to Z</option>
+          <option value="name:desc">Name: Z to A</option>
+          <option value="price:asc">Price: Low to High</option>
+          <option value="price:desc">Price: High to Low</option>
         </select>
       </div>
-      <div className="catalog-filter-field">
-        <label htmlFor="catalog-direction">Direction</label>
-        <select id="catalog-direction" value={filters.direction} onChange={(event) => writeFilters({ q: query, categoryId, direction: event.target.value as Direction, page: 0 })}>
-          <option value="asc">Ascending</option><option value="desc">Descending</option>
-        </select>
-      </div>
-      {(filters.q || filters.categoryId) && <Button type="button" variant="secondary" onClick={clearFilters}>Reset search</Button>}
+      <label>Minimum price (INR)<input name="minPrice" type="number" min="0" step="0.01" defaultValue={filters.minPrice} /></label>
+      <label>Maximum price (INR)<input name="maxPrice" type="number" min="0" step="0.01" defaultValue={filters.maxPrice} /></label>
+      <label><input name="availableOnly" type="checkbox" defaultChecked={filters.availableOnly} /> In stock only</label>
+      {(filters.q || filters.categoryId || filters.minPrice || filters.maxPrice || filters.availableOnly) && <Button type="button" variant="secondary" onClick={clearFilters}>Reset search</Button>}
       <Button type="submit">Apply filters</Button>
     </form>
+    </details>}
     {categoriesError && <p className="rc-inline-error rc-inline-notice" id="catalog-category-error">{categoriesError} <Button variant="ghost" size="sm" onClick={() => setRetryToken((value) => value + 1)}>Retry</Button></p>}
     {error && !offline && <ErrorPanel message={error} testId="catalog-error" onRetry={() => setRetryToken((value) => value + 1)} />}
     {loading && !page && <div className="rc-loading" data-testid="catalog-loading"><p role="status">Loading catalog…</p><SkeletonGrid testId="catalog-skeleton" /></div>}
     {refreshing && page && <RefreshBadge testId="catalog-refreshing" />}
     {!loading && page?.content.length === 0 && !error && <section className="empty-state rc-empty" data-testid="catalog-empty"><h2>No products found</h2><p>Try another search or category. Active products will appear here.</p><Button variant="secondary" onClick={clearFilters}>Clear filters</Button></section>}
-    <section className="product-grid rc-product-grid" aria-label="Products" aria-busy={refreshing} data-testid="catalog-results">
-      {page && page.totalPages > 0 && <p className="rc-results-summary">{page.totalElements} live products · page {page.page + 1} of {page.totalPages}</p>}
-      {products.map((product) => <ProductCard key={product.id} product={product} canAdd={Boolean(user?.roles.includes('CUSTOMER'))} />)}
+    <section className="product-grid rc-product-grid" aria-label="Products" aria-busy={refreshing || (storefront && featuredLoading)} data-testid="catalog-results" data-reveal={storefront ? '' : undefined}>
+      {page && page.totalPages > 0 && !storefront && <p className="rc-results-summary">{page.totalElements} products · page {page.page + 1} of {page.totalPages}</p>}
+      {storefront && featuredLoading && <p className="featured-loading" role="status">Loading selected products…</p>}
+      {visibleProducts.map((product) => <ProductCard key={product.id} product={product} canAdd={Boolean(user?.roles.includes('CUSTOMER'))} />)}
     </section>
-    {page && page.totalPages > 1 && <nav className="pagination rc-pagination" aria-label="Product pages">
+    {storefront && categories.filter(c => c.slug === 'travel-essentials').map(c => <section className="travel-edit" key={c.id} data-reveal>
+      <img src="/images/stock/travel-tote-editorial.webp" width="600" height="600" loading="lazy" alt="A travel tote arranged for an everyday journey" />
+      <div><h2>The travel edit</h2><p>Carry the essentials. Keep the small things together.</p><Link to={`/catalog?categoryId=${c.id}`}>Shop {c.name.toLowerCase()} &rarr;</Link></div>
+    </section>)}
+    {storefront && <section className="editorial-row" data-reveal>
+      <Link to={`/catalog?categoryId=${categories.find(c => c.slug === 'technology-computing')?.id ?? ''}`} className="editorial-tile"><img src="/images/stock/tech-keyboard-headphones.webp" alt="Headphones and a keyboard arranged on a bright desk" loading="lazy" width="900" height="900"/><span><small>TOOLS FOR EVERY DAY</small><strong>Thoughtful tools<br/>for your day.</strong><b>Explore technology &rarr;</b></span></Link>
+      <Link to={`/catalog?categoryId=${categories.find(c => c.slug === 'audio')?.id ?? ''}`} className="editorial-tile"><img src="/images/photography/headphones.webp" alt="Over-ear headphones beside a keyboard" loading="lazy" width="900" height="900"/><span><small>FIND YOUR FOCUS</small><strong>Sound, made<br/>for your day.</strong><b>Explore audio &rarr;</b></span></Link>
+    </section>}
+    {!storefront && page && page.totalPages > 1 && <nav className="pagination rc-pagination" aria-label="Product pages">
       <Button variant="secondary" size="sm" disabled={page.page === 0} onClick={() => writeFilters({ page: Math.max(0, page.page - 1) })}>Previous</Button>
       <span>Page {page.page + 1} of {page.totalPages}</span>
       <Button variant="secondary" size="sm" disabled={page.page + 1 >= page.totalPages} onClick={() => writeFilters({ page: page.page + 1 })}>Next</Button>
@@ -171,6 +251,7 @@ export function ProductDetailPage() {
   const [loading, setLoading] = useState(Boolean(id))
   const [error, setError] = useState('')
   const [cartMessage, setCartMessage] = useState('')
+  const [quantity, setQuantity] = useState(1)
   const [adding, setAdding] = useState(false)
   const [retryToken, setRetryToken] = useState(0)
 
@@ -209,7 +290,7 @@ export function ProductDetailPage() {
     setAdding(true)
     setCartMessage('')
     try {
-      await add(product.id)
+      await add(product.id, quantity)
       setCartMessage('Added to your cart.')
     } catch (reason) {
       setCartMessage(reason instanceof Error ? reason.message : 'The item could not be added.')
@@ -221,18 +302,33 @@ export function ProductDetailPage() {
   return <div className="page-content product-detail rc-detail" data-testid="product-detail">
     <Link className="back-link rc-back-link" to="/catalog"><span aria-hidden="true">←</span> Back to catalog</Link>
     {offline && <OfflineNotice onRetry={() => setRetryToken((value) => value + 1)} />}
-    <span className="eyebrow">{product.category_name} · {product.sku}</span>
+    <span className="eyebrow">{product.category_name}</span>
     <div className="rc-detail-layout">
       <ProductImage key={product.id} product={product} detail />
       <div className="rc-detail-info">
         <h1>{product.name}</h1>
-        <p>{product.description ?? product.short_description}</p>
-        <h2>${Number(product.price).toFixed(2)} {product.currency}</h2>
-        <p className={product.available_quantity > 0 ? 'rc-stock-in' : 'rc-stock-out'}>{product.available_quantity > 0 ? `${product.available_quantity} available` : 'Out of stock'}</p>
-        {user?.roles.includes('CUSTOMER') && <Button disabled={adding} onClick={() => void addToCart()}>{adding ? 'Adding…' : 'Add to cart'}</Button>}
+        <p>{customerDescription(product)}</p>
+        <h2>{formatCurrency(product.price, product.currency)}</h2>
+        <p className={product.available_quantity > 0 ? 'rc-stock-in' : 'rc-stock-out'}>{product.available_quantity > 0 ? 'In stock' : 'Out of stock'}</p>
+        {!user && <Link className="button-link" to="/login" state={{ from: `/products/${product.id}` }}>Sign in to shop</Link>}
+        {user?.roles.includes('CUSTOMER') && <label>Quantity <input type="number" min="1" max={product.available_quantity} value={quantity} onChange={event => setQuantity(Number(event.target.value))} /></label>}
+        {user?.roles.includes('CUSTOMER') && <Button disabled={adding || !Number.isInteger(quantity) || quantity < 1 || quantity > product.available_quantity} onClick={() => void addToCart()}>{adding ? 'Adding…' : 'Add to cart'}</Button>}
         {cartMessage && <p role="status" className="rc-inline-notice">{cartMessage}</p>}
       </div>
     </div>
+    <section className="rc-product-overview" aria-labelledby="product-overview-title">
+      <div className="rc-product-overview-heading">
+        <span className="eyebrow">Product information</span>
+        <h2 id="product-overview-title">Product overview</h2>
+      </div>
+      <p>{customerDescription(product) || 'No additional description is recorded for this catalog item.'}</p>
+      <dl className="rc-product-facts">
+        <div><dt>Department</dt><dd>{product.category_name}</dd></div>
+        <div><dt>Product code</dt><dd>{product.sku}</dd></div>
+        <div><dt>Availability</dt><dd>{product.available_quantity > 0 ? 'In stock' : 'Out of stock'}</dd></div>
+        <div><dt>Price</dt><dd>{formatCurrency(product.price, product.currency)}</dd></div>
+      </dl>
+    </section>
   </div>
 }
 
@@ -255,17 +351,27 @@ function ProductCard({ product, canAdd }: { product: Product; canAdd: boolean })
     }
   }
 
-  return <article className="product-card rc-product-card" data-testid="product-card">
+  function trackPointer(event: ReactPointerEvent<HTMLElement>) {
+    if (event.pointerType !== 'mouse') return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    event.currentTarget.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`)
+    event.currentTarget.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`)
+  }
+
+  return <article className="product-card rc-product-card" data-testid="product-card" onPointerMove={trackPointer} onPointerLeave={(event) => {
+    event.currentTarget.style.removeProperty('--pointer-x')
+    event.currentTarget.style.removeProperty('--pointer-y')
+  }}>
     <ProductImage key={product.id} product={product} />
     <div className="product-info rc-product-info">
-      <small>{product.category_name} · {product.sku}</small>
+      <small>{product.category_name}</small>
       <h2><Link to={`/products/${product.id}`}>{product.name}</Link></h2>
-      <p>{product.short_description ?? 'Explore product details.'}</p>
+      {!product.short_description?.toLowerCase().includes('fictional cloudresilience demo design') && product.short_description && <p>{product.short_description}</p>}
       <div className="rc-card-meta">
-        <strong>${Number(product.price).toFixed(2)} {product.currency}</strong>
-        <span className={product.available_quantity > 0 ? 'stock-in rc-stock-in' : 'stock-out rc-stock-out'}>{product.available_quantity > 0 ? `${product.available_quantity} available` : 'Out of stock'}</span>
+        <strong>{formatCurrency(product.price, product.currency)}</strong>
+        <span className={product.available_quantity > 0 ? 'stock-in rc-stock-in' : 'stock-out rc-stock-out'}>{product.available_quantity > 0 ? 'In stock' : 'Out of stock'}</span>
       </div>
-      {canAdd && <Button variant="secondary" size="sm" disabled={pending} onClick={() => void addToCart()}>{pending ? 'Adding…' : 'Add to cart'}</Button>}
+      {canAdd ? <Button variant="secondary" size="sm" disabled={pending || product.available_quantity < 1} onClick={() => void addToCart()}>{pending ? 'Adding…' : 'Add to cart'}</Button> : <Link className="product-card-detail-link" to={`/products/${product.id}`}>View details <span aria-hidden="true">↗</span></Link>}
       {message && <span role="status">{message}</span>}
     </div>
   </article>
@@ -313,6 +419,10 @@ function validateInventory(form: FormData, kind: 'adjust' | 'reserve' | 'release
 export function AdminCatalogPage() {
   const offline = useOffline()
   const [categories, setCategories] = useState<Category[]>([])
+  const [pageNumber, setPageNumber] = useState(0)
+  const [productQuery, setProductQuery] = useState('')
+  const [statusFilter, setStatusFilter] = useState('')
+  const [total, setTotal] = useState(0)
   const [products, setProducts] = useState<Product[]>([])
   const [selected, setSelected] = useState('')
   const [productEditId, setProductEditId] = useState('')
@@ -336,16 +446,23 @@ export function AdminCatalogPage() {
     let active = true
     if (hasLoaded.current) setRefreshing(true)
     else setLoading(true)
-    Promise.all([getAdminCategories(), getAdminProducts()])
+    Promise.all([getAdminCategories(), getAdminProducts(pageNumber, productQuery, statusFilter)])
       .then(async ([nextCategories, nextProducts]) => {
         if (!active) return
         setCategories(nextCategories)
-        setProducts(nextProducts)
-        const nextSelection = selectedRef.current || nextProducts[0]?.id || ''
+        if (pageNumber > 0 && pageNumber >= nextProducts.totalPages) {
+          setPageNumber(Math.max(0, nextProducts.totalPages - 1))
+          return
+        }
+        setTotal(nextProducts.totalElements)
+        setProducts(nextProducts.content)
+        setProductEditId(id => nextProducts.content.some(p => p.id === id) ? id : '')
+        const nextSelection = nextProducts.content.find(p => p.id === selectedRef.current)?.id ?? nextProducts.content[0]?.id ?? ''
         if (nextSelection !== selectedRef.current) {
           selectedRef.current = nextSelection
           setSelected(nextSelection)
         }
+        if (!nextSelection) setInventory(null)
         if (nextSelection) {
           try { const data = await getInventory(nextSelection); if (active) setInventory(data) }
           catch { if (active) setInventory(null) }
@@ -355,7 +472,7 @@ export function AdminCatalogPage() {
       .catch(() => { if (active) setError('Admin catalog could not be loaded.') })
       .finally(() => { if (active) { setLoading(false); setRefreshing(false); hasLoaded.current = true } })
     return () => { active = false }
-  }, [retryToken])
+  }, [retryToken, pageNumber, productQuery, statusFilter])
 
   function fieldA11y(id: string, field: string, hasHint = false) {
     return {
@@ -491,6 +608,23 @@ export function AdminCatalogPage() {
     {message && <p role="status" className="form-notice rc-notice">{message}</p>}
     {refreshing && !loading && <RefreshBadge testId="admin-catalog-refreshing" />}
     {loading && <div className="rc-loading" data-testid="admin-catalog-loading"><p role="status">Loading admin catalog…</p><SkeletonLines testId="admin-catalog-skeleton" /></div>}
+    <form className="rc-filters" onSubmit={event => {
+      event.preventDefault()
+      const fields = new FormData(event.currentTarget)
+      setProductQuery(String(fields.get('search') ?? '').trim())
+      setStatusFilter(String(fields.get('status') ?? ''))
+      setPageNumber(0)
+    }}>
+      <label>Find product<input name="search" type="search" maxLength={100} /></label>
+      <label>Status<select name="status"><option value="">All statuses</option>
+        {['ACTIVE','DRAFT','ARCHIVED'].map(status => <option key={status}>{status}</option>)}</select></label>
+      <Button type="submit">Find products</Button>
+    </form>
+    <nav className="rc-pagination" aria-label="Admin product pages">
+      <Button disabled={!pageNumber || refreshing} onClick={() => setPageNumber(pageNumber - 1)}>Previous</Button>
+      <span>{total} products ? Page {pageNumber + 1} of {Math.max(1, Math.ceil(total / 20))}</span>
+      <Button disabled={(pageNumber + 1) * 20 >= total || refreshing} onClick={() => setPageNumber(pageNumber + 1)}>Next</Button>
+    </nav>
     <section className="admin-columns rc-admin-columns" aria-busy={loading || refreshing}>
       <form key={selectedCategory || 'new-category'} className="auth-form admin-form rc-admin-form" onSubmit={(event) => void submitCategory(event)} noValidate>
         <h2>{selectedCategory ? 'Update category' : 'Create category'}</h2>
@@ -529,7 +663,7 @@ export function AdminCatalogPage() {
         <input {...fieldA11y('product-slug', 'slug', true)} name="slug" defaultValue={selectedProduct?.slug} required maxLength={180} pattern="[a-z0-9]+(-[a-z0-9]+)*" autoComplete="off" inputMode="url" />
         <small className="rc-field-hint" id="product-slug-hint">Lowercase letters, numbers and single hyphens.</small>
         {fieldError('product-slug', 'slug')}
-        <label htmlFor="product-price">Price (USD)</label>
+        <label htmlFor="product-price">Price (INR)</label>
         <input {...fieldA11y('product-price', 'price')} name="price" defaultValue={selectedProduct?.price} type="number" min="0.01" step="0.01" required inputMode="decimal" />
         {fieldError('product-price', 'price')}
         <label htmlFor="product-category">Category</label>

@@ -1,3 +1,5 @@
+import { merchandiseImage } from './lib/merchandiseImage'
+import { formatCurrency } from './lib/formatCurrency'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './styles/routes-commerce.css'
@@ -79,8 +81,8 @@ export function CartPage() {
     {loading && cart && <RefreshBadge label="Refreshing cart…" testId="cart-refreshing" />}
     {items.length === 0 ? <section className="empty-state cart-empty rc-empty" data-testid="cart-empty"><span aria-hidden="true">🛍</span><h2>Your cart is empty</h2><p>Browse the catalog and add products when you find something you like.</p><Link className="button-link" to="/catalog">Explore products</Link></section> : <div className="cart-layout rc-cart-layout">
       <section className="cart-items rc-cart-items" aria-label="Cart items" aria-busy={Boolean(pending)}>{items.map((item) => <article className="cart-line rc-cart-line" key={item.itemId} data-testid="cart-line">
-        <div className="cart-product rc-cart-product"><span className="cart-product-mark rc-product-mark" aria-hidden="true">CR</span><div><h2>{item.name}</h2><small>{item.sku}</small>{!item.productAvailable && <p className="availability-warning rc-availability-warning" role="status">This product is no longer active. Remove it before checkout.</p>}<p className={item.availableQuantity < item.quantity ? 'availability-warning rc-availability-warning' : 'availability-good rc-availability-good'}>{item.availableQuantity === 0 ? 'Currently unavailable' : `${item.availableQuantity} available`}{item.availableQuantity < item.quantity && item.availableQuantity > 0 ? ` · only ${item.availableQuantity} currently available` : ''}</p></div></div>
-        <div className="cart-line-price rc-line-price"><strong>{item.currency} {Number(item.lineTotal).toFixed(2)}</strong><small>{item.currency} {Number(item.unitPrice).toFixed(2)} each</small></div>
+        <div className="cart-product rc-cart-product">{merchandiseImage(item.sku) ? <img className="cart-thumb" src={merchandiseImage(item.sku)} width="64" height="64" alt="" /> : <span className="cart-product-mark rc-product-mark" aria-hidden="true">CR</span>}<div><h2>{item.name}</h2><small>{item.sku}</small>{!item.productAvailable && <p className="availability-warning rc-availability-warning" role="status">This product is no longer active. Remove it before checkout.</p>}<p className={item.availableQuantity < item.quantity ? 'availability-warning rc-availability-warning' : 'availability-good rc-availability-good'}>{item.availableQuantity === 0 ? 'Currently unavailable' : 'In stock'}{item.availableQuantity < item.quantity && item.availableQuantity > 0 ? ' Quantity exceeds current availability.' : ''}</p></div></div>
+        <div className="cart-line-price rc-line-price"><strong>{formatCurrency(item.lineTotal, item.currency)}</strong><small>{formatCurrency(item.unitPrice, item.currency)} each</small></div>
         <div className="rc-quantity-field">
           <label htmlFor={`cart-qty-${item.itemId}`}>Quantity</label>
           <input id={`cart-qty-${item.itemId}`} aria-label={`Quantity for ${item.name}`} aria-describedby={`cart-qty-hint-${item.itemId}`} type="number" min="1" max="9999" inputMode="numeric" autoComplete="off" value={drafts[item.itemId] ?? String(item.quantity)} disabled={pending === item.itemId}
@@ -91,7 +93,7 @@ export function CartPage() {
         </div>
         <Button variant="ghost" size="sm" className="text-button remove-item rc-remove-item" disabled={pending === item.itemId} onClick={() => void run(item.itemId, () => remove(item.itemId))}>Remove</Button>
       </article>)}</section>
-      <aside className="cart-summary rc-cart-summary"><h2>Order summary</h2><p className="rc-summary-status"><span className="rc-source-dot" aria-hidden="true" />Live API cart · no stock reserved</p><div><span>Items</span><span>{cart?.itemCount ?? 0} lines · {cart?.totalQuantity ?? 0} total</span></div><div className="cart-subtotal"><strong>Current subtotal</strong><strong>{cart?.currency} {Number(cart?.subtotal ?? 0).toFixed(2)}</strong></div><p>Prices use the current catalog price.</p>
+      <aside className="cart-summary rc-cart-summary"><h2>Order summary</h2><p className="rc-summary-status"><span className="rc-source-dot" aria-hidden="true" />Live API cart · no stock reserved</p><div><span>Items</span><span>{cart?.itemCount ?? 0} lines · {cart?.totalQuantity ?? 0} total</span></div><div className="cart-subtotal"><strong>Current subtotal</strong><strong>{formatCurrency(cart?.subtotal ?? 0, cart?.currency ?? 'INR')}</strong></div><p>Prices use the current catalog price.</p>
           <p>Availability and price will be checked again at checkout. Adding items does not reserve stock.</p><Link className="button-link rc-primary-link" to="/checkout">Continue to checkout</Link><Button variant="ghost" className="text-button clear-cart" disabled={Boolean(pending)} onClick={() => setConfirmClear(true)}>Clear cart</Button></aside>
     </div>}
     <ConfirmDialog open={confirmClear} label="Clear cart confirmation" title="Remove every item from your cart?"

@@ -87,11 +87,24 @@ class OrderIntegrationTest {
         cartId = UUID.randomUUID();
         String suffix = UUID.randomUUID().toString().substring(0, 8);
         jdbc.update("INSERT INTO categories(id,name,slug,active) VALUES(?,?,?,true)", category, "Order test", "order-test-" + suffix);
-        jdbc.update("INSERT INTO products(id,sku,name,slug,price,currency,category_id,status) VALUES(?,?,?,?,?,'USD',?,'ACTIVE')",
+        jdbc.update("INSERT INTO products(id,sku,name,slug,price,currency,category_id,status) VALUES(?,?,?,?,?,'INR',?,'ACTIVE')",
                 product, "ORD-" + suffix.toUpperCase(), "Snapshot lamp", "snapshot-lamp-" + suffix, new BigDecimal("12.35"), category);
         jdbc.update("INSERT INTO inventory(id,product_id,quantity_on_hand,quantity_reserved) VALUES(?,?,10,0)", UUID.randomUUID(), product);
         jdbc.update("INSERT INTO carts(id,user_id,status) VALUES(?,?,'ACTIVE')", cartId, customer);
         jdbc.update("INSERT INTO cart_items(id,cart_id,product_id,quantity) VALUES(?,?,?,?)", UUID.randomUUID(), cartId, product, 2);
+    }
+
+    @Test
+    void missingShippingAddressRejectsCheckoutBeforeWrites() throws Exception {
+        mvc.perform(post("/api/v1/checkout").with(authentication(token(customer, RoleName.CUSTOMER))).with(csrf())
+                .header("Idempotency-Key", "missing-address")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"items":[{"productId":"%s","quantity":2}]}
+                        """.formatted(product)))
+                .andExpect(status().isBadRequest());
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM customer_orders WHERE customer_id=?", Integer.class, customer)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM checkout_idempotency WHERE customer_id=?", Integer.class, customer)).isZero();
     }
 
     @Test
@@ -136,7 +149,7 @@ class OrderIntegrationTest {
         UUID second = createProduct("1.00", 1);
         jdbc.update("INSERT INTO cart_items(id,cart_id,product_id,quantity) VALUES(?,?,?,?)", UUID.randomUUID(), cartId, second, 2);
         var failure = catchThrowableOfType(() -> checkout.checkout(customer, "order-atomic-0001",
-                new CheckoutRequest(List.of(new CheckoutRequest.Line(product, 2), new CheckoutRequest.Line(second, 2)))),
+                new CheckoutRequest(List.of(new CheckoutRequest.Line(product, 2), new CheckoutRequest.Line(second, 2)), shippingAddress())),
                 ResponseStatusException.class);
         assertThat(failure.getStatusCode().value()).isEqualTo(409);
         assertThat(jdbc.queryForObject("SELECT quantity_reserved FROM inventory WHERE product_id=?", Long.class, product)).isZero();
@@ -313,7 +326,7 @@ class OrderIntegrationTest {
     private UUID createProduct(String price, long stock) {
         UUID id = UUID.randomUUID();
         String suffix = UUID.randomUUID().toString().substring(0, 8);
-        jdbc.update("INSERT INTO products(id,sku,name,slug,price,currency,category_id,status) VALUES(?,?,?,?,?,'USD',?,'ACTIVE')",
+        jdbc.update("INSERT INTO products(id,sku,name,slug,price,currency,category_id,status) VALUES(?,?,?,?,?,'INR',?,'ACTIVE')",
                 id, "ORD-" + suffix.toUpperCase(), "Additional item", "additional-item-" + suffix, new BigDecimal(price), category);
         jdbc.update("INSERT INTO inventory(id,product_id,quantity_on_hand) VALUES(?,?,?)", UUID.randomUUID(), id, stock);
         return id;
@@ -336,11 +349,15 @@ class OrderIntegrationTest {
     }
 
     private CheckoutRequest request(UUID productId, int quantity) {
-        return new CheckoutRequest(List.of(new CheckoutRequest.Line(productId, quantity)));
+        return new CheckoutRequest(List.of(new CheckoutRequest.Line(productId, quantity)), shippingAddress());
     }
 
     private UsernamePasswordAuthenticationToken token(UUID id, RoleName role) {
         UserPrincipal principal = new UserPrincipal(id, "fixture@example.test", null, "Test", "User", true, false, List.of(role));
         return UsernamePasswordAuthenticationToken.authenticated(principal, null, principal.getAuthorities());
+    }
+    private static com.cloudresilience.modules.orders.api.ShippingAddress shippingAddress() {
+        return new com.cloudresilience.modules.orders.api.ShippingAddress(
+                "Fixture Shopper", "10 Market Road", "", "Hyderabad", "", "500001", "IN");
     }
 }

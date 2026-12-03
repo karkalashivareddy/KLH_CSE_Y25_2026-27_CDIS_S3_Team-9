@@ -61,7 +61,7 @@ public class OrderWorkflowService {
             default -> throw new IllegalStateException("Unsupported administrative transition event");
         };
         outbox.append(eventType, order.id(), OrderEventPayloads.transition(order.id(), order.customerId(),
-                order.orderNumber(), target, order.paymentStatus(), order.itemCount(), reason), order.id(), null);
+                order.orderNumber(), target, order.paymentStatus(), order.currency(), order.itemCount(), reason), order.id(), null);
         metrics.recordOrderTransition(target.name());
     }
 
@@ -83,14 +83,14 @@ public class OrderWorkflowService {
                 """, reason.strip(), order.id());
         history(order.id(), order.status(), OrderStatus.CANCELLED, actorId, reason.strip());
         outbox.append(EventType.ORDER_CANCELLED, order.id(), OrderEventPayloads.cancellation(order.id(),
-                order.customerId(), order.orderNumber(), order.totalAmount(), "USD"), order.id(), null);
+                order.customerId(), order.orderNumber(), order.totalAmount(), order.currency()), order.id(), null);
         metrics.recordOrderTransition(OrderStatus.CANCELLED.name());
     }
 
     private LockedOrder lockOrder(UUID customerId, UUID orderId) {
         String sql = customerId == null
-                ? "SELECT o.id,o.customer_id,o.order_number,o.status,o.payment_status,o.total_amount,(SELECT count(*) FROM order_items oi WHERE oi.order_id=o.id) item_count FROM customer_orders o WHERE o.id=? FOR UPDATE OF o"
-                : "SELECT o.id,o.customer_id,o.order_number,o.status,o.payment_status,o.total_amount,(SELECT count(*) FROM order_items oi WHERE oi.order_id=o.id) item_count FROM customer_orders o WHERE o.id=? AND o.customer_id=? FOR UPDATE OF o";
+                ? "SELECT o.id,o.customer_id,o.order_number,o.status,o.payment_status,o.total_amount,o.currency,(SELECT count(*) FROM order_items oi WHERE oi.order_id=o.id) item_count FROM customer_orders o WHERE o.id=? FOR UPDATE OF o"
+                : "SELECT o.id,o.customer_id,o.order_number,o.status,o.payment_status,o.total_amount,o.currency,(SELECT count(*) FROM order_items oi WHERE oi.order_id=o.id) item_count FROM customer_orders o WHERE o.id=? AND o.customer_id=? FOR UPDATE OF o";
         var rows = customerId == null
                 ? jdbc.query(sql, (rs, row) -> map(rs), orderId)
                 : jdbc.query(sql, (rs, row) -> map(rs), orderId, customerId);
@@ -101,7 +101,7 @@ public class OrderWorkflowService {
     private LockedOrder map(java.sql.ResultSet rs) throws java.sql.SQLException {
         return new LockedOrder(rs.getObject("id", UUID.class), rs.getObject("customer_id", UUID.class),
                 rs.getString("order_number"), OrderStatus.valueOf(rs.getString("status")),
-                PaymentStatus.valueOf(rs.getString("payment_status")), rs.getBigDecimal("total_amount"),
+                PaymentStatus.valueOf(rs.getString("payment_status")), rs.getBigDecimal("total_amount"), rs.getString("currency").trim(),
                 rs.getInt("item_count"));
     }
 
@@ -115,5 +115,5 @@ public class OrderWorkflowService {
     private String cleanReason(String reason) { return reason == null || reason.isBlank() ? null : reason.strip(); }
 
     private record LockedOrder(UUID id, UUID customerId, String orderNumber, OrderStatus status,
-            PaymentStatus paymentStatus, java.math.BigDecimal totalAmount, int itemCount) {}
+            PaymentStatus paymentStatus, java.math.BigDecimal totalAmount, String currency, int itemCount) {}
 }

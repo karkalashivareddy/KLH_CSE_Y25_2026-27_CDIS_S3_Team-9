@@ -1,0 +1,1 @@
+Aurora Studio is an original AI-generated editorial still life created for CloudResilience. It illustrates the development catalog theme. Product cards use their catalog image URLs independently. Both WebP sizes derive from the same generated image.

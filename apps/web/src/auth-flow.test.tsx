@@ -12,6 +12,7 @@ const response = (status: number, body?: unknown) => new Response(body === undef
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
+  vi.restoreAllMocks()
 })
 
 describe('authentication UI', () => {
@@ -106,13 +107,14 @@ describe('authentication UI', () => {
   })
 
   it('redirects an anonymous user from the protected account route', async () => {
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     vi.stubGlobal('fetch', vi.fn((input: RequestInfo | URL) => String(input).endsWith('/auth/me')
       ? Promise.resolve(response(401, { message: 'Authentication required' }))
       : Promise.resolve(response(200, { status: 'UP' }))))
     render(<MemoryRouter initialEntries={['/account']}><App /></MemoryRouter>)
 
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument()
-    expect(screen.getByText('Secure by construction.')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /make room\s*for focus/i })).toBeInTheDocument()
   })
 
   it('shows the session-ended notice and a safe return path after a protected 401', async () => {

@@ -1,4 +1,11 @@
 BEGIN;
+DO $guard$
+BEGIN
+    IF current_database() <> 'cloudresilience_e2e' THEN
+        RAISE EXCEPTION 'E2E fixtures require the dedicated cloudresilience_e2e database';
+    END IF;
+END
+$guard$;
 INSERT INTO users(id,email,password_hash,first_name,last_name,enabled,account_locked)
 VALUES ('60000000-0000-4000-8000-000000000001','e2e-fixture@example.invalid','disabled-fixture-hash','E2E','Fixture',false,true)
 ON CONFLICT (id) DO NOTHING;
@@ -11,7 +18,7 @@ ON CONFLICT (id) DO NOTHING;
 WITH inserted_inventory AS (
     INSERT INTO inventory(id,product_id,quantity_on_hand,quantity_reserved,version)
     VALUES ('60000000-0000-4000-8000-000000000004','60000000-0000-4000-8000-000000000003',100,0,1)
-    ON CONFLICT (product_id) DO UPDATE SET quantity_on_hand=100, quantity_reserved=0, updated_at=CURRENT_TIMESTAMP
+    ON CONFLICT (product_id) DO NOTHING
     RETURNING product_id, quantity_on_hand, quantity_reserved
 )
 INSERT INTO inventory_movements(

@@ -45,6 +45,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     needs: api
+    env:
+      COMPOSE_PROJECT_NAME: cloudresilience-e2e
+      POSTGRES_DB: cloudresilience_e2e
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Download verified API artifact
@@ -66,11 +69,11 @@ jobs:
       - name: Validate all Compose profiles
         run: docker compose --profile "*" config --quiet
       - name: Build API container from verified artifact
-        run: docker build --file apps/api/Dockerfile.ci --tag cloudresilience-api ./apps/api
+        run: docker build --file apps/api/Dockerfile.ci --tag cloudresilience-e2e-api ./apps/api
       - name: Start local API and dependencies
         run: docker compose up -d --no-build --wait --wait-timeout 180 api
       - name: Seed isolated E2E catalog fixture
-        run: docker compose exec -T postgres psql --username=cloudresilience --dbname=cloudresilience --set=ON_ERROR_STOP=1 --no-psqlrc < apps/web/e2e/fixtures/seed-catalog.sql
+        run: docker compose exec -T postgres psql --username=cloudresilience --dbname=cloudresilience_e2e --set=ON_ERROR_STOP=1 --no-psqlrc < apps/web/e2e/fixtures/seed-catalog.sql
       - name: Run shopper, checkout, and insufficient-stock journeys
         working-directory: apps/web
         env:
@@ -181,7 +184,7 @@ jobs:
           path: apps/api/target/cloudresilience-api-0.1.0-SNAPSHOT.jar
           if-no-files-found: error
       - name: Build API container
-        run: docker build --file apps/api/Dockerfile.ci --tag cloudresilience-api:ci ./apps/api
+        run: docker build --file apps/api/Dockerfile.ci --tag cloudresilience-e2e-api:ci ./apps/api
       - name: Scan API image
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
