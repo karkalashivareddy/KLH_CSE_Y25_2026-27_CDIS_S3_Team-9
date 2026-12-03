@@ -40,7 +40,7 @@ test.describe('keyboard and motion', () => {
     await setMotion(page, 'off')
     await installMockApi(page, { role: 'guest' })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { name: /Shop the collection/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Make room for better/i })).toBeVisible()
 
     const skip = page.getByRole('link', { name: 'Skip to main content' })
     // WebKit ships with "Tab highlights form controls only" as the default, so
@@ -56,7 +56,7 @@ test.describe('keyboard and motion', () => {
     // Start a fresh cycle. Navigate rather than reload: activating the skip link
     // leaves a #main-content fragment that Firefox/WebKit restore on reload.
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { name: /Shop the collection/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Make room for better/i })).toBeVisible()
     if (linksInTabOrder) {
       expect(await focusFirstSkipLink(page)).toBe(true)
       await expect(skip).toBeFocused()
@@ -91,9 +91,14 @@ test.describe('keyboard and motion', () => {
     expect(visibleFocusSeen).toBe(true)
     expect([...reached]).toEqual(expect.arrayContaining([
       expect.stringMatching(/Search products/i),
-      expect.stringMatching(/Theme:/i),
-      expect.stringMatching(/Pause animations|Resume animations|Animations paused/i),
+      expect.stringMatching(/Sign in/i),
+      expect.stringMatching(/Shopping bag/i),
     ]))
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.getByRole('button', { name: 'Open navigation' }).click()
+    const navigation = page.getByRole('dialog', { name: 'Navigation' })
+    await expect(navigation.getByRole('button', { name: /Theme:/i })).toBeVisible()
+    await expect(navigation.getByRole('button', { name: /Pause animations|Resume animations/i })).toBeVisible()
   })
 
   test('mobile drawer traps focus, escapes, and restores focus', async ({ page }) => {
@@ -129,7 +134,7 @@ test.describe('keyboard and motion', () => {
     await installMockApi(page, { role: 'guest' })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { name: /Shop the collection/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Make room for better/i })).toBeVisible()
 
     const state = await page.evaluate(() => {
       const style = window.getComputedStyle(document.querySelector('.route-enter') as Element)
@@ -142,19 +147,21 @@ test.describe('keyboard and motion', () => {
       }
     })
     expect(state.htmlMotion).toBe('off')
-    await expect(page.getByText('Motion paused by system setting', { exact: true })).toBeVisible()
     const animationsDisabled = (duration: string, name: string) => name === 'none' && Number.parseFloat(duration) === 0
     expect(animationsDisabled(state.animationDuration, state.animationName)).toBe(true)
     expect(Number.parseFloat(state.bodyOpacity)).toBeGreaterThan(0.9)
 
     await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    const pause = page.getByRole('button', { name: /Pause animations|Animations paused by system settings/ })
+    await page.getByRole('button', { name: 'Open navigation' }).click()
+    const navigation = page.getByRole('dialog', { name: 'Navigation' })
+    const pause = navigation.getByRole('button', { name: /Pause animations|Animations paused by system settings/ })
     await expect(pause).toBeVisible()
     if (await pause.isEnabled()) {
       await pause.click()
       await expect(page.locator('html')).toHaveAttribute('data-motion', 'off')
-      await expect(page.getByText('Motion paused', { exact: true })).toBeVisible()
+      await expect(navigation.getByRole('button', { name: 'Resume animations' })).toHaveAttribute('aria-pressed', 'true')
       const afterPause = await page.evaluate(() => {
         const style = window.getComputedStyle(document.querySelector('.route-enter') as Element)
         return { duration: style.animationDuration, name: style.animationName }

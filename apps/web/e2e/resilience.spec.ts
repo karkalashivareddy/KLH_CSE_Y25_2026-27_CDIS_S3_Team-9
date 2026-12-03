@@ -10,9 +10,10 @@ test.describe('resilience and error states', () => {
     // Replace the failing mock, then change a filter so the catalog refetches.
     await page.unroute('**/api/v1/**')
     await installMockApi(page, { role: 'guest' })
+    await page.locator('.aurora-filter-panel summary').click()
     await page.locator('#catalog-q').fill('resilience')
     await page.getByRole('button', { name: 'Apply filters' }).click()
-    await expect(page.getByRole('heading', { name: 'Explore products' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Results for.*resilience/i })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Resilience Starter Kit' })).toBeVisible()
   })
 
@@ -26,7 +27,7 @@ test.describe('resilience and error states', () => {
   test('offline banner appears after offline event', async ({ page }) => {
     await installMockApi(page, { role: 'guest' })
     await page.goto('/')
-    await expect(page.getByRole('heading', { name: /Shop the collection/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Make room for better/i })).toBeVisible()
     await page.context().setOffline(true)
     await page.evaluate(() => window.dispatchEvent(new Event('offline')))
     await expect(page.getByText('You are offline.', { exact: true })).toBeVisible()
@@ -37,8 +38,8 @@ test.describe('resilience and error states', () => {
     await installMockApi(page, { role: 'customer', staleCart: true, partialProduct: true })
     await page.goto('/cart')
     await expect(page.getByRole('heading', { name: /^Cart/ })).toBeVisible()
-    await expect(page.getByText(/only 2 currently available/i)).toBeVisible()
-    await expect(page.getByText(/no longer active/i)).toBeVisible()
+    await expect(page.getByText(/quantity exceeds current availability/i)).toBeVisible()
+    await expect(page.getByText(/this product is no longer active/i)).toBeVisible()
 
     let firstCheckout = true
     await page.unroute('**/api/v1/**')

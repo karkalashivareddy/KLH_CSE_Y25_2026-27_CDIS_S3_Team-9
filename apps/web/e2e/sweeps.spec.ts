@@ -29,7 +29,7 @@ const viewports = process.env.E2E_FULL_SWEEP === '1' ? allViewports : defaultVie
 const themes: Array<'dark' | 'light'> = process.env.E2E_FULL_SWEEP === '1' ? ['dark', 'light'] : ['dark']
 
 const routes: SweepRoute[] = [
-  { name: 'home', path: '/', mock: { role: 'guest' }, waitFor: /Shop the collection/ },
+  { name: 'home', path: '/', mock: { role: 'guest' }, waitFor: /Make room for better/ },
   { name: 'catalog', path: '/catalog', mock: { role: 'guest' }, waitFor: /Explore products/ },
   { name: 'login', path: '/login', mock: { role: 'guest' }, waitFor: /Sign in/ },
   { name: 'cart-customer', path: '/cart', mock: { role: 'customer', cartEmpty: false }, waitFor: /Cart/ },
@@ -50,13 +50,17 @@ for (const route of routes) {
         await page.goto(route.path, { waitUntil: 'load' })
         await page.evaluate(() => document.fonts.ready)
         await expect(page.getByRole('heading', { name: route.waitFor }).first()).toBeVisible()
-        // Wait for the first committed style/layout pass so axe never samples
-        // transient pre-paint colours.
+        // Wait for committed styles before axe. The storefront deliberately
+        // uses its own light AURORA palette even when the engineering theme is dark.
         await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
-        await expect.poll(() => page.evaluate(() => {
+        const contentStyle = await page.evaluate(() => {
           const content = document.querySelector('main .page-content') ?? document.body
-          return getComputedStyle(content).color === getComputedStyle(document.body).color
-        }), { timeout: 5000 }).toBe(true)
+          const style = getComputedStyle(content)
+          return { color: style.color, opacity: style.opacity, visibility: style.visibility }
+        })
+        expect(contentStyle.color).not.toBe('rgba(0, 0, 0, 0)')
+        expect(contentStyle.opacity).toBe('1')
+        expect(contentStyle.visibility).toBe('visible')
 
         const overflow = await page.evaluate(() => {
           const doc = document.documentElement

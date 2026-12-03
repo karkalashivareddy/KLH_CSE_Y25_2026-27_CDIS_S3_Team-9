@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="740" viewBox="0 0 1280 740" role="img" aria-labelledby="dashTitle dashDesc">
   <title id="dashTitle">CloudResilience repository dashboard</title>
-  <desc id="dashDesc">An animated dashboard showing delivery phases, CI gates, runtime topology, observability and security posture for the CloudResilience repository.</desc>
+  <desc id="dashDesc">An animated architecture and verification dashboard for the CloudResilience repository. Current job results are shown by the live GitHub Actions badge.</desc>
 
   <defs>
     <linearGradient id="dashBg" x1="0" y1="0" x2="1" y2="1">
@@ -130,29 +130,29 @@
       <rect x="48" y="158" width="266" height="112" rx="16" fill="url(#cardFill)" stroke="#ffffff" stroke-opacity="0.09"/>
       <rect x="48" y="158" width="266" height="3" rx="1.5" fill="#22d3ee" class="dash-shimmer"/>
       <text x="70" y="190" fill="#67e8f9" font-size="10.5" font-weight="700" letter-spacing="2">PHASES 01–07</text>
-      <text x="70" y="224" fill="#f8fafc" font-size="24" font-weight="800">Implemented</text>
-      <text x="70" y="250" fill="#94a3b8" font-size="11.5" font-weight="500">Validated locally and in hosted CI</text>
+      <text x="70" y="224" fill="#f8fafc" font-size="24" font-weight="800">Modular monolith</text>
+      <text x="70" y="250" fill="#94a3b8" font-size="11.5" font-weight="500">PostgreSQL remains authoritative</text>
     </g>
     <g>
       <rect x="354" y="158" width="266" height="112" rx="16" fill="url(#cardFill)" stroke="#ffffff" stroke-opacity="0.09"/>
       <rect x="354" y="158" width="266" height="3" rx="1.5" fill="#34d399" class="dash-shimmer-b"/>
-      <text x="376" y="190" fill="#6ee7b7" font-size="10.5" font-weight="700" letter-spacing="2">BROWSER JOURNEYS</text>
-      <text x="376" y="224" fill="#f8fafc" font-size="24" font-weight="800">3 / 3</text>
+      <text x="376" y="190" fill="#6ee7b7" font-size="10.5" font-weight="700" letter-spacing="2">CURRENT CI RESULT</text>
+      <text x="376" y="224" fill="#f8fafc" font-size="24" font-weight="800">LIVE</text>
       <text x="376" y="250" fill="#94a3b8" font-size="11.5" font-weight="500">Shopper · checkout · stock guard</text>
     </g>
     <g>
       <rect x="660" y="158" width="266" height="112" rx="16" fill="url(#cardFill)" stroke="#ffffff" stroke-opacity="0.09"/>
       <rect x="660" y="158" width="266" height="3" rx="1.5" fill="#60a5fa" class="dash-shimmer"/>
-      <text x="682" y="190" fill="#93c5fd" font-size="10.5" font-weight="700" letter-spacing="2">RECOVERY DRILL</text>
-      <text x="682" y="224" fill="#f8fafc" font-size="24" font-weight="800">1 order</text>
-      <text x="682" y="250" fill="#94a3b8" font-size="11.5" font-weight="500">Isolated restore + API smoke</text>
+      <text x="682" y="190" fill="#93c5fd" font-size="10.5" font-weight="700" letter-spacing="2">RECOVERY OBJECTIVES</text>
+      <text x="682" y="224" fill="#f8fafc" font-size="24" font-weight="800">RTO / RPO</text>
+      <text x="682" y="250" fill="#94a3b8" font-size="11.5" font-weight="500">Not measured</text>
     </g>
     <g>
       <rect x="966" y="158" width="266" height="112" rx="16" fill="url(#cardFill)" stroke="#ffffff" stroke-opacity="0.09"/>
       <rect x="966" y="158" width="266" height="3" rx="1.5" fill="#fb923c" class="dash-shimmer-b"/>
-      <text x="988" y="190" fill="#fdba74" font-size="10.5" font-weight="700" letter-spacing="2">CLOUD DEPLOYMENTS</text>
+      <text x="988" y="190" fill="#fdba74" font-size="10.5" font-weight="700" letter-spacing="2">DEPLOYMENT</text>
       <text x="988" y="224" fill="#f8fafc" font-size="24" font-weight="800">0</text>
-      <text x="988" y="250" fill="#94a3b8" font-size="11.5" font-weight="500">No paid resources provisioned</text>
+      <text x="988" y="250" fill="#94a3b8" font-size="11.5" font-weight="500">No cloud resources provisioned</text>
     </g>
   </g>
 

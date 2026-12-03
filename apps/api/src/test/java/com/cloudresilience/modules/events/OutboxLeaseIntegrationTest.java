@@ -83,7 +83,7 @@ class OutboxLeaseIntegrationTest {
         cartId = UUID.randomUUID();
         String suffix = UUID.randomUUID().toString().substring(0, 8);
         jdbc.update("INSERT INTO categories(id,name,slug,active) VALUES(?,?,?,true)", category, "Outbox test", "outbox-test-" + suffix);
-        jdbc.update("INSERT INTO products(id,sku,name,slug,price,currency,category_id,status) VALUES(?,?,?,?,?,'INR',?,'ACTIVE')",
+        jdbc.update("INSERT INTO products(id,sku,name,slug,price,category_id,status) VALUES(?,?,?,?,?,?,'ACTIVE')",
                 product, "OUT-" + suffix.toUpperCase(), "Outbox lamp", "outbox-lamp-" + suffix, new BigDecimal("10.00"), category);
         jdbc.update("INSERT INTO inventory(id,product_id,quantity_on_hand,quantity_reserved) VALUES(?,?,20,0)", UUID.randomUUID(), product);
         jdbc.update("INSERT INTO carts(id,user_id,status) VALUES(?,?,'ACTIVE')", cartId, customer);

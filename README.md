@@ -21,7 +21,7 @@
 
 </div>
 
-PostgreSQL stores users, catalog, inventory, carts, orders, simulated payments and durable events. Redis stores sessions. RabbitMQ delivers events published from the transactional outbox. Local verification for the current working tree is tracked in the [engineering ledger](docs/implementation/ENGINEERING_ACCEPTANCE.md).
+PostgreSQL is the authoritative store for users, catalog, inventory, carts, orders, simulated payments and durable events. Redis stores sessions; RabbitMQ carries events published from the transactional outbox. MongoDB is an additive, non-authoritative capability. The [execution tracker](docs/implementation/MASTER_EXECUTION_TRACKER.md) and [release status](docs/CURRENT_RELEASE_STATUS.md) distinguish verified behavior from open work.
 
 <details>
 <summary><strong>Table of contents</strong></summary>
@@ -94,41 +94,33 @@ The system deliberately starts as a **modular monolith**. PostgreSQL is the sour
 
 ## Status snapshot
 
-| Area | State |
+| Area | Current, evidence-based status |
 |---|---|
-| Phases | 1–7 implemented; later cloud provisioning is out of scope |
-| Architecture | Spring Boot modular monolith; React web app |
-| Data and events | PostgreSQL source of truth; transactional outbox; RabbitMQ at-least-once delivery; Redis sessions only |
-| Cloud | No cloud infrastructure implementation or resources |
-| Recovery | CI restored a synthetic order/payment into an isolated database; actual RTO/RPO not measured |
-| Open gates | Final security validation, dependency-failure drills, monthly cloud estimates, and a high-severity development-toolchain advisory |
+| Runtime architecture | React storefront and Spring Boot modular monolith |
+| Commerce persistence | PostgreSQL is authoritative; Redis stores sessions; RabbitMQ provides at-least-once event delivery |
+| MongoDB | Additive M2 persistence only; not the customer-facing source of truth |
+| Demo catalog | Repeatable local seed for 300 fictional SKUs; generated concept illustrations are not product photography |
+| Cloud | No cloud resources provisioned and no production deployment |
+| Recovery objectives | RTO/RPO have not been measured |
+| Release confidence | Check the live CI badge and current workflow; open gates are tracked in the execution tracker |
 
-The latest hosted evidence lives in the [CI workflow](https://github.com/karkalashivareddy/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/actions/workflows/ci.yml), [final validation matrix](docs/09-testing/FINAL_VALIDATION_MATRIX.md), and [project handoff](PROJECT_COMPLETION_REPORT.md). A passing workflow is evidence for the checks it actually runs; it is not a production certification.
+Hosted CI is the current commit-level signal. The [master execution tracker](docs/implementation/MASTER_EXECUTION_TRACKER.md), [release status](docs/CURRENT_RELEASE_STATUS.md), and [final validation matrix](docs/09-testing/FINAL_VALIDATION_MATRIX.md) record verification boundaries. A passing workflow applies only to jobs it actually ran; it is not a production certification.
 
 ## Capabilities
 
-| Capability | State |
+| Capability | Current implementation |
 |---|---|
-| Repository and Phase 1 engineering foundations | Implemented; hosted CI runs on `main` |
-| Web foundation and customer authentication UI | Implemented; frontend checks pass |
-| API health, registration, sessions and authorization | Implemented; unit and PostgreSQL Testcontainers integration tests pass |
-| PostgreSQL schema and Flyway migration | Implemented and verified against PostgreSQL 17.7 |
-| Product catalog and categories | Implemented in V2; public search/filter/pagination and admin management are API-backed |
-| Inventory adjustment, reservation and movement ledger | Implemented with transactional PostgreSQL row locks; concurrent final-unit integration test passes |
-| Redis integration | Phase 4: shared Spring Session backend; not a cart/cache store |
-| Customer shopping cart | Phase 4 implementation present; PostgreSQL/Redis integration tests pass |
-| Orders and checkout | Phase 5: cart-asserted checkout, snapshots, atomic inventory reservation, customer idempotency, state history and order APIs/UI |
-| Event-driven order processing | Phase 6: transactional outbox, versioned events, RabbitMQ retry/DLQ topology, idempotent notification/activity consumers, operator replay APIs |
-| Observability | Phase 7 local profile: Prometheus, Grafana, Loki, Tempo, OpenTelemetry Collector and Alloy; metrics scrape and traces verified locally, with a bounded catalog load test |
-| Cloud infrastructure | Not included; no cloud resources provisioned |
-| Disaster recovery | Empty-state and synthetic catalog/inventory restores passed locally; hosted isolated order/payment restore and API smoke passed; RTO/RPO remain unmeasured |
-| E2E test setup | Hosted Playwright registration/catalog/cart/checkout and insufficient-stock journeys passed 3/3 using a synthetic fixture |
-| Simulated payments | Deterministic simulator only; no real provider, payment data, or charges |
-| Order and event runtime verification | Phase 6 regression suite passed 64 tests; Phase 7 full backend suite passed 66 tests, 0 skipped |
-| Cloud provisioning | Out of scope; no resources deployed |
-| Automatic reservation expiry, remote payment provider and recovery automation | Not implemented; payment simulator only |
+| Identity and sessions | Spring Security with server-managed sessions backed by Redis |
+| Catalog and inventory | PostgreSQL-backed products, categories, stock movements, reservation and public search/filter/pagination APIs |
+| Shopping cart | Customer-owned PostgreSQL cart with server-side price and inventory checks |
+| Checkout and orders | Simulated payment flow, immutable order snapshots, idempotency, reservation and status history |
+| Events | Transactional outbox, RabbitMQ delivery, idempotent consumers and operator replay surfaces |
+| Observability | Local Compose profiles for metrics, logs and traces; consult current deployment documentation before enabling |
+| MongoDB | Additive persistence capability under the approved migration gates; not used as live commerce authority |
+| Recovery | Scripts and isolated checks exist; production recovery automation and measured RTO/RPO are not claimed |
+| Payments and cloud | Payment is simulated; no cloud services or paid infrastructure are deployed |
 
-See [project handoff](PROJECT_COMPLETION_REPORT.md), [Phase 1 closure](docs/reports/PHASE_1_CLOSURE_VERIFICATION.md), [Phase 2 implementation report](docs/reports/PHASE_2_IMPLEMENTATION_REPORT.md), [Phase 3 implementation report](docs/reports/PHASE_3_IMPLEMENTATION_REPORT.md), [Phase 4 implementation report](docs/reports/PHASE_4_IMPLEMENTATION_REPORT.md), [Phase 5 implementation report](docs/reports/PHASE_5_IMPLEMENTATION_REPORT.md), [Phase 6 implementation report](docs/reports/PHASE_6_IMPLEMENTATION_REPORT.md), [Phase 9 implementation report](docs/reports/PHASE_9_IMPLEMENTATION_REPORT.md), [Phase 10 implementation report](docs/reports/PHASE_10_IMPLEMENTATION_REPORT.md), [historical AWS target design](docs/03-architecture/AWS_TARGET_ARCHITECTURE.md), [event-driven architecture](docs/03-architecture/EVENT_DRIVEN_ARCHITECTURE.md), [DR restore runbook](docs/07-disaster-recovery/RESTORE_RUNBOOK.md), [multi-cloud architecture comparison](docs/03-architecture/MULTI_CLOUD_PORTABILITY.md), and [multi-cloud cost estimate worksheet](docs/08-finops/MULTI_CLOUD_COST_COMPARISON.md) for evidence and scope.
+See the [project handoff](PROJECT_COMPLETION_REPORT.md), [current execution tracker](docs/implementation/MASTER_EXECUTION_TRACKER.md), [system architecture](docs/03-architecture/SYSTEM_ARCHITECTURE.md), [event-driven architecture](docs/03-architecture/EVENT_DRIVEN_ARCHITECTURE.md), [restore runbook](docs/07-disaster-recovery/RESTORE_RUNBOOK.md), [multi-cloud architecture comparison](docs/03-architecture/MULTI_CLOUD_PORTABILITY.md), and [cost comparison](docs/08-finops/MULTI_CLOUD_COST_COMPARISON.md) for implementation detail and scope.
 
 ## Quick start
 
@@ -233,9 +225,9 @@ Responsibilities are collaborative; see [team responsibilities](docs/11-team-wor
 - **Scan before shipping:** secret history, dependency audit and container images are checked in CI.
 - **Evidence over claims:** each validation record names the exact command, environment and result; unmeasured RTO/RPO and unrun failure drills stay open.
 - **No hidden cloud spend:** no cloud resources, paid services or production deployment have been created. `.env` is ignored; `.env.example` contains local-only defaults.
-- **Direct-to-main delivery:** work is integrated on `main` without pull requests for this course execution, per repository-owner direction.
+- **Delivery evidence:** the Actions page and CI badge show the current `main` result; report counts are revision-specific and historical counts are not presented as current.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and the [cost policy](docs/08-finops/COST_MANAGEMENT_STRATEGY.md) before changing the delivery or deployment posture. The known high-severity development-toolchain advisory remains documented in the [project handoff](PROJECT_COMPLETION_REPORT.md); a passing production dependency audit does not resolve it.
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and the [cost policy](docs/08-finops/COST_MANAGEMENT_STRATEGY.md) before changing the delivery or deployment posture. Review the current dependency scan and security handoff for active findings; a passing production dependency audit does not establish that every development-toolchain risk is resolved.
 
 ## License
 

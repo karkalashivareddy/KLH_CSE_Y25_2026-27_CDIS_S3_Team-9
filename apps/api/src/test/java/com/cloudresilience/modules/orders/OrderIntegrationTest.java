@@ -87,7 +87,7 @@ class OrderIntegrationTest {
         cartId = UUID.randomUUID();
         String suffix = UUID.randomUUID().toString().substring(0, 8);
         jdbc.update("INSERT INTO categories(id,name,slug,active) VALUES(?,?,?,true)", category, "Order test", "order-test-" + suffix);
-        jdbc.update("INSERT INTO products(id,sku,name,slug,price,currency,category_id,status) VALUES(?,?,?,?,?,'INR',?,'ACTIVE')",
+        jdbc.update("INSERT INTO products(id,sku,name,slug,price,category_id,status) VALUES(?,?,?,?,?,?,'ACTIVE')",
                 product, "ORD-" + suffix.toUpperCase(), "Snapshot lamp", "snapshot-lamp-" + suffix, new BigDecimal("12.35"), category);
         jdbc.update("INSERT INTO inventory(id,product_id,quantity_on_hand,quantity_reserved) VALUES(?,?,10,0)", UUID.randomUUID(), product);
         jdbc.update("INSERT INTO carts(id,user_id,status) VALUES(?,?,'ACTIVE')", cartId, customer);
@@ -326,7 +326,7 @@ class OrderIntegrationTest {
     private UUID createProduct(String price, long stock) {
         UUID id = UUID.randomUUID();
         String suffix = UUID.randomUUID().toString().substring(0, 8);
-        jdbc.update("INSERT INTO products(id,sku,name,slug,price,currency,category_id,status) VALUES(?,?,?,?,?,'INR',?,'ACTIVE')",
+        jdbc.update("INSERT INTO products(id,sku,name,slug,price,category_id,status) VALUES(?,?,?,?,?,?,'ACTIVE')",
                 id, "ORD-" + suffix.toUpperCase(), "Additional item", "additional-item-" + suffix, new BigDecimal(price), category);
         jdbc.update("INSERT INTO inventory(id,product_id,quantity_on_hand) VALUES(?,?,?)", UUID.randomUUID(), id, stock);
         return id;

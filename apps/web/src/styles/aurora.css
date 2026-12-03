@@ -269,8 +269,8 @@
 .aurora-store[data-scroll-tone="3"] .store-scroll-atmosphere { filter:hue-rotate(16deg) saturate(1.08); transform:translate3d(0,-.7vh,0); }
 .aurora-store[data-scroll-tone="4"] .store-scroll-atmosphere { filter:hue-rotate(-5deg) saturate(1.16); transform:translate3d(0,.5vh,0); }
 .aurora-store > .site-header,.aurora-store > .app-shell { position:relative; z-index:1; }
-.aurora-store .route-enter { animation:store-page-in .3s cubic-bezier(.22,1,.36,1) both; }
-@keyframes store-page-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.aurora-store .route-enter { animation:store-page-in .24s cubic-bezier(.22,1,.36,1) both; }
+@keyframes store-page-in { from { transform:translateY(6px); } to { transform:translateY(0); } }
 .aurora-store .site-header {
   position: sticky;
   inset-block-start: 0;
