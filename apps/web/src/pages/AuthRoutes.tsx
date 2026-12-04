@@ -74,7 +74,7 @@ export function LoginPage() {
       setPending(false)
     }
   }
-  return <AuthLayout title="Sign in" image="/images/stock/workspace-stationery.webp" imageAlt="A quiet workspace with stationery and an organized desk" imageKicker="AURORA SIGNATURE" imageTitle={<>Make room<br/>for focus.</>}>
+  return <AuthLayout title="Sign in" description="Pick up where you left off. Your bag, orders and account details are here when you need them." image="/images/auth/signin-editorial.webp" imageAlt="A warm, quiet workspace with headphones, a forest desk mat and a blank notebook" imageKicker="AURORA SIGNATURE" imageTitle={<>Make room<br/>for focus.</>}>
     {notice && <p className="form-notice" role="status">{notice}</p>}
     <form className="auth-form" onSubmit={submit}>
       <label htmlFor="login-email">Email</label>
@@ -119,7 +119,7 @@ export function RegisterPage() {
       setPending(false)
     }
   }
-  return <AuthLayout title="Create customer account" image="/images/stock/travel-tote-editorial.webp" imageAlt="Travel essentials arranged inside a canvas tote" imageKicker="AURORA SIGNATURE" imageTitle={<>Ready for<br/>everyday.</>}>
+  return <AuthLayout title="Create customer account" description="Create an account to keep your details and future orders together." image="/images/auth/registration-editorial.webp" imageAlt="Unbranded canvas travel tote and everyday essentials in warm afternoon light" imageKicker="AURORA SIGNATURE" imageTitle={<>Ready for<br/>everyday.</>}>
     <form className="auth-form" onSubmit={submit} noValidate>
       <label htmlFor="register-first-name">First name</label>
       <input id="register-first-name" autoComplete="given-name" required maxLength={80} value={values.firstName} aria-invalid={Boolean(fieldErrors.firstName)} aria-describedby={fieldErrors.firstName ? 'register-first-name-error' : undefined} onChange={(event) => setValues({ ...values, firstName: event.target.value })} />

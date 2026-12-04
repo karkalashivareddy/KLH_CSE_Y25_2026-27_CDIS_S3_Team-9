@@ -177,19 +177,23 @@
 .aurora-store .shop-listing > .rc-page-heading p {margin:0;color:#596760}
 .aurora-store .rc-product-info > p {display:none}
 .aurora-store .rc-product-info h2 a {font-size:clamp(16px,1.25vw,20px);line-height:1.28}
-.aurora-auth-card {display:grid!important;grid-template-columns:minmax(0,1fr) minmax(400px,.9fr);width:min(100%,980px)!important;max-width:980px!important;padding:0!important;overflow:hidden}
+.aurora-store:has(.aurora-auth-card) .main-area {display:flex;align-items:center;min-height:calc(100svh - 150px)}
+.aurora-store:has(.aurora-auth-card) .main-area>.route-enter {width:100%}
+.aurora-store:has(.aurora-auth-card) .page-content {width:min(100%,1240px);display:grid;align-items:center;min-height:calc(100svh - 150px)}
+.aurora-auth-card {display:grid!important;grid-template-columns:minmax(0,1fr) minmax(400px,.9fr);width:min(100%,1080px)!important;max-width:1080px!important;margin:24px auto!important;padding:0!important;overflow:hidden}
 .auth-art {position:relative;min-height:600px;background:#163d31;color:white;overflow:hidden}
 .auth-art img {position:absolute;width:100%;height:100%;inset:0;object-fit:cover;opacity:.82;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .auth-art:hover img {transform:scale(1.035)}
 .auth-art:after {content:"";position:absolute;inset:25% 0 0;background:linear-gradient(transparent,#10251fe0)}
 .auth-art div {position:absolute;z-index:1;left:clamp(24px,4vw,52px);bottom:48px}
 .auth-art span {font-size:11px;letter-spacing:.2em}.auth-art h2 {font:600 clamp(32px,4vw,48px)/1.05 var(--font-display);margin:12px 0 0}
-.auth-form-panel {padding:clamp(28px,4vw,56px);align-self:center}.auth-back {display:block;margin-bottom:42px;color:#163d31;font-weight:650;text-decoration:none}.auth-back span {color:#58645d}
+.auth-form-panel {padding:clamp(28px,4vw,56px);align-self:center}.auth-back {display:block;margin-bottom:30px;color:#163d31;font-weight:650;text-decoration:none}.auth-back span {color:#58645d}
 .aurora-store .order-status { color: #183d32; background: #e4eee8; }
 .aurora-store .order-status.status-cancelled,.aurora-store .order-status.status-payment-failed { color: #8f3027; background: #fbe7e3; }
 .auth-form-panel h1 {font:600 38px/1.1 var(--font-display);color:#12251f;margin:10px 0 30px}
+.auth-form-panel .auth-description {max-width:34ch;margin:-16px 0 24px;color:#58645d;font-size:14px;line-height:1.65}
 .auth-form-panel .auth-form input {background:#fff;color:#18211d}
-@media(max-width:720px){.aurora-auth-card {grid-template-columns:1fr!important;width:100%!important}.auth-art{min-height:220px}.auth-art img{object-position:center 55%}.auth-art div{bottom:22px;left:24px}.auth-art h2{font-size:30px}.auth-form-panel{padding:26px}.auth-back{margin-bottom:28px}}
+@media(max-width:720px){.aurora-store:has(.aurora-auth-card) .main-area,.aurora-store:has(.aurora-auth-card) .page-content{min-height:0}.aurora-auth-card {grid-template-columns:1fr!important;width:100%!important;margin:18px auto!important}.auth-art{min-height:220px}.auth-art img{object-position:center 55%}.auth-art div{bottom:22px;left:24px}.auth-art h2{font-size:30px}.auth-form-panel{padding:26px}.auth-back{margin-bottom:24px}.auth-form-panel h1{margin-bottom:24px}}
 
 /* AURORA home: art-directed campaign, tactile department tiles and clear shopping paths. */
 .aurora-store .store-home{padding-top:clamp(20px,2.5vw,36px)}
