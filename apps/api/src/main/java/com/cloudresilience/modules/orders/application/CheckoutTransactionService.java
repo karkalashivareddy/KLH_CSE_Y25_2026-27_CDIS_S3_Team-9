@@ -78,6 +78,9 @@ public class CheckoutTransactionService {
 
         List<PricingCalculator.PricedLine> priced = pricing.price(cartLines.stream()
                 .map(line -> new PricingCalculator.PriceInput(line.unitPrice(), line.quantity())).toList());
+        String currency = cartLines.getFirst().currency();
+        if (cartLines.stream().anyMatch(line -> !currency.equals(line.currency())))
+            throw conflict("Cart products must use the same currency");
         PricingCalculator.Totals totals = pricing.totals(priced);
         UUID orderId = UUID.randomUUID();
         UUID paymentId = UUID.randomUUID();
@@ -86,9 +89,9 @@ public class CheckoutTransactionService {
         jdbc.update("""
                 INSERT INTO customer_orders(id,order_number,customer_id,cart_id,status,payment_status,subtotal,
                     discount_amount,tax_amount,shipping_amount,total_amount,currency,idempotency_key,request_hash)
-                VALUES(?,?,?,?,'PENDING_PAYMENT','PROCESSING',?,?,?,?,?,'INR',?,?)
+                VALUES(?,?,?,?,'PENDING_PAYMENT','PROCESSING',?,?,?,?,?,?,?,?)
                 """, orderId, orderNumber, customerId, cartId, totals.subtotal(), totals.discount(), totals.tax(),
-                totals.shipping(), totals.total(), idempotencyKey, requestHash);
+                totals.shipping(), totals.total(), currency, idempotencyKey, requestHash);
 
         ShippingAddress address = request.shippingAddress();
         if (address != null) {
@@ -111,14 +114,14 @@ public class CheckoutTransactionService {
         }
         jdbc.update("""
                 INSERT INTO payments(id,order_id,request_id,provider,status,amount,currency)
-                VALUES(?,?,?,'SIMULATED','PROCESSING',?,'INR')
-                """, paymentId, orderId, paymentRequestId, totals.total());
+                VALUES(?,?,?,'SIMULATED','PROCESSING',?,?)
+                """, paymentId, orderId, paymentRequestId, totals.total(), currency);
         jdbc.update("""
                 INSERT INTO order_status_history(id,order_id,from_status,to_status,actor_user_id,reason)
                 VALUES(?,?,NULL,'PENDING_PAYMENT',?,'Checkout submitted; simulated payment processing')
                 """, UUID.randomUUID(), orderId, customerId);
         jdbc.update("UPDATE checkout_idempotency SET order_id=? WHERE id=? AND order_id IS NULL", orderId, claim.id());
-        return new PreparedCheckout(orderId, paymentId, paymentRequestId, orderNumber, totals.total(), "INR",
+        return new PreparedCheckout(orderId, paymentId, paymentRequestId, orderNumber, totals.total(), currency,
                 OrderStatus.PENDING_PAYMENT, PaymentStatus.PROCESSING);
     }
 

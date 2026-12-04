@@ -184,7 +184,9 @@
 .auth-art:after {content:"";position:absolute;inset:25% 0 0;background:linear-gradient(transparent,#10251fe0)}
 .auth-art div {position:absolute;z-index:1;left:clamp(24px,4vw,52px);bottom:48px}
 .auth-art span {font-size:11px;letter-spacing:.2em}.auth-art h2 {font:600 clamp(32px,4vw,48px)/1.05 var(--font-display);margin:12px 0 0}
-.auth-form-panel {padding:clamp(28px,4vw,56px);align-self:center}.auth-back {display:block;margin-bottom:42px;color:#163d31;font-weight:650;text-decoration:none}.auth-back span {color:#758079}
+.auth-form-panel {padding:clamp(28px,4vw,56px);align-self:center}.auth-back {display:block;margin-bottom:42px;color:#163d31;font-weight:650;text-decoration:none}.auth-back span {color:#58645d}
+.aurora-store .order-status { color: #183d32; background: #e4eee8; }
+.aurora-store .order-status.status-cancelled,.aurora-store .order-status.status-payment-failed { color: #8f3027; background: #fbe7e3; }
 .auth-form-panel h1 {font:600 38px/1.1 var(--font-display);color:#12251f;margin:10px 0 30px}
 .auth-form-panel .auth-form input {background:#fff;color:#18211d}
 @media(max-width:720px){.aurora-auth-card {grid-template-columns:1fr!important;width:100%!important}.auth-art{min-height:220px}.auth-art img{object-position:center 55%}.auth-art div{bottom:22px;left:24px}.auth-art h2{font-size:30px}.auth-form-panel{padding:26px}.auth-back{margin-bottom:28px}}
@@ -348,7 +350,7 @@
   padding-inline: clamp(20px, 4vw, 60px); overflow: visible;
   display: flex; align-items: center; justify-content: space-between; gap: clamp(14px, 2vw, 30px);
 }
-.aurora-store .department-label { flex: 0 0 auto; color: #9a8061; font-size: 9px; letter-spacing: .17em; }
+.aurora-store .department-label { flex: 0 0 auto; color: #6e583c; font-size: 9px; letter-spacing: .17em; }
 .aurora-store .department-nav-inner > a,
 .aurora-store .department-more > summary { position: relative; flex: 0 0 auto; padding-block: 15px; color: #43584e; font-size: 12px; font-weight: 550; line-height: 1; text-decoration: none; cursor: pointer; list-style: none; white-space: nowrap; }
 .aurora-store .department-more > summary::-webkit-details-marker { display: none; }

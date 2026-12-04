@@ -38,10 +38,16 @@ public class CartService {
     public CartView add(UUID userId, UUID productId, int quantity) {
         UUID cartId = findOrCreateAndLock(userId);
         var products = jdbc.query("""
-                SELECT p.id FROM products p JOIN categories c ON c.id=p.category_id
+                SELECT p.id,p.currency FROM products p JOIN categories c ON c.id=p.category_id
                 WHERE p.id=? AND p.status='ACTIVE' AND c.active FOR SHARE OF p,c
-                """, (rs, row) -> rs.getObject(1, UUID.class), productId);
+                """, (rs, row) -> new ProductCurrency(rs.getObject("id", UUID.class), rs.getString("currency").trim()), productId);
         if (products.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Active product not found");
+        String productCurrency = products.getFirst().currency();
+        var cartCurrencies = jdbc.query("""
+                SELECT DISTINCT p.currency FROM cart_items ci JOIN products p ON p.id=ci.product_id WHERE ci.cart_id=?
+                """, (rs, row) -> rs.getString(1).trim(), cartId);
+        if (cartCurrencies.size() > 1 || (!cartCurrencies.isEmpty() && !productCurrency.equals(cartCurrencies.getFirst())))
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Cart products must use the same currency");
 
         var existing = jdbc.query("SELECT id,quantity FROM cart_items WHERE cart_id=? AND product_id=? FOR UPDATE",
                 (rs, row) -> new ExistingItem(rs.getObject("id", UUID.class), rs.getInt("quantity")), cartId, productId);
@@ -98,7 +104,7 @@ public class CartService {
     }
 
     private CartView view(UUID cartId) {
-        if (cartId == null) return new CartView(null, List.of(), 0, 0, BigDecimal.ZERO, "INR");
+        if (cartId == null) return new CartView(null, List.of(), 0, 0, BigDecimal.ZERO, defaultCurrency());
         List<CartItemView> items = jdbc.query("""
                 SELECT ci.id item_id,p.id product_id,p.sku,p.name,p.status,p.price,p.currency,ci.quantity,
                        (p.price * ci.quantity) line_total,COALESCE(i.quantity_on_hand-i.quantity_reserved,0) available_quantity,
@@ -112,18 +118,40 @@ public class CartService {
                 rs.getBoolean("product_available")), cartId);
         BigDecimal subtotal = items.stream().map(CartItemView::lineTotal).reduce(BigDecimal.ZERO, BigDecimal::add);
         long quantity = items.stream().mapToLong(CartItemView::quantity).sum();
-        return new CartView(cartId, List.copyOf(items), items.size(), quantity, subtotal, "INR");
+        String currency = sameCurrency(items);
+        return new CartView(cartId, List.copyOf(items), items.size(), quantity, subtotal, currency);
     }
 
     private CartSummary calculateSummary(UUID cartId) {
-        if (cartId == null) return new CartSummary(0, 0, BigDecimal.ZERO, "INR");
-        return jdbc.query("""
+        if (cartId == null) return new CartSummary(0, 0, BigDecimal.ZERO, defaultCurrency());
+        var rows = jdbc.query("""
                 SELECT count(*) item_count,COALESCE(sum(quantity),0) total_quantity,
-                COALESCE(sum(p.price*ci.quantity),0) subtotal FROM cart_items ci JOIN products p ON p.id=ci.product_id WHERE ci.cart_id=?
-                """,
-                rs -> { rs.next(); return new CartSummary(rs.getInt("item_count"), rs.getLong("total_quantity"), rs.getBigDecimal("subtotal"), "INR"); }, cartId);
+                       COALESCE(sum(p.price*ci.quantity),0) subtotal,count(DISTINCT p.currency) currency_count,
+                       min(p.currency) currency
+                FROM cart_items ci JOIN products p ON p.id=ci.product_id WHERE ci.cart_id=?
+                """, (rs, row) -> new CartSummaryRow(rs.getInt("item_count"), rs.getLong("total_quantity"),
+                rs.getBigDecimal("subtotal"), rs.getInt("currency_count"), rs.getString("currency")), cartId);
+        CartSummaryRow row = rows.getFirst();
+        if (row.currencyCount() > 1) throw new ResponseStatusException(HttpStatus.CONFLICT,
+                "Cart products must use the same currency");
+        String currency = row.currencyCount() == 0 ? defaultCurrency() : row.currency().trim();
+        return new CartSummary(row.itemCount(), row.totalQuantity(), row.subtotal(), currency);
+    }
+
+    private String sameCurrency(List<CartItemView> items) {
+        if (items.isEmpty()) return defaultCurrency();
+        String currency = items.getFirst().currency();
+        if (items.stream().anyMatch(item -> !currency.equals(item.currency())))
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Cart products must use the same currency");
+        return currency;
+    }
+
+    private String defaultCurrency() {
+        return jdbc.query("SELECT currency FROM products ORDER BY sku LIMIT 1", rs -> rs.next() ? rs.getString(1).trim() : "USD");
     }
 
     private void touch(UUID cartId) { jdbc.update("UPDATE carts SET updated_at=CURRENT_TIMESTAMP WHERE id=?", cartId); }
     private record ExistingItem(UUID id, int quantity) {}
+    private record ProductCurrency(UUID id, String currency) {}
+    private record CartSummaryRow(int itemCount, long totalQuantity, BigDecimal subtotal, int currencyCount, String currency) {}
 }
