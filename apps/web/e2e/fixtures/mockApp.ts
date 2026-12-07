@@ -219,7 +219,8 @@ function json(route: Route, status: number, body: unknown): Promise<void> {
 }
 
 export async function installMockApi(page: Page, options: MockApiOptions = {}): Promise<void> {
-  const role = options.role ?? 'guest'
+  let role = options.role ?? 'guest'
+  let registeredUser: MockUser | undefined = role === 'guest' ? undefined : mockUsers[role]
   const cart = buildCart(options)
   const orders = [buildOrder()]
 
@@ -245,18 +246,30 @@ export async function installMockApi(page: Page, options: MockApiOptions = {}): 
 
     if (path === '/api/v1/auth/me') {
       if (role === 'guest') return json(route, 401, { message: 'Authentication required.' })
-      return json(route, 200, mockUsers[role])
+      return json(route, 200, registeredUser ?? mockUsers[role])
     }
 
     if (path === '/api/v1/auth/login' && method === 'POST') {
-      return json(route, 200, mockUsers.customer)
+      const body = request.postDataJSON() as { email?: string; password?: string }
+      const user = registeredUser?.email === body.email ? registeredUser : role === 'admin' ? mockUsers.admin : mockUsers.customer
+      role = user.roles.includes('ADMIN') ? 'admin' : 'customer'
+      registeredUser = user
+      return json(route, 200, user)
     }
 
     if (path === '/api/v1/auth/register' && method === 'POST') {
-      return json(route, 201, mockUsers.customer)
+      const body = request.postDataJSON() as { email?: string; firstName?: string; lastName?: string }
+      registeredUser = {
+        ...mockUsers.customer,
+        email: body.email ?? mockUsers.customer.email,
+        firstName: body.firstName ?? mockUsers.customer.firstName,
+        lastName: body.lastName ?? mockUsers.customer.lastName,
+      }
+      return json(route, 201, registeredUser)
     }
 
     if (path === '/api/v1/auth/logout' && method === 'POST') {
+      role = 'guest'
       return route.fulfill({ status: 204, body: '' })
     }
 
@@ -285,6 +298,13 @@ export async function installMockApi(page: Page, options: MockApiOptions = {}): 
         { id: 'cat-core', name: 'Core Kits', slug: 'core-kits', description: 'Core', active: true },
         { id: 'cat-guides', name: 'Guides', slug: 'guides', description: 'Guides', active: true },
       ])
+    }
+
+    // Direct cart/checkout routes prefetch the anonymous session cart while
+    // authentication resolves. Keep that isolated mock request explicit so
+    // the fixture never falls through to the real API or logs a spurious 404.
+    if (path === '/api/v1/guest-cart' && method === 'GET') {
+      return json(route, 200, buildCart({ cartEmpty: true }))
     }
 
     if (path === '/api/v1/cart' && method === 'GET') {

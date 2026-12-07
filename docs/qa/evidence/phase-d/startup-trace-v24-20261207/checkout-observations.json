@@ -1,0 +1,101 @@
+{
+  "buildSha256": "21DBABD772492E4B9CA7EB0275D91CC35DA47DD715AD61378C2CA1EA933D8DC5",
+  "url": "http://127.0.0.1:5174/checkout",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+  "throttling": {
+    "cpuSlowdownRate": 4
+  },
+  "capturedAt": "2026-12-07T00:21:41.841Z",
+  "title": "Checkout — CloudResilience",
+  "heading": "Nothing to check out",
+  "lcp": [],
+  "longTasks": [],
+  "marks": [
+    {
+      "name": "cr-trace-document-start",
+      "startTime": 77.09999996423721
+    },
+    {
+      "name": "cr-longtask-165-50",
+      "startTime": 767.3000000119209
+    },
+    {
+      "name": "cr-longtask-220-165",
+      "startTime": 767.3000000119209
+    },
+    {
+      "name": "cr-longtask-838-133",
+      "startTime": 982.6999999880791
+    },
+    {
+      "name": "cr-lcp-792",
+      "startTime": 1017.1999999880791
+    },
+    {
+      "name": "cr-longtask-1028-52",
+      "startTime": 1104.0999999642372
+    },
+    {
+      "name": "cr-lcp-1152",
+      "startTime": 1158.300000011921
+    }
+  ],
+  "resources": [
+    {
+      "name": "/theme-init.js",
+      "initiatorType": "script",
+      "startTime": 89.80000001192093,
+      "duration": 9.899999976158142,
+      "transferSize": 1261
+    },
+    {
+      "name": "/assets/index-DWfv5QyI.js",
+      "initiatorType": "script",
+      "startTime": 92.19999998807907,
+      "duration": 12.100000023841858,
+      "transferSize": 19489
+    },
+    {
+      "name": "/assets/checkout-DQM9bML9.js",
+      "initiatorType": "script",
+      "startTime": 197.0999999642372,
+      "duration": 3.800000011920929,
+      "transferSize": 1340
+    },
+    {
+      "name": "/assets/CommerceStates-C2DkMa7-.js",
+      "initiatorType": "script",
+      "startTime": 198.5,
+      "duration": 3,
+      "transferSize": 1379
+    },
+    {
+      "name": "/assets/Dialog-C4x2-BLx.js",
+      "initiatorType": "script",
+      "startTime": 200.80000001192093,
+      "duration": 3.399999976158142,
+      "transferSize": 990
+    },
+    {
+      "name": "/api/v1/categories",
+      "initiatorType": "fetch",
+      "startTime": 776.3000000119209,
+      "duration": 17.099999964237213,
+      "transferSize": 2925
+    },
+    {
+      "name": "/api/v1/guest-cart",
+      "initiatorType": "fetch",
+      "startTime": 797.1999999880791,
+      "duration": 9,
+      "transferSize": 374
+    },
+    {
+      "name": "/api/v1/auth/me",
+      "initiatorType": "fetch",
+      "startTime": 800.3999999761581,
+      "duration": 10.300000011920929,
+      "transferSize": 460
+    }
+  ]
+}

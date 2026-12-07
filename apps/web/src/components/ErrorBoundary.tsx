@@ -10,8 +10,8 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     return { failed: true }
   }
 
-  componentDidCatch() {
-    // Deliberately no raw stack trace or third-party telemetry in the UI.
+  componentDidCatch(error: Error, info: import('react').ErrorInfo) {
+    if (import.meta.env.DEV) console.error('React could not render this route', error, info.componentStack)
   }
 
   render() {

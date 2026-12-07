@@ -12,6 +12,7 @@ import com.cloudresilience.modules.events.domain.OrderEventPayloads;
 import com.cloudresilience.modules.events.messaging.EventPublisher;
 import com.cloudresilience.modules.events.persistence.OutboxRepository;
 import com.cloudresilience.modules.orders.api.CheckoutRequest;
+import com.cloudresilience.modules.orders.domain.DeliveryMethod;
 import com.cloudresilience.modules.orders.application.CheckoutService;
 import java.math.BigDecimal;
 import java.util.List;
@@ -174,7 +175,7 @@ class OutboxLeaseIntegrationTest {
         return jdbc.queryForObject("SELECT id FROM outbox_events WHERE aggregate_id=?", UUID.class, orderId);
     }
 
-    private CheckoutRequest request() { return new CheckoutRequest(List.of(new CheckoutRequest.Line(product, 1)), shippingAddress()); }
+    private CheckoutRequest request() { return new CheckoutRequest(List.of(new CheckoutRequest.Line(product, 1)), shippingAddress(), DeliveryMethod.STANDARD_DEMO); }
 
     private UUID createUser(String label) {
         UUID id = UUID.randomUUID();

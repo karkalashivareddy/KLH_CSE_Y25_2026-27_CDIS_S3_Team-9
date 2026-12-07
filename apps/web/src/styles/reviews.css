@@ -1,0 +1,39 @@
+.rc-reviews, .rc-account-reviews, .rc-admin-reviews { display: grid; gap: var(--space-4); margin-block: var(--space-7); }
+.rc-reviews-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-3); border-bottom: 1px solid var(--border); padding-bottom: var(--space-3); }
+.rc-reviews-heading h2 { margin: var(--space-1) 0 0; font-family: var(--font-display); font-size: var(--text-2xl); }
+.rc-reviews-heading > p { margin: 0; color: var(--text-2); }
+.rc-reviews-heading > p strong { color: var(--text); font-size: var(--text-xl); }
+.rc-reviews-empty { color: var(--text-2); }
+.rc-review-list { display: grid; gap: var(--space-3); }
+.rc-review-card { min-width: 0; padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: var(--shadow-sm); }
+.rc-review-card > header { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--space-2); }
+.rc-review-card h2, .rc-review-card h3 { margin: var(--space-1) 0; overflow-wrap: anywhere; }
+.rc-review-card time { color: var(--text-3); font-size: var(--text-sm); }
+.rc-review-stars { color: var(--brass-400, #c9a66b); letter-spacing: .08em; }
+.rc-review-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: var(--leading-body); }
+.rc-review-author, .rc-review-product { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--text-2); font-size: var(--text-sm); }
+.rc-review-author span { display: inline-flex; align-items: center; min-height: 1.6rem; padding-inline: .5rem; border: 1px solid color-mix(in oklab, var(--primary) 35%, var(--border)); border-radius: var(--radius-pill); color: var(--primary); font-size: var(--text-xs); }
+.rc-review-status { display: inline-flex; min-height: 1.6rem; align-items: center; padding-inline: .55rem; border-radius: var(--radius-pill); background: var(--surface-2); color: var(--text-2); font-size: var(--text-xs); text-transform: capitalize; }
+.rc-review-status.status-pending { background: color-mix(in oklab, var(--warning) 12%, var(--surface-1)); }
+.rc-review-status.status-published { background: color-mix(in oklab, var(--primary) 10%, var(--surface-1)); }
+.rc-review-status.status-rejected { background: color-mix(in oklab, var(--danger) 10%, var(--surface-1)); }
+.rc-review-note { padding: var(--space-3); border-inline-start: 3px solid var(--brass-400, #c9a66b); background: var(--surface-2); color: var(--text-2); }
+.rc-review-submit { display: grid; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-2); }
+.rc-review-submit h3 { margin: 0; font-family: var(--font-display); }
+.rc-review-form { display: grid; gap: var(--space-3); max-width: 44rem; }
+.rc-review-form input:not([type="radio"]), .rc-review-form select, .rc-review-form textarea, .rc-review-card textarea { width: 100%; }
+.rc-review-form textarea, .rc-review-card textarea { resize: vertical; }
+.rc-review-form fieldset { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.rc-review-rating { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.rc-review-rating label { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; gap: .3rem; padding: .25rem .45rem; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
+.rc-review-rating label:has(input:checked) { border-color: var(--primary); background: color-mix(in oklab, var(--primary) 10%, var(--surface-1)); }
+.rc-review-rating input { accent-color: var(--primary); }
+.rc-review-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.rc-admin-review-card > label { display: grid; gap: var(--space-2); color: var(--text-2); font-size: var(--text-sm); }
+.rc-admin-review-card textarea { min-height: 5rem; padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-1); color: var(--text); }
+
+@media (max-width: 600px) {
+  .rc-reviews, .rc-account-reviews, .rc-admin-reviews { gap: var(--space-3); }
+  .rc-review-card, .rc-review-submit { padding: var(--space-3); }
+  .rc-review-pagination { justify-content: center; }
+}

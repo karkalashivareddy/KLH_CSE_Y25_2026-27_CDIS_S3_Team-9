@@ -3,19 +3,48 @@ export type User = { id: string; email: string; firstName: string; lastName: str
 export type RegisterInput = { email: string; password: string; firstName: string; lastName: string }
 export type LoginInput = { email: string; password: string }
 export type Product = { id: string; sku: string; name: string; slug: string; short_description?: string; description?: string; price: number; currency: string; category_id: string; category_name: string; image_url?: string; status?: 'DRAFT' | 'ACTIVE' | 'ARCHIVED'; available_quantity: number }
+export type ProductVariant = { id: string; sku: string; name: string; price: number; currency: string; imageUrl: string | null; availableQuantity: number; options: Record<string, string> }
+export type ProductVariantGroup = { groupProductId: string; configured: boolean; variants: ProductVariant[] }
+export type ProductVariantMemberInput = { productId: string; options: Record<string, string> }
+export type ProductReview = { id: string; productId: string; productName: string; rating: number; title: string; body: string; displayName: string; verifiedPurchase: boolean; createdAt: string }
+export type ProductReviewPage = { productId: string; averageRating: number | null; reviewCount: number; page: number; size: number; totalPages: number; items: ProductReview[] }
+export type ProductReviewInput = { orderItemId: string; rating: number; title: string; body: string }
+export type ReviewStatus = 'PENDING' | 'PUBLISHED' | 'REJECTED'
+export type AccountReview = { id: string; productId: string; productName: string; sku: string; orderItemId: string; rating: number; title: string; body: string; status: ReviewStatus; createdAt: string; updatedAt: string; moderationNote: string | null }
+export type AccountReviewPage = { page: number; size: number; totalElements: number; totalPages: number; items: AccountReview[] }
+export type AdminReview = AccountReview & { customerId: string; customerDisplayName: string }
+export type AdminReviewPage = { status: ReviewStatus; page: number; size: number; totalElements: number; totalPages: number; items: AdminReview[] }
 export type ProductPage = { content: Product[]; page: number; size: number; totalElements: number; totalPages: number }
+export type ProductCollection = { id: string; slug: string; title: string; description: string; displayOrder: number; productCount: number; coverSku: string | null; coverName: string | null }
+export type ProductCollectionDetail = ProductCollection & { products: Product[] }
 export type Category = { id: string; name: string; slug: string; description?: string; active: boolean }
 export type CartItem = { itemId: string; productId: string; sku: string; name: string; status: string; unitPrice: number; currency: string; quantity: number; lineTotal: number; availableQuantity: number; productAvailable: boolean }
 export type Cart = { cartId: string | null; items: CartItem[]; itemCount: number; totalQuantity: number; subtotal: number; currency: string }
 export type OrderStatus = 'PENDING_PAYMENT' | 'CONFIRMED' | 'PROCESSING' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED' | 'PAYMENT_FAILED'
 export type PaymentStatus = 'PROCESSING' | 'SUCCEEDED' | 'DECLINED' | 'TIMED_OUT' | 'FAILED' | 'VOIDED'
-export type OrderItem = { itemId: string; productId: string; sku: string; productName: string; unitPrice: number; quantity: number; lineTotal: number; createdAt: string }
+export type OrderItem = { itemId: string; productId: string; sku: string; productName: string; unitPrice: number; quantity: number; lineTotal: number; discountAmount?: number; createdAt: string }
 export type OrderHistory = { eventId: string; fromStatus: OrderStatus | null; toStatus: OrderStatus; reason?: string; createdAt: string }
 export type ShippingAddress = { recipient: string; line1: string; line2?: string; city: string; region?: string; postalCode: string; countryCode: string }
-export type Order = { shippingAddress?: ShippingAddress | null; id: string; orderNumber: string; status: OrderStatus; paymentStatus: PaymentStatus; subtotal: number; discountAmount: number; taxAmount: number; shippingAmount: number; totalAmount: number; currency: string; cancellationReason?: string; createdAt: string; updatedAt: string; items: OrderItem[]; history: OrderHistory[] }
+export type DeliveryMethod = 'STANDARD_DEMO'
+export type PromotionQuote = { applied: boolean; code: string; message: string; subtotal: number; eligibleSubtotal: number; discountAmount: number; totalAfterDiscount: number; currency: string }
+export type AdminPromotion = { id: string; code: string; discountType: 'PERCENTAGE' | 'FIXED'; discountValue: number; currency: string | null; minimumSubtotal: number; startsAt: string; endsAt: string; maxRedemptions: number; maxPerCustomer: number; active: boolean; redemptions: number; createdAt: string }
+export type AdminPromotionInput = Omit<AdminPromotion, 'id' | 'active' | 'redemptions' | 'createdAt'>
+export type SavedAddress = { id: string; label: string; shipping: ShippingAddress; isDefault: boolean }
+export type AddressInput = { label: string; shipping: ShippingAddress; makeDefault: boolean }
+export type Order = { shippingAddress?: ShippingAddress | null; guestEmail?: string | null; deliveryMethod?: DeliveryMethod | null; deliveryEstimate?: string | null; couponCode?: string | null; id: string; orderNumber: string; status: OrderStatus; paymentStatus: PaymentStatus; subtotal: number; discountAmount: number; taxAmount: number; shippingAmount: number; totalAmount: number; currency: string; cancellationReason?: string; createdAt: string; updatedAt: string; items: OrderItem[]; history: OrderHistory[] }
+export type GuestCheckoutResult = { order: Order; accessToken: string }
 export type Page<T> = { content: T[]; page: number; size: number; totalElements: number; totalPages: number }
 export type Payment = { id: string; status: PaymentStatus; amount: number; currency: string; failureCategory?: string; simulated: boolean; createdAt: string; updatedAt: string }
 export type OrderSummary = { totalOrders: number; byStatus: Record<string, number> }
+export type SavedProduct = { productId: string; createdAt: string }
+export type InAppNotification = { id: string; orderId: string | null; eventType: string; title: string; body: string; readAt: string | null; createdAt: string }
+export type SupportTicketStatus = 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | string
+export type SupportTicket = { id: string; subject: string; category: string; message: string; status: SupportTicketStatus; createdAt: string; updatedAt: string }
+export type SupportTicketInput = { subject: string; category: string; message: string }
+export type CustomerReturnStatus = 'REQUESTED' | 'APPROVED' | 'REJECTED' | 'RECEIVED' | 'REFUNDED'
+export type CustomerReturnItem = { orderItemId: string; sku: string; productName: string; quantity: number; refundAmount: number }
+export type CustomerReturn = { id: string; orderId: string; orderNumber: string; currency: string; status: CustomerReturnStatus; reason: string; resolutionReason: string | null; requestedAt: string; items: CustomerReturnItem[]; refundAmount: number; history: Array<{ fromStatus: CustomerReturnStatus | null; toStatus: CustomerReturnStatus; actorUserId: string; reason: string | null; createdAt: string }> }
+export type CustomerReturnInput = { reason: string; items: Array<{ orderItemId: string; quantity: number }> }
 
 const apiBase = import.meta.env.VITE_API_BASE_URL ?? ''
 let csrf: { headerName: string; token: string } | null = null
@@ -47,7 +76,8 @@ function assertPayload(path: string, payload: unknown, method: string): void {
     if (!isRecord(payload) || !Array.isArray(payload.roles)) invalid()
     return
   }
-  if (pathname === '/api/v1/cart' || pathname.startsWith('/api/v1/cart/')) {
+  if (pathname === '/api/v1/cart' || pathname.startsWith('/api/v1/cart/') ||
+      pathname === '/api/v1/guest-cart' || pathname.startsWith('/api/v1/guest-cart/')) {
     if (!isRecord(payload) || !Array.isArray(payload.items)) invalid()
     return
   }
@@ -61,6 +91,17 @@ function assertPayload(path: string, payload: unknown, method: string): void {
   }
   if (pathname === '/api/v1/admin/categories' || pathname === '/api/v1/categories') {
     if (!Array.isArray(payload)) invalid()
+    return
+  }
+  if (pathname === '/api/v1/collections' || pathname === '/api/v1/admin/collections') {
+    if (!Array.isArray(payload) || !payload.every((entry) => isRecord(entry)
+      && typeof entry.id === 'string' && typeof entry.slug === 'string' && typeof entry.title === 'string'
+      && typeof entry.productCount === 'number')) invalid()
+    return
+  }
+  if (pathname.startsWith('/api/v1/collections/') || pathname.startsWith('/api/v1/admin/collections/')) {
+    if (!isRecord(payload) || typeof payload.id !== 'string' || typeof payload.slug !== 'string'
+      || !Array.isArray(payload.products) || typeof payload.productCount !== 'number') invalid()
     return
   }
   if (pathname === '/api/v1/admin/orders/summary') {
@@ -77,7 +118,9 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     headers: { Accept: 'application/json', ...(init.body ? { 'Content-Type': 'application/json' } : {}), ...init.headers },
   })
   if (!response.ok) {
-    if (response.status === 401) window.dispatchEvent(new Event('cloudresilience:unauthorized'))
+    if (response.status === 401 && path !== '/api/v1/auth/me' && path !== '/api/v1/auth/login') {
+      window.dispatchEvent(new Event('cloudresilience:unauthorized'))
+    }
     let message = `Request failed (${response.status})`
     try {
       const body = await response.json() as { message?: string }
@@ -118,6 +161,8 @@ export function getProducts(params: { page?: number; size?: number; sort?: 'name
   if (params.categoryId) query.set('categoryId', params.categoryId)
   return request(`/api/v1/products?${query}`)
 }
+export function getCollections(): Promise<ProductCollection[]> { return request('/api/v1/collections') }
+export function getCollection(slug: string): Promise<ProductCollectionDetail> { return request(`/api/v1/collections/${encodeURIComponent(slug)}`) }
 export function getAdminProducts(page: number, q: string, status: string): Promise<ProductPage> {
   const params = new URLSearchParams({ page: String(page), size: '20', sort: 'name', direction: 'asc' })
   if (q) params.set('q', q)
@@ -125,7 +170,38 @@ export function getAdminProducts(page: number, q: string, status: string): Promi
   return request(`/api/v1/admin/products?${params}`)
 }
 export function getAdminCategories(): Promise<Category[]> { return request('/api/v1/admin/categories') }
+export function getAdminPromotions(): Promise<AdminPromotion[]> { return request('/api/v1/admin/promotions') }
+export function createAdminPromotion(input: AdminPromotionInput): Promise<AdminPromotion> { return mutate('/api/v1/admin/promotions', input) }
+export function setAdminPromotionActive(id: string, active: boolean): Promise<AdminPromotion> { return write(`/api/v1/admin/promotions/${id}/active`, 'PATCH', { active }) }
 export function getProduct(id: string): Promise<Product> { return request(`/api/v1/products/${id}`) }
+export function getProductVariants(productId: string): Promise<ProductVariantGroup> { return request(`/api/v1/products/${encodeURIComponent(productId)}/variants`) }
+export function getProductReviews(productId: string, page = 0, size = 10): Promise<ProductReviewPage> {
+  const query = new URLSearchParams({ page: String(Math.max(0, page)), size: String(Math.max(1, Math.min(size, 50))), sort: 'recent' })
+  return request(`/api/v1/products/${encodeURIComponent(productId)}/reviews?${query}`)
+}
+export function submitProductReview(productId: string, input: ProductReviewInput): Promise<AccountReview> {
+  return mutate(`/api/v1/products/${encodeURIComponent(productId)}/reviews`, input)
+}
+export function getAccountReviews(page = 0, size = 20): Promise<AccountReviewPage> {
+  const query = new URLSearchParams({ page: String(Math.max(0, page)), size: String(Math.max(1, Math.min(size, 50))) })
+  return request(`/api/v1/account/reviews?${query}`)
+}
+export function updateAccountReview(reviewId: string, input: Omit<ProductReviewInput, 'orderItemId'>): Promise<AccountReview> {
+  return write(`/api/v1/account/reviews/${encodeURIComponent(reviewId)}`, 'PATCH', input)
+}
+export function getAdminReviews(page = 0, size = 20, status: ReviewStatus = 'PENDING'): Promise<AdminReviewPage> {
+  const query = new URLSearchParams({ status, page: String(Math.max(0, page)), size: String(Math.max(1, Math.min(size, 50))) })
+  return request(`/api/v1/admin/reviews?${query}`)
+}
+export function moderateAdminReview(reviewId: string, status: 'PUBLISHED' | 'REJECTED', moderationNote?: string): Promise<AdminReview> {
+  return write(`/api/v1/admin/reviews/${encodeURIComponent(reviewId)}/moderation`, 'PATCH', { status, moderationNote: moderationNote?.trim() || null })
+}
+export function saveAdminProductVariants(groupProductId: string, members: ProductVariantMemberInput[]): Promise<ProductVariantGroup> {
+  return write(`/api/v1/admin/products/${encodeURIComponent(groupProductId)}/variants`, 'PUT', { members })
+}
+export async function removeAdminProductVariants(groupProductId: string): Promise<void> {
+  return request(`/api/v1/admin/products/${encodeURIComponent(groupProductId)}/variants`, { method: 'DELETE', headers: await csrfHeader() })
+}
 export function getCategories(): Promise<Category[]> { return request('/api/v1/categories') }
 export function createProduct(input: Record<string, unknown>): Promise<Product> { return mutate('/api/v1/admin/products', input) }
 export function createCategory(input: Record<string, unknown>): Promise<Category> { return mutate('/api/v1/admin/categories', input) }
@@ -142,21 +218,123 @@ export function getApiHealth(): Promise<ApiHealth> {
   return request('/api/v1/health', { signal: AbortSignal.timeout(3000) })
 }
 
-export function getCart(): Promise<Cart> { return request('/api/v1/cart') }
-export function addCartItem(productId: string, quantity: number): Promise<Cart> { return mutate('/api/v1/cart/items', { productId, quantity }) }
-export function updateCartItem(itemId: string, quantity: number): Promise<Cart> { return write(`/api/v1/cart/items/${itemId}`, 'PATCH', { quantity }) }
-export async function removeCartItem(itemId: string): Promise<Cart> { return request(`/api/v1/cart/items/${itemId}`, { method: 'DELETE', headers: await csrfHeader() }) }
-export async function clearCart(): Promise<Cart> { return request('/api/v1/cart/items', { method: 'DELETE', headers: await csrfHeader() }) }
+function cartPath(guest: boolean) { return guest ? '/api/v1/guest-cart' : '/api/v1/cart' }
+export function getCart(guest = false): Promise<Cart> { return request(cartPath(guest)) }
+export function getWishlist(): Promise<SavedProduct[]> { return request('/api/v1/wishlist') }
+export function updateProfile(input: { firstName: string; lastName: string }): Promise<User> {
+  return write('/api/v1/account/profile', 'PATCH', input)
+}
+export async function requestPasswordRecovery(email: string): Promise<void> {
+  await mutate('/api/v1/auth/password/recovery', { email })
+}
+export async function resetPassword(token: string, password: string): Promise<void> {
+  await mutate('/api/v1/auth/password/reset', { token, password })
+  csrf = null
+}
+export async function changePassword(currentPassword: string, password: string): Promise<void> {
+  await mutate('/api/v1/account/password', { currentPassword, password })
+  csrf = null
+}
+export function getSavedAddresses(): Promise<SavedAddress[]> {
+  return request('/api/v1/account/addresses')
+}
+export function saveAddress(input: AddressInput, id?: string): Promise<SavedAddress[]> {
+  return id ? write(`/api/v1/account/addresses/${encodeURIComponent(id)}`, 'PUT', input)
+    : mutate('/api/v1/account/addresses', input)
+}
+export async function removeSavedAddress(id: string): Promise<SavedAddress[]> {
+  return request(`/api/v1/account/addresses/${encodeURIComponent(id)}`, { method: 'DELETE', headers: await csrfHeader() })
+}
+export function setDefaultAddress(id: string): Promise<SavedAddress[]> {
+  return mutate(`/api/v1/account/addresses/${encodeURIComponent(id)}/default`)
+}
+export function getNotifications(page = 0, size = 50): Promise<Page<InAppNotification>> {
+  return request(`/api/v1/notifications?page=${page}&size=${size}`)
+}
+export function markNotificationRead(notificationId: string): Promise<void> {
+  return mutate(`/api/v1/notifications/${encodeURIComponent(notificationId)}/read`)
+}
+export function getSupportTickets(page = 0, size = 20): Promise<Page<SupportTicket>> {
+  const query = new URLSearchParams({ page: String(Math.max(0, page)), size: String(Math.max(1, Math.min(size, 100))) })
+  return request(`/api/v1/account/support/tickets?${query}`)
+}
+export function createSupportTicket(input: SupportTicketInput): Promise<SupportTicket> {
+  return mutate('/api/v1/account/support/tickets', input)
+}
+export function getSupportTicket(id: string): Promise<SupportTicket> {
+  return request(`/api/v1/account/support/tickets/${encodeURIComponent(id)}`)
+}
+export function getAdminSupportTickets(page = 0, size = 20, status?: string): Promise<Page<SupportTicket>> {
+  const query = new URLSearchParams({ page: String(Math.max(0, page)), size: String(Math.max(1, Math.min(size, 100))) })
+  if (status) query.set('status', status)
+  return request(`/api/v1/admin/support/tickets?${query}`)
+}
+export function updateAdminSupportTicketStatus(id: string, status: 'IN_PROGRESS' | 'RESOLVED'): Promise<SupportTicket> {
+  return write(`/api/v1/admin/support/tickets/${encodeURIComponent(id)}/status`, 'PATCH', { status })
+}
+export async function saveWishlistProduct(productId: string): Promise<void> {
+  return request(`/api/v1/wishlist/${encodeURIComponent(productId)}`, { method: 'PUT', headers: await csrfHeader() })
+}
+export async function removeWishlistProduct(productId: string): Promise<void> {
+  return request(`/api/v1/wishlist/${encodeURIComponent(productId)}`, { method: 'DELETE', headers: await csrfHeader() })
+}
+export function addCartItem(productId: string, quantity: number, guest = false): Promise<Cart> { return mutate(`${cartPath(guest)}/items`, { productId, quantity }) }
+export function updateCartItem(itemId: string, quantity: number, guest = false): Promise<Cart> { return write(`${cartPath(guest)}/items/${encodeURIComponent(itemId)}`, 'PATCH', { quantity }) }
+export async function removeCartItem(itemId: string, guest = false): Promise<Cart> { return request(`${cartPath(guest)}/items/${encodeURIComponent(itemId)}`, { method: 'DELETE', headers: await csrfHeader() }) }
+export async function clearCart(guest = false): Promise<Cart> { return request(`${cartPath(guest)}/items`, { method: 'DELETE', headers: await csrfHeader() }) }
 
-export function checkout(items: Array<{ productId: string; quantity: number }>, idempotencyKey: string, shippingAddress?: ShippingAddress): Promise<Order> {
+export function checkout(items: Array<{ productId: string; quantity: number }>, idempotencyKey: string,
+  shippingAddress: ShippingAddress, deliveryMethod: DeliveryMethod, couponCode?: string): Promise<Order> {
   return csrfHeader().then((headers) => request('/api/v1/checkout', {
-    method: 'POST', headers: { ...headers, 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ items, shippingAddress }),
+    method: 'POST', headers: { ...headers, 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ items, shippingAddress, deliveryMethod, couponCode: couponCode || null }),
   }))
+}
+
+export async function checkoutAsGuest(email: string, shippingAddress: ShippingAddress, idempotencyKey: string,
+  deliveryMethod: DeliveryMethod, couponCode?: string): Promise<GuestCheckoutResult> {
+  const headers = await csrfHeader()
+  const result = await request<GuestCheckoutResult>('/api/v1/guest-checkout', {
+    method: 'POST', headers: { ...headers, 'Idempotency-Key': idempotencyKey },
+    body: JSON.stringify({ email, shippingAddress, deliveryMethod, couponCode: couponCode || null }),
+  })
+  if (!result || !result.order || !Array.isArray(result.order.items) || !/^[A-Za-z0-9_-]{43}$/.test(result.accessToken)) {
+    throw new ApiError(200, 'The server returned an unexpected guest checkout response.')
+  }
+  return result
+}
+
+export async function quotePromotion(code: string): Promise<PromotionQuote> {
+  const headers = await csrfHeader()
+  return request('/api/v1/promotions/quote', {
+    method: 'POST', headers, body: JSON.stringify({ code }),
+  })
+}
+
+export async function getGuestOrder(accessToken: string): Promise<Order> {
+  const result = await mutate<Order>('/api/v1/guest-orders/access', { accessToken })
+  if (!result || typeof result.id !== 'string' || !Array.isArray(result.items)) {
+    throw new ApiError(200, 'The server returned an unexpected guest order response.')
+  }
+  return result
 }
 
 export function getOrders(page = 0, size = 20): Promise<Page<Order>> { return request(`/api/v1/orders?page=${page}&size=${size}`) }
 export function getOrder(id: string): Promise<Order> { return request(`/api/v1/orders/${id}`) }
 export function cancelOrder(id: string, reason: string): Promise<void> { return mutate(`/api/v1/orders/${id}/cancel`, { reason }) }
+export function getCustomerReturns(): Promise<CustomerReturn[]> { return request('/api/v1/account/returns') }
+export async function requestCustomerReturn(orderId: string, idempotencyKey: string, input: CustomerReturnInput): Promise<CustomerReturn> {
+  return request(`/api/v1/account/returns/orders/${encodeURIComponent(orderId)}`, {
+    method: 'POST', headers: { ...(await csrfHeader()), 'Idempotency-Key': idempotencyKey }, body: JSON.stringify(input),
+  })
+}
+export function getAdminReturns(page = 0, limit = 50, status?: CustomerReturnStatus): Promise<CustomerReturn[]> {
+  const query = new URLSearchParams({ page: String(Math.max(0, page)), limit: String(Math.max(1, Math.min(limit, 100))) })
+  if (status) query.set('status', status)
+  return request(`/api/v1/admin/returns?${query}`)
+}
+export function decideAdminReturn(id: string, status: CustomerReturnStatus, reason?: string): Promise<CustomerReturn> {
+  return write(`/api/v1/admin/returns/${encodeURIComponent(id)}/status`, 'PATCH', { status, reason })
+}
 export function getPayment(id: string): Promise<Payment> { return request(`/api/v1/orders/${id}/payment`) }
 export function getAdminOrders(params: { page?: number; size?: number; status?: OrderStatus; q?: string } = {}): Promise<Page<Order>> {
   const query = new URLSearchParams({ page: String(params.page ?? 0), size: String(params.size ?? 20) })

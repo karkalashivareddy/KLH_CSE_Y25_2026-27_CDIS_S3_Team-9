@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom'
 import { useMotionGate } from './useMotionGate'
 
 /** Lenis is scoped to marketing routes; touch momentum stays native (syncTouch: false). */
-const SMOOTH_ROUTES = new Set(['/', '/platform'])
+const SMOOTH_ROUTES = new Set(['/'])
 
 /**
  * Smooth scrolling starts with Lenis' own RAF immediately, but GSAP and

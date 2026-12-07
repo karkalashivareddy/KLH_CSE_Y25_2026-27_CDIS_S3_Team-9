@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" role="img" aria-labelledby="title desc">
+  <title id="title">CloudResilience technology stack</title>
+  <desc id="desc">The storefront uses React and TypeScript with Vite. The API uses Java 25 and Spring Boot 4.1.2. PostgreSQL is the commerce source of truth, Redis stores sessions, and RabbitMQ carries asynchronous events. Docker Compose supports local development and CI.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0f3b2e"/><stop offset="1" stop-color="#07201a"/></linearGradient>
+    <linearGradient id="gold" x2="1"><stop stop-color="#c9a66b"/><stop offset="1" stop-color="#e5d1a5"/></linearGradient>
+    <style>text{font-family:Inter,Segoe UI,Arial,sans-serif}.eyebrow{fill:#d9bd88;font-size:11px;font-weight:700;letter-spacing:2px}.title{fill:#fffdf8;font-size:28px;font-weight:700}.card{fill:#ffffff;fill-opacity:.055;stroke:#c9a66b;stroke-opacity:.30}.heading{fill:#f3dcae;font-size:11px;font-weight:700;letter-spacing:1.3px}.main{fill:#fffdf8;font-size:18px;font-weight:700}.detail{fill:#ccdad2;font-size:12px}.node{animation:glow 4s ease-in-out infinite}@keyframes glow{50%{stroke-opacity:.65}}@media(prefers-reduced-motion:reduce){.node{animation:none}}</style>
+  </defs>
+  <rect width="1280" height="380" rx="24" fill="url(#bg)"/>
+  <text x="48" y="46" class="eyebrow">A PRACTICAL, TESTABLE STACK</text>
+  <text x="48" y="82" class="title">Tools chosen for a clear job in the system.</text>
+  <g>
+    <rect x="48" y="118" width="286" height="106" rx="16" class="card node" stroke="#3fa895"/>
+    <text x="70" y="149" class="heading">STOREFRONT</text><text x="70" y="180" class="main">React 19 · TypeScript</text><text x="70" y="203" class="detail">Vite build · responsive customer UI</text>
+    <rect x="350" y="118" width="286" height="106" rx="16" class="card node"/>
+    <text x="372" y="149" class="heading">APPLICATION API</text><text x="372" y="180" class="main">Java 25 · Spring Boot 4</text><text x="372" y="203" class="detail">Modular monolith · Spring Security</text>
+    <rect x="652" y="118" width="286" height="106" rx="16" class="card node"/>
+    <text x="674" y="149" class="heading">BUSINESS DATA</text><text x="674" y="180" class="main">PostgreSQL 17</text><text x="674" y="203" class="detail">Authoritative commerce persistence</text>
+    <rect x="954" y="118" width="278" height="106" rx="16" class="card node"/>
+    <text x="976" y="149" class="heading">SESSION STATE</text><text x="976" y="180" class="main">Redis 8</text><text x="976" y="203" class="detail">Shared HTTP session store</text>
+    <rect x="199" y="244" width="286" height="106" rx="16" class="card node"/>
+    <text x="221" y="275" class="heading">EVENT DELIVERY</text><text x="221" y="306" class="main">RabbitMQ 4</text><text x="221" y="329" class="detail">Outbox relay · idempotent consumers</text>
+    <rect x="501" y="244" width="286" height="106" rx="16" class="card node"/>
+    <text x="523" y="275" class="heading">LOCAL ENVIRONMENT</text><text x="523" y="306" class="main">Docker Compose</text><text x="523" y="329" class="detail">Repeatable development dependencies</text>
+    <rect x="803" y="244" width="286" height="106" rx="16" class="card node"/>
+    <text x="825" y="275" class="heading">VERIFICATION</text><text x="825" y="306" class="main">JUnit · Vitest · Playwright</text><text x="825" y="329" class="detail">Unit, integration and browser checks</text>
+  </g>
+</svg>

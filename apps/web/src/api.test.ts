@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { checkout, getApiHealth, getProducts, login, logout } from './api'
+import { checkout, getApiHealth, getCollection, getCollections, getProducts, login, logout, quotePromotion } from './api'
 
 describe('getApiHealth', () => {
   afterEach(() => vi.unstubAllGlobals())
@@ -30,6 +30,17 @@ describe('getApiHealth', () => {
     await expect(getProducts()).rejects.toThrow('The server returned an unexpected response.')
   })
 
+  it('loads database-backed collection index and detail through public catalog APIs', async () => {
+    const collection = { id: 'collection-1', slug: 'workspace-edit', title: 'The Workspace Edit', description: 'A considered edit.', displayOrder: 10, productCount: 0, coverSku: null, coverName: null }
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify([collection]), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ ...collection, products: [] }), { status: 200 }))
+    vi.stubGlobal('fetch', fetchMock)
+    await expect(getCollections()).resolves.toEqual([collection])
+    await expect(getCollection(collection.slug)).resolves.toEqual({ ...collection, products: [] })
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(['/api/v1/collections', '/api/v1/collections/workspace-edit'])
+  })
+
   it('uses a server-provided CSRF token for session login and logout', async () => {
     const user = { id: 'id-1', email: 'user@example.com', firstName: 'Ada', lastName: 'Lovelace', roles: ['CUSTOMER'] }
     const fetchMock = vi.fn()
@@ -52,11 +63,29 @@ describe('getApiHealth', () => {
       .mockResolvedValueOnce(new Response(JSON.stringify(order), { status: 200 }))
     vi.stubGlobal('fetch', fetchMock)
 
-    await expect(checkout([{ productId: 'product-1', quantity: 2 }], 'checkout-attempt-1')).resolves.toEqual(order)
+    const shippingAddress = { recipient: 'Test Shopper', line1: '17 Example Road', city: 'Hyderabad', postalCode: '500001', countryCode: 'IN' }
+    await expect(checkout([{ productId: 'product-1', quantity: 2 }], 'checkout-attempt-1', shippingAddress, 'STANDARD_DEMO')).resolves.toEqual(order)
     expect(fetchMock.mock.calls[1][1]).toMatchObject({
       method: 'POST',
       headers: expect.objectContaining({ 'X-XSRF-TOKEN': 'checkout-csrf', 'Idempotency-Key': 'checkout-attempt-1' }),
-      body: JSON.stringify({ items: [{ productId: 'product-1', quantity: 2 }] }),
+      body: JSON.stringify({ items: [{ productId: 'product-1', quantity: 2 }], shippingAddress, deliveryMethod: 'STANDARD_DEMO', couponCode: null }),
     })
+  })
+
+  it('requests a server-owned cart promotion quote with CSRF protection', async () => {
+    const resetFetch = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ headerName: 'X-XSRF-TOKEN', token: 'reset-csrf' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }))
+    vi.stubGlobal('fetch', resetFetch)
+    await logout()
+    const quote = { applied: true, code: 'AURORA10', message: 'Code is valid.', subtotal: 100, eligibleSubtotal: 100, discountAmount: 10, totalAfterDiscount: 90, currency: 'INR' }
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ headerName: 'X-XSRF-TOKEN', token: 'quote-csrf' }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify(quote), { status: 200 }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    await expect(quotePromotion('AURORA10')).resolves.toEqual(quote)
+    expect(fetchMock.mock.calls[1][0]).toBe('/api/v1/promotions/quote')
+    expect(fetchMock.mock.calls[1][1]).toMatchObject({ method: 'POST', headers: expect.objectContaining({ 'X-XSRF-TOKEN': 'quote-csrf' }), body: JSON.stringify({ code: 'AURORA10' }) })
   })
 })

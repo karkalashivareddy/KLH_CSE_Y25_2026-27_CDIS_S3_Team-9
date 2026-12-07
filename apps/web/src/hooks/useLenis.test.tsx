@@ -91,7 +91,7 @@ describe('useLenis route, motion and deferred GSAP gating', () => {
     vi.unstubAllGlobals()
   })
 
-  it('runs only on / and /platform and destroys on unmount', async () => {
+  it('runs only on the storefront home and destroys on unmount', async () => {
     const home = render(<MemoryRouter initialEntries={['/']}><Harness /></MemoryRouter>)
     await waitFor(() => expect(state.created).toBe(1))
     expect(state.autoRaf).toEqual([true])
@@ -100,15 +100,10 @@ describe('useLenis route, motion and deferred GSAP gating', () => {
     expect(state.destroyed).toBe(1)
     expect(state.scrollListeners).toBe(0)
 
-    const platform = render(<MemoryRouter initialEntries={['/platform']}><Harness /></MemoryRouter>)
-    await waitFor(() => expect(state.created).toBe(2))
-    platform.unmount()
-    expect(state.destroyed).toBe(2)
-
     const catalog = render(<MemoryRouter initialEntries={['/catalog']}><Harness /></MemoryRouter>)
-    await waitFor(() => expect(state.created).toBe(2))
+    await waitFor(() => expect(state.created).toBe(1))
     catalog.unmount()
-    expect(state.destroyed).toBe(2)
+    expect(state.destroyed).toBe(1)
   })
 
   it('never starts when motion is paused', async () => {

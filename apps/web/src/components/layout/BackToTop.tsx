@@ -1,14 +1,20 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { useMotionAllowed } from '../../motion/useMotionAllowed'
 import { Button } from '../ui/Button'
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false)
+  const visibleRef = useRef(false)
   const motionAllowed = useMotionAllowed()
 
   useEffect(() => {
-    const update = () => setVisible(window.scrollY >= window.innerHeight * 1.5)
+    const update = () => {
+      const nextVisible = window.scrollY >= window.innerHeight * 1.5
+      if (nextVisible === visibleRef.current) return
+      visibleRef.current = nextVisible
+      setVisible(nextVisible)
+    }
     update()
     window.addEventListener('scroll', update, { passive: true })
     return () => window.removeEventListener('scroll', update)

@@ -46,7 +46,9 @@ describe('landing showcase', () => {
     vi.stubGlobal('IntersectionObserver', ImmediateIntersectionObserver)
     const { container } = renderOverview()
 
-    await waitFor(() => expect(container.querySelectorAll('[data-cr-section]')).toHaveLength(10))
+    // The below-fold experience is intentionally code-split; wait for that
+    // browser chunk to resolve even when the full suite is under load.
+    await waitFor(() => expect(container.querySelectorAll('[data-cr-section]')).toHaveLength(10), { timeout: 10000 })
     expect(Array.from(container.querySelectorAll('[data-cr-section]')).map((node) => node.getAttribute('data-cr-section'))).toEqual([
       'hero',
       'tech-marquee',

@@ -6,10 +6,17 @@
     "height": 844
   },
   "project": "webkit-desktop",
-  "timestamp": "2026-12-02T03:57:11.037Z",
+  "timestamp": "2026-12-04T14:19:26.730Z",
   "horizontalOverflow": false,
   "overflowElements": [
-    "span.cr-visual-aurora"
+    "article.product-card rc-product-card",
+    "figure.rc-placeholder rc-placeholder-compact product-placeholder",
+    "svg.[object SVGAnimatedString]",
+    "rect.[object SVGAnimatedString]",
+    "circle.[object SVGAnimatedString]",
+    "ellipse.[object SVGAnimatedString]",
+    "g.[object SVGAnimatedString]",
+    "g.[object SVGAnimatedString]"
   ],
   "bodyOverflowX": "visible",
   "consoleErrors": [],

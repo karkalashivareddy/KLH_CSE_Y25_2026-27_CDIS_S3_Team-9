@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">CloudResilience commerce lifecycle</title>
+  <desc id="desc">A shopper discovers a product, adds it to an authenticated cart, and submits checkout. The API validates price and inventory, creates an order and payment state transactionally, and records an outbox event. The payment flow is simulated. Order states include confirmed, processing, shipped, delivered, cancelled and payment failed where supported.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0f3b2e"/><stop offset="1" stop-color="#07201a"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#c9a66b"/></marker>
+    <style>text{font-family:Inter,Segoe UI,Arial,sans-serif}.eyebrow{fill:#d9bd88;font-size:11px;font-weight:700;letter-spacing:2px}.title{fill:#fffdf8;font-size:26px;font-weight:700}.node{fill:#ffffff;fill-opacity:.06;stroke:#c9a66b;stroke-opacity:.42}.label{fill:#fffdf8;font-size:14px;font-weight:700}.small{fill:#ccdad2;font-size:11px}.line{stroke:#c9a66b;stroke-width:2;fill:none;marker-end:url(#arrow);stroke-dasharray:6 8;animation:flow 2.8s linear infinite}.dot{fill:#f0d9a8;filter:drop-shadow(0 0 5px #c9a66b)}@keyframes flow{to{stroke-dashoffset:-42}}@media(prefers-reduced-motion:reduce){.line{animation:none}}</style>
+  </defs>
+  <rect width="1280" height="360" rx="24" fill="url(#bg)"/>
+  <text x="48" y="48" class="eyebrow">COMMERCE LIFECYCLE</text>
+  <text x="48" y="84" class="title">Validate first. Commit once. Process events safely.</text>
+  <path d="M250 176H305M505 176H560M760 176H815M1015 176H1070" class="line"/>
+  <circle r="4" class="dot"><animateMotion dur="2.8s" repeatCount="indefinite" path="M250 176H305"/></circle>
+  <g>
+    <rect x="48" y="130" width="202" height="94" rx="15" class="node"/><text x="68" y="164" class="label">Discover</text><text x="68" y="189" class="small">Product · current price</text>
+    <rect x="305" y="130" width="200" height="94" rx="15" class="node"/><text x="325" y="164" class="label">Shopping bag</text><text x="325" y="189" class="small">Customer-owned cart</text>
+    <rect x="560" y="130" width="200" height="94" rx="15" class="node"/><text x="580" y="164" class="label">Checkout</text><text x="580" y="189" class="small">Price + stock revalidated</text>
+    <rect x="815" y="130" width="200" height="94" rx="15" class="node"/><text x="835" y="164" class="label">Order + payment</text><text x="835" y="189" class="small">Payment is simulated</text>
+    <rect x="1070" y="130" width="162" height="94" rx="15" class="node"/><text x="1090" y="164" class="label">Outbox</text><text x="1090" y="189" class="small">Durable event handoff</text>
+  </g>
+  <rect x="48" y="258" width="1184" height="58" rx="14" fill="#ffffff" fill-opacity=".045" stroke="#dce8df" stroke-opacity=".13"/>
+  <text x="70" y="282" class="small">Persisted lifecycle states include pending payment, confirmed, processing, shipped and delivered; cancelled and payment-failed paths are modeled.</text>
+  <text x="70" y="302" class="small">The system uses idempotency and inventory reservations; downstream event delivery is at least once, with idempotent consumers.</text>
+</svg>

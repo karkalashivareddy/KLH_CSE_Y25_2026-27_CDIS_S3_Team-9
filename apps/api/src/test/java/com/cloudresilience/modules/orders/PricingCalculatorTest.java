@@ -29,4 +29,14 @@ class PricingCalculatorTest {
         assertThatThrownBy(() -> pricing.price(List.of(new PricingCalculator.PriceInput(new BigDecimal("1.00"), 10000))))
                 .isInstanceOf(IllegalArgumentException.class);
     }
+
+    @Test
+    void appliesExactServerCalculatedPromotionDiscountToGrandTotal() {
+        var lines = pricing.price(List.of(new PricingCalculator.PriceInput(new BigDecimal("12.35"), 2)));
+        var totals = pricing.totals(lines, new BigDecimal("2.47"));
+        assertThat(totals.subtotal()).isEqualByComparingTo("24.70");
+        assertThat(totals.discount()).isEqualByComparingTo("2.47");
+        assertThat(totals.total()).isEqualByComparingTo("22.23");
+        assertThatThrownBy(() -> pricing.totals(lines, new BigDecimal("24.71"))).isInstanceOf(IllegalArgumentException.class);
+    }
 }

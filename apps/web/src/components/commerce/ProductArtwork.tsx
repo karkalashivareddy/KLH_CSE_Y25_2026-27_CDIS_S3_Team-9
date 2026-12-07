@@ -97,5 +97,6 @@ export function ProductPlaceholder({ label, sku, compact = false }: Props) {
       <path d="M106 537h428" stroke={finish.accent} strokeWidth="3" strokeLinecap="round" opacity=".7"/>
       <path d="M106 547h120" stroke={finish.body} strokeWidth="2" strokeLinecap="round" opacity=".22"/>
     </svg>
+    <figcaption><small>Illustrated concept · not product photography</small></figcaption>
   </figure>
 }

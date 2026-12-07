@@ -1,0 +1,141 @@
+{
+  "base": "http://127.0.0.1:5174",
+  "routes": [
+    "/",
+    "/catalog",
+    "/cart",
+    "/checkout",
+    "/login",
+    "/register"
+  ],
+  "thresholds": {
+    "performance": 90,
+    "accessibility": 95,
+    "best-practices": 95,
+    "seo": 95,
+    "largest-contentful-paint": 2500,
+    "cumulative-layout-shift": 0.1,
+    "interaction-to-next-paint": 200
+  },
+  "summary": [
+    {
+      "url": "http://127.0.0.1:5174/",
+      "formFactor": "mobile",
+      "failures": [
+        "http://127.0.0.1:5174/ mobile: performance: 66 < 90",
+        "http://127.0.0.1:5174/ mobile: largest-contentful-paint: 3032.1710000000003ms >= 2500ms"
+      ],
+      "blocked": [
+        "http://127.0.0.1:5174/ mobile: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5174/",
+      "formFactor": "desktop",
+      "failures": [],
+      "blocked": [
+        "http://127.0.0.1:5174/ desktop: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5174/catalog",
+      "formFactor": "mobile",
+      "failures": [],
+      "blocked": [
+        "http://127.0.0.1:5174/catalog mobile: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5174/catalog",
+      "formFactor": "desktop",
+      "failures": [],
+      "blocked": [
+        "http://127.0.0.1:5174/catalog desktop: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5174/cart",
+      "formFactor": "mobile",
+      "failures": [
+        "http://127.0.0.1:5174/cart mobile: performance: 86 < 90",
+        "http://127.0.0.1:5174/cart mobile: largest-contentful-paint: 3101.6020000000003ms >= 2500ms"
+      ],
+      "blocked": [
+        "http://127.0.0.1:5174/cart mobile: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5174/cart",
+      "formFactor": "desktop",
+      "failures": [],
+      "blocked": [
+        "http://127.0.0.1:5174/cart desktop: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5174/checkout",
+      "formFactor": "mobile",
+      "failures": [
+        "http://127.0.0.1:5174/checkout mobile: largest-contentful-paint: 2692.2833000000005ms >= 2500ms"
+      ],
+      "blocked": [
+        "http://127.0.0.1:5174/checkout mobile: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5174/checkout",
+      "formFactor": "desktop",
+      "failures": [],
+      "blocked": [
+        "http://127.0.0.1:5174/checkout desktop: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5174/login",
+      "formFactor": "mobile",
+      "failures": [],
+      "blocked": [
+        "http://127.0.0.1:5174/login mobile: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5174/login",
+      "formFactor": "desktop",
+      "failures": [],
+      "blocked": [
+        "http://127.0.0.1:5174/login desktop: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5174/register",
+      "formFactor": "mobile",
+      "failures": [],
+      "blocked": [
+        "http://127.0.0.1:5174/register mobile: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:5174/register",
+      "formFactor": "desktop",
+      "failures": [],
+      "blocked": [
+        "http://127.0.0.1:5174/register desktop: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)"
+      ]
+    }
+  ],
+  "blocked": [
+    "http://127.0.0.1:5174/ mobile: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)",
+    "http://127.0.0.1:5174/ desktop: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)",
+    "http://127.0.0.1:5174/catalog mobile: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)",
+    "http://127.0.0.1:5174/catalog desktop: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)",
+    "http://127.0.0.1:5174/cart mobile: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)",
+    "http://127.0.0.1:5174/cart desktop: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)",
+    "http://127.0.0.1:5174/checkout mobile: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)",
+    "http://127.0.0.1:5174/checkout desktop: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)",
+    "http://127.0.0.1:5174/login mobile: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)",
+    "http://127.0.0.1:5174/login desktop: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)",
+    "http://127.0.0.1:5174/register mobile: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)",
+    "http://127.0.0.1:5174/register desktop: interaction-to-next-paint: BLOCKED locally / CI required (lab run has no user-interaction trace; measure INP in CI/field)"
+  ],
+  "source": "C:\\Users\\karka\\AppData\\Local\\npm-cache\\_npx\\0f94ee7615faf582\\node_modules\\lighthouse\\core\\index.js"
+}

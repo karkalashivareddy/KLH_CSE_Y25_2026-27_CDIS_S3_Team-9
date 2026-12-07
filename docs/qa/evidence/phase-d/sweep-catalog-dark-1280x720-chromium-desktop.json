@@ -6,7 +6,7 @@
     "height": 720
   },
   "project": "chromium-desktop",
-  "timestamp": "2026-12-02T03:55:58.383Z",
+  "timestamp": "2026-12-04T14:12:41.517Z",
   "horizontalOverflow": false,
   "overflowElements": [],
   "bodyOverflowX": "visible",
@@ -15,5 +15,14 @@
   "pageErrors": [],
   "requestFailures": [],
   "cspViolations": [],
-  "axeViolations": []
+  "axeViolations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": [
+        ".rc-results-summary :: Fix any of the following:\n  Element has insufficient color contrast of 4.47 (foreground color: #64716b, background color: #f2f0e8, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ]
+    }
+  ]
 }

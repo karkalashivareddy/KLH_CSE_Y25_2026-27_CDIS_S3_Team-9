@@ -4,51 +4,51 @@
 
   <defs>
     <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#030712"/>
-      <stop offset="0.52" stop-color="#071124"/>
-      <stop offset="1" stop-color="#0b1020"/>
+      <stop offset="0" stop-color="#07201A"/>
+      <stop offset="0.52" stop-color="#0F3B2E"/>
+      <stop offset="1" stop-color="#102D26"/>
     </linearGradient>
     <radialGradient id="heroGlowCyan" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.42"/>
-      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="0" stop-color="#1F7A5C" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#1F7A5C" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="heroGlowViolet" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.34"/>
-      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+      <stop offset="0" stop-color="#C9A66B" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#C9A66B" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="heroGlowEmerald" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#34d399" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+      <stop offset="0" stop-color="#A8B8A2" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#A8B8A2" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="heroTitleGradient" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#f8fafc"/>
-      <stop offset="0.46" stop-color="#a5f3fc"/>
-      <stop offset="1" stop-color="#c4b5fd"/>
+      <stop offset="0" stop-color="#F8F4EA"/>
+      <stop offset="0.46" stop-color="#DCE8DF"/>
+      <stop offset="1" stop-color="#C9A66B"/>
     </linearGradient>
     <linearGradient id="heroAccent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#22d3ee"/>
-      <stop offset="0.52" stop-color="#818cf8"/>
-      <stop offset="1" stop-color="#34d399"/>
+      <stop offset="0" stop-color="#1F7A5C"/>
+      <stop offset="0.52" stop-color="#B8734A"/>
+      <stop offset="1" stop-color="#A8B8A2"/>
     </linearGradient>
     <linearGradient id="heroFloor" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
-      <stop offset="1" stop-color="#22d3ee" stop-opacity="0.2"/>
+      <stop offset="0" stop-color="#1F7A5C" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1F7A5C" stop-opacity="0.2"/>
     </linearGradient>
     <linearGradient id="layerCyanTop" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#67e8f9"/>
-      <stop offset="1" stop-color="#22d3ee"/>
+      <stop offset="0" stop-color="#DCE8DF"/>
+      <stop offset="1" stop-color="#1F7A5C"/>
     </linearGradient>
     <linearGradient id="layerCyanFront" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0e7490"/>
-      <stop offset="1" stop-color="#083344"/>
+      <stop offset="0" stop-color="#1F7A5C"/>
+      <stop offset="1" stop-color="#07201A"/>
     </linearGradient>
     <linearGradient id="layerGreenTop" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#6ee7b7"/>
-      <stop offset="1" stop-color="#34d399"/>
+      <stop offset="0" stop-color="#DCE8DF"/>
+      <stop offset="1" stop-color="#A8B8A2"/>
     </linearGradient>
     <linearGradient id="layerGreenFront" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#047857"/>
-      <stop offset="1" stop-color="#022c22"/>
+      <stop offset="0" stop-color="#1F7A5C"/>
+      <stop offset="1" stop-color="#07201A"/>
     </linearGradient>
     <linearGradient id="layerBlueTop" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#93c5fd"/>
@@ -133,24 +133,24 @@
   <rect width="1280" height="480" fill="url(#heroGrid)" opacity="0.28"/>
 
   <g opacity="0.5">
-    <path d="M0 404H1280" stroke="#22d3ee" stroke-opacity="0.18"/>
-    <path d="M0 424H1280" stroke="#22d3ee" stroke-opacity="0.12"/>
-    <path d="M0 450H1280" stroke="#22d3ee" stroke-opacity="0.08"/>
+    <path d="M0 404H1280" stroke="#1F7A5C" stroke-opacity="0.18"/>
+    <path d="M0 424H1280" stroke="#1F7A5C" stroke-opacity="0.12"/>
+    <path d="M0 450H1280" stroke="#1F7A5C" stroke-opacity="0.08"/>
     <g clip-path="url(#floorClip)">
-      <path d="M640 386L-120 480M640 386L120 480M640 386L360 480M640 386L600 480M640 386L840 480M640 386L1080 480M640 386L1400 480" stroke="#22d3ee" stroke-opacity="0.16"/>
+      <path d="M640 386L-120 480M640 386L120 480M640 386L360 480M640 386L600 480M640 386L840 480M640 386L1080 480M640 386L1400 480" stroke="#1F7A5C" stroke-opacity="0.16"/>
     </g>
   </g>
   <rect x="0" y="386" width="1280" height="94" fill="url(#heroFloor)" opacity="0.55"/>
 
   <g class="shimmer" opacity="0.55">
-    <circle cx="1180" cy="56" r="3.5" fill="#67e8f9"/>
+    <circle cx="1180" cy="56" r="3.5" fill="#DCE8DF"/>
     <circle cx="1212" cy="92" r="2" fill="#a5b4fc"/>
-    <circle cx="1128" cy="104" r="2.5" fill="#6ee7b7"/>
+    <circle cx="1128" cy="104" r="2.5" fill="#DCE8DF"/>
   </g>
   <g class="shimmer-delay" opacity="0.45">
     <circle cx="96" cy="86" r="2.5" fill="#a5b4fc"/>
-    <circle cx="144" cy="58" r="2" fill="#67e8f9"/>
-    <circle cx="52" cy="304" r="2" fill="#6ee7b7"/>
+    <circle cx="144" cy="58" r="2" fill="#DCE8DF"/>
+    <circle cx="52" cy="304" r="2" fill="#DCE8DF"/>
   </g>
 
   <g>
@@ -164,13 +164,13 @@
 
     <g font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="13.5" font-weight="600">
       <g>
-        <rect x="72" y="300" width="92" height="36" rx="18" fill="url(#pillFill)" stroke="#22d3ee" stroke-opacity="0.4"/>
-        <circle cx="92" cy="318" r="4" fill="#22d3ee"/>
+        <rect x="72" y="300" width="92" height="36" rx="18" fill="url(#pillFill)" stroke="#1F7A5C" stroke-opacity="0.4"/>
+        <circle cx="92" cy="318" r="4" fill="#1F7A5C"/>
         <text x="104" y="323" fill="#cffafe">Java 25</text>
       </g>
       <g>
-        <rect x="174" y="300" width="100" height="36" rx="18" fill="url(#pillFill)" stroke="#34d399" stroke-opacity="0.4"/>
-        <circle cx="194" cy="318" r="4" fill="#34d399"/>
+        <rect x="174" y="300" width="100" height="36" rx="18" fill="url(#pillFill)" stroke="#A8B8A2" stroke-opacity="0.4"/>
+        <circle cx="194" cy="318" r="4" fill="#A8B8A2"/>
         <text x="206" y="323" fill="#d1fae5">React 19</text>
       </g>
       <g>
@@ -205,23 +205,23 @@
 
   <g transform="translate(748 76)">
     <rect x="-12" y="-14" width="404" height="388" rx="26" fill="#020617" fill-opacity="0.34" stroke="#ffffff" stroke-opacity="0.08"/>
-    <text x="8" y="4" fill="#67e8f9" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="3">RUNTIME TOPOLOGY</text>
+    <text x="8" y="4" fill="#DCE8DF" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="3">RUNTIME TOPOLOGY</text>
     <text x="8" y="27" fill="#64748b" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.1">MODULAR MONOLITH · EVENT-DRIVEN EDGE</text>
 
     <g class="float-a" filter="url(#layerShadow)">
       <polygon points="12,74 30,62 356,62 338,74" fill="url(#layerCyanTop)"/>
       <rect x="12" y="74" width="326" height="46" rx="9" fill="url(#layerCyanFront)"/>
-      <polygon points="338,74 356,62 356,108 338,120" fill="#083344"/>
-      <rect x="26" y="88" width="16" height="16" rx="5" fill="#67e8f9"/>
+      <polygon points="338,74 356,62 356,108 338,120" fill="#07201A"/>
+      <rect x="26" y="88" width="16" height="16" rx="5" fill="#DCE8DF"/>
       <text x="54" y="103" fill="#ecfeff" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700">React 19</text>
-      <text x="273" y="103" fill="#a5f3fc" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2">WEB</text>
+      <text x="273" y="103" fill="#DCE8DF" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2">WEB</text>
     </g>
 
     <g class="float-b" filter="url(#layerShadow)">
       <polygon points="20,136 38,124 364,124 346,136" fill="url(#layerGreenTop)"/>
       <rect x="20" y="136" width="326" height="46" rx="9" fill="url(#layerGreenFront)"/>
-      <polygon points="346,136 364,124 364,170 346,182" fill="#022c22"/>
-      <rect x="34" y="150" width="16" height="16" rx="5" fill="#6ee7b7"/>
+      <polygon points="346,136 364,124 364,170 346,182" fill="#07201A"/>
+      <rect x="34" y="150" width="16" height="16" rx="5" fill="#DCE8DF"/>
       <text x="62" y="165" fill="#ecfdf5" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700">Spring Boot 4</text>
       <text x="273" y="165" fill="#a7f3d0" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2">API</text>
     </g>
@@ -253,30 +253,30 @@
       <text x="273" y="351" fill="#fecdd3" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2">SESSIONS</text>
     </g>
 
-    <path d="M6 96V326" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="1.4" class="flow-line"/>
-    <circle cx="6" cy="96" r="4" fill="#22d3ee" class="pulse-soft"/>
-    <circle cx="6" cy="326" r="4" fill="#34d399" class="pulse-slow"/>
+    <path d="M6 96V326" stroke="#1F7A5C" stroke-opacity="0.45" stroke-width="1.4" class="flow-line"/>
+    <circle cx="6" cy="96" r="4" fill="#1F7A5C" class="pulse-soft"/>
+    <circle cx="6" cy="326" r="4" fill="#A8B8A2" class="pulse-slow"/>
   </g>
 
   <g transform="translate(1156 54)">
     <g class="float-b" filter="url(#heroShadow)">
-      <polygon points="0,18 22,6 44,18 22,30" fill="#a5f3fc"/>
-      <polygon points="0,18 22,30 22,56 0,44" fill="#0e7490"/>
-      <polygon points="44,18 22,30 22,56 44,44" fill="#155e75"/>
+      <polygon points="0,18 22,6 44,18 22,30" fill="#DCE8DF"/>
+      <polygon points="0,18 22,30 22,56 0,44" fill="#1F7A5C"/>
+      <polygon points="44,18 22,30 22,56 44,44" fill="#0F3B2E"/>
       <text x="12" y="44" fill="#ecfeff" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="11" font-weight="800">3D</text>
     </g>
   </g>
 
   <g transform="translate(690 392)">
     <g class="float-c" filter="url(#heroShadow)">
-      <polygon points="0,10 13,3 26,10 13,17" fill="#c4b5fd"/>
+      <polygon points="0,10 13,3 26,10 13,17" fill="#C9A66B"/>
       <polygon points="0,10 13,17 13,32 0,25" fill="#6d28d9"/>
       <polygon points="26,10 13,17 13,32 26,25" fill="#5b21b6"/>
     </g>
   </g>
 
   <g class="pulse-soft">
-    <circle cx="640" cy="386" r="5" fill="#67e8f9"/>
-    <circle cx="640" cy="386" r="14" fill="none" stroke="#67e8f9" stroke-opacity="0.28"/>
+    <circle cx="640" cy="386" r="5" fill="#DCE8DF"/>
+    <circle cx="640" cy="386" r="14" fill="none" stroke="#DCE8DF" stroke-opacity="0.28"/>
   </g>
 </svg>

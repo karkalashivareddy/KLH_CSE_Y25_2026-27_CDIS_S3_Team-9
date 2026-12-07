@@ -1,11 +1,10 @@
 {
-  "base": "http://127.0.0.1:5174",
+  "base": "http://127.0.0.1:5177",
   "routes": [
     "/",
-    "/platform",
     "/catalog"
   ],
-  "runsPerRoute": 5,
+  "runsPerRoute": 1,
   "preset": "Lighthouse mobile: 390x844 @3x, simulate throttling, default mobile network/CPU",
   "targets": {
     "performance": {
@@ -28,178 +27,47 @@
   "source": "C:\\Users\\karka\\AppData\\Local\\npm-cache\\_npx\\0f94ee7615faf582\\node_modules\\lighthouse\\core\\index.js",
   "results": [
     {
-      "url": "http://127.0.0.1:5174/",
+      "url": "http://127.0.0.1:5177/",
       "runs": [
         {
           "run": 1,
           "values": {
-            "performance": 74,
-            "largest-contentful-paint": 3170.2422500000002,
-            "total-blocking-time": 772,
-            "cumulative-layout-shift": 0.0002855947710756698
-          },
-          "fetchTime": "2026-12-01T08:54:56.021Z"
-        },
-        {
-          "run": 2,
-          "values": {
-            "performance": 86,
-            "largest-contentful-paint": 3047.3517500000003,
-            "total-blocking-time": 356,
+            "performance": 91,
+            "largest-contentful-paint": 3499.5119999999997,
+            "total-blocking-time": 68,
             "cumulative-layout-shift": 0
           },
-          "fetchTime": "2026-12-01T08:55:08.907Z"
-        },
-        {
-          "run": 3,
-          "values": {
-            "performance": 92,
-            "largest-contentful-paint": 3095.7262499999997,
-            "total-blocking-time": 147,
-            "cumulative-layout-shift": 0.013246307634138664
-          },
-          "fetchTime": "2026-12-01T08:55:19.899Z"
-        },
-        {
-          "run": 4,
-          "values": {
-            "performance": 89,
-            "largest-contentful-paint": 3006.969,
-            "total-blocking-time": 267,
-            "cumulative-layout-shift": 0.013228266594444914
-          },
-          "fetchTime": "2026-12-01T08:55:31.313Z"
-        },
-        {
-          "run": 5,
-          "values": {
-            "performance": 85,
-            "largest-contentful-paint": 3107.7904999999996,
-            "total-blocking-time": 377.3580999999998,
-            "cumulative-layout-shift": 0.0002748000943375036
-          },
-          "fetchTime": "2026-12-01T08:55:41.670Z"
+          "fetchTime": "2026-12-05T15:27:17.433Z"
         }
       ],
       "stats": {
         "performance": {
-          "median": 86,
-          "min": 74,
-          "max": 92,
-          "spread": 18,
-          "samples": 5
+          "median": 91,
+          "min": 91,
+          "max": 91,
+          "spread": 0,
+          "samples": 1
         },
         "largest-contentful-paint": {
-          "median": 3095.7262499999997,
-          "min": 3006.969,
-          "max": 3170.2422500000002,
-          "spread": 163.2732500000002,
-          "samples": 5
+          "median": 3499.5119999999997,
+          "min": 3499.5119999999997,
+          "max": 3499.5119999999997,
+          "spread": 0,
+          "samples": 1
         },
         "total-blocking-time": {
-          "median": 356,
-          "min": 147,
-          "max": 772,
-          "spread": 625,
-          "samples": 5
+          "median": 68,
+          "min": 68,
+          "max": 68,
+          "spread": 0,
+          "samples": 1
         },
         "cumulative-layout-shift": {
-          "median": 0.0002855947710756698,
+          "median": 0,
           "min": 0,
-          "max": 0.013246307634138664,
-          "spread": 0.013246307634138664,
-          "samples": 5
-        }
-      },
-      "verdict": {
-        "performance": "FAIL",
-        "largest-contentful-paint": "FAIL",
-        "total-blocking-time": "FAIL",
-        "cumulative-layout-shift": "PASS"
-      }
-    },
-    {
-      "url": "http://127.0.0.1:5174/platform",
-      "runs": [
-        {
-          "run": 1,
-          "values": {
-            "performance": 83,
-            "largest-contentful-paint": 3225.666625,
-            "total-blocking-time": 426,
-            "cumulative-layout-shift": 0.0002748000943375036
-          },
-          "fetchTime": "2026-12-01T08:55:51.693Z"
-        },
-        {
-          "run": 2,
-          "values": {
-            "performance": 66,
-            "largest-contentful-paint": 3544.375799999999,
-            "total-blocking-time": 1219,
-            "cumulative-layout-shift": 0
-          },
-          "fetchTime": "2026-12-01T08:56:02.138Z"
-        },
-        {
-          "run": 3,
-          "values": {
-            "performance": 94,
-            "largest-contentful-paint": 3011.4964000000004,
-            "total-blocking-time": 66,
-            "cumulative-layout-shift": 0.0002748000943375036
-          },
-          "fetchTime": "2026-12-01T08:56:13.208Z"
-        },
-        {
-          "run": 4,
-          "values": {
-            "performance": 95,
-            "largest-contentful-paint": 2997.9729000000007,
-            "total-blocking-time": 22,
-            "cumulative-layout-shift": 0.0002748000943375036
-          },
-          "fetchTime": "2026-12-01T08:56:20.382Z"
-        },
-        {
-          "run": 5,
-          "values": {
-            "performance": 94,
-            "largest-contentful-paint": 3023.3897999999995,
-            "total-blocking-time": 34,
-            "cumulative-layout-shift": 0.0002748000943375036
-          },
-          "fetchTime": "2026-12-01T08:56:27.410Z"
-        }
-      ],
-      "stats": {
-        "performance": {
-          "median": 94,
-          "min": 66,
-          "max": 95,
-          "spread": 29,
-          "samples": 5
-        },
-        "largest-contentful-paint": {
-          "median": 3023.3897999999995,
-          "min": 2997.9729000000007,
-          "max": 3544.375799999999,
-          "spread": 546.4028999999982,
-          "samples": 5
-        },
-        "total-blocking-time": {
-          "median": 66,
-          "min": 22,
-          "max": 1219,
-          "spread": 1197,
-          "samples": 5
-        },
-        "cumulative-layout-shift": {
-          "median": 0.0002748000943375036,
-          "min": 0,
-          "max": 0.0002748000943375036,
-          "spread": 0.0002748000943375036,
-          "samples": 5
+          "max": 0,
+          "spread": 0,
+          "samples": 1
         }
       },
       "verdict": {
@@ -210,92 +78,52 @@
       }
     },
     {
-      "url": "http://127.0.0.1:5174/catalog",
+      "url": "http://127.0.0.1:5177/catalog",
       "runs": [
         {
           "run": 1,
           "values": {
-            "performance": 100,
-            "largest-contentful-paint": 907.6866,
-            "total-blocking-time": 10,
-            "cumulative-layout-shift": 0.0002748000943375036
-          },
-          "fetchTime": "2026-12-01T08:56:34.425Z"
-        },
-        {
-          "run": 2,
-          "values": {
-            "performance": 100,
-            "largest-contentful-paint": 907.6822,
-            "total-blocking-time": 30.999999999999773,
-            "cumulative-layout-shift": 0.0002748000943375036
-          },
-          "fetchTime": "2026-12-01T08:56:41.071Z"
-        },
-        {
-          "run": 3,
-          "values": {
-            "performance": 87,
-            "largest-contentful-paint": 960.7302999999999,
-            "total-blocking-time": 501.13485000000037,
-            "cumulative-layout-shift": 0.0002748000943375036
-          },
-          "fetchTime": "2026-12-01T08:56:48.884Z"
-        },
-        {
-          "run": 4,
-          "values": {
-            "performance": 95,
-            "largest-contentful-paint": 2975.2825,
-            "total-blocking-time": 26,
-            "cumulative-layout-shift": 0.0002748000943375036
-          },
-          "fetchTime": "2026-12-01T08:56:57.587Z"
-        },
-        {
-          "run": 5,
-          "values": {
             "performance": 93,
-            "largest-contentful-paint": 1044.1502,
-            "total-blocking-time": 326.9249,
-            "cumulative-layout-shift": 0.0002748000943375036
+            "largest-contentful-paint": 3283.068,
+            "total-blocking-time": 32,
+            "cumulative-layout-shift": 0
           },
-          "fetchTime": "2026-12-01T08:57:06.638Z"
+          "fetchTime": "2026-12-05T15:27:25.690Z"
         }
       ],
       "stats": {
         "performance": {
-          "median": 95,
-          "min": 87,
-          "max": 100,
-          "spread": 13,
-          "samples": 5
+          "median": 93,
+          "min": 93,
+          "max": 93,
+          "spread": 0,
+          "samples": 1
         },
         "largest-contentful-paint": {
-          "median": 960.7302999999999,
-          "min": 907.6822,
-          "max": 2975.2825,
-          "spread": 2067.6003,
-          "samples": 5
+          "median": 3283.068,
+          "min": 3283.068,
+          "max": 3283.068,
+          "spread": 0,
+          "samples": 1
         },
         "total-blocking-time": {
-          "median": 30.999999999999773,
-          "min": 10,
-          "max": 501.13485000000037,
-          "spread": 491.13485000000037,
-          "samples": 5
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "spread": 0,
+          "samples": 1
         },
         "cumulative-layout-shift": {
-          "median": 0.0002748000943375036,
-          "min": 0.0002748000943375036,
-          "max": 0.0002748000943375036,
+          "median": 0,
+          "min": 0,
+          "max": 0,
           "spread": 0,
-          "samples": 5
+          "samples": 1
         }
       },
       "verdict": {
         "performance": "PASS",
-        "largest-contentful-paint": "PASS",
+        "largest-contentful-paint": "FAIL",
         "total-blocking-time": "PASS",
         "cumulative-layout-shift": "PASS"
       }

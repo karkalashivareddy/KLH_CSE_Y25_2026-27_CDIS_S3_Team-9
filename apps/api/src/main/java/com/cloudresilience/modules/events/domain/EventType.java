@@ -10,7 +10,8 @@ public enum EventType {
     ORDER_CANCELLED("OrderCancelled", "order.cancelled"),
     ORDER_PROCESSING_STARTED("OrderProcessingStarted", "order.processing.started"),
     ORDER_SHIPPED("OrderShipped", "order.shipped"),
-    ORDER_DELIVERED("OrderDelivered", "order.delivered");
+    ORDER_DELIVERED("OrderDelivered", "order.delivered"),
+    ORDER_RETURN_UPDATED("OrderReturnUpdated", "order.return.updated");
 
     public static final int CURRENT_VERSION = 1;
 

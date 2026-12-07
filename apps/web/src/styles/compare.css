@@ -1,0 +1,21 @@
+.compare-control { margin-block: 0.75rem; }
+.compare-page { max-width: 76rem; margin: 0 auto; padding: 2.5rem clamp(1rem, 4vw, 4rem); color: var(--text); }
+.compare-page h1 { margin-block: 1rem; }
+.compare-page-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-block: 0.75rem 1rem; }
+.compare-page-actions p { margin: 0; color: var(--text-2); }
+.compare-differences { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; cursor: pointer; }
+.compare-scroll { overflow-x: auto; overscroll-behavior-inline: contain; touch-action: pan-x pan-y; padding: 0.25rem; }
+.compare-scroll table { border-collapse: collapse; width: 100%; min-width: max-content; background: var(--surface-1); }
+.compare-scroll:focus-visible { outline: 3px solid var(--focus, #1f7a5c); outline-offset: 3px; }
+.compare-scroll caption { text-align: left; padding-block: 0.75rem; color: var(--text-2); }
+.compare-scroll th, .compare-scroll td { min-width: 10rem; padding: 1rem; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
+.compare-scroll th:first-child { min-width: 8rem; }
+.compare-scroll th img { display: block; width: 9rem; height: auto; margin-bottom: 0.5rem; border-radius: 0.45rem; }
+.compare-scroll thead th button { display: block; }
+.compare-tray { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; max-width: 76rem; margin: 1rem auto; padding: 1rem clamp(1rem, 4vw, 2rem); border-block: 1px solid var(--border); background: var(--surface-1); color: var(--text); }
+.compare-tray p { margin: 0 0 0.5rem; }
+.compare-tray p span { margin-inline-start: 0.45rem; color: var(--text-2); }
+.compare-tray ul { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.compare-tray li { display: flex; align-items: center; gap: 0.25rem; border: 1px solid var(--border); border-radius: 0.65rem; padding-inline-start: 0.5rem; }
+.compare-tray li button { width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); font-size: 1.25rem; cursor: pointer; }
+.compare-tray-actions { display: flex; gap: 0.5rem; align-items: center; }

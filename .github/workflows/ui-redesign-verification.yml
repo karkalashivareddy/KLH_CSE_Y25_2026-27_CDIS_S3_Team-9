@@ -88,7 +88,7 @@ jobs:
       - name: Install Lighthouse tooling for CI only
         run: npm install --no-save --no-package-lock lighthouse@13.6.0 chrome-launcher@1.2.0
       - name: Serve built app
-        run: npm run preview -- --host 127.0.0.1 --port 5174 > preview.log 2>&1 &
+        run: PREVIEW_API_TARGET=http://127.0.0.1:8080 npm run preview:integrated > preview.log 2>&1 &
       - name: Wait for preview server
         run: |
           for attempt in $(seq 1 30); do

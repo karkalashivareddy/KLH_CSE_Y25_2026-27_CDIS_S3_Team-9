@@ -1,6 +1,7 @@
 package com.cloudresilience.security;
 
 import tools.jackson.databind.ObjectMapper;
+import com.cloudresilience.modules.identity.application.CustomerCredentials;
 import java.util.Arrays;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -22,6 +23,7 @@ import org.springframework.security.web.authentication.session.ChangeSessionIdAu
 import org.springframework.security.web.authentication.session.SessionAuthenticationStrategy;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextHolderFilter;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 import org.springframework.security.web.csrf.CsrfTokenRepository;
@@ -90,12 +92,13 @@ public class SecurityConfiguration {
     SecurityFilterChain securityFilterChain(HttpSecurity http, SecurityContextRepository contextRepository,
             CsrfTokenRepository csrfTokens,
             @Qualifier("corsConfigurationSource") CorsConfigurationSource corsConfiguration,
-            ObjectMapper mapper) throws Exception {
+            ObjectMapper mapper, CustomerCredentials credentials) throws Exception {
         var csrfHandler = new CsrfTokenRequestAttributeHandler();
         http
             .csrf(csrf -> csrf.csrfTokenRepository(csrfTokens).csrfTokenRequestHandler(csrfHandler))
             .cors(cors -> cors.configurationSource(corsConfiguration))
             .securityContext(context -> context.securityContextRepository(contextRepository).requireExplicitSave(true))
+            .addFilterAfter(new CredentialVersionFilter(credentials, mapper), SecurityContextHolderFilter.class)
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                     .sessionFixation(fixation -> fixation.changeSessionId()))
             .requestCache(AbstractHttpConfigurer::disable)
@@ -112,11 +115,18 @@ public class SecurityConfiguration {
             .authorizeHttpRequests(authorize -> authorize
                     .requestMatchers(HttpMethod.GET, "/api/v1/health", "/api/v1/info", "/api/v1/auth/csrf").permitAll()
                      .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login").permitAll()
-                     .requestMatchers(HttpMethod.GET, "/api/v1/products", "/api/v1/products/*", "/api/v1/products/*/availability", "/api/v1/categories", "/api/v1/categories/*").permitAll()
+                     .requestMatchers(HttpMethod.POST, "/api/v1/products/*/reviews").authenticated()
+                     .requestMatchers(HttpMethod.POST, "/api/v1/guest-checkout", "/api/v1/guest-orders/access").permitAll()
+                     .requestMatchers(HttpMethod.POST, "/api/v1/promotions/quote").permitAll()
+                     .requestMatchers(HttpMethod.POST, "/api/v1/auth/password/recovery", "/api/v1/auth/password/reset").permitAll()
+                     .requestMatchers(HttpMethod.GET, "/api/v1/products", "/api/v1/products/*", "/api/v1/products/*/availability", "/api/v1/products/*/variants", "/api/v1/products/*/reviews", "/api/v1/categories", "/api/v1/categories/*", "/api/v1/collections", "/api/v1/collections/*").permitAll()
                     .requestMatchers("/actuator/health/**", "/actuator/prometheus", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                      .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                      .requestMatchers("/api/v1/checkout", "/api/v1/orders", "/api/v1/orders/**").hasRole("CUSTOMER")
                      .requestMatchers("/api/v1/notifications", "/api/v1/notifications/**").hasRole("CUSTOMER")
+                     .requestMatchers("/api/v1/wishlist", "/api/v1/wishlist/**").hasRole("CUSTOMER")
+                     .requestMatchers("/api/v1/account/**").hasRole("CUSTOMER")
+                     .requestMatchers("/api/v1/guest-cart", "/api/v1/guest-cart/items", "/api/v1/guest-cart/items/*").permitAll()
                      .requestMatchers("/api/v1/cart", "/api/v1/cart/**").hasRole("CUSTOMER")
                     .requestMatchers("/api/v1/auth/me").authenticated()
                     .requestMatchers("/api/v1/**").denyAll()

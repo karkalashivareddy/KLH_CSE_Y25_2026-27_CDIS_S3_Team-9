@@ -132,7 +132,8 @@ class MethodSecurityEnforcementTest {
         AuthController authController() {
             return new AuthController(mock(RegistrationService.class), mock(AuthenticationManager.class),
                     mock(SecurityContextRepository.class), mock(SessionAuthenticationStrategy.class),
-                    mock(CsrfTokenRepository.class));
+                    mock(CsrfTokenRepository.class),
+                    mock(com.cloudresilience.modules.identity.application.CustomerAccountService.class), mock(CartService.class));
         }
     }
 }

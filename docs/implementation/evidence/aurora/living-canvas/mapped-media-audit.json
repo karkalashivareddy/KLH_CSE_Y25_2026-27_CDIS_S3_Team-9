@@ -1,0 +1,2742 @@
+{
+  "generatedAt": "2026-12-06T03:35:25.221Z",
+  "products": [
+    {
+      "sku": "CR-11-04-02",
+      "name": "Active Bottle carrier",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-04-02-900.webp",
+      "bytes": 71782,
+      "sha256": "06f204d355ab98968e4db10224c317202d1f309915ae20d65eb5063d5e4fa806",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-11-02-02",
+      "name": "Active Gym duffel",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-02-02-1200.webp",
+      "bytes": 110176,
+      "sha256": "b486d5f2b921e975d75c72bd14680badef23c66b9bb6fa5e2fab1613cd634609",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-11-05-02",
+      "name": "Active Recovery ball set",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-05-02-900.webp",
+      "bytes": 85484,
+      "sha256": "94faf742dcfebf2fefa9d5317971f202626c12853ef92dc9d5cf646b71f96a51",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-11-01-02",
+      "name": "Active Training towel",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-01-02-900.webp",
+      "bytes": 140550,
+      "sha256": "35965f8a0801349e2cb71c0e240c2612d23de2ee1c1c01056315610a2f097140",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-11-03-02",
+      "name": "Active Yoga strap",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-03-02-900.webp",
+      "bytes": 117766,
+      "sha256": "6c3dca4869d56d30774b93c84b917d0df45f642e269306b31606377fb71f7d8d",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-01-05-01",
+      "name": "Arc Cable organizer",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-05-01-900.webp",
+      "bytes": 38384,
+      "sha256": "5b5ef92d7b58f4a4f960317f322f6445dc3f0df6acea70d94215c25511b961d0",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-01-01-01",
+      "name": "Arc Desk mat",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-01-01-1125.webp",
+      "bytes": 36800,
+      "sha256": "0162102ec29ac688a08b2bceeacd6efc9e38c5993457af059de266636c858c86",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-01-03-01",
+      "name": "Arc Desk tray",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-03-01-1200.webp",
+      "bytes": 27248,
+      "sha256": "3074ae5c9412491eab037e62b3ddb5c6c5d32cea3899b6d5fe1c345107340558",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-01-04-01",
+      "name": "Arc Laptop stand",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-04-01-1124.webp",
+      "bytes": 26694,
+      "sha256": "a44d7489a2f829da679cdd756973b14fa149c3c3971596543b99034e28993d44",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-01-02-01",
+      "name": "Arc Monitor riser",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-02-01-900.webp",
+      "bytes": 56000,
+      "sha256": "ac92cd702f1dc06936282e43e12b6d708446ba575d4e3fbfdf06ce3414f5da21",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-07-01-01",
+      "name": "Archive Bound journal",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-01-01-900.webp",
+      "bytes": 57792,
+      "sha256": "f2c901f83d18d852ae519ed5df9b7678617826b82b90f858a8e26aba207ad9ec",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-07-05-01",
+      "name": "Archive Desktop folio",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-05-01-900.webp",
+      "bytes": 41214,
+      "sha256": "27f237026324a97eefaa0dbaa6ee7c491fb43f62a8fd83210ee15820e58bd0c5",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-07-04-01",
+      "name": "Archive Notebook set",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-04-01-1200.webp",
+      "bytes": 16100,
+      "sha256": "0804e87de88efc734a248a58095493c26f243ad310f63d83bdc2b6c6feea164c",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-07-03-01",
+      "name": "Archive Rollerball pen",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-03-01-1122.webp",
+      "bytes": 37538,
+      "sha256": "c704d3c29588269a07efab4cf31e7c73de9397e2924ad7de2eedeb53cc84483b",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-07-02-01",
+      "name": "Archive Weekly planner",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-02-01-1122.webp",
+      "bytes": 75674,
+      "sha256": "928206e259d0728ef368a81ba6e4f5832c3e89c60517c73db812819dae8a9543",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-11-04-05",
+      "name": "Balance Bottle carrier",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-04-05-1122.webp",
+      "bytes": 143038,
+      "sha256": "e02eee3e43ee64dfddd5cb32208532434d4084c71c5cd4f9d5d19000edf9dfa9",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-11-02-05",
+      "name": "Balance Gym duffel",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-02-05-1200.webp",
+      "bytes": 51878,
+      "sha256": "b127b704137739fcf6721c5c48c89c41adcfc21eaaec62f0b01a101e549c054c",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-11-05-05",
+      "name": "Balance Recovery ball set",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-05-05-1122.webp",
+      "bytes": 75134,
+      "sha256": "06f8c127763437ce4d6d46a0ea025dfffd4a94e27386c1e57ef1059385dd2b8d",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-11-01-05",
+      "name": "Balance Training towel",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-01-05-1200.webp",
+      "bytes": 43640,
+      "sha256": "8bee993fbce72093a0abfbe8a002e5ee9837f5cf67093c1c7cf103e0af9cf275",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-11-03-05",
+      "name": "Balance Yoga strap",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-03-05-1122.webp",
+      "bytes": 157386,
+      "sha256": "25667a25c005e18faf3c21cc624487f8e5ec21287ca532c77e2612b8a6b90c22",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-02-01",
+      "name": "Calm Catchall tray",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-02-01-1122.webp",
+      "bytes": 21310,
+      "sha256": "52d6b5c47a8da7bcd3555fadd5457240ce0512bddfa5c00bf0f229822750e87a",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-03-01",
+      "name": "Calm Drawer divider set",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-03-01-1122.webp",
+      "bytes": 64678,
+      "sha256": "a4ba010aadb21226a04980e2e1907b6ca4d2a5a6f15d92ebe07604472d76b42a",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-04-01",
+      "name": "Calm Shelf organizer",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-04-01-1122.webp",
+      "bytes": 30734,
+      "sha256": "7545920468c79c7fe4a5ba92027fb4a8d1e43c475a5d41d2d5d1a32ef4d144c8",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-01-01",
+      "name": "Calm Storage basket",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-01-01-1200.webp",
+      "bytes": 86680,
+      "sha256": "a073d0c1394529cd7d486ed566b31459a9de7de16c631e2a617107931bf2c250",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-05-05-01",
+      "name": "Calm Storage box",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-05-01-1122.webp",
+      "bytes": 186244,
+      "sha256": "033b5b608808d8001853b2727306aedcd619e8a96e21443767a2fd9791545da4",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-TRAVEL-POUCH",
+      "name": "Canvas cable pouch",
+      "department": "Travel essentials",
+      "file": "/images/products/responsive/CR-TRAVEL-POUCH-1122.webp",
+      "bytes": 113294,
+      "sha256": "8b17098f535cc4f720cb13b70cdb9c0bc579970c1f86c159e848bc065ad629ae",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-01-03",
+      "name": "Carry Day backpack",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-01-03-1122.webp",
+      "bytes": 95214,
+      "sha256": "9bf5cf9953a552e3b44dde92ccf12eac45f3167fec25b4a5d105e46e2b98f765",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-04-03",
+      "name": "Carry Luggage organizer",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-04-03-1122.webp",
+      "bytes": 182278,
+      "sha256": "9bd5e6a5f3ffc3fb98e83f8529793a9b79a8eafef56f9bc04ff849913ced2974",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-02-03",
+      "name": "Carry Packing cube set",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-02-03-1122.webp",
+      "bytes": 262582,
+      "sha256": "03474cb2a41bcd54df9889cfe3dbced1debf8cd347c188205fccac736943135e",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-05-03",
+      "name": "Carry Passport wallet",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-05-03-1122.webp",
+      "bytes": 165116,
+      "sha256": "75671b920ac811332028e9626e3b4d056508993528229f44bd78d9a2066e2e4f",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-03-03",
+      "name": "Carry Weekender duffel",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-03-03-1122.webp",
+      "bytes": 157512,
+      "sha256": "0e6f84de134eb39b3db07a6c8ffa39ef1d63cadca8160116fbfa91997dbe03ae",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-02-04",
+      "name": "Charge Braided charging cable",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-02-04-1122.webp",
+      "bytes": 99306,
+      "sha256": "b9d6c3d2314c4368978de8f6b0f058ddc2018934b6c161c021fc03b01546baf9",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-01-04",
+      "name": "Charge Phone stand",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-01-04-1200.webp",
+      "bytes": 22660,
+      "sha256": "72c1a9a9b5694c9c76aefc023f55b50fe056fc6bef0433872befd524fc6f5029",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-09-03-04",
+      "name": "Charge Protective phone case",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-03-04-1122.webp",
+      "bytes": 36454,
+      "sha256": "2ac7ca84b2149e14564b4a149dd1c38a06445880aeda87febc6ca2ecc9172e88",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-05-04",
+      "name": "Charge Tablet folio",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-05-04-1122.webp",
+      "bytes": 114976,
+      "sha256": "afe3ac73438cec6afc2ec6de9564fa8064cf540a0db9777339b2b5b092a67449",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-04-04",
+      "name": "Charge Wireless charging pad",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-04-04-1122.webp",
+      "bytes": 27012,
+      "sha256": "661621c3c8f3a09f6c49b73741734865dc90dc9fd2bd690027dee02d8230930c",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-07-01-05",
+      "name": "Classic Bound journal",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-01-05-1200.webp",
+      "bytes": 174562,
+      "sha256": "a5149f63e50b76acd88b84102e59de852aea9e774488c2a126fb3f67195351fc",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-07-05-05",
+      "name": "Classic Desktop folio",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-05-05-1122.webp",
+      "bytes": 150006,
+      "sha256": "4687e23a76ee61ba2603d7ff469d165e204ee4170ad685700ee819699243fa6b",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-07-04-05",
+      "name": "Classic Notebook set",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-04-05-1200.webp",
+      "bytes": 62408,
+      "sha256": "58e0fdbffdd7114867a58b3a2d148c4a875bb4eac5b18aeb6c515fa682fd28c9",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-07-03-05",
+      "name": "Classic Rollerball pen",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-03-05-1122.webp",
+      "bytes": 20498,
+      "sha256": "78227654e5f411bca65bfa4a3d553aa07b76aca62c961ff2f2b81b8dc6027da7",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-07-02-05",
+      "name": "Classic Weekly planner",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-02-05-1122.webp",
+      "bytes": 34526,
+      "sha256": "75800adede62a47f05e1f96bed497508151ad01c06ab58aea5f25b87ac01dc26",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-04-02",
+      "name": "Color Camera strap",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-04-02-1122.webp",
+      "bytes": 129370,
+      "sha256": "050b5ff97445180a52b3007e8d02a40525baf9ba0658a272f9c528954abf95a5",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-02-02",
+      "name": "Color Drawing pencil set",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-02-02-1122.webp",
+      "bytes": 156372,
+      "sha256": "82a858449e7cabe183af16579268d85c90d84de5d471c48df86ac0f554222810",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-03-02",
+      "name": "Color Marker case",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-03-02-1122.webp",
+      "bytes": 212518,
+      "sha256": "2740431670338d528244f2b8e0f272cc079fff00394430fecd780e42b87a401d",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-01-02",
+      "name": "Color Sketchbook",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-01-02-1122.webp",
+      "bytes": 39682,
+      "sha256": "308e9389e941216bdddc5104e7f587013da02991d409d78f99aa3ba823bf2b33",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-05-02",
+      "name": "Color Tool roll",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-05-02-1122.webp",
+      "bytes": 158614,
+      "sha256": "c393fed39b67dba1c881d08dd37302ba220d45a490c03afed09d86b139fcd3f1",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-03-03",
+      "name": "Compact Card wallet",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-03-03-1122.webp",
+      "bytes": 94192,
+      "sha256": "82073ab1cc1752c05493f1d590d057d97160f92af07e668b4be9006a2c5ea793",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-05-03",
+      "name": "Compact Crossbody bag",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-05-03-1122.webp",
+      "bytes": 151654,
+      "sha256": "d0586164c001c8ca36450d521b06b0b143d410b8f53471be38deac71d1846b39",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-02-05-01",
+      "name": "Compact Docking station",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-05-01-1200.webp",
+      "bytes": 9548,
+      "sha256": "9211e8ac54c781063d876ced6755ea175048f01110fad5124a726586bc851b52",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-06-01-03",
+      "name": "Compact Everyday tote",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-01-03-1122.webp",
+      "bytes": 207360,
+      "sha256": "9d05665e08d811f026f28aae955546ad739a5005468391a53291fbc17c36aec5",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-04-03",
+      "name": "Compact Key organizer",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-04-03-1122.webp",
+      "bytes": 145518,
+      "sha256": "087e8506ab26ff50d815536e2546fccd33447bb35a071c28cf675544d1bd083e",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-02-04-01",
+      "name": "Compact Laptop sleeve",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-04-01-1200.webp",
+      "bytes": 91976,
+      "sha256": "7ac88cc22dbb140d27b1b4583536522aa0be65f069a06684ba406eb585091195",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-02-01-01",
+      "name": "Compact Mechanical keyboard",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-01-01-1200.webp",
+      "bytes": 34182,
+      "sha256": "a6eb802e3ccd9f9d1dd4a59b23a0024a7c52eaf0155a7ad82fb7a4e0bbd33185",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-02-03-01",
+      "name": "Compact USB hub",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-03-01-1122.webp",
+      "bytes": 78088,
+      "sha256": "ab7030d5bfbcf8c6ce8f54c56e771a7c6abbda84f3c03bbec38f968ca4a4ad67",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-02-02-01",
+      "name": "Compact Wireless mouse",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-02-01-1200.webp",
+      "bytes": 19606,
+      "sha256": "8e3b684efc8db8695e94a8ed050d56b2c48d9b60a70bfe42bc5f11feb64457e5",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-06-02-03",
+      "name": "Compact Zip pouch",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-02-03-1122.webp",
+      "bytes": 146212,
+      "sha256": "7bacc7238a4d4f7660b399c70eeb2758a045cd8109edc89d77dff43e635e1fb0",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-03-05-05",
+      "name": "Contour Audio case",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-05-05-1122.webp",
+      "bytes": 74690,
+      "sha256": "165f973739473c54a09cad31a98835bd2ff59fff2114c87f290e24bfbce6f691",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-03-03-05",
+      "name": "Contour Desktop speaker",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-03-05-1200.webp",
+      "bytes": 133498,
+      "sha256": "143be92183631245df00d08595d0590a5e443981119b6099385f01b74aa97e70",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-03-04-05",
+      "name": "Contour Headphone stand",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-04-05-1122.webp",
+      "bytes": 42932,
+      "sha256": "2d0c98e2db9636d3cbdc3422a3acef47138f5f91f3aa30200584d0abfc71d0d7",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-03-01-05",
+      "name": "Contour Over-ear headphones",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-01-05-1200.webp",
+      "bytes": 55818,
+      "sha256": "dd599c12ef9be30a439d02d03daf98bcdd0c8f90a1c4037bb6c9c7e66e2e0d64",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-03-02-05",
+      "name": "Contour Wireless earbuds",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-02-05-1200.webp",
+      "bytes": 147124,
+      "sha256": "84e2087aa9c17af99694f409891b9fff36e800d945b02fddbcf63761b745eb0a",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-12-04-04",
+      "name": "Craft Camera strap",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-04-04-1122.webp",
+      "bytes": 72612,
+      "sha256": "4d44804dabfa4499905a9efe24da2706d4812f43245f4a4ba283657ebce9d73a",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-02-04",
+      "name": "Craft Drawing pencil set",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-02-04-1122.webp",
+      "bytes": 98140,
+      "sha256": "83f73255b69f90163997e865fe5b455ead0c97eebc1d012a3fc0fb6d6d7c3425",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-03-04",
+      "name": "Craft Marker case",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-03-04-1122.webp",
+      "bytes": 145544,
+      "sha256": "61376769eaaf5f0ee4869615ccbc49a70ddbbba598d099f9b32618e346715443",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-01-04",
+      "name": "Craft Sketchbook",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-01-04-1122.webp",
+      "bytes": 68974,
+      "sha256": "65be029c3ea3f5d67439c9c0048e45f82c7e4bfc7e7d60bbeb5be81b4c0d765e",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-05-04",
+      "name": "Craft Tool roll",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-05-04-1122.webp",
+      "bytes": 214462,
+      "sha256": "4353277249c2c82519f4cf797c11c5bb81a9c8b33749a7fdb5c7b845f6148d5d",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-08-04-04",
+      "name": "Daily Bottle sleeve",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-04-04-1122.webp",
+      "bytes": 263644,
+      "sha256": "c3c1a0501ae54440fa8df6a7da539ad8ff297b4c02345fa6dc9829a893418d82",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-03-02",
+      "name": "Daily Card wallet",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-03-02-1122.webp",
+      "bytes": 159554,
+      "sha256": "2898135d58e2a3a3d7825ef61bc6be55b53bdddd9076151ba5af97e80015e5bc",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-08-03-04",
+      "name": "Daily Ceramic cup",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-03-04-1200.webp",
+      "bytes": 123630,
+      "sha256": "f03c595d9a23b4e693fa9b892e44bbcb350f6d5702084c8ba83f446334f46a80",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-06-05-02",
+      "name": "Daily Crossbody bag",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-05-02-1122.webp",
+      "bytes": 197464,
+      "sha256": "0a7945cc12ff79b53cfcde0115ea6e6bf4c8ab4d4b420be0a6177038e5c5b1b0",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-01-02",
+      "name": "Daily Everyday tote",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-01-02-1200.webp",
+      "bytes": 194672,
+      "sha256": "dbd37299d6e87494a16726cf8549a2d85dbd13ee6d2e9dcb2aba90fd2a223cf0",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-08-01-04",
+      "name": "Daily Insulated bottle",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-01-04-1200.webp",
+      "bytes": 46620,
+      "sha256": "cc7057a8eaa7bb7f2f98091b14975385a7b9b677d3c994c051994deec0359bdc",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-06-04-02",
+      "name": "Daily Key organizer",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-04-02-1122.webp",
+      "bytes": 160220,
+      "sha256": "df5eeb0dc96bd11636b5387020f3a8a29f77ef7adc021560cef9c220e688bb35",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-08-05-04",
+      "name": "Daily Pour-over set",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-05-04-1122.webp",
+      "bytes": 75000,
+      "sha256": "7055f3b58fadcc21f5207871750be04bd6922138d05d4df3cab27fb3b6de75cb",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-08-02-04",
+      "name": "Daily Travel tumbler",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-02-04-1122.webp",
+      "bytes": 45552,
+      "sha256": "39f4b7c1c20f5586eaccd606ae0c2b3f70a5b83401e683d2752fff8fa157ec02",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-02-02",
+      "name": "Daily Zip pouch",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-02-02-1122.webp",
+      "bytes": 110810,
+      "sha256": "75d4e584f4b1b15df21fdf93a2ec3590aacab65ca76d4e29eef89efb3001d558",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-04-03",
+      "name": "Dawn Ambient light bar",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-04-03-1122.webp",
+      "bytes": 26532,
+      "sha256": "ffeca0f8ac797726d5c26b50925ea34a5a677436f96db21c1e3d4cdd4b9e9b6f",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-10-05-03",
+      "name": "Dawn Clip lamp",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-05-03-1122.webp",
+      "bytes": 41356,
+      "sha256": "5b1ee608d22f1eade15e0da0d3c2a6e3ff9e6806f8cf75c5ab654dd2787d0ee3",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-01-03",
+      "name": "Dawn Desk lamp",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-01-03-1200.webp",
+      "bytes": 28996,
+      "sha256": "92565d21d129fc50df157fc02475c6e0590fe011de50ebc6f5edf10727126a08",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-10-03-03",
+      "name": "Dawn Portable lantern",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-03-03-1122.webp",
+      "bytes": 52484,
+      "sha256": "837bf51f6111f1afe69062ad03aa571a45d826fd8c402cc31216fa1c400a5d23",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-02-03",
+      "name": "Dawn Reading light",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-02-03-1122.webp",
+      "bytes": 25002,
+      "sha256": "c4d844dbf503ba8a4415119bcc1d2e4e30474a825d8ebbb0ee0c16e9fbb68b68",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-04-05",
+      "name": "Edition Camera strap",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-04-05-1122.webp",
+      "bytes": 89012,
+      "sha256": "cb41151c7c576ca2412207d98241fd77df28ffe6b142b182223f51f5dc155fd2",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-02-05",
+      "name": "Edition Drawing pencil set",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-02-05-1122.webp",
+      "bytes": 116106,
+      "sha256": "6b23b962433cdbc5918bc9fa45c22e56d298f69fdc924d3a9db0098c61c1d5b6",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-03-05",
+      "name": "Edition Marker case",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-03-05-1122.webp",
+      "bytes": 179624,
+      "sha256": "4bdb7c347fcfdaf2c98c3f13a78071b4f257d4e880aaed6c297d2860849a63b8",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-01-05",
+      "name": "Edition Sketchbook",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-01-05-1122.webp",
+      "bytes": 196228,
+      "sha256": "af918d9db4a766c816cd511ebda65e4c9e75db7a4569d96d4852fcfe9e37efac",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-05-05",
+      "name": "Edition Tool roll",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-05-05-1122.webp",
+      "bytes": 325510,
+      "sha256": "07f735d8c00e178add25eee8391a42b6f49a98862214eb30dfb901e401cf81fb",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-03-05",
+      "name": "Essential Card wallet",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-03-05-1122.webp",
+      "bytes": 182776,
+      "sha256": "9cf9722bbbe786ffc27d252bc7f10d30e14e3a68750ef60f281d4a0476ae3c4c",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-05-05",
+      "name": "Essential Crossbody bag",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-05-05-1122.webp",
+      "bytes": 143836,
+      "sha256": "673afe7856ab2b04be891fdc08e88ebe7186436d19c6497dd4a4120b9c161845",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-01-05",
+      "name": "Essential Everyday tote",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-01-05-1122.webp",
+      "bytes": 128808,
+      "sha256": "8b73c687518481ea74749edbc6e0abd09b6887e2c51a5493005277a64c6071c5",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-04-05",
+      "name": "Essential Key organizer",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-04-05-1122.webp",
+      "bytes": 86354,
+      "sha256": "7931f9c1afbf1f183bd93da07cb00e0b406210cd884532fd09f4ddae73055487",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-02-05",
+      "name": "Essential Zip pouch",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-02-05-1122.webp",
+      "bytes": 145124,
+      "sha256": "236714300b0072555e0f9329a85aed95d5352e6616b4d112404855f2e878610b",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-02-05",
+      "name": "Everyday Braided charging cable",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-02-05-1122.webp",
+      "bytes": 71722,
+      "sha256": "1aefa64e341fc07e58cd98e159d81975b28fd9595874bca3cd41a21d81003d19",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-01-05",
+      "name": "Everyday Phone stand",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-01-05-1200.webp",
+      "bytes": 71634,
+      "sha256": "70eeaec6fd0ed865b987d09c08bbcb919f8113a5378a8f5585426ebcd722005d",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-09-03-05",
+      "name": "Everyday Protective phone case",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-03-05-1122.webp",
+      "bytes": 53854,
+      "sha256": "d94abf8ac13ddf88712472e6db920165c79373afd464f10547460c72cb06c8dd",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-05-05",
+      "name": "Everyday Tablet folio",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-05-05-1122.webp",
+      "bytes": 239716,
+      "sha256": "66134d2167478e50af450bbcd2f84f870f2d19cc7f9144af223d595c35219101",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-04-05",
+      "name": "Everyday Wireless charging pad",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-04-05-1122.webp",
+      "bytes": 57940,
+      "sha256": "1ba9e162cd5fc43e977d463efbe21de457bf2160757b3123657274aab8134d39",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-TRAVEL-TOTE",
+      "name": "Everyday cotton tote",
+      "department": "Travel essentials",
+      "file": "/images/products/responsive/CR-TRAVEL-TOTE-1122.webp",
+      "bytes": 102582,
+      "sha256": "4e397a192652ad0668ec0797849947fba1e01a94a4ca581ba55898f0fa5fd675",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-DESK-MAT",
+      "name": "Felt desk mat",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-DESK-MAT-1122.webp",
+      "bytes": 138980,
+      "sha256": "f9b8c4494fc3a54b32963d8688e2483113ee4c8e7a60362d252e2267f757cbe7",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-07-01-03",
+      "name": "Field Bound journal",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-01-03-1200.webp",
+      "bytes": 107014,
+      "sha256": "cde94c52d4b9924669842dbd4bc7f7f0ae0b5c9aef565a2cdd4a8c4d893a7e8a",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-01-05-03",
+      "name": "Field Cable organizer",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-05-03-900.webp",
+      "bytes": 152906,
+      "sha256": "56ce3bec98238e601023d2b427bee20b99d423cba5516085c258ef5a4ef7046f",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-06-03-01",
+      "name": "Field Card wallet",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-03-01-1122.webp",
+      "bytes": 135318,
+      "sha256": "eba8b49b43842ad814756813ba76d665f1aebea890a6eda4e8b7d4cbb0e96c46",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-05-01",
+      "name": "Field Crossbody bag",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-05-01-1122.webp",
+      "bytes": 242406,
+      "sha256": "24c8ecdfacca413f9343aec3b0f2de277cbf4a7c26785c68a796f817918c6dde",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-01-01-03",
+      "name": "Field Desk mat",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-01-03-900.webp",
+      "bytes": 125428,
+      "sha256": "deb72163b09c79f62f7262acd4dea929fc158d229fdcfc7ff890042db658fed4",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-01-03-03",
+      "name": "Field Desk tray",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-03-03-900.webp",
+      "bytes": 34830,
+      "sha256": "3512c3e9a6d26387e5e14765119be2f9d06397aa7cf99392eba2492a816c2362",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-07-05-03",
+      "name": "Field Desktop folio",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-05-03-1122.webp",
+      "bytes": 94734,
+      "sha256": "3757e2488a905a24fbef14867f79c82d6d3c320bd38f044de7edae621440e618",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-01-01",
+      "name": "Field Everyday tote",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-01-01-1200.webp",
+      "bytes": 479098,
+      "sha256": "eef8586e7b80b30e69a060a8c3c02309952933919d350df74b90de44c3b2bd27",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-06-04-01",
+      "name": "Field Key organizer",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-04-01-1122.webp",
+      "bytes": 124082,
+      "sha256": "d480ba205075a23ac852e6049210f754d62ac9d7263661a8553f5740f11517c2",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-01-04-03",
+      "name": "Field Laptop stand",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-04-03-900.webp",
+      "bytes": 40730,
+      "sha256": "b60ad27c9ba6585efe1c77c36c53ed6fc3a65494940b86c3bc4b70335e6a285f",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-01-02-03",
+      "name": "Field Monitor riser",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-02-03-900.webp",
+      "bytes": 28412,
+      "sha256": "3e09bcedce751ad90b637b64982aa86f8c893b6fbfba4e33667f5767ebd6c52b",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-07-04-03",
+      "name": "Field Notebook set",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-04-03-1200.webp",
+      "bytes": 62072,
+      "sha256": "bfad53e3bbb9a4253aa01bba267f0aba92f8f4175b702fbe4cb82ee83bb2520e",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-07-03-03",
+      "name": "Field Rollerball pen",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-03-03-1122.webp",
+      "bytes": 100516,
+      "sha256": "efc7a87ba91c4de8d292f097bbbc08c64fec0e9233b4d9ef538708542b65c910",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-07-02-03",
+      "name": "Field Weekly planner",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-02-03-1122.webp",
+      "bytes": 53804,
+      "sha256": "fc637b99728e5dd09712077ad03823c2d8745bdbb8be86fe94a07a6770df57df",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-02-01",
+      "name": "Field Zip pouch",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-02-01-1122.webp",
+      "bytes": 129406,
+      "sha256": "5450c019458d383bda3f43b7407b548ce96b89e5ff132f80993a19112e920a53",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-02-01",
+      "name": "Flex Braided charging cable",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-02-01-1122.webp",
+      "bytes": 100754,
+      "sha256": "b64ebddc1d0db30c70a44316d6dc72c5255dfb79c44ad0c8827d2e1c02ec5009",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-01-01",
+      "name": "Flex Phone stand",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-01-01-1200.webp",
+      "bytes": 86202,
+      "sha256": "ded57459e88e7ea4152303323a0e043ee9c7d90861466d994dafc2c4cb8772f4",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-09-03-01",
+      "name": "Flex Protective phone case",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-03-01-1122.webp",
+      "bytes": 48870,
+      "sha256": "83c0b32736837dbbf1b59feff0b9d28a2bab513930773b88c680a3b23fa48182",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-05-01",
+      "name": "Flex Tablet folio",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-05-01-1122.webp",
+      "bytes": 114072,
+      "sha256": "eb5d135d5593c15a643a9a2970f79737bc0585672bb2d347a93ae519c0a2d660",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-04-01",
+      "name": "Flex Wireless charging pad",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-04-01-1122.webp",
+      "bytes": 80806,
+      "sha256": "b4d164e3db6fe0a12d2dfe2e02ef3ac3570a299efcc2f517fbf79b58f4e035f4",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-04-05",
+      "name": "Focus Ambient light bar",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-04-05-1122.webp",
+      "bytes": 19048,
+      "sha256": "07051a7f8c835d95b7890e0a737e9b096973cec6e0a4c6e7b256a9d853b70dbc",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-07-01-04",
+      "name": "Focus Bound journal",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-01-04-1200.webp",
+      "bytes": 100218,
+      "sha256": "65858518d166adc8d9a9044385175730a1b3b7e72af7c9ab652fec6a7aa0f5a0",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-10-05-05",
+      "name": "Focus Clip lamp",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-05-05-1122.webp",
+      "bytes": 36900,
+      "sha256": "676820ee04059c56799e5f697ead082abac02bc25645ee55fed9a3deced210f0",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-01-05",
+      "name": "Focus Desk lamp",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-01-05-1200.webp",
+      "bytes": 17594,
+      "sha256": "2236c44de25dbf9836f7cad5d9e196b0c348a934203e0af76a654c4201d8c3f5",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-07-05-04",
+      "name": "Focus Desktop folio",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-05-04-1122.webp",
+      "bytes": 84628,
+      "sha256": "fda820c43264a0b0ab26cae8693b57f9dd0ed14d88f5a39ce906b4761f6cf04a",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-07-04-04",
+      "name": "Focus Notebook set",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-04-04-1200.webp",
+      "bytes": 22702,
+      "sha256": "9b26e918ed1a26319038ab6154704ebfa6b5a62302fe7697bdc382260c66ef30",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-10-03-05",
+      "name": "Focus Portable lantern",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-03-05-1122.webp",
+      "bytes": 48552,
+      "sha256": "680f11fdeb383fc46db8fad279ae03f0f63d93ebd4b0a5c272c6e3ef403ebd53",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-02-05",
+      "name": "Focus Reading light",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-02-05-1122.webp",
+      "bytes": 46664,
+      "sha256": "b5535ad81101651edb8fcae8241469b4d225a1cbd0cdbc12949c859ea1703502",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-07-03-04",
+      "name": "Focus Rollerball pen",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-03-04-1122.webp",
+      "bytes": 56268,
+      "sha256": "da4610951377c9d4862568d2aa989abfc5366fb00477fc6302f2979d8c928e46",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-07-02-04",
+      "name": "Focus Weekly planner",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-02-04-1122.webp",
+      "bytes": 62294,
+      "sha256": "6065ac87e4e57c812da44662b515326088b195e806f2e8b29acdb31b7aa98a09",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-01-05-02",
+      "name": "Form Cable organizer",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-05-02-900.webp",
+      "bytes": 53132,
+      "sha256": "5882fc7feaa6347010593c4181e379873ee692494ea73ad9614c58a5ab8df9d2",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-01-01-02",
+      "name": "Form Desk mat",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-01-02-900.webp",
+      "bytes": 90318,
+      "sha256": "c32c99b0077665c5a87fd20b4517e4f1df38f2fb4024843539c058614be87a87",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-01-03-02",
+      "name": "Form Desk tray",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-03-02-1200.webp",
+      "bytes": 38274,
+      "sha256": "5cd39a502c41bb968cace9a04e2609896590dd62ad02cedefc2d8d4ff9809529",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-01-04-02",
+      "name": "Form Laptop stand",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-04-02-1200.webp",
+      "bytes": 31348,
+      "sha256": "f6a1b957c3a82ecd7abe1714bdbf526f0d07cf349954b41ca4aafab3c700619d",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-01-02-02",
+      "name": "Form Monitor riser",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-02-02-1200.webp",
+      "bytes": 27820,
+      "sha256": "90cb21e44d694e5c4feeef17476d5a3de58ddf2eea72a3ac068eb615d5d1f3f9",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-12-04-03",
+      "name": "Frame Camera strap",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-04-03-1122.webp",
+      "bytes": 174994,
+      "sha256": "721433dc3c7a56915934e60938ee9de3ae11f0fa7857c17bc09dd34a1853dbf0",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-02-03",
+      "name": "Frame Drawing pencil set",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-02-03-1122.webp",
+      "bytes": 86756,
+      "sha256": "66c33f79ea376e8ff84dd4241056aaba8fd2e0ceb2da8e33d54d6e9b70f90806",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-03-03",
+      "name": "Frame Marker case",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-03-03-1122.webp",
+      "bytes": 223698,
+      "sha256": "788c5bfb9a5f3ab7348c2f1451d578e4b87fa9bbfeb1587ef407e8150a15c481",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-01-03",
+      "name": "Frame Sketchbook",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-01-03-1122.webp",
+      "bytes": 153272,
+      "sha256": "f9dfb596ebbaf7c6b684f6925ea554dc608424528023ca88ff271a962366ee69",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-05-03",
+      "name": "Frame Tool roll",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-05-03-1122.webp",
+      "bytes": 242754,
+      "sha256": "aad311f505257e12685fd05b35ea5ab950915c37a00446f34b93c8a827be078e",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-01-05-04",
+      "name": "Grove Cable organizer",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-05-04-1200.webp",
+      "bytes": 64980,
+      "sha256": "997c0fd04c4e1b87befb94171590a09ea301af496b0616eaea91b519bdec2fbf",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-01-01-04",
+      "name": "Grove Desk mat",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-01-04-1200.webp",
+      "bytes": 146836,
+      "sha256": "ee9d2fa7af38908c3b9425f677bf560cba2a67688d331f98d9300dfedc8b0f42",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-01-03-04",
+      "name": "Grove Desk tray",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-03-04-1200.webp",
+      "bytes": 45566,
+      "sha256": "1641aa1ef215da1baac33672f7e697e33caf26c5100f1aba9e6056d6d2474c70",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-01-04-04",
+      "name": "Grove Laptop stand",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-04-04-1200.webp",
+      "bytes": 33700,
+      "sha256": "2e9ba47d5336c31f1756db26317e7ae26c4db68958287361b688480512af7b2b",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-01-02-04",
+      "name": "Grove Monitor riser",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-02-04-1200.webp",
+      "bytes": 33282,
+      "sha256": "5ebcf330e745a0364cb6398eb20dfc4e4bd921408fc992e5509be3b733d70de9",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-10-04-01",
+      "name": "Halo Ambient light bar",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-04-01-1122.webp",
+      "bytes": 12416,
+      "sha256": "b256488f0f3a8d8e6e3440e81423a4a01e9d4043a842b7987a2b4b74f25bb0f3",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-05-01",
+      "name": "Halo Clip lamp",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-05-01-1122.webp",
+      "bytes": 24752,
+      "sha256": "03e22a9f63af8e9f088ddc9121abb946feb9a2589fe5befe1f48b0daba656d62",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-01-01",
+      "name": "Halo Desk lamp",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-01-01-1200.webp",
+      "bytes": 55052,
+      "sha256": "ae3f06adc3a3f86d06b67d0c79f98250212fb51ed66d69b36bc2433f13340c31",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-10-03-01",
+      "name": "Halo Portable lantern",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-03-01-1122.webp",
+      "bytes": 38150,
+      "sha256": "75063025a76103c41f9ef412726c44bc449280c3085c4a0553dbc600760819a9",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-02-01",
+      "name": "Halo Reading light",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-02-01-1122.webp",
+      "bytes": 41460,
+      "sha256": "a2b8c266774ef6f47ad08c9610940956e2ea912ca251b3cc79b8053099e0c517",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-02-03",
+      "name": "Haven Catchall tray",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-02-03-1122.webp",
+      "bytes": 18850,
+      "sha256": "64e7e890dea5653c56152df2c89647f710272a020859e2d2653880f7635e6329",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-03-03",
+      "name": "Haven Drawer divider set",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-03-03-1122.webp",
+      "bytes": 80222,
+      "sha256": "e5322012c6b6b9bd3a9ac68a05ca6a61a1da897def7b27542a9453d8f6913fa8",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-04-03",
+      "name": "Haven Shelf organizer",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-04-03-1122.webp",
+      "bytes": 42040,
+      "sha256": "9c90bd2210571bc25540dfe6cc4d2e97950955be29bbaf853cd2c2be1143be7b",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-01-03",
+      "name": "Haven Storage basket",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-01-03-1200.webp",
+      "bytes": 129738,
+      "sha256": "bd40133d4bd28d7ed574673d230016b92bb7160766d9d35177bf11eaa6070d88",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-05-05-03",
+      "name": "Haven Storage box",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-05-03-1122.webp",
+      "bytes": 130510,
+      "sha256": "5e065a9e116f891cf18c604374940e9a7d23a5257c8393ef6bad3ef683b063ec",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-01-05",
+      "name": "Journey Day backpack",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-01-05-1122.webp",
+      "bytes": 98262,
+      "sha256": "d68868a70a4965b3ff066c3f73fcfe4d176498d8e2edb5abf2bb95d13e48da81",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-04-05",
+      "name": "Journey Luggage organizer",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-04-05-1122.webp",
+      "bytes": 250954,
+      "sha256": "3dd4f1c4a9dbb405d546192f56185b27fb199ebc6eed1fdd2e24b95eea8be767",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-02-05",
+      "name": "Journey Packing cube set",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-02-05-1122.webp",
+      "bytes": 273148,
+      "sha256": "154364aa75e7806be63dc3d2e0096526a4d0c0aa5e33630dd6acf22d73d17a70",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-05-05",
+      "name": "Journey Passport wallet",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-05-05-1122.webp",
+      "bytes": 108456,
+      "sha256": "f1aa799ee87994df4a0e8b600ae041df80485122f89c7be0d8db1059ca3429a6",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-03-05",
+      "name": "Journey Weekender duffel",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-03-05-1122.webp",
+      "bytes": 123466,
+      "sha256": "6c37cb3ed3d137b5052113523a24aa9f46cc517b1e638e88da12a4bbf86eb21a",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-02-05",
+      "name": "Living Catchall tray",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-02-05-1122.webp",
+      "bytes": 83342,
+      "sha256": "a5f924acaeb5c465c60035d414f91880de2a778134416cb4fb08a6a6699c0c82",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-03-05",
+      "name": "Living Drawer divider set",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-03-05-1122.webp",
+      "bytes": 68574,
+      "sha256": "82aeebbd7a2fcb3c8829618e40c6b15d2f22e0983ff496ad42799222f9ac5c09",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-04-05",
+      "name": "Living Shelf organizer",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-04-05-1122.webp",
+      "bytes": 49920,
+      "sha256": "ec9ada4fc6a0983bf33671956269cfa3a32f5ffe0c7ec563e8a9d2b020128b2c",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-01-05",
+      "name": "Living Storage basket",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-01-05-1200.webp",
+      "bytes": 179478,
+      "sha256": "5ccb5f8e5250dba522924704c938a740f2c4c9962a452bb3ea382e84630e18e6",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-05-05-05",
+      "name": "Living Storage box",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-05-05-1122.webp",
+      "bytes": 141828,
+      "sha256": "ab194abe8b1e6af4009ecec6e357227a20aa31d2aaf0fb5695609a5dc69abe2a",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-04-01",
+      "name": "Maker Camera strap",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-04-01-1122.webp",
+      "bytes": 63974,
+      "sha256": "d855d0577b4c9a930fcd3d8e616898a1267fb0c42d2e6ffaa587fa88fde28612",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-02-01",
+      "name": "Maker Drawing pencil set",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-02-01-1122.webp",
+      "bytes": 62062,
+      "sha256": "8484a7fb28c66d5b8760110a01db9d645ed68c80eb75197d3d02eeaa0ca93db4",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-03-01",
+      "name": "Maker Marker case",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-03-01-1122.webp",
+      "bytes": 184794,
+      "sha256": "025841cbcb9a011d4ba56ef38ed6443b56ec6620b00b2aa6a8bbcb8c7fc7213a",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-12-01-01",
+      "name": "Maker Sketchbook",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-01-01-1200.webp",
+      "bytes": 34918,
+      "sha256": "deb97ba097e7d02b95d4758a210116b0cb39c56e371597a52faa4f3707f3cd1b",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-12-05-01",
+      "name": "Maker Tool roll",
+      "department": "Creative Tools",
+      "file": "/images/products/responsive/CR-12-05-01-1122.webp",
+      "bytes": 221176,
+      "sha256": "fea17aecdb4277add48d5d150654f6b30a560ffcc335faf4639a3b8b79e77814",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-03-04",
+      "name": "Metro Card wallet",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-03-04-1122.webp",
+      "bytes": 143626,
+      "sha256": "d8879618c3bade13e2aef2a7e80877f9fc4977f8d037a299fc484c23741617ac",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-05-04",
+      "name": "Metro Crossbody bag",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-05-04-1122.webp",
+      "bytes": 155156,
+      "sha256": "3caadc1c1fcc3c50cff8a096031c2935b7ede4a6211d919434c3115ce63efb16",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-01-04",
+      "name": "Metro Everyday tote",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-01-04-1122.webp",
+      "bytes": 112414,
+      "sha256": "c949195c18d24a565abb9e8835111a5621a7adedcad5d07ba0e61da170d132e4",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-04-04",
+      "name": "Metro Key organizer",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-04-04-1122.webp",
+      "bytes": 118732,
+      "sha256": "269f801170528f584d7d7c23e3811a1502b45edda4fa5d05331184c02013089c",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-06-02-04",
+      "name": "Metro Zip pouch",
+      "department": "Everyday Carry",
+      "file": "/images/products/responsive/CR-06-02-04-1122.webp",
+      "bytes": 137230,
+      "sha256": "06e87bc21f438a7bf38b3fb227e7c0cbfbdab021a0d66cb7a31a02c0f0058c11",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-02-05-03",
+      "name": "Modular Docking station",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-05-03-1122.webp",
+      "bytes": 27298,
+      "sha256": "0d4c72f5d579a83ff1d846fab86ed91ee9e3e04458d5997ba78ccc79fbfed371",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-02-04-03",
+      "name": "Modular Laptop sleeve",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-04-03-1200.webp",
+      "bytes": 8900,
+      "sha256": "25834bf4101dfbaca0ec10bb532e85aa2e6aec8cf9ecaaaea9a0178995fa4e59",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-02-01-03",
+      "name": "Modular Mechanical keyboard",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-01-03-1200.webp",
+      "bytes": 55304,
+      "sha256": "b8d80e0510cbe9e2b9806cb86a53df72249dc8add6f3b4c615ae9b4517b5754c",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-02-03-03",
+      "name": "Modular USB hub",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-03-03-1122.webp",
+      "bytes": 91026,
+      "sha256": "ce0f3a76802c95ed6025c7aa9be0f6286674021718750ee481631a8fff844f89",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-02-02-03",
+      "name": "Modular Wireless mouse",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-02-03-1200.webp",
+      "bytes": 53380,
+      "sha256": "ababeb17846fac5b3d1b42bc49a3e2e5dbd701025cc8997ca26aa8f0eed54a8b",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-08-04-01",
+      "name": "Morning Bottle sleeve",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-04-01-1122.webp",
+      "bytes": 91000,
+      "sha256": "6146c7db7ad0921c289b3f72cce0f5ab85d2140099cac477e6d0c34612b4bf74",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-08-03-01",
+      "name": "Morning Ceramic cup",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-03-01-1200.webp",
+      "bytes": 80134,
+      "sha256": "1ad14253609428f32c6a18cea8956fdc35007a0c92ab6ccc13d5640b0b4cd542",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-08-01-01",
+      "name": "Morning Insulated bottle",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-01-01-1200.webp",
+      "bytes": 40116,
+      "sha256": "70fbf5667fcc2df045632688a4a2bb9cd9b0a53a733af9dd1b27bcabea525727",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-08-05-01",
+      "name": "Morning Pour-over set",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-05-01-1200.webp",
+      "bytes": 25052,
+      "sha256": "bc7adcaf5c674ce1e6643c6e84a5fcb6597ee2a561e0f75b19e0e763ac9cd08d",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-08-02-01",
+      "name": "Morning Travel tumbler",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-02-01-1122.webp",
+      "bytes": 33342,
+      "sha256": "187dd7138699a7b633945717ff518a24d9c455228348761b33e0a5fa55f81636",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-11-04-01",
+      "name": "Move Bottle carrier",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-04-01-1122.webp",
+      "bytes": 161442,
+      "sha256": "1a55e8580cbf6176f957151989b840af572311e3e9a0f1e5736d497cdbb2000e",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-11-02-01",
+      "name": "Move Gym duffel",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-02-01-1200.webp",
+      "bytes": 54204,
+      "sha256": "362e44511dab43a28586ba96a41eb15061eb86847c7c0f1e38aab45a876c14b0",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-11-05-01",
+      "name": "Move Recovery ball set",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-05-01-1122.webp",
+      "bytes": 89796,
+      "sha256": "5c5e31fcf1e73e71fcede01d0acdc07c3acafad7bce38229ff8f88a1b2d0557c",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-11-01-01",
+      "name": "Move Training towel",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-01-01-1200.webp",
+      "bytes": 75278,
+      "sha256": "fee7d38e7ab0d89d479fb23305e57cea3e727d63dcff3904c98cbc1fb4f1b593",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-11-03-01",
+      "name": "Move Yoga strap",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-03-01-1122.webp",
+      "bytes": 172882,
+      "sha256": "b6538cb371857c19481faf131610d8f071360238310902ac22eabedd06f1cc83",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-DESK-TRAY",
+      "name": "Oak desk tray",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-DESK-TRAY-1122.webp",
+      "bytes": 44752,
+      "sha256": "4d6cfc667f30d53114f19034888fe5d733171fad735686a43ac20856506fed00",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-03-05-03",
+      "name": "Open Audio case",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-05-03-1122.webp",
+      "bytes": 142880,
+      "sha256": "fd1318d19ecbb75791b9e2b929b5a4d9306602462653cd03db65c24cc56933a0",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-03-03-03",
+      "name": "Open Desktop speaker",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-03-03-1200.webp",
+      "bytes": 57302,
+      "sha256": "be1613f13a137a76085ee712f7ca06d26f76b1965c202e26129827c0f73f9aee",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-03-04-03",
+      "name": "Open Headphone stand",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-04-03-1122.webp",
+      "bytes": 26114,
+      "sha256": "585662a3f6310f5c0cea69002f89bc6aea7e1631807c51e1e252d26027b19da0",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-03-01-03",
+      "name": "Open Over-ear headphones",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-01-03-1200.webp",
+      "bytes": 21088,
+      "sha256": "3c71d1ee040ec1e2bd82505c6e962aa4ae323874d2272ed6d838cea1b4d7210a",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-03-02-03",
+      "name": "Open Wireless earbuds",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-02-03-1200.webp",
+      "bytes": 50720,
+      "sha256": "3e42ae222b0de279c4e52ac97147215c6ecff479d4e8871118df1d28967adb86",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-05-02-04",
+      "name": "Order Catchall tray",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-02-04-1122.webp",
+      "bytes": 80484,
+      "sha256": "983af9e4898caaad3e8b99f463cb2208045f70ee59796e9cb464684b387be12e",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-03-04",
+      "name": "Order Drawer divider set",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-03-04-1122.webp",
+      "bytes": 62358,
+      "sha256": "7813d50458beb6f28da6801a36671067d38d3972687bbaeb864a289ae9f9f16d",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-04-04",
+      "name": "Order Shelf organizer",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-04-04-1122.webp",
+      "bytes": 61416,
+      "sha256": "2051c1cc60224de939b0f441ca887020a61538b85395632cb00dc1f0e71b84af",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-01-04",
+      "name": "Order Storage basket",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-01-04-1200.webp",
+      "bytes": 212066,
+      "sha256": "24435b5e647670caf12a8f142f2c3aee963cb94b32816e2a661b7d4a7177abf0",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-05-05-04",
+      "name": "Order Storage box",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-05-04-1122.webp",
+      "bytes": 117496,
+      "sha256": "9862b94e179b0c4241d650787220b81ddd5936d39c759d3b9887d16ecb208869",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-03-05-04",
+      "name": "Portable Audio case",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-05-04-1122.webp",
+      "bytes": 213788,
+      "sha256": "4ef3b40e93592080e9eae0a5746fd757ee0a6f9975d3d49f7ca9ec4825bfedfb",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-03-03-04",
+      "name": "Portable Desktop speaker",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-03-04-1200.webp",
+      "bytes": 52956,
+      "sha256": "83ac80ed677be56bacc3b1d58583f28965206cb13238b1b2993e35482de48a00",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-03-04-04",
+      "name": "Portable Headphone stand",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-04-04-1122.webp",
+      "bytes": 35458,
+      "sha256": "69eebfde83bc4ff26cba4108f771cccbbf884d361037180e3f6ac78db1019bea",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-03-01-04",
+      "name": "Portable Over-ear headphones",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-01-04-1200.webp",
+      "bytes": 6304,
+      "sha256": "2ea8d4bee0ba3f5dd93738905935f7af2c7b8a452c6df86fb04ea1dcd5f304ae",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-03-02-04",
+      "name": "Portable Wireless earbuds",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-02-04-1200.webp",
+      "bytes": 7172,
+      "sha256": "d8ead927d77d36fb48dddaf39507bd29edb705d81b93a5372a15059ee1f33098",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-02-05-02",
+      "name": "Precision Docking station",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-05-02-1122.webp",
+      "bytes": 45476,
+      "sha256": "2bcfe188eb515d5cc94c7dcce1f6573283d2ef16e4c1f6b2878311a8deaa8e38",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-02-04-02",
+      "name": "Precision Laptop sleeve",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-04-02-1200.webp",
+      "bytes": 53128,
+      "sha256": "d8e17746e2bd33f39bef8d12e09812e9fedaeea2e9d58e41cb93df4a236bbbaf",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-02-01-02",
+      "name": "Precision Mechanical keyboard",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-01-02-1200.webp",
+      "bytes": 75078,
+      "sha256": "0b9dce103398deb246459a0930da3485f3bce52445118c40730ffaa3adc3375c",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-02-03-02",
+      "name": "Precision USB hub",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-03-02-1122.webp",
+      "bytes": 93386,
+      "sha256": "ac1e811aa0285cea18020cbd89eaa6567e330b2dc6bf077105b750c53c7bb5fd",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-02-02-02",
+      "name": "Precision Wireless mouse",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-02-02-1200.webp",
+      "bytes": 55498,
+      "sha256": "58f38bf6ebcb4550fc6e77a41bca00e9a484018919972a4299dd6dd7a8730842",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-03-05-02",
+      "name": "Quiet Audio case",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-05-02-1122.webp",
+      "bytes": 121830,
+      "sha256": "0d9d01f1319e016672695125d6b8954b6ecf6f8da56c976a22de909aaafec7a6",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-03-03-02",
+      "name": "Quiet Desktop speaker",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-03-02-1200.webp",
+      "bytes": 49984,
+      "sha256": "f65b274be340fe301f35ff1ea0bf769bd7f6a69dcb10f5d1a457e711182c7a69",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-03-04-02",
+      "name": "Quiet Headphone stand",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-04-02-1122.webp",
+      "bytes": 40796,
+      "sha256": "d5086e487b6b5cc68da5c5a935c47f370365137a8b6cebbc42f7e63f791929d3",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-03-01-02",
+      "name": "Quiet Over-ear headphones",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-01-02-1200.webp",
+      "bytes": 13114,
+      "sha256": "0d9d1700340789f795dc8d1c24fee1d2e75e1e0eb422d2b3f622b8444f18fa98",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-03-02-02",
+      "name": "Quiet Wireless earbuds",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-02-02-1200.webp",
+      "bytes": 28110,
+      "sha256": "7b67ae35d752afad09265759919ae2c0c7a22aab915de99f1680d18db04e2b6f",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-04-01-02",
+      "name": "Roam Day backpack",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-01-02-1200.webp",
+      "bytes": 200998,
+      "sha256": "a95929c7544cfed41d45c2224a51e1b9727c37f206fc75eab3632cc607e8cdc6",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-04-04-02",
+      "name": "Roam Luggage organizer",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-04-02-1122.webp",
+      "bytes": 256014,
+      "sha256": "c244ec487e443926a8996e393ada0378e225ad979b60fe525bf9f71e23a7068c",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-02-02",
+      "name": "Roam Packing cube set",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-02-02-1122.webp",
+      "bytes": 125176,
+      "sha256": "70401d79c48381239ea8ec2c0f1aa5efaa6f57a321a9315e7b51716a616dfafa",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-05-02",
+      "name": "Roam Passport wallet",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-05-02-1122.webp",
+      "bytes": 167002,
+      "sha256": "3b0cc0aa967b9a01f26f194fe8eb9dcf7cc3efcdd2b1a38b6d8866f83d294507",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-03-02",
+      "name": "Roam Weekender duffel",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-03-02-1122.webp",
+      "bytes": 125228,
+      "sha256": "6f90167c743d035a9049b04423f7c56e37a0cb6ff6bebab0a6afe7140e99b298",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-02-03",
+      "name": "Shield Braided charging cable",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-02-03-1122.webp",
+      "bytes": 60102,
+      "sha256": "3b0b9f8a25775b2883e07fc520273129f0f37ef60534a961eda75655715adacd",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-01-03",
+      "name": "Shield Phone stand",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-01-03-1200.webp",
+      "bytes": 72920,
+      "sha256": "df4fb728d158030514e56eeb2b50281b0cef005657d5c47e450769502ae2aae9",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-09-03-03",
+      "name": "Shield Protective phone case",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-03-03-1122.webp",
+      "bytes": 58994,
+      "sha256": "5071104eb9d2c865052f315c2ebb0a2a118375b8167096cc521ae16c09b67c36",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-05-03",
+      "name": "Shield Tablet folio",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-05-03-1122.webp",
+      "bytes": 99676,
+      "sha256": "2fc73501c80b1d54c2f9a5dbf4bf08b1ce71706c2feb088ab507e1e673f199b7",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-04-03",
+      "name": "Shield Wireless charging pad",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-04-03-1122.webp",
+      "bytes": 35304,
+      "sha256": "19f64d01efe231465a4748d9bf08fd80821e321fae4d33cde0c0e13eccacd91a",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-04-04",
+      "name": "Softline Ambient light bar",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-04-04-1122.webp",
+      "bytes": 23492,
+      "sha256": "61a2287357fb151300d481b900cbff9d0f1e0782964abf08027f6127808a3575",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-05-04",
+      "name": "Softline Clip lamp",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-05-04-1122.webp",
+      "bytes": 17678,
+      "sha256": "bd30c82c4541dce177e1f209ba3a8fe1812997dff8b58ef65b00589e8f8a667a",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-01-04",
+      "name": "Softline Desk lamp",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-01-04-1200.webp",
+      "bytes": 73112,
+      "sha256": "a3b20419d10ba627cd9ce6ad30518edbc3ced71e22b62adc5a087bff23a2a5b3",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-10-03-04",
+      "name": "Softline Portable lantern",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-03-04-1122.webp",
+      "bytes": 27074,
+      "sha256": "b8f4ac47cc17ee415e8aec1c44c2305a49f205db7402358d1cefa147717bf74e",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-02-04",
+      "name": "Softline Reading light",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-02-04-1122.webp",
+      "bytes": 14904,
+      "sha256": "68d1df7e76539f551a0c5a77275d64aaf0da441ff153922084acb76c3ff699ea",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-02-02",
+      "name": "Stack Catchall tray",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-02-02-1122.webp",
+      "bytes": 59158,
+      "sha256": "e5670fd1bae9ad5f4ce37e6a6971ed99e713f272ffa1a15e1874c09be56a3bc2",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-03-02",
+      "name": "Stack Drawer divider set",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-03-02-1122.webp",
+      "bytes": 40666,
+      "sha256": "58279989e7015db8ae5ca85eccdcb2128fc2f07b149f7566ac62738f750f895e",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-04-02",
+      "name": "Stack Shelf organizer",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-04-02-1122.webp",
+      "bytes": 34548,
+      "sha256": "1d222fe20796d08355914f1c50341c65f5b3e828c718a719e28e479d03357af2",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-05-01-02",
+      "name": "Stack Storage basket",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-01-02-1200.webp",
+      "bytes": 54216,
+      "sha256": "6cd3f80aa29d38d2e800789b37548937d9c525a64186f7bed4836b57c28d26ed",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-05-05-02",
+      "name": "Stack Storage box",
+      "department": "Home Organization",
+      "file": "/images/products/responsive/CR-05-05-02-1122.webp",
+      "bytes": 177794,
+      "sha256": "6769b76f33c46eb7139187359b1cdb46c77aa6efa3379d88125a2e904343856f",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-03-05-01",
+      "name": "Studio Audio case",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-05-01-1122.webp",
+      "bytes": 166874,
+      "sha256": "21f048815d0b7e2d7007aec51541d00b96700c695c41814f25e7f1347f7d491d",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-11-04-03",
+      "name": "Studio Bottle carrier",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-04-03-1122.webp",
+      "bytes": 131576,
+      "sha256": "62786148dd09ab611c216d2f84fa1a07c57d9309de61b15f457add584d0b2143",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-07-01-02",
+      "name": "Studio Bound journal",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-01-02-1200.webp",
+      "bytes": 27040,
+      "sha256": "cf40f70509cf59886cb110431476ff962b239fbdfb1985c1c2dcf50744f9c18e",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-01-05-05",
+      "name": "Studio Cable organizer",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-05-05-1200.webp",
+      "bytes": 49472,
+      "sha256": "4c4f6c06f33451aa268c89b7b10606e332e42e5c5d8de3f0b6462f7b3f406da7",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-01-01-05",
+      "name": "Studio Desk mat",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-01-05-1200.webp",
+      "bytes": 44456,
+      "sha256": "9797003c7464641ee826eedd675030c633429f97077a12ec317ee84f7ed12450",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-01-03-05",
+      "name": "Studio Desk tray",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-03-05-1200.webp",
+      "bytes": 37246,
+      "sha256": "1aadedf1bd0beb555be413037d5c9a9705263d975ec1a0f863092399fbecc595",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-07-05-02",
+      "name": "Studio Desktop folio",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-05-02-1122.webp",
+      "bytes": 67936,
+      "sha256": "75a304a694691f21af8fca5a87e284e8197ad2eef3366fced58dc1b8abc1b43c",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-03-03-01",
+      "name": "Studio Desktop speaker",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-03-01-1200.webp",
+      "bytes": 44194,
+      "sha256": "bab413a8ca89d67a7a583ea02709dd51e1cbaec31b8c7013aee433daf3ada8ec",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-02-05-05",
+      "name": "Studio Docking station",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-05-05-1122.webp",
+      "bytes": 27278,
+      "sha256": "f3a5950f7a69ae7fd95175e2be54e09f6b0bda13587f59a522e06fba4bd8f8b9",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-11-02-03",
+      "name": "Studio Gym duffel",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-02-03-1200.webp",
+      "bytes": 187628,
+      "sha256": "d9d14d74161ad9d909fe11df66d08adb88222b65934366087c06594f8ea022f8",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-03-04-01",
+      "name": "Studio Headphone stand",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-04-01-1122.webp",
+      "bytes": 29388,
+      "sha256": "895c376861690752316de56a5bbf48dd9fdace1516dcc593e174f7eaf9f6c8a6",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-02-04-05",
+      "name": "Studio Laptop sleeve",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-04-05-1200.webp",
+      "bytes": 28856,
+      "sha256": "9fcc4ecb32d18089ec13817912fe7a610587e36a90da8643fbb60481c79e75cc",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-01-04-05",
+      "name": "Studio Laptop stand",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-04-05-1200.webp",
+      "bytes": 41774,
+      "sha256": "312f8a8dd5078feaf5e80d1aa29b3812ed6af80595b476d136086560088ccd7d",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-02-01-05",
+      "name": "Studio Mechanical keyboard",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-01-05-1200.webp",
+      "bytes": 59614,
+      "sha256": "e8bddc7c191bd4e8a6e75b0face4caf760b25b5ead4d3d7884701fbd4382e018",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-01-02-05",
+      "name": "Studio Monitor riser",
+      "department": "Workspace & Desk",
+      "file": "/images/products/responsive/CR-01-02-05-1200.webp",
+      "bytes": 23800,
+      "sha256": "af1838fb802dee59dfbea9b2c8a015dba119e972f1a61ca7ddf9bc59103b2698",
+      "status": "generated-concept-photo"
+    },
+    {
+      "sku": "CR-07-04-02",
+      "name": "Studio Notebook set",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-04-02-1200.webp",
+      "bytes": 37022,
+      "sha256": "95fb4f2e72f4299f34604f2317143d9c307cdb738c88491e4290d54aed22a0d4",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-03-01-01",
+      "name": "Studio Over-ear headphones",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-01-01-1200.webp",
+      "bytes": 18298,
+      "sha256": "7cefaebd303a82543cc979157c41f1698985d0fa9d5548ee7859c96713175000",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-11-05-03",
+      "name": "Studio Recovery ball set",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-05-03-1122.webp",
+      "bytes": 84616,
+      "sha256": "757b3d8bc0804037a77ca20389f2849b216432d8be021e570cb71b896c3d736e",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-07-03-02",
+      "name": "Studio Rollerball pen",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-03-02-1122.webp",
+      "bytes": 31728,
+      "sha256": "44efa7a8901d867f67e4fcce97242123bea74ba886ff795bc7de0538827b4804",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-11-01-03",
+      "name": "Studio Training towel",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-01-03-1200.webp",
+      "bytes": 58708,
+      "sha256": "a6af5531c3487fa63d40532a04dc31a71f3cc710df8a7ddb8083042128f19cd0",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-02-03-05",
+      "name": "Studio USB hub",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-03-05-1122.webp",
+      "bytes": 46838,
+      "sha256": "3290b4a1d57be9acae52efca1b047f6877d7cc0b26fd61298bbaa07aa969c4c3",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-07-02-02",
+      "name": "Studio Weekly planner",
+      "department": "Stationery",
+      "file": "/images/products/responsive/CR-07-02-02-1122.webp",
+      "bytes": 31656,
+      "sha256": "685ffd3fb16531ea2d49925b4c97eb47c0f9f125039d5a1f410ced313ff86e27",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-03-02-01",
+      "name": "Studio Wireless earbuds",
+      "department": "Audio",
+      "file": "/images/products/responsive/CR-03-02-01-1200.webp",
+      "bytes": 31022,
+      "sha256": "3621eccb07cf8d89d82b4beb54890089391d8335d99617ac27d8f2ee0db5398e",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-02-02-05",
+      "name": "Studio Wireless mouse",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-02-05-1200.webp",
+      "bytes": 21186,
+      "sha256": "e9475c7f9cae03e63cc25ce4c005974526a05e0a7e19aaaf27a2842e752e577f",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-11-03-03",
+      "name": "Studio Yoga strap",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-03-03-1122.webp",
+      "bytes": 192994,
+      "sha256": "748d62a1bfc9a3cb98d56a2fd0b99b2283d1638f086089ceb88fadd8c6b94307",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-08-04-05",
+      "name": "Table Bottle sleeve",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-04-05-1122.webp",
+      "bytes": 146592,
+      "sha256": "2f368356a52973c66b3e1a6ea5eccdea01d18497b760f158532eab06493e5a27",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-08-03-05",
+      "name": "Table Ceramic cup",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-03-05-1200.webp",
+      "bytes": 46256,
+      "sha256": "2c88e37446f2c3ff05fc64550cbc73ac275ca099cc36f14bcf7670975d1ee31b",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-08-01-05",
+      "name": "Table Insulated bottle",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-01-05-1200.webp",
+      "bytes": 46244,
+      "sha256": "ea9308de3c2aaae0babd28d03aaf3d893594f4f44880ef5be01f429a1a0d737a",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-08-05-05",
+      "name": "Table Pour-over set",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-05-05-1122.webp",
+      "bytes": 71850,
+      "sha256": "aa2eb939f5ca41927733dfb0a1d7a81fdad959fb009e12e12b348206b7b660aa",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-08-02-05",
+      "name": "Table Travel tumbler",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-02-05-1122.webp",
+      "bytes": 43036,
+      "sha256": "a82346fb55ba02fb1e048decbfc4aa74e1e6b9734a9ef154ac13c13d35a6158b",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-04-02",
+      "name": "Task Ambient light bar",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-04-02-1122.webp",
+      "bytes": 21174,
+      "sha256": "57e44e91f8a56da3399054bbea48e94c94ff98a860df230c0f9599c422f1ebef",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-05-02",
+      "name": "Task Clip lamp",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-05-02-1122.webp",
+      "bytes": 17584,
+      "sha256": "660db64bb2ca2730b382567c88d6c04a9f497a7c4043a7ecb0e5151cbc73bed6",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-01-02",
+      "name": "Task Desk lamp",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-01-02-1200.webp",
+      "bytes": 34684,
+      "sha256": "45e2cd5353e572e2d70a69200c5cc5d72455fc4dfc51a39ab6a75b6d993a7ed5",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-10-03-02",
+      "name": "Task Portable lantern",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-03-02-1122.webp",
+      "bytes": 40386,
+      "sha256": "78ebe400aa09d4331a40892e8fbe6fba209d3effa73bd1fb6f59d5e8ad7dfcb7",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-10-02-02",
+      "name": "Task Reading light",
+      "department": "Desk accessories",
+      "file": "/images/products/responsive/CR-10-02-02-1122.webp",
+      "bytes": 36326,
+      "sha256": "81a0f25fd6fe799d79830b4338e101265f1ae5f7dc0eff572dbcf6a5b94bc20e",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-08-04-02",
+      "name": "Thermal Bottle sleeve",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-04-02-1122.webp",
+      "bytes": 65824,
+      "sha256": "5c6ce0b8e687444a3309d188390b86b142af5f8ce8bec7f83f7da428ab31438f",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-08-03-02",
+      "name": "Thermal Ceramic cup",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-03-02-1200.webp",
+      "bytes": 11216,
+      "sha256": "324119c67379b30ec842fd78f42401f0bd7414c7fb23dc6f77796590659f6693",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-08-01-02",
+      "name": "Thermal Insulated bottle",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-01-02-1200.webp",
+      "bytes": 146392,
+      "sha256": "83e29e1744b34196ff52c7a201b4b6f6024ad8d4536d528ae66a00cff3ca6d60",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-08-05-02",
+      "name": "Thermal Pour-over set",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-05-02-1122.webp",
+      "bytes": 83696,
+      "sha256": "6262ee217a76c97bdf01d1bf64b38eed297e2cfccb724898cf351ce87c29146c",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-08-02-02",
+      "name": "Thermal Travel tumbler",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-02-02-1122.webp",
+      "bytes": 39388,
+      "sha256": "9c90fe4be78bf4543a9f1fe589b59eb3657a06f7bdc8b3ff5e5e5b3084d9f1c6",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-11-04-04",
+      "name": "Trail Bottle carrier",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-04-04-1122.webp",
+      "bytes": 220434,
+      "sha256": "0e4f160e2b5449c63fd4f11b05b64a4bbcf1a44f90465bb05167935df44bab07",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-08-04-03",
+      "name": "Trail Bottle sleeve",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-04-03-1122.webp",
+      "bytes": 70474,
+      "sha256": "7ff901058d60933f13fbf403143d8ad9d95d9bbcf7e3813bc307433e106476a3",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-08-03-03",
+      "name": "Trail Ceramic cup",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-03-03-1200.webp",
+      "bytes": 37708,
+      "sha256": "5b1d3e618df0cc145fbadd25a754a85c2260627bb19aa3b1e3a667572f969337",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-11-02-04",
+      "name": "Trail Gym duffel",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-02-04-1200.webp",
+      "bytes": 107612,
+      "sha256": "64ac9b2af9e727aac2d5a31dfc7d28b945e29c0a9d3640a285847d52697f9c1a",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-08-01-03",
+      "name": "Trail Insulated bottle",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-01-03-1200.webp",
+      "bytes": 175944,
+      "sha256": "2c51f6c175e9f35288ed4892e956d342d0e3bb6901c7b77b4023550e0238f7f7",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-08-05-03",
+      "name": "Trail Pour-over set",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-05-03-1122.webp",
+      "bytes": 89308,
+      "sha256": "825d0ae5d4b1c3b33cafdf8fce69aaecab7d233e2f13a7689a0c11a7493a4a1f",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-11-05-04",
+      "name": "Trail Recovery ball set",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-05-04-1122.webp",
+      "bytes": 163184,
+      "sha256": "9fcc9011e554daec4d3f1185079220cac848f80a9754f6cc7196cb0884263f10",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-11-01-04",
+      "name": "Trail Training towel",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-01-04-1200.webp",
+      "bytes": 95042,
+      "sha256": "3b9db2afb0cddb94dba48230f9ae147eca879b0406da049ace6c71ad2fe24cd3",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-08-02-03",
+      "name": "Trail Travel tumbler",
+      "department": "Drinkware",
+      "file": "/images/products/responsive/CR-08-02-03-1122.webp",
+      "bytes": 100936,
+      "sha256": "747c37f05f24b59514297b7198df2227633eea1343b1b46ec354a07e3732af1a",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-11-03-04",
+      "name": "Trail Yoga strap",
+      "department": "Fitness & Lifestyle",
+      "file": "/images/products/responsive/CR-11-03-04-1122.webp",
+      "bytes": 175006,
+      "sha256": "4770b8ab28b8472cc501b59ebd0a6568471e8023c4704eed562e7a8094abcf36",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-01-01",
+      "name": "Transit Day backpack",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-01-01-1122.webp",
+      "bytes": 121904,
+      "sha256": "2113b21dc819b2ba4135d8cd01d43278436674411b1574b466c5b20407e20e68",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-04-01",
+      "name": "Transit Luggage organizer",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-04-01-1122.webp",
+      "bytes": 200888,
+      "sha256": "e466e9a6d92211a5cb807ec15237c8b84b75a60a6892ff31e9902eb2e462e1de",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-02-01",
+      "name": "Transit Packing cube set",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-02-01-1122.webp",
+      "bytes": 196452,
+      "sha256": "6db00ce38b814de9f070a22de52c86b348a60f00ff6f7c019face865c4b8164c",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-05-01",
+      "name": "Transit Passport wallet",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-05-01-1122.webp",
+      "bytes": 101620,
+      "sha256": "09bb29fdd918db30d9acd78de0bc0a0fbd26ac897399989724bfafc2ecad887e",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-03-01",
+      "name": "Transit Weekender duffel",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-03-01-1122.webp",
+      "bytes": 127538,
+      "sha256": "a67070484f67c72d9e044c7bed2c5238e396d604f01872dd823e48169be869ea",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-02-05-04",
+      "name": "Travel Docking station",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-05-04-1122.webp",
+      "bytes": 40636,
+      "sha256": "5da74d694299f0d2741d3e4f7e0ac064cc09d4d98265e80ce49c04569b3310cb",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-02-04-04",
+      "name": "Travel Laptop sleeve",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-04-04-1200.webp",
+      "bytes": 31610,
+      "sha256": "d9c98c65149cf64d4b287f955989247da0ecd3049525008f13a703014964c9cb",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-02-01-04",
+      "name": "Travel Mechanical keyboard",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-01-04-1200.webp",
+      "bytes": 52998,
+      "sha256": "3c5d0476956b0b8c43561f27a9a49b6f57cd5a63b8580a59c04f29758681d5b9",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-02-03-04",
+      "name": "Travel USB hub",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-03-04-1122.webp",
+      "bytes": 78650,
+      "sha256": "c44651b6484a866ac5bd318b026cf32a48e81279ea7cf105fc6179eef15db260",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-02-02-04",
+      "name": "Travel Wireless mouse",
+      "department": "Technology & Computing",
+      "file": "/images/products/responsive/CR-02-02-04-1200.webp",
+      "bytes": 25440,
+      "sha256": "00dd534eef60693908f9e053262418017f9e8652c307ee8c1abffb2bfeee85db",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-04-01-04",
+      "name": "Waypoint Day backpack",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-01-04-1122.webp",
+      "bytes": 216982,
+      "sha256": "f4f2836ab2280622bacd8187b66f99f8fd9e878f5ea9b48d1594c73cc9eef092",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-04-04",
+      "name": "Waypoint Luggage organizer",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-04-04-1122.webp",
+      "bytes": 264230,
+      "sha256": "f9b73fa8fcfc040df5dbdbec8fe9984e27e5cf66d270f30924aaaf4fb1ac973a",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-02-04",
+      "name": "Waypoint Packing cube set",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-02-04-1122.webp",
+      "bytes": 167474,
+      "sha256": "830ad7cae03cbd63a02c79f1ff0eb44f3ad9334597f09956eeddcf6dba19519e",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-05-04",
+      "name": "Waypoint Passport wallet",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-05-04-1122.webp",
+      "bytes": 116918,
+      "sha256": "bfe598fd846c55d1d6add9ef4f2a2153fe415229c11c2afbf4c3549b24822629",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-04-03-04",
+      "name": "Waypoint Weekender duffel",
+      "department": "Travel",
+      "file": "/images/products/responsive/CR-04-03-04-1122.webp",
+      "bytes": 150886,
+      "sha256": "ab6981442dce0d4b02a841fab0ab0ad5b0d113326e4f74a38184847208dda4d4",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-02-02",
+      "name": "Woven Braided charging cable",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-02-02-1122.webp",
+      "bytes": 110952,
+      "sha256": "5ab7235824ef63501db9b85ff236f274fe41358391196d758637506b2a353222",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-01-02",
+      "name": "Woven Phone stand",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-01-02-1200.webp",
+      "bytes": 30888,
+      "sha256": "dc00662eb9ecfd94e4fb528e563da699e18fd2271ddc5dfb56ba85db3244551f",
+      "status": "licensed-product-type-photo"
+    },
+    {
+      "sku": "CR-09-03-02",
+      "name": "Woven Protective phone case",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-03-02-1122.webp",
+      "bytes": 140738,
+      "sha256": "c0612abd1f680b4149370c9cd10b95558de34464291e0ffa9bb3f64d6005d494",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-05-02",
+      "name": "Woven Tablet folio",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-05-02-1122.webp",
+      "bytes": 162634,
+      "sha256": "b37abad80110b428cf22549ffd6a756c9283b9a5e4bcd4c26e28e78bfdd06a10",
+      "status": "generated-fictional-product-visualization"
+    },
+    {
+      "sku": "CR-09-04-02",
+      "name": "Woven Wireless charging pad",
+      "department": "Mobile Accessories",
+      "file": "/images/products/responsive/CR-09-04-02-1122.webp",
+      "bytes": 137894,
+      "sha256": "b65aaa295a88ec13b6dd55fb0fd428786a71a5d3e4aea91ed7e1ebe5c560825b",
+      "status": "generated-fictional-product-visualization"
+    }
+  ],
+  "exactDuplicateGroups": []
+}

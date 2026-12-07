@@ -31,6 +31,8 @@ node_modules/
 dist/
 build/
 target/
+apps/web/assets-source/
+tmp/
 coverage/
 playwright-report/
 test-results/

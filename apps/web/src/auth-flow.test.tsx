@@ -1,4 +1,5 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { StrictMode } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
@@ -16,6 +17,18 @@ afterEach(() => {
 })
 
 describe('authentication UI', () => {
+  it('checks the initial session once when StrictMode replays effects', async () => {
+    const fetchMock = vi.fn((input: RequestInfo | URL) => Promise.resolve(String(input).endsWith('/auth/me')
+      ? response(401, { message: 'Authentication required' })
+      : response(200, { status: 'UP' })))
+    vi.stubGlobal('fetch', fetchMock)
+    render(<StrictMode><MemoryRouter initialEntries={['/account']}><App /></MemoryRouter></StrictMode>)
+
+    // AuthRoutes is lazy-loaded; under a full parallel suite its chunk can take longer than the default 1s query timeout.
+    expect(await screen.findByRole('heading', { name: 'Sign in' }, { timeout: 5000 })).toBeVisible()
+    expect(fetchMock.mock.calls.filter(([url]) => String(url).endsWith('/auth/me'))).toHaveLength(1)
+  })
+
   it('registers a customer and directs them to sign in without claiming a session', async () => {
     const fetchMock = vi.fn<(input: RequestInfo | URL, init?: RequestInit) => Promise<Response>>((input) => {
       const url = String(input)
@@ -90,8 +103,11 @@ describe('authentication UI', () => {
     fireEvent.change(await screen.findByLabelText('Email'), { target: { value: customer.email } })
     fireEvent.change(await screen.findByLabelText('Password'), { target: { value: 'a-unique-long-passphrase' } })
     fireEvent.click(await screen.findByRole('button', { name: 'Sign in' }))
-    expect(await screen.findByText('ada@example.com')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
+    const profile = await screen.findByTestId('account-page')
+    expect(within(profile).getAllByText('Ada Lovelace').length).toBeGreaterThan(0)
+    expect(within(profile).getAllByText('ada@example.com').length).toBeGreaterThan(0)
+    expect(within(profile).getByRole('link', { name: /order history/i })).toHaveAttribute('href', '/orders')
+    fireEvent.click(within(profile).getByRole('button', { name: 'Sign out' }))
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Sign in' })).toBeInTheDocument())
     expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith('/auth/logout'))).toBe(true)
   })
@@ -115,6 +131,72 @@ describe('authentication UI', () => {
 
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /make room\s*for focus/i })).toBeInTheDocument()
+  })
+
+  it('shows the signed-in customer profile and working shopping links', async () => {
+    vi.stubGlobal('fetch', vi.fn((input: RequestInfo | URL) => {
+      const url = String(input)
+      if (url.endsWith('/auth/me')) return Promise.resolve(response(200, customer))
+      if (url.endsWith('/cart')) return Promise.resolve(response(200, { items: [], totalQuantity: 0 }))
+      return Promise.resolve(response(200, { status: 'UP' }))
+    }))
+    render(<MemoryRouter initialEntries={['/account']}><App /></MemoryRouter>)
+
+    const profile = await screen.findByTestId('account-page')
+    expect(within(profile).getByRole('heading', { name: 'Welcome back, Ada.' })).toBeInTheDocument()
+    expect(profile).toHaveTextContent('Ada Lovelace')
+    expect(profile).toHaveTextContent('ada@example.com')
+    expect(within(profile).getByRole('link', { name: 'My orders' })).toHaveAttribute('href', '/orders')
+    expect(within(profile).getByRole('link', { name: 'Shopping bag' })).toHaveAttribute('href', '/cart')
+    expect(within(profile).queryByRole('link', { name: /Edit profile/ })).not.toBeInTheDocument()
+  })
+
+  it('loads persisted account notifications and refreshes read state only after API confirmation', async () => {
+    let readAt: string | null = null
+    const fetchMock = vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input)
+      if (url.endsWith('/auth/me')) return Promise.resolve(response(200, customer))
+      if (url.endsWith('/cart')) return Promise.resolve(response(200, { items: [], totalQuantity: 0 }))
+      if (url.endsWith('/auth/csrf')) return Promise.resolve(response(200, { headerName: 'X-XSRF-TOKEN', token: 'csrf' }))
+      if (url.includes('/notifications') && init?.method === 'POST') { readAt = '2026-12-04T12:30:00Z'; return Promise.resolve(response(204)) }
+      if (url.includes('/notifications')) return Promise.resolve(response(200, {
+        content: [{ id: 'notification-1', orderId: 'order-1', eventType: 'OrderShipped', title: 'Order shipped', body: 'Your order is on its way.', readAt, createdAt: '2026-12-04T12:00:00Z' }],
+        page: 0, size: 50, totalElements: 1, totalPages: 1,
+      }))
+      return Promise.resolve(response(200, { status: 'UP' }))
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    render(<MemoryRouter initialEntries={['/account/notifications']}><App /></MemoryRouter>)
+
+    expect(await screen.findByRole('heading', { name: 'Notifications' })).toBeInTheDocument()
+    expect(await screen.findByText('Order shipped')).toBeInTheDocument()
+    expect(screen.getByText('1 unread')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Mark read' }))
+    await waitFor(() => expect(screen.getByText('0 unread')).toBeInTheDocument())
+    expect(fetchMock.mock.calls.some(([url, init]) => String(url).includes('/notifications/notification-1/read') && init?.method === 'POST')).toBe(true)
+    expect(screen.getByRole('link', { name: 'View order' })).toHaveAttribute('href', '/orders/order-1')
+  })
+
+  it('keeps signed-in wishlist controls usable with an explicit local fallback on an older API', async () => {
+    const product = { id: 'product-1', sku: 'CR-TEST-01', name: 'Forest desk mat', slug: 'forest-desk-mat', price: 1200, currency: 'INR', category_id: 'category-1', category_name: 'Workspace', available_quantity: 4, status: 'ACTIVE' }
+    const fetchMock = vi.fn((input: RequestInfo | URL) => {
+      const url = String(input)
+      if (url.endsWith('/auth/me')) return Promise.resolve(response(200, customer))
+      if (url.endsWith('/cart')) return Promise.resolve(response(200, { items: [], totalQuantity: 0 }))
+      if (url.endsWith('/auth/csrf')) return Promise.resolve(response(200, { headerName: 'X-XSRF-TOKEN', token: 'csrf' }))
+      if (url.includes('/wishlist')) return Promise.resolve(response(403, { message: 'Access denied' }))
+      if (url.includes('/products?')) return Promise.resolve(response(200, { content: [product], page: 0, size: 12, totalElements: 1, totalPages: 1 }))
+      if (url.endsWith('/categories')) return Promise.resolve(response(200, []))
+      return Promise.resolve(response(200, { status: 'UP' }))
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    window.localStorage.clear()
+    render(<MemoryRouter initialEntries={['/catalog']}><App /></MemoryRouter>)
+
+    const save = await screen.findByRole('button', { name: 'Add to wishlist: Forest desk mat' })
+    fireEvent.click(save)
+    expect(await screen.findByRole('status')).toHaveTextContent('Saved in this browser; account sync is unavailable on this runtime.')
+    expect(window.localStorage.getItem('aurora-wishlist:customer-id:product-1')).toBe('true')
   })
 
   it('shows the session-ended notice and a safe return path after a protected 401', async () => {

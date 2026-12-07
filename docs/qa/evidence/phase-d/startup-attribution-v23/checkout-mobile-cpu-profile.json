@@ -1,0 +1,435 @@
+{
+  "url": "http://127.0.0.1:5174/checkout",
+  "browserVersion": "159.0.8154.6",
+  "elapsedMs": 2407,
+  "profiler": {
+    "samples": 1545,
+    "durationMs": 2343.33,
+    "topSelf": [
+      {
+        "frame": "(native) :: (idle)",
+        "ms": 1046.2
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/index-B_OTs40S.js :: e",
+        "ms": 470.22
+      },
+      {
+        "frame": "(native) :: (program)",
+        "ms": 388.37
+      },
+      {
+        "frame": "(native) :: (anonymous)",
+        "ms": 22.89
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js :: os",
+        "ms": 19.06
+      },
+      {
+        "frame": "(native) :: inspect",
+        "ms": 18.42
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js :: (anonymous)",
+        "ms": 14.02
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js :: (anonymous)",
+        "ms": 13.35
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js :: _l",
+        "ms": 12.79
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/index-B_OTs40S.js :: (anonymous)",
+        "ms": 11.63
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/icons-vendor-BMu8y_XZ.js :: (anonymous)",
+        "ms": 11.35
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js :: El",
+        "ms": 11.09
+      },
+      {
+        "frame": "(native) :: appendChild",
+        "ms": 10.51
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js :: Cl",
+        "ms": 9.52
+      },
+      {
+        "frame": "(native) :: query",
+        "ms": 9.36
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js :: np",
+        "ms": 9.24
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js :: sn",
+        "ms": 7.96
+      },
+      {
+        "frame": "http://127.0.0.1:5174/theme-init.js :: (anonymous)",
+        "ms": 6.57
+      },
+      {
+        "frame": "(native) :: (garbage collector)",
+        "ms": 6.28
+      },
+      {
+        "frame": "(native) :: createElement",
+        "ms": 4.94
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/index-B_OTs40S.js :: ln",
+        "ms": 4.86
+      },
+      {
+        "frame": "(native) :: evaluate",
+        "ms": 4.83
+      },
+      {
+        "frame": "(native) :: get Temporal",
+        "ms": 4.74
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js :: Uu",
+        "ms": 4.6
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js :: h",
+        "ms": 4.49
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js :: cn",
+        "ms": 3.66
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js :: Be",
+        "ms": 3.36
+      },
+      {
+        "frame": "(native) :: window.fetch",
+        "ms": 3.35
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js :: f",
+        "ms": 3.26
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js :: qe",
+        "ms": 3.21
+      },
+      {
+        "frame": "(native) :: InjectedScript",
+        "ms": 3.2
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js :: ce",
+        "ms": 3.19
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js :: ef",
+        "ms": 3.18
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js :: Mu",
+        "ms": 3.15
+      },
+      {
+        "frame": "http://127.0.0.1:5174/assets/rolldown-runtime-WkwZ5CU-.js :: (anonymous)",
+        "ms": 3.15
+      }
+    ],
+    "topStacks": [
+      {
+        "stack": "Uu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Hu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Uu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Hu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Uu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Hu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Uu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Hu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Uu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- El @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- (anonymous) @ http://127.0.0.1:5174/assets/index-B_OTs40S.js <- e @ http://127.0.0.1:5174/assets/index-B_OTs40S.js",
+        "ms": 470.22
+      },
+      {
+        "stack": "(root) @ (native) <- x @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- jf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Fd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- qd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Jd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Zd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- _l @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Xc @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- os @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+        "ms": 15.33
+      },
+      {
+        "stack": "(root) @ (native) <- x @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- jf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Fd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- qd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Jd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Zd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- _l @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+        "ms": 9.54
+      },
+      {
+        "stack": "(root) @ (native) <- x @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- jf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Fd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- qd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Jd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Zd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- ef @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Cl @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+        "ms": 9.52
+      },
+      {
+        "stack": "(root) @ (native) <- x @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- jf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Fd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- qd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Jd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Zd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- ef @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Cl @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- np @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+        "ms": 9.24
+      },
+      {
+        "stack": "(root) @ (native) <- (anonymous) @ http://127.0.0.1:5174/assets/index-B_OTs40S.js <- (anonymous) @ http://127.0.0.1:5174/assets/rolldown-runtime-WkwZ5CU-.js <- (anonymous) @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- (anonymous) @ http://127.0.0.1:5174/assets/rolldown-runtime-WkwZ5CU-.js <- (anonymous) @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+        "ms": 9.19
+      },
+      {
+        "stack": "(root) @ (native) <- x @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- jf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Fd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- qd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Jd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Zd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- ef @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Cl @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- np @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- $ @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- sn @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+        "ms": 7.96
+      },
+      {
+        "stack": "Uu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Hu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Uu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Hu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Uu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Hu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Uu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Hu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Uu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Hu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Uu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- El @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+        "ms": 7.67
+      },
+      {
+        "stack": "(root) @ (native) <- x @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- jf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Fd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- qd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Jd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Zd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- ef @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Cl @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- createElement @ (native)",
+        "ms": 4.94
+      },
+      {
+        "stack": "Zd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- _l @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Xc @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- os @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- pt @ http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js <- mt @ http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js <- forEach @ http://127.0.0.1:5174/assets/icons-vendor-BMu8y_XZ.js <- F @ http://127.0.0.1:5174/assets/icons-vendor-BMu8y_XZ.js <- P @ http://127.0.0.1:5174/assets/icons-vendor-BMu8y_XZ.js <- P @ http://127.0.0.1:5174/assets/icons-vendor-BMu8y_XZ.js <- (anonymous) @ http://127.0.0.1:5174/assets/icons-vendor-BMu8y_XZ.js <- (anonymous) @ http://127.0.0.1:5174/assets/icons-vendor-BMu8y_XZ.js",
+        "ms": 4.78
+      },
+      {
+        "stack": "(root) @ (native) <- x @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- jf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Fd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- qd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Jd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Zd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- _l @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Bc @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- os @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- (anonymous) @ http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js",
+        "ms": 4.61
+      },
+      {
+        "stack": "(root) @ (native) <- x @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- jf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Fd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- qd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Jd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Zd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- ef @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Cl @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- np @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- $ @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- cn @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+        "ms": 3.66
+      },
+      {
+        "stack": "vu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Lu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- vu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Lu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- vu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Lu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- vu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Lu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- vu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Lu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- vu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- El @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+        "ms": 3.42
+      },
+      {
+        "stack": "(root) @ (native) <- x @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- jf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Fd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- qd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Jd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Zd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- _l @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Bc @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- os @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- (anonymous) @ http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js <- Be @ http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js",
+        "ms": 3.36
+      },
+      {
+        "stack": "Uu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Hu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Uu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Hu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Uu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Hu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Uu @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- El @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- (anonymous) @ http://127.0.0.1:5174/assets/index-B_OTs40S.js <- xe @ http://127.0.0.1:5174/assets/index-B_OTs40S.js <- R @ http://127.0.0.1:5174/assets/index-B_OTs40S.js <- window.fetch @ (native)",
+        "ms": 3.35
+      },
+      {
+        "stack": "x @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- jf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Fd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- qd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Jd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Zd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- _l @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- R @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- (anonymous) @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- _ @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- h @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- f @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+        "ms": 3.26
+      },
+      {
+        "stack": "Fd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Id @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- nf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- rf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- lf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Df @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Mf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Fd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- qd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Jd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Zd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- _l @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+        "ms": 3.25
+      },
+      {
+        "stack": "x @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- jf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Fd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- qd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Jd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Zd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- _l @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Xc @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- os @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- pt @ http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js <- Ke @ http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js <- qe @ http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js",
+        "ms": 3.21
+      },
+      {
+        "stack": "Zd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- _l @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Bc @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- os @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- (anonymous) @ http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js <- Be @ http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js <- W @ http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js <- e.useMemo @ http://127.0.0.1:5174/assets/icons-vendor-BMu8y_XZ.js <- useMemo @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- (anonymous) @ http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js <- M @ http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js <- ce @ http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js",
+        "ms": 3.19
+      },
+      {
+        "stack": "(root) @ (native) <- x @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- jf @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Fd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- qd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Jd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- Zd @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js <- ef @ http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+        "ms": 3.18
+      }
+    ]
+  },
+  "marks": [
+    {
+      "name": "document-start",
+      "at": 79.19999998807907
+    },
+    {
+      "name": "visible",
+      "at": 927.1999999880791,
+      "selector": "#root",
+      "text": "Skip to main contentThe AURORA edit · Better essentials. Better everyday.CloudResilienceAURORA SIGNA",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1792.90625
+      },
+      "opacity": "1"
+    },
+    {
+      "name": "visible",
+      "at": 927.3000000119209,
+      "selector": "#main-content",
+      "text": "CLOUDRESILIENCEChecking your accountLoading page content…",
+      "rect": {
+        "x": 0,
+        "y": 147,
+        "width": 390,
+        "height": 697
+      },
+      "opacity": "1"
+    },
+    {
+      "name": "visible",
+      "at": 927.6000000238419,
+      "selector": "main#main-content h1",
+      "text": "Checking your account",
+      "rect": {
+        "x": 20,
+        "y": 253.703125,
+        "width": 350,
+        "height": 33.59375
+      },
+      "opacity": "1"
+    },
+    {
+      "name": "visible",
+      "at": 1271.199999988079,
+      "selector": "[data-testid=\"checkout-empty\"]",
+      "text": "Nothing to check outYour cart is empty. Add items before starting checkout.Browse catalog",
+      "rect": {
+        "x": 0,
+        "y": 147,
+        "width": 390,
+        "height": 176.765625
+      },
+      "opacity": "1"
+    }
+  ],
+  "longTasks": [
+    {
+      "startTime": 126,
+      "duration": 79,
+      "attribution": [
+        {
+          "name": "unknown",
+          "containerType": "window",
+          "containerName": "",
+          "containerId": "",
+          "containerSrc": ""
+        }
+      ]
+    },
+    {
+      "startTime": 218.5,
+      "duration": 709,
+      "attribution": [
+        {
+          "name": "unknown",
+          "containerType": "window",
+          "containerName": "",
+          "containerId": "",
+          "containerSrc": ""
+        }
+      ]
+    },
+    {
+      "startTime": 1030.199999988079,
+      "duration": 116,
+      "attribution": [
+        {
+          "name": "unknown",
+          "containerType": "window",
+          "containerName": "",
+          "containerId": "",
+          "containerSrc": ""
+        }
+      ]
+    }
+  ],
+  "lcp": [
+    {
+      "startTime": 992,
+      "renderTime": 992,
+      "loadTime": 0,
+      "size": 12312,
+      "url": "",
+      "tag": "H1",
+      "text": "Checking your account",
+      "className": ""
+    },
+    {
+      "startTime": 1296,
+      "renderTime": 1296,
+      "loadTime": 0,
+      "size": 12742,
+      "url": "",
+      "tag": "P",
+      "text": "Your cart is empty. Add items before starting checkout.",
+      "className": ""
+    }
+  ],
+  "fetches": [
+    {
+      "url": "/api/v1/categories",
+      "start": 421.39999997615814,
+      "end": 1018.6000000238419,
+      "status": 200
+    },
+    {
+      "url": "/api/v1/auth/me",
+      "start": 905.6999999880791,
+      "end": 1020.6000000238419,
+      "status": 401
+    }
+  ],
+  "nav": [
+    {
+      "startTime": 0,
+      "responseStart": 12.899999976158142,
+      "domContentLoadedEventEnd": 205.5,
+      "loadEventEnd": 1031.300000011921,
+      "domInteractive": 115.80000001192093
+    }
+  ],
+  "resources": [
+    {
+      "name": "http://127.0.0.1:5174/assets/index-B_OTs40S.js",
+      "startTime": 61.60000002384186,
+      "responseEnd": 73.69999998807907,
+      "duration": 12.099999964237213,
+      "transferSize": 18588,
+      "initiatorType": "script"
+    },
+    {
+      "name": "http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js",
+      "startTime": 63.5,
+      "responseEnd": 75.39999997615814,
+      "duration": 11.899999976158142,
+      "transferSize": 14515,
+      "initiatorType": "other"
+    },
+    {
+      "name": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+      "startTime": 63.5,
+      "responseEnd": 78.69999998807907,
+      "duration": 15.199999988079071,
+      "transferSize": 65972,
+      "initiatorType": "other"
+    },
+    {
+      "name": "http://127.0.0.1:5174/assets/index-ROcSEkgp.css",
+      "startTime": 63.69999998807907,
+      "responseEnd": 77.5,
+      "duration": 13.800000011920929,
+      "transferSize": 23280,
+      "initiatorType": "link"
+    },
+    {
+      "name": "http://127.0.0.1:5174/assets/orders-MqI_paMz.js",
+      "startTime": 157.89999997615814,
+      "responseEnd": 162.80000001192093,
+      "duration": 4.900000035762787,
+      "transferSize": 10358,
+      "initiatorType": "script"
+    },
+    {
+      "name": "http://127.0.0.1:5174/api/v1/categories",
+      "startTime": 426.60000002384186,
+      "responseEnd": 441.60000002384186,
+      "duration": 15,
+      "transferSize": 2925,
+      "initiatorType": "fetch"
+    },
+    {
+      "name": "http://127.0.0.1:5174/api/v1/auth/me",
+      "startTime": 906.6999999880791,
+      "responseEnd": 913.5,
+      "duration": 6.800000011920929,
+      "transferSize": 460,
+      "initiatorType": "fetch"
+    }
+  ]
+}

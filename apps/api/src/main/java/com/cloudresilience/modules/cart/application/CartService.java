@@ -3,6 +3,7 @@ package com.cloudresilience.modules.cart.application;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -19,8 +20,10 @@ public class CartService {
     public record CartSummary(int itemCount, long totalQuantity, BigDecimal subtotal, String currency) {}
 
     private final JdbcTemplate jdbc;
-    public CartService(JdbcTemplate jdbc) {
+    private final String defaultCurrency;
+    public CartService(JdbcTemplate jdbc, @Value("${app.commerce.default-currency:INR}") String defaultCurrency) {
         this.jdbc = jdbc;
+        this.defaultCurrency = defaultCurrency;
     }
 
     @Transactional
@@ -36,7 +39,10 @@ public class CartService {
 
     @Transactional
     public CartView add(UUID userId, UUID productId, int quantity) {
-        UUID cartId = findOrCreateAndLock(userId);
+        return addToCart(findOrCreateAndLock(userId), productId, quantity);
+    }
+
+    private CartView addToCart(UUID cartId, UUID productId, int quantity) {
         var products = jdbc.query("""
                 SELECT p.id,p.currency FROM products p JOIN categories c ON c.id=p.category_id
                 WHERE p.id=? AND p.status='ACTIVE' AND c.active FOR SHARE OF p,c
@@ -65,7 +71,10 @@ public class CartService {
 
     @Transactional
     public CartView update(UUID userId, UUID itemId, int quantity) {
-        UUID cartId = findOrCreateAndLock(userId);
+        return updateCart(findOrCreateAndLock(userId), itemId, quantity);
+    }
+
+    private CartView updateCart(UUID cartId, UUID itemId, int quantity) {
         int changed = jdbc.update("UPDATE cart_items SET quantity=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND cart_id=?",
                 quantity, itemId, cartId);
         if (changed == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cart item not found");
@@ -75,7 +84,10 @@ public class CartService {
 
     @Transactional
     public CartView remove(UUID userId, UUID itemId) {
-        UUID cartId = findOrCreateAndLock(userId);
+        return removeFromCart(findOrCreateAndLock(userId), itemId);
+    }
+
+    private CartView removeFromCart(UUID cartId, UUID itemId) {
         if (jdbc.update("DELETE FROM cart_items WHERE id=? AND cart_id=?", itemId, cartId) == 0)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cart item not found");
         touch(cartId);
@@ -84,10 +96,77 @@ public class CartService {
 
     @Transactional
     public CartView clear(UUID userId) {
-        UUID cartId = findOrCreateAndLock(userId);
+        return clearCart(findOrCreateAndLock(userId));
+    }
+
+    private CartView clearCart(UUID cartId) {
+        if (cartId == null) return view(null);
         jdbc.update("DELETE FROM cart_items WHERE cart_id=?", cartId);
         touch(cartId);
         return view(cartId);
+    }
+
+    @Transactional(readOnly = true)
+    public CartView getGuest(UUID key) {
+        return view(guestId(key, false));
+    }
+
+    @Transactional
+    public CartView addGuest(UUID key, UUID productId, int quantity) {
+        jdbc.update("INSERT INTO carts(id,guest_key) VALUES (?,?) ON CONFLICT (guest_key) DO NOTHING",
+                UUID.randomUUID(), key);
+        return addToCart(requireGuestCart(key), productId, quantity);
+    }
+
+    @Transactional
+    public CartView updateGuest(UUID key, UUID itemId, int quantity) {
+        return updateCart(requireGuestCart(key), itemId, quantity);
+    }
+
+    @Transactional
+    public CartView removeGuest(UUID key, UUID itemId) {
+        return removeFromCart(requireGuestCart(key), itemId);
+    }
+
+    @Transactional
+    public CartView clearGuest(UUID key) {
+        return clearCart(guestId(key, true));
+    }
+
+    @Transactional
+    public CartView mergeGuest(UUID userId, UUID guestKey) {
+        UUID guest = guestId(guestKey, true);
+        UUID customer = findOrCreateAndLock(userId);
+        if (guest == null) return view(customer);
+        // Rows on both carts are locked. Copy even unavailable items so they stay visible for review.
+        boolean overflow = Boolean.TRUE.equals(jdbc.queryForObject("""
+                SELECT EXISTS (
+                    SELECT 1 FROM cart_items source JOIN cart_items target ON target.product_id=source.product_id
+                    WHERE source.cart_id=? AND target.cart_id=? AND source.quantity+target.quantity>9999)
+                """, Boolean.class, guest, customer));
+        if (overflow) throw new ResponseStatusException(HttpStatus.CONFLICT, "Reduce cart quantities before merging");
+        jdbc.update("""
+                INSERT INTO cart_items(id,cart_id,product_id,quantity)
+                SELECT gen_random_uuid(),?,product_id,quantity FROM cart_items WHERE cart_id=?
+                ON CONFLICT (cart_id,product_id) DO UPDATE SET
+                    quantity=cart_items.quantity+excluded.quantity,updated_at=CURRENT_TIMESTAMP
+                """, customer, guest);
+        jdbc.update("UPDATE carts SET status='CLOSED',updated_at=CURRENT_TIMESTAMP WHERE id=?", guest);
+        jdbc.update("DELETE FROM cart_items WHERE cart_id=?", guest);
+        touch(customer);
+        return view(customer);
+    }
+
+    private UUID guestId(UUID key, boolean lock) {
+        if (key == null) return null;
+        String query = "SELECT id FROM carts WHERE guest_key=? AND status='ACTIVE'" + (lock ? " FOR UPDATE" : "");
+        return jdbc.query(query, rs -> rs.next() ? rs.getObject(1, UUID.class) : null, key);
+    }
+
+    private UUID requireGuestCart(UUID key) {
+        UUID cart = guestId(key, true);
+        if (cart == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Guest cart not found");
+        return cart;
     }
 
     private UUID findOrCreateAndLock(UUID userId) {
@@ -147,7 +226,7 @@ public class CartService {
     }
 
     private String defaultCurrency() {
-        return jdbc.query("SELECT currency FROM products ORDER BY sku LIMIT 1", rs -> rs.next() ? rs.getString(1).trim() : "USD");
+        return defaultCurrency;
     }
 
     private void touch(UUID cartId) { jdbc.update("UPDATE carts SET updated_at=CURRENT_TIMESTAMP WHERE id=?", cartId); }

@@ -1,0 +1,21 @@
+{
+  "verifiedAtUtc": "2026-12-07T03:25:51Z",
+  "environment": {
+    "api": "http://127.0.0.1:18082",
+    "database": "cloudresilience_closure",
+    "schema": "Flyway V24",
+    "redisContainer": "cloudresilience-closure-redis-1"
+  },
+  "procedure": "Stopped only the isolated candidate Redis container for approximately four seconds, queried the public catalog during the interruption, restarted Redis, then checked API health, catalog, and Redis PING.",
+  "result": {
+    "catalogProductsBefore": 304,
+    "catalogProductsDuringInterruption": 304,
+    "catalogProductsAfterRecovery": 304,
+    "apiStatusAfterRecovery": "UP",
+    "redisPingAfterRecovery": "PONG",
+    "restartToApiHealthySeconds": 0.209,
+    "primaryDatabaseTouched": false,
+    "customerMutation": false
+  },
+  "scopeLimit": "This drill verifies public API availability and Redis process recovery. It does not establish authenticated-session behavior during Redis loss, session persistence across the outage, formal RTO, or RPO."
+}

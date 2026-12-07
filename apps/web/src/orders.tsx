@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import './styles/routes-commerce.css'
-import { ApiError, cancelOrder, checkout, getAdminOrder, getAdminOrderSummary, getAdminOrders, getOrder, getOrders, updateOrderStatus, type Order, type OrderStatus, type OrderSummary, type ShippingAddress } from './api'
-import { useCart } from './cart-context'
+import { ApiError, cancelOrder, getCustomerReturns, getGuestOrder, getAdminOrder, getAdminOrderSummary, getAdminOrders, getOrder, getOrders, requestCustomerReturn, updateOrderStatus, type CustomerReturn, type CustomerReturnInput, type Order, type OrderStatus, type OrderSummary } from './api'
+import { useAuth } from './auth-context'
 import { Button } from './components/ui/Button'
 import { ConfirmDialog, ErrorPanel, OfflineNotice, RefreshBadge, SkeletonLines } from './components/commerce/CommerceStates'
 import { useOffline } from './components/commerce/useOffline'
 import { formatCurrency } from './lib/formatCurrency'
+import { GUEST_ORDER_ACCESS_KEY } from './lib/checkoutStorage'
+import { downloadDemoOrderSummary } from './lib/demoOrderSummary'
 
 const statuses: OrderStatus[] = ['PENDING_PAYMENT', 'CONFIRMED', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED', 'PAYMENT_FAILED']
 const money = formatCurrency
@@ -20,9 +22,16 @@ function ShipTo({ address }: { address: Order['shippingAddress'] }) {
   </address></section>
 }
 
+function DeliveryDetails({ order }: { order: Order }) {
+  if (order.deliveryMethod !== 'STANDARD_DEMO') return <section className="rc-delivery-details"><h2>Delivery</h2><p>Delivery method was not recorded for this historical order.</p></section>
+  return <section className="rc-delivery-details"><h2>Delivery</h2><p><strong>Standard delivery (demo)</strong></p>
+    <p>{order.deliveryEstimate ?? 'Sample estimate; not guaranteed.'}</p>
+    <p>Shipping: {money(order.shippingAmount, order.currency)}. No carrier service is connected.</p></section>
+}
+
 function OrderItems({ order }: { order: Order }) {
   return <div className="order-items rc-order-items">{order.items.map((item) => <article className="order-line rc-order-line" key={item.itemId}>
-    <div><strong>{item.productName}</strong><small>{item.sku} · {item.quantity} × {money(item.unitPrice, order.currency)}</small></div>
+    <div><strong>{item.productName}</strong><small>{item.sku} · {item.quantity} × {money(item.unitPrice, order.currency)}</small>{(item.discountAmount ?? 0) > 0 && <small>Allocated coupon discount −{money(item.discountAmount ?? 0, order.currency)}</small>}</div>
     <strong>{money(item.lineTotal, order.currency)}</strong>
   </article>)}</div>
 }
@@ -36,6 +45,92 @@ function OrderCard({ order }: { order: Order }) {
     <OrderItems order={order} />
     <div className="order-card-footer rc-order-card-footer"><span>{order.items.reduce((sum, item) => sum + item.quantity, 0)} items · {money(order.totalAmount, order.currency)}</span><Link to={`/orders/${order.id}`}>View order <span aria-hidden="true">→</span></Link></div>
   </article>
+}
+
+function OrderReturnPanel({ order }: { order: Order }) {
+  const { user } = useAuth()
+  const [returns, setReturns] = useState<CustomerReturn[]>([])
+  const [loading, setLoading] = useState(true)
+  const [pending, setPending] = useState(false)
+  const [reason, setReason] = useState('')
+  const [quantities, setQuantities] = useState<Record<string, number>>({})
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+  const [retryPayload, setRetryPayload] = useState<CustomerReturnInput | null>(null)
+  const requestKey = useRef<{ fingerprint: string; key: string } | null>(null)
+  const eligible = order.status === 'DELIVERED' && order.paymentStatus === 'SUCCEEDED'
+
+  useEffect(() => {
+    if (!user?.roles.includes('CUSTOMER')) return
+    let active = true
+    getCustomerReturns().then((rows) => { if (active) setReturns(rows.filter((item) => item.orderId === order.id)) })
+      .catch((failure: unknown) => { if (active && eligible) setError(failure instanceof Error ? failure.message : 'Return requests are unavailable.') })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [eligible, order.id, user?.id, user?.roles])
+
+  if (!user?.roles.includes('CUSTOMER')) return null
+  const alreadyRequested = returns.flatMap((item) => item.status === 'REJECTED' ? [] : item.items)
+    .reduce<Record<string, number>>((totals, item) => ({ ...totals, [item.orderItemId]: (totals[item.orderItemId] ?? 0) + item.quantity }), {})
+  const returnableItems = order.items.filter((item) => item.quantity > (alreadyRequested[item.itemId] ?? 0))
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (pending || !reason.trim()) return
+    const payload = retryPayload ?? {
+      reason: reason.trim(),
+      items: returnableItems.filter((item) => (quantities[item.itemId] ?? 0) > 0)
+        .map((item) => ({ orderItemId: item.itemId, quantity: quantities[item.itemId] })),
+    }
+    if (!payload.items.length) { setError('Select at least one item and quantity.'); return }
+    setPending(true); setError(''); setNotice('')
+    try {
+      const fingerprint = JSON.stringify({ orderId: order.id, payload })
+      if (requestKey.current?.fingerprint !== fingerprint)
+        requestKey.current = { fingerprint, key: crypto.randomUUID() }
+      const created = await requestCustomerReturn(order.id, requestKey.current.key, payload)
+      setReturns((current) => [created, ...current.filter((item) => item.id !== created.id)])
+      requestKey.current = null
+      setRetryPayload(null); setReason(''); setQuantities({}); setNotice('Your return request was sent. The status shown here will update after review.')
+    } catch (failure) {
+      const definitiveClientError = failure instanceof ApiError && failure.status >= 400 && failure.status < 500
+      if (definitiveClientError) { requestKey.current = null; setRetryPayload(null) }
+      else setRetryPayload(payload)
+      setError(failure instanceof Error
+        ? `${failure.message}${definitiveClientError ? '' : ' Retry this same request to avoid submitting it twice.'}`
+        : 'Your return request could not be confirmed. Retry this same request to avoid submitting it twice.')
+    }
+    finally { setPending(false) }
+  }
+
+  return <section className="rc-return-panel" aria-labelledby="return-panel-heading">
+    <h2 id="return-panel-heading">Returns</h2>
+    {error && <p role="alert" className="rc-form-error">{error}</p>}
+    {notice && <p role="status" className="rc-inline-notice">{notice}</p>}
+    {loading && <p role="status">Loading return activity…</p>}
+    {returns.map((item) => <article className="rc-return-record" key={item.id}>
+      <div><strong>{pretty(item.status)}</strong><small>Requested {new Date(item.requestedAt).toLocaleDateString()}</small></div>
+      <p>{item.reason}</p>
+      <ul>{item.items.map((line) => <li key={line.orderItemId}>{line.productName} · {line.quantity}{line.refundAmount > 0 ? ` · ${money(line.refundAmount, order.currency)} simulated refund` : ''}</li>)}</ul>
+      {item.resolutionReason && <p>{item.resolutionReason}</p>}
+    </article>)}
+    {eligible && (returnableItems.length > 0 ? <form className="rc-return-form" onSubmit={(event) => void submit(event)}>
+      <p>Request a return for a delivered order. Refunds are simulated and reviewed before processing.</p>
+      <fieldset disabled={pending || retryPayload !== null}><legend>Select items and quantities</legend>
+        {returnableItems.map((item) => {
+          const remaining = item.quantity - (alreadyRequested[item.itemId] ?? 0)
+          return <label className="rc-return-item" key={item.itemId}>
+            <span>{item.productName}<small>{remaining} eligible</small></span>
+            <input aria-label={`Return quantity for ${item.productName}`} type="number" min="0" max={remaining} value={quantities[item.itemId] ?? 0} onChange={(event) => setQuantities((current) => ({ ...current, [item.itemId]: Math.min(remaining, Math.max(0, Number(event.target.value) || 0)) }))} />
+          </label>
+        })}
+      </fieldset>
+      <label htmlFor="return-reason">Reason for return</label>
+      <textarea id="return-reason" maxLength={1000} required disabled={pending || retryPayload !== null} value={reason} onChange={(event) => setReason(event.target.value)} />
+      <Button type="submit" variant="secondary" disabled={pending}>{pending ? 'Sending request…' : retryPayload ? 'Retry return request' : 'Request return'}</Button>
+    </form> : <p>All eligible quantities are already included in return requests.</p>)}
+    {!eligible && returns.length === 0 && !loading && <p>Return requests become available after a paid order is delivered.</p>}
+  </section>
 }
 
 export function OrderHistoryPage() {
@@ -116,11 +211,12 @@ export function OrderDetailPage() {
 
   async function copyOrderNumber() {
     if (!order) return
-    if (navigator.clipboard?.writeText) {
+    try {
+      if (!navigator.clipboard) throw new Error('Clipboard unavailable')
       await navigator.clipboard.writeText(order.orderNumber)
       setNotice('Order number copied.')
-    } else {
-      setNotice('Copy is not available in this browser.')
+    } catch {
+      setNotice('Select the order number above to copy it manually.')
     }
   }
 
@@ -156,6 +252,8 @@ export function OrderDetailPage() {
       </div>
       <OrderItems order={order} />
       <ShipTo address={order.shippingAddress} />
+      <DeliveryDetails order={order} />
+      {order.couponCode && <p>Demo promotion {order.couponCode} applied.</p>}
       <dl className="order-totals rc-order-totals">
         <div><dt>Subtotal</dt><dd>{money(order.subtotal, order.currency)}</dd></div>
         <div><dt>Discount</dt><dd>−{money(order.discountAmount, order.currency)}</dd></div>
@@ -165,11 +263,13 @@ export function OrderDetailPage() {
       </dl>
       {order.status === 'PAYMENT_FAILED' && <p className="planned-banner rc-notice">Simulated payment did not complete. No money was charged. Review your cart to start a new checkout.</p>}
       <div className="rc-order-actions">
+        <Button variant="secondary" size="sm" disabled={order.id !== id} onClick={() => downloadDemoOrderSummary(order)}>Download demo order summary</Button>
         {checkedOut && <Button variant="secondary" size="sm" onClick={() => void copyOrderNumber()}>Copy order number</Button>}
         {cancellable && <Button variant="danger" size="sm" disabled={pending} onClick={() => setDialogOpen(true)}>Cancel order</Button>}
       </div>
     </section>
     <section className="order-timeline rc-order-timeline"><h2>Status history</h2>{order.history.map((event) => <article key={event.eventId}><span className="rc-timeline-dot" aria-hidden="true" /><div><strong>{pretty(event.toStatus)}</strong><small>{new Date(event.createdAt).toLocaleString()}{event.reason ? ` · ${event.reason}` : ''}</small></div></article>)}</section>
+    <OrderReturnPanel order={order} />
     <ConfirmDialog open={dialogOpen} label="Confirm order cancellation" title="Cancel this order?"
       description={<><p>Only confirmed orders can be cancelled before processing. Payment is simulated; cancellation does not issue a real refund.</p></>}
       confirmLabel="Cancel order" requireReason reasonLabel="Cancellation reason" pending={pending}
@@ -178,93 +278,83 @@ export function OrderDetailPage() {
   </div>
 }
 
-export function CheckoutPage() {
-  const { cart, loading, error: cartError, refresh } = useCart()
-  const offline = useOffline()
-  const navigate = useNavigate()
-  const [pending, setPending] = useState(false)
+
+
+export function GuestOrderAccessPage() {
+  const location = useLocation()
+  const routeState = location.state as { accessToken?: string; order?: Order } | null
+  const [token, setToken] = useState(() => {
+    if (routeState?.accessToken && /^[A-Za-z0-9_-]{43}$/.test(routeState.accessToken)) return routeState.accessToken
+    try { return sessionStorage.getItem(GUEST_ORDER_ACCESS_KEY) ?? '' } catch { return '' }
+  })
+  const [entry, setEntry] = useState(token)
+  const [order, setOrder] = useState<Order | null>(routeState?.order ?? null)
+  const [loading, setLoading] = useState(Boolean(token) && !routeState?.order)
   const [error, setError] = useState('')
-  const pendingRef = useRef(false)
-  const idempotencyKey = useRef('')
+  const [copied, setCopied] = useState(false)
 
-  const addressForm = useRef<HTMLFormElement>(null)
-  async function submit() {
-    const form = addressForm.current
-    if (!form || !form.reportValidity()) return
-    const fields = new FormData(form)
-    const field = (name: keyof ShippingAddress) => String(fields.get(name) ?? '').trim()
-    const address: ShippingAddress = {
-      recipient: field('recipient'), line1: field('line1'), line2: field('line2'), city: field('city'),
-      region: field('region'), postalCode: field('postalCode'), countryCode: field('countryCode').toUpperCase(),
-    }
-    if (!cart?.items.length || pendingRef.current) return
-    pendingRef.current = true
-    setPending(true)
+  useEffect(() => {
+    if (!token || order) return undefined
+    let active = true
+    void getGuestOrder(token).then((value) => { if (active) setOrder(value) })
+      .catch((failure: unknown) => {
+        if (!active) return
+        setError(failure instanceof ApiError && failure.status === 404
+          ? 'This order could not be found with that access code. Check the code and try again.'
+          : 'We could not reach the order service. Check your connection and retry with the same access code.')
+      })
+      .finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [order, token])
+
+  function openOrder(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const value = entry.trim()
+    if (!/^[A-Za-z0-9_-]{43}$/.test(value)) { setError('Enter the 43-character private order access code.'); return }
+    setOrder(null)
     setError('')
-    if (!idempotencyKey.current) {
-      idempotencyKey.current = globalThis.crypto?.randomUUID?.() ?? `checkout-${Date.now()}-${Math.random().toString(36).slice(2)}`
-    }
-    const key = idempotencyKey.current
+    setLoading(true)
+    setToken(value)
+    try { sessionStorage.setItem(GUEST_ORDER_ACCESS_KEY, value) } catch { /* Keep the code in memory for this page view. */ }
+  }
+
+  async function copyAccessCode() {
     try {
-      const order = await checkout(cart.items.map(({ productId, quantity }) => ({ productId, quantity })), key, address)
-      await refresh()
-      navigate(`/orders/${order.id}`, { replace: true, state: { checkoutComplete: true } })
-    } catch (failure) {
-      // A corrected retry must be a new attempt, so rotate the key after any failure.
-      idempotencyKey.current = ''
-      setError(failure instanceof Error ? `${failure.message} Your cart has not been ordered.` : 'Your cart has not been ordered. Checkout could not be completed.')
-    } finally {
-      pendingRef.current = false
-      setPending(false)
-    }
+      await navigator.clipboard.writeText(token)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1800)
+    } catch { setError('Copy is unavailable in this browser. Select and copy the access code below.') }
   }
 
-  function newAttempt() {
-    idempotencyKey.current = ''
+  function forgetAccess() {
+    setToken('')
+    setOrder(null)
+    setEntry('')
     setError('')
+    try { sessionStorage.removeItem(GUEST_ORDER_ACCESS_KEY) } catch { /* Storage is optional. */ }
   }
 
-  if (loading && !cart) return <div className="page-content orders-page rc-detail" data-testid="checkout-loading"><p role="status">Loading checkout…</p><SkeletonLines rows={5} testId="checkout-skeleton" /></div>
-  if (cartError && !cart) return <div className="page-content orders-page rc-detail"><h1>Cart unavailable</h1><ErrorPanel message={cartError} testId="checkout-cart-error" onRetry={() => void refresh()} /></div>
-  if (!cart?.items.length) return <div className="page-content orders-page rc-empty-page" data-testid="checkout-empty"><h1>Nothing to check out</h1><p>Your cart is empty. Add items before starting checkout.</p><Link className="button-link" to="/catalog">Browse catalog</Link></div>
-
-  return <div className="page-content orders-page rc-checkout" data-testid="checkout-page">
-    <Link className="back-link rc-back-link" to="/cart"><span aria-hidden="true">←</span> Back to cart</Link>
-    {offline && <OfflineNotice onRetry={() => void submit()} />}
-    <header className="rc-page-heading"><span className="eyebrow">SECURE CHECKOUT</span><h1>Review and place order</h1><p className="page-lead">Prices and stock are verified by the server. This checkout uses a simulated payment; no real payment details or charges are involved.</p></header>
-    <p className="rc-simulated-notice"><strong>Simulated payment: no real charge.</strong> No payment details are collected.</p>
-    {error && <div role="alert" data-testid="checkout-error">
-      <p>{error}</p>
-      <div className="rc-inline-actions"><Button variant="secondary" size="sm" onClick={() => void submit()}>Retry</Button><Button variant="ghost" size="sm" onClick={newAttempt}>New attempt</Button></div>
-    </div>}
-    <section className="rc-checkout-assurance" aria-label="Checkout safeguards">
-      <div><span className="rc-source-dot" aria-hidden="true" /><strong>Server-verified</strong><p>Stock and prices are rechecked by the API when the order is placed.</p></div>
-      <div><span className="rc-source-dot" aria-hidden="true" /><strong>One key per attempt</strong><p>A fresh idempotency key is created for each submission; New attempt starts over explicitly.</p></div>
-      <div><span className="rc-source-dot" aria-hidden="true" /><strong>Simulated only</strong><p>No payment details are collected and no charge is made.</p></div>
-    </section>
-    <form ref={addressForm} id="checkout-shipping" className="order-detail-card rc-order-card"
-      onSubmit={(event) => { event.preventDefault(); void submit() }}>
-      <fieldset disabled={pending}><legend>Shipping address</legend>
-        <label>Recipient name<input name="recipient" autoComplete="shipping name" maxLength={120} required pattern=".*\S.*" /></label>
-        <label>Street address<input name="line1" autoComplete="shipping address-line1" maxLength={200} required pattern=".*\S.*" /></label>
-        <label>Apartment or suite (optional)<input name="line2" autoComplete="shipping address-line2" maxLength={200} /></label>
-        <label>City<input name="city" autoComplete="shipping address-level2" maxLength={100} required pattern=".*\S.*" /></label>
-        <label>State or region (optional)<input name="region" autoComplete="shipping address-level1" maxLength={100} /></label>
-        <label>Postal code<input name="postalCode" autoComplete="shipping postal-code" maxLength={20} required pattern=".*\S.*" /></label>
-        <label>Two-letter country code<input name="countryCode" autoComplete="shipping country" maxLength={2} required pattern="[A-Za-z]{2}" /></label>
-      </fieldset>
-    </form>
-    <section className="order-detail-card rc-order-card" aria-busy={pending}>
-      <div className="order-items rc-order-items">{cart.items.map((item) => <article className="order-line rc-order-line" key={item.itemId}>
-        <div><strong>{item.name}</strong><small>{item.sku} · {item.quantity} × {money(item.unitPrice, item.currency)}</small>{(!item.productAvailable || item.availableQuantity < item.quantity) && <small className="availability-warning">Availability will be verified at checkout.</small>}</div>
-        <strong>{money(item.lineTotal, item.currency)}</strong>
-      </article>)}</div>
-      <div className="checkout-total rc-checkout-total"><strong>Current estimated total</strong><strong>{money(cart.subtotal, cart.currency)}</strong></div>
-      <p className="field-hint rc-field-hint">The amount is calculated from the current catalog at checkout. Taxes, discounts, and shipping are currently zero.</p>
-      {pending && <p role="status" className="rc-refresh">Checking stock and simulating payment…</p>}
-      <Button disabled={pending} type="submit" form="checkout-shipping">{pending ? 'Processing simulated payment…' : `Place order · ${money(cart.subtotal, cart.currency)}`}</Button>
-    </section>
-  </div>
+  return <main className="page-content orders-page rc-detail" data-testid="guest-order-access">
+    <Link className="back-link rc-back-link" to="/catalog">Continue shopping</Link>
+    <header className="rc-page-heading"><span className="eyebrow">GUEST ORDER</span><h1>{order ? 'Your order is confirmed' : 'Access a guest order'}</h1>
+      <p className="page-lead">Payments are simulated for this demo storefront. No real charge was made.</p></header>
+    {loading && <p role="status">Loading your order…</p>}
+    {error && <p role="alert">{error}</p>}
+    {order ? <section className="order-detail-card rc-order-card" aria-label="Guest order confirmation">
+      <p className="eyebrow" data-testid="guest-order-number">{order.orderNumber}</p><h2>Order placed</h2>
+      <OrderItems order={order} />
+      <DeliveryDetails order={order} />
+      {order.couponCode && <p role="status">Demo promotion {order.couponCode} applied.</p>}
+      <div className="checkout-total rc-checkout-total"><strong>Total</strong><strong>{money(order.totalAmount, order.currency)}</strong></div>
+      <p>Keep this private code to access your order again. Anyone with the code can view this order.</p>
+      <label>Private order access code<input readOnly value={token} aria-label="Private order access code" /></label>
+      <div className="rc-inline-actions"><Button variant="secondary" onClick={() => void copyAccessCode()}>{copied ? 'Copied' : 'Copy access code'}</Button><Button variant="ghost" onClick={forgetAccess}>Forget on this device</Button></div>
+      <p className="field-hint">The code is not included in the page address. It is saved only for this browser tab.</p>
+    </section> : !loading && <form className="order-detail-card rc-order-card" onSubmit={openOrder}>
+      <label>Private order access code<input value={entry} onChange={(event) => setEntry(event.target.value)} autoComplete="off" minLength={43} maxLength={43} required /></label>
+      <Button type="submit">View order</Button>
+    </form>}
+  </main>
 }
 
 function readAdminFilters(params: URLSearchParams) {
@@ -435,6 +525,7 @@ export function AdminOrderDetailPage() {
       <p>{pretty(order.status)} · {money(order.totalAmount, order.currency)}</p>
       <OrderItems order={order} />
       <ShipTo address={order.shippingAddress} />
+      <DeliveryDetails order={order} />
       <section className="order-timeline rc-order-timeline"><h2>Status history</h2>{order.history.map((event) => <p key={event.eventId}>{pretty(event.toStatus)} · {new Date(event.createdAt).toLocaleString()}</p>)}</section>
     </>}
   </div>

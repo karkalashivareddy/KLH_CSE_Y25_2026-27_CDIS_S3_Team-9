@@ -25,4 +25,20 @@ describe('route metadata', () => {
     render(<MemoryRouter initialEntries={['/does-not-exist']}><MetaProbe /></MemoryRouter>)
     expect(document.title).toBe('Page not found — CloudResilience')
   })
+
+  it.each([
+    ['/collections/workspace-edit', 'Curated collections — CloudResilience'],
+    ['/journal', 'The AURORA Journal — CloudResilience'],
+  ])('provides useful metadata for discovery route %s', (path, title) => {
+    render(<MemoryRouter initialEntries={[path]}><MetaProbe /></MemoryRouter>)
+    expect(document.title).toBe(title)
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toContain(path)
+  })
+
+  it('uses the article identity for journal story metadata', () => {
+    render(<MemoryRouter initialEntries={['/journal/a-slower-first-page']}><MetaProbe /></MemoryRouter>)
+    expect(document.title).toBe('A Slower First Page — The AURORA Journal — CloudResilience')
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain('A Slower First Page')
+    expect(document.querySelector('meta[property="og:url"]')?.getAttribute('content')).toContain('/journal/a-slower-first-page')
+  })
 })

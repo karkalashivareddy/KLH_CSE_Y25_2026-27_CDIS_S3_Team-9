@@ -1,9 +1,15 @@
-import { merchandiseImage } from './lib/merchandiseImage'
+import { HomeCampaign } from './components/commerce/HomeCampaign'
+import { CompareProduct, CompareTray } from './components/commerce/ProductComparison'
+import { ProductReviewsSection } from './components/commerce/ProductReviews'
+import { productMedia } from './lib/merchandiseImage'
+import { clearViewedProducts, readRecentlyViewed, rememberProduct } from './lib/recentlyViewed'
+import { clearAccountWishlistCache, loadAccountWishlist, notifyWishlistChange, readAccountWishlistCache, readWishlistProductIds, setWishlistItem, updateAccountWishlistCache, wishlistStorageKey } from './lib/wishlist'
 import { formatCurrency } from './lib/formatCurrency'
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { createPortal } from 'react-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import './styles/routes-commerce.css'
-import { ApiError, adjustInventory, createCategory, createProduct, getAdminCategories, getAdminProducts, getCategories, getInventory, getProduct, getProducts, initializeInventory, releaseInventory, reserveInventory, updateCategory, updateProduct, updateProductStatus, type Category, type Product, type ProductPage } from './api'
+import { ApiError, adjustInventory, createCategory, createProduct, getAdminCategories, getAdminProducts, getCategories, getInventory, getProduct, getProductVariants, getProducts, getWishlist, initializeInventory, removeWishlistProduct, releaseInventory, reserveInventory, saveWishlistProduct, updateCategory, updateProduct, updateProductStatus, type Category, type Product, type ProductPage, type ProductVariant, type ProductVariantGroup } from './api'
 import { useAuth } from './auth-context'
 import { useCart } from './cart-context'
 import { Button } from './components/ui/Button'
@@ -13,8 +19,24 @@ import { useOffline } from './components/commerce/useOffline'
 
 type SortField = 'name' | 'price'
 type Direction = 'asc' | 'desc'
-const featuredDepartmentSlugs = ['audio', 'technology-computing', 'workspace-desk', 'travel', 'everyday-carry', 'fitness-lifestyle']
-const featuredProductSkus = ['CR-DESK-MAT', 'CR-DESK-TRAY', 'CR-TRAVEL-POUCH', 'CR-TRAVEL-TOTE']
+const departmentScenes: Array<[string, string]> = [
+  ['audio', '/images/stock/headphones-studio-white.webp'],
+  ['technology', '/images/editorial/aurora-technology-1200.webp'],
+  ['workspace', '/images/editorial/aurora-workspace-1200.webp'],
+  ['travel essentials', '/images/stock/travel-packing-cubes.webp'],
+  ['travel', '/images/editorial/aurora-travel-1200.webp'],
+  ['home', '/images/editorial/aurora-home-1200.webp'],
+  ['creative', '/images/stock/creative-organized-desk.webp'],
+  ['desk accessories', '/images/stock/workspace-accessories.webp'],
+  ['desk', '/images/stock/workspace-accessories.webp'],
+  ['everyday', '/images/stock/wallet-card-holder.webp'],
+  ['stationery', '/images/stock/workspace-stationery.webp'],
+  ['drinkware', '/images/stock/drinkware-bottle.webp'],
+  ['mobile', '/images/stock/phone-stand.webp'],
+  ['lighting', '/images/stock/desk-lamp.webp'],
+  ['fitness', '/images/stock/yoga-mat.webp'],
+  ['creative', '/images/stock/creative-organized-desk.webp'],
+]
 type InventoryData = Awaited<ReturnType<typeof getInventory>>
 type FormErrors = Record<string, string>
 
@@ -32,28 +54,83 @@ function readFilters(params: URLSearchParams) {
   }
 }
 
-function ProductImage({ product, detail = false }: { product: Product; detail?: boolean }) {
+function safeProductImageUrl(value?: string) {
+  if (!value) return undefined
+  if (value.startsWith('/') && !value.startsWith('//')) return value
+  try { return new URL(value).origin === window.location.origin ? value : undefined } catch { return undefined }
+}
+
+function ProductImage({ product, detail = false, priority = false }: { product: Product; detail?: boolean; priority?: boolean }) {
   const [failed, setFailed] = useState(false)
 
   // Only approved photography mapped to the exact SKU is shown. Catalog SVGs
   // currently contain generic demo artwork; treating those as product photos
   // would misrepresent the items. Missing photography remains explicit.
-  const image = merchandiseImage(product.sku)
-  if (image && !failed) {
-    return <img className={detail ? 'rc-detail-image' : 'rc-card-image'} src={image} alt={`${product.name}`} width="640" height="640" loading="lazy" decoding="async" onError={() => setFailed(true)} />
+  const media = productMedia(product.sku)
+  if (media && !failed) {
+    const label = media.status === 'licensed-product-type-photo' ? 'Product-type photo' : media.status === 'generated-concept-photo' ? 'Generated concept photo' : 'Demo image'
+    return <figure className={`rc-product-photo${detail ? ' rc-product-photo-detail' : ''}`} data-media-status={media.status}>
+      <img className={detail ? 'rc-detail-image' : 'rc-card-image'} src={media.primary} srcSet={media.srcSet} sizes={detail ? '(max-width: 900px) 100vw, 58vw' : '(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 25vw'} alt={media.alt} width={media.width} height={media.height} loading={priority || detail ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'low'} decoding="async" onError={() => setFailed(true)} />
+      <figcaption>{label}</figcaption>
+    </figure>
   }
+    // The API's legacy image_url points at generic catalog SVG concepts. Prefer
+    // the reviewed SKU media manifest above and only use an API image when it
+    // is a raster asset; this prevents a generic SVG from masking real media.
+    const apiImage = safeProductImageUrl(product.image_url)
+    if (apiImage && !failed && !/\.svg(?:$|[?#])/i.test(apiImage)) return <figure className={`rc-product-photo${detail ? ' rc-product-photo-detail' : ''}`}>
+      <img className={detail ? 'rc-detail-image' : 'rc-card-image'} src={apiImage} alt={`${product.name} product image`} width="800" height="1000" loading={priority || detail ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'low'} decoding="async" onError={() => setFailed(true)} />
+      <figcaption>Catalog product image</figcaption>
+    </figure>
   return <ProductPlaceholder label={product.name} sku={product.sku} compact={!detail} />
+}
+
+function ProductGallery({ product }: { product: Product }) {
+  const [zoomOpen, setZoomOpen] = useState(false)
+  const closeButton = useRef<HTMLButtonElement>(null)
+  const media = productMedia(product.sku)
+
+  useEffect(() => {
+    if (!zoomOpen) return undefined
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeButton.current?.focus()
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setZoomOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = previousOverflow
+      previous?.focus()
+    }
+  }, [zoomOpen])
+
+  return <div className="rc-product-gallery">
+    <ProductImage key={product.id} product={product} detail />
+    {media && <button type="button" className="rc-gallery-zoom" onClick={() => setZoomOpen(true)} aria-label={`View larger image of ${product.name}`}>
+      <span aria-hidden="true">⌕</span> View image
+    </button>}
+    {zoomOpen && media && createPortal(<div className="rc-gallery-lightbox" role="dialog" aria-modal="true" aria-label={`Product image: ${product.name}`} onKeyDown={(event) => { if (event.key === 'Tab') event.preventDefault() }} onMouseDown={(event) => { if (event.target === event.currentTarget) setZoomOpen(false) }}>
+      <div className="rc-gallery-lightbox-panel">
+        <button ref={closeButton} type="button" className="rc-gallery-close" onClick={() => setZoomOpen(false)} aria-label="Close product image">×</button>
+        <img src={media.primary} alt={media.alt} width={media.width} height={media.height} />
+        <p>{product.name} <span>· {media.status === 'licensed-product-type-photo' ? 'Product-type photograph' : 'Generated concept photograph'}</span></p>
+      </div>
+    </div>, document.body)}
+  </div>
 }
 
 function customerDescription(product: Product) {
   const description = product.description ?? product.short_description ?? ''
   if (description.toLowerCase().includes('fictional cloudresilience demo design')) {
-    return 'Product details such as materials, dimensions and compatibility have not been provided.'
+    return 'A fictional catalog concept used in this CloudResilience storefront demonstration.'
   }
-  return description
+  return description || 'Catalog information is limited to the details shown below.'
 }
 
-export function CatalogPage({ storefront = false }: { storefront?: boolean } = {}) {
+export function CatalogPage({ storefront = false, omitCampaign = false }: { storefront?: boolean; omitCampaign?: boolean } = {}) {
   const { user } = useAuth()
   const offline = useOffline()
   const [params, setParams] = useSearchParams()
@@ -63,14 +140,21 @@ export function CatalogPage({ storefront = false }: { storefront?: boolean } = {
   const [categories, setCategories] = useState<Category[]>([])
   const [categoriesError, setCategoriesError] = useState('')
   const [page, setPage] = useState<ProductPage | null>(null)
-  const [featuredProducts, setFeaturedProducts] = useState<Product[]>([])
-  const [featuredLoading, setFeaturedLoading] = useState(storefront)
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [error, setError] = useState('')
   const [retryToken, setRetryToken] = useState(0)
+  const [filtersOpen, setFiltersOpen] = useState(() => window.matchMedia('(min-width: 1000px)').matches)
   const hasData = useRef(false)
   const revealRoot = useRef<HTMLDivElement>(null)
+  const featuredRail = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1000px)')
+    const update = () => setFiltersOpen(media.matches)
+    media.addEventListener?.('change', update)
+    return () => media.removeEventListener?.('change', update)
+  }, [])
 
   useEffect(() => {
     void Promise.resolve().then(() => {
@@ -92,7 +176,7 @@ export function CatalogPage({ storefront = false }: { storefront?: boolean } = {
     let active = true
     if (hasData.current) setRefreshing(true)
     else setLoading(true)
-    getProducts({ size: storefront ? 8 : 12, minPrice: filters.minPrice, maxPrice: filters.maxPrice, availableOnly: filters.availableOnly, page: filters.page, sort: filters.sort, direction: filters.direction, q: filters.q || undefined, categoryId: filters.categoryId || undefined })
+    getProducts({ size: storefront ? 8 : 24, minPrice: filters.minPrice, maxPrice: filters.maxPrice, availableOnly: filters.availableOnly, page: filters.page, sort: filters.sort, direction: filters.direction, q: filters.q || undefined, categoryId: filters.categoryId || undefined })
       .then((result) => {
         if (!active) return
         setPage(result)
@@ -107,21 +191,6 @@ export function CatalogPage({ storefront = false }: { storefront?: boolean } = {
       })
     return () => { active = false }
   }, [filters.minPrice, filters.maxPrice, filters.availableOnly, filters.sort, filters.direction, filters.page, filters.q, filters.categoryId, retryToken, storefront])
-
-  useEffect(() => {
-    if (!storefront) return undefined
-    let active = true
-    void Promise.all(featuredProductSkus.map(sku => getProducts({ q: sku, size: 1 })))
-      .then(results => {
-        if (!active) return
-        const exactSkuProducts = results.map(result => result.content.find(product => featuredProductSkus.includes(product.sku) && merchandiseImage(product.sku)))
-          .filter((product): product is Product => Boolean(product))
-        setFeaturedProducts(exactSkuProducts)
-      })
-      .catch(() => { if (active) setFeaturedProducts([]) })
-      .finally(() => { if (active) setFeaturedLoading(false) })
-    return () => { active = false }
-  }, [storefront, retryToken])
 
   useEffect(() => {
     const root = revealRoot.current
@@ -147,7 +216,32 @@ export function CatalogPage({ storefront = false }: { storefront?: boolean } = {
       delete root.dataset.revealReady
       targets.forEach(target => target.classList.remove('is-revealed'))
     }
-  }, [storefront, categories.length, page?.content.length, featuredProducts.length])
+  }, [storefront, categories.length, page?.content.length])
+
+  useEffect(() => {
+    const root = revealRoot.current
+    if (storefront || !root) return undefined
+    const cards = [...root.querySelectorAll<HTMLElement>('.rc-product-card')]
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off'
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      cards.forEach(card => card.classList.add('is-product-revealed'))
+      return undefined
+    }
+    root.dataset.productRevealReady = 'true'
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('is-product-revealed')
+        observer.unobserve(entry.target)
+      })
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' })
+    cards.forEach(card => observer.observe(card))
+    return () => {
+      observer.disconnect()
+      delete root.dataset.productRevealReady
+      cards.forEach(card => card.classList.remove('is-product-revealed'))
+    }
+  }, [storefront, page?.page, page?.content.length])
 
   const products = page?.content ?? []
 
@@ -171,19 +265,30 @@ export function CatalogPage({ storefront = false }: { storefront?: boolean } = {
     writeFilters({ q: '', categoryId: '', minPrice: '', maxPrice: '', availableOnly: false, page: 0 })
   }
 
-  const visibleProducts = storefront ? featuredProducts : products
+  function scrollFeatured(direction: -1 | 1) {
+    const rail = featuredRail.current
+    if (!rail) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'off'
+    rail.scrollBy({ left: direction * Math.max(280, rail.clientWidth * 0.72), behavior: reduced ? 'auto' : 'smooth' })
+  }
+
+  const visibleProducts = products
 
   return <div ref={revealRoot} className={`page-content catalog-page rc-catalog ${storefront ? "store-home" : "shop-listing"}`} data-testid="catalog-page">
+    {!storefront && <CompareTray />}
     {storefront ? <>
-      <section className="home-campaign" aria-labelledby="home-title">
-        <div className="home-campaign-image"><img src="/images/hero/aurora-studio-1200.webp" srcSet="/images/hero/aurora-studio-640.webp 640w, /images/hero/aurora-studio-1200.webp 1200w" sizes="(max-width: 600px) calc(100vw - 40px), 55vw" width="1200" height="800" fetchPriority="high" alt="A canvas tote, travel pouch, wooden desk tray and felt desk mat arranged on a sage tabletop" /><span className="campaign-index">AURORA SIGNATURE · WORK & EVERYDAY</span></div>
-        <div className="home-campaign-copy"><span className="home-kicker"><i aria-hidden="true"/> AURORA SIGNATURE</span><h1 id="home-title">Make room<br/>for <em>better.</em></h1><p>A considered edit of everyday essentials for work, travel and home.</p><div className="home-actions"><Link className="home-primary-cta" to="/catalog">Explore the collection <span aria-hidden="true">↗</span></Link><a className="home-text-cta" href="#home-departments">Explore departments <span aria-hidden="true">↓</span></a></div><div className="home-campaign-foot"><span>WORK · TRAVEL · HOME</span>{page && categories.length > 0 && <span>{page.totalElements.toLocaleString()} products · {categories.length} departments</span>}</div></div>
+      {!omitCampaign && <HomeCampaign />}
+      {categories.length > 0 && <section className="home-departments" id="home-departments" aria-labelledby="departments-title" data-reveal data-atmosphere="sage"><div className="home-section-heading"><div><span className="home-kicker">A GOOD PLACE TO BEGIN</span><h2 id="departments-title">Find your <em>everyday.</em></h2></div><Link to="/catalog">View all {categories.length} departments <span aria-hidden="true">↗</span></Link></div><nav className="department-cards" aria-label="Shop by department">{categories.map((category,index) => { const label=category.name.toLowerCase(); const scene=departmentScenes.find(([keyword])=>label.includes(keyword))?.[1] ?? '/images/stock/workspace-accessories.webp'; return <Link className={`department-card department-card-${index + 1}`} key={category.id} to={`/catalog?categoryId=${category.id}`}><img src={scene} alt="" loading="lazy" fetchPriority="low" width="640" height="480"/><span className="department-card-shade"/><span className="department-card-copy"><small>{String(index + 1).padStart(2, '0')} / DEPARTMENT</small><strong>{category.name}</strong><b>Explore <span aria-hidden="true">↗</span></b></span></Link> })}</nav></section>}
+      <section className="home-story-band" aria-label="A considered edit for work, travel and home" data-reveal data-atmosphere="sand">
+        <article className="home-story-card home-story-work"><img src="/images/editorial/aurora-workspace-1200.webp" srcSet="/images/editorial/aurora-workspace-640.webp 640w, /images/editorial/aurora-workspace-1200.webp 1200w" sizes="(max-width: 600px) 100vw, 33vw" alt="A calm modern workspace with a deep-green desk mat, walnut laptop stand and tray" loading="lazy" width="1200" height="800"/><div><span>01 · WORK</span><h2>Make space<br/>for good work.</h2><Link to={`/catalog?categoryId=${categories.find(c => /workspace|desk/i.test(c.name))?.id ?? ''}`}>Explore the workspace <b aria-hidden="true">↗</b></Link></div></article>
+        <article className="home-story-card home-story-travel"><img src="/images/editorial/aurora-travel-1200.webp" srcSet="/images/editorial/aurora-travel-640.webp 640w, /images/editorial/aurora-travel-1200.webp 1200w" sizes="(max-width: 600px) 100vw, 33vw" alt="An olive canvas weekender with leather handles in warm late-afternoon light" loading="lazy" width="1200" height="800"/><div><span>02 · TRAVEL</span><h2>Carry less.<br/>Go further.</h2><Link to={`/catalog?categoryId=${categories.find(c => /travel/i.test(c.name))?.id ?? ''}`}>Explore travel <b aria-hidden="true">↗</b></Link></div></article>
+        <article className="home-story-card home-story-home"><img src="/images/editorial/aurora-home-1200.webp" srcSet="/images/editorial/aurora-home-640.webp 640w, /images/editorial/aurora-home-1200.webp 1200w" sizes="(max-width: 600px) 100vw, 33vw" alt="An ivory and pale-oak home entry with a ceramic key tray, woven catch-all and folded linen" loading="lazy" width="1200" height="800"/><div><span>03 · HOME</span><h2>Find a little<br/>more room.</h2><Link to={`/catalog?categoryId=${categories.find(c => /home/i.test(c.name))?.id ?? ''}`}>Explore home <b aria-hidden="true">↗</b></Link></div></article>
       </section>
-      {categories.length > 0 && <section className="home-departments" id="home-departments" aria-labelledby="departments-title" data-reveal><div className="home-section-heading"><div><span className="home-kicker">A GOOD PLACE TO BEGIN</span><h2 id="departments-title">Find your <em>everyday.</em></h2></div><Link to="/catalog">View all departments <span aria-hidden="true">↗</span></Link></div><nav className="department-cards" aria-label="Shop by department">{categories.filter(category => featuredDepartmentSlugs.includes(category.slug)).sort((a,b) => featuredDepartmentSlugs.indexOf(a.slug) - featuredDepartmentSlugs.indexOf(b.slug)).map((category,index) => { const label=category.name.toLowerCase(); const scene=label.includes('audio')?'/images/stock/headphones-studio-white.webp':label.includes('technology')?'/images/photography/desk-tech.webp':label.includes('travel')?'/images/stock/travel-backpack-black.webp':label.includes('home')?'/images/stock/home-organizer-drawer.webp':label.includes('everyday')?'/images/stock/wallet-card-holder.webp':label.includes('stationery')?'/images/stock/workspace-stationery.webp':label.includes('drinkware')?'/images/stock/drinkware-bottle.webp':label.includes('mobile')?'/images/stock/phone-stand.webp':label.includes('lighting')?'/images/stock/desk-lamp.webp':label.includes('fitness')?'/images/stock/yoga-mat.webp':label.includes('creative')?'/images/stock/creative-organized-desk.webp':'/images/stock/workspace-accessories.webp'; return <Link className={`department-card department-card-${index + 1}`} key={category.id} to={`/catalog?categoryId=${category.id}`}><img src={scene} alt="" loading="lazy" width="640" height="480"/><span className="department-card-shade"/><span className="department-card-copy"><small>0{index + 1} / DEPARTMENT</small><strong>{category.name}</strong><b>Explore <span aria-hidden="true">↗</span></b></span></Link> })}</nav></section>}
-      <div className="home-featured-heading" data-reveal><div><span className="home-kicker">AURORA SIGNATURE COLLECTION</span><h2 id="featured">Objects worth <em>keeping.</em></h2></div><Link to="/catalog">Explore all products <span aria-hidden="true">↗</span></Link></div>
+      <div className="home-marquee" aria-label="Thoughtful objects for work, travel and home"><div><span>WORK WITH INTENTION</span><i>✳</i><span>TRAVEL LIGHT</span><i>✳</i><span>LIVE WITH LESS</span><i>✳</i><span>WORK WITH INTENTION</span><i>✳</i><span>TRAVEL LIGHT</span><i>✳</i><span>LIVE WITH LESS</span></div></div>
+      <div className="home-featured-heading" data-reveal><div><span className="home-kicker">FROM THE LIVE CATALOG</span><h2 id="featured">Objects worth <em>keeping.</em></h2></div><div className="home-featured-actions"><Link to="/catalog">Explore all products <span aria-hidden="true">↗</span></Link>{storefront && <div className="home-rail-controls" aria-label="Featured products"><button type="button" aria-label="Previous featured products" onClick={() => scrollFeatured(-1)}>←</button><button type="button" aria-label="Next featured products" onClick={() => scrollFeatured(1)}>→</button></div>}</div></div>
     </> : <header className="rc-page-heading"><nav aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true"> / </span><Link to="/catalog">Shop</Link>{filters.categoryId && <span> / {categories.find(c => c.id === filters.categoryId)?.name}</span>}</nav><h1>{filters.q ? `Results for “${filters.q}”` : categories.find(c => c.id === filters.categoryId)?.name ?? 'Explore products'}</h1><p>Products for work, travel and everyday use.</p></header>}
     {offline && <OfflineNotice onRetry={() => setRetryToken((value) => value + 1)} />}
-    {!storefront && <details className="aurora-filter-panel"><summary>Filter and sort</summary><form key={params.toString()} className="catalog-filters rc-filters" onSubmit={(event) => { event.preventDefault()
+    {!storefront && <section className="aurora-filter-panel"><button type="button" className="aurora-filter-trigger" aria-expanded={filtersOpen} aria-controls="catalog-filter-form" onClick={() => setFiltersOpen((open) => !open)}>Filter and sort</button>{filtersOpen && <form id="catalog-filter-form" key={params.toString()} className="catalog-filters rc-filters" onSubmit={(event) => { event.preventDefault()
       const fields = new FormData(event.currentTarget)
       writeFilters({ q: query, categoryId, minPrice: String(fields.get('minPrice') ?? ''), maxPrice: String(fields.get('maxPrice') ?? ''), availableOnly: fields.has('availableOnly'), page: 0 }) }}>
       <div className="catalog-filter-field">
@@ -214,25 +319,27 @@ export function CatalogPage({ storefront = false }: { storefront?: boolean } = {
       <label><input name="availableOnly" type="checkbox" defaultChecked={filters.availableOnly} /> In stock only</label>
       {(filters.q || filters.categoryId || filters.minPrice || filters.maxPrice || filters.availableOnly) && <Button type="button" variant="secondary" onClick={clearFilters}>Reset search</Button>}
       <Button type="submit">Apply filters</Button>
-    </form>
-    </details>}
+    </form>}</section>}
     {categoriesError && <p className="rc-inline-error rc-inline-notice" id="catalog-category-error">{categoriesError} <Button variant="ghost" size="sm" onClick={() => setRetryToken((value) => value + 1)}>Retry</Button></p>}
     {error && !offline && <ErrorPanel message={error} testId="catalog-error" onRetry={() => setRetryToken((value) => value + 1)} />}
     {loading && !page && <div className="rc-loading" data-testid="catalog-loading"><p role="status">Loading catalog…</p><SkeletonGrid testId="catalog-skeleton" /></div>}
     {refreshing && page && <RefreshBadge testId="catalog-refreshing" />}
     {!loading && page?.content.length === 0 && !error && <section className="empty-state rc-empty" data-testid="catalog-empty"><h2>No products found</h2><p>Try another search or category. Active products will appear here.</p><Button variant="secondary" onClick={clearFilters}>Clear filters</Button></section>}
-    <section className="product-grid rc-product-grid" aria-label="Products" aria-busy={refreshing || (storefront && featuredLoading)} data-testid="catalog-results" data-reveal={storefront ? '' : undefined}>
+    <section ref={storefront ? featuredRail : undefined} className={`product-grid rc-product-grid${storefront ? ' home-product-rail' : ''}`} aria-label={storefront ? 'Featured products from the live catalog' : 'Products'} aria-busy={refreshing} data-testid="catalog-results">
       {page && page.totalPages > 0 && !storefront && <p className="rc-results-summary">{page.totalElements} products · page {page.page + 1} of {page.totalPages}</p>}
-      {storefront && featuredLoading && <p className="featured-loading" role="status">Loading selected products…</p>}
-      {visibleProducts.map((product) => <ProductCard key={product.id} product={product} canAdd={Boolean(user?.roles.includes('CUSTOMER'))} />)}
+      {visibleProducts.map((product, index) => <ProductCard key={product.id} product={product} imagePriority={!storefront && index < 4} canAdd={Boolean(user?.roles.includes('CUSTOMER'))} />)}
     </section>
-    {storefront && categories.filter(c => c.slug === 'travel-essentials').map(c => <section className="travel-edit" key={c.id} data-reveal>
-      <img src="/images/stock/travel-tote-editorial.webp" width="600" height="600" loading="lazy" alt="A travel tote arranged for an everyday journey" />
+    {storefront && categories.filter(c => c.slug === 'travel-essentials').map(c => <section className="travel-edit" key={c.id} data-reveal data-atmosphere="sand">
+      <img src="/images/stock/travel-tote-editorial.webp" width="600" height="600" loading="lazy" fetchPriority="low" alt="A travel tote arranged for an everyday journey" />
       <div><h2>The travel edit</h2><p>Carry the essentials. Keep the small things together.</p><Link to={`/catalog?categoryId=${c.id}`}>Shop {c.name.toLowerCase()} &rarr;</Link></div>
     </section>)}
-    {storefront && <section className="editorial-row" data-reveal>
-      <Link to={`/catalog?categoryId=${categories.find(c => c.slug === 'technology-computing')?.id ?? ''}`} className="editorial-tile"><img src="/images/stock/tech-keyboard-headphones.webp" alt="Headphones and a keyboard arranged on a bright desk" loading="lazy" width="900" height="900"/><span><small>TOOLS FOR EVERY DAY</small><strong>Thoughtful tools<br/>for your day.</strong><b>Explore technology &rarr;</b></span></Link>
-      <Link to={`/catalog?categoryId=${categories.find(c => c.slug === 'audio')?.id ?? ''}`} className="editorial-tile"><img src="/images/photography/headphones.webp" alt="Over-ear headphones beside a keyboard" loading="lazy" width="900" height="900"/><span><small>FIND YOUR FOCUS</small><strong>Sound, made<br/>for your day.</strong><b>Explore audio &rarr;</b></span></Link>
+    {storefront && <section className="editorial-row" data-reveal data-atmosphere="midnight">
+      <Link to={`/catalog?categoryId=${categories.find(c => c.slug === 'technology-computing')?.id ?? ''}`} className="editorial-tile"><img src="/images/editorial/aurora-technology-1200.webp" srcSet="/images/editorial/aurora-technology-640.webp 640w, /images/editorial/aurora-technology-1200.webp 1200w" sizes="(max-width: 600px) 100vw, 50vw" alt="A compact mechanical keyboard and aluminum hub on a dark slate desk" loading="lazy" fetchPriority="low" width="1200" height="800"/><span><small>TOOLS FOR EVERY DAY</small><strong>Thoughtful tools<br/>for your day.</strong><b>Explore technology &rarr;</b></span></Link>
+      <Link to={`/catalog?categoryId=${categories.find(c => c.slug === 'audio')?.id ?? ''}`} className="editorial-tile"><img src="/images/editorial/aurora-audio-1200.webp" srcSet="/images/editorial/aurora-audio-640.webp 640w, /images/editorial/aurora-audio-1200.webp 1200w" sizes="(max-width: 600px) 100vw, 50vw" alt="Forest-finished over-ear headphones on a walnut stand" loading="lazy" fetchPriority="low" width="1200" height="800"/><span><small>FIND YOUR FOCUS</small><strong>Sound, made<br/>for your day.</strong><b>Explore audio &rarr;</b></span></Link>
+    </section>}
+    {storefront && <section className="home-closing-campaign" data-reveal data-atmosphere="forest" aria-labelledby="home-closing-title">
+      <img src="/images/editorial/aurora-home-1200.webp" srcSet="/images/editorial/aurora-home-640.webp 640w, /images/editorial/aurora-home-1200.webp 1200w" sizes="100vw" width="1200" height="800" loading="lazy" alt="A calm, warm-toned home scene with carefully arranged everyday objects" />
+      <div className="home-closing-copy"><span className="home-kicker">THE AURORA EDIT</span><h2 id="home-closing-title">Make the everyday<br/><em>feel considered.</em></h2><p>Explore useful objects for your desk, your journey, and the spaces in between.</p><Link to="/catalog">Find your next essential <span aria-hidden="true">↗</span></Link></div>
     </section>}
     {!storefront && page && page.totalPages > 1 && <nav className="pagination rc-pagination" aria-label="Product pages">
       <Button variant="secondary" size="sm" disabled={page.page === 0} onClick={() => writeFilters({ page: Math.max(0, page.page - 1) })}>Previous</Button>
@@ -242,10 +349,48 @@ export function CatalogPage({ storefront = false }: { storefront?: boolean } = {
   </div>
 }
 
+function ProductDiscovery({ product, owner }: { product: Product; owner: string }) {
+  const [related, setRelated] = useState<Product[]>([])
+  const [recent, setRecent] = useState<Product[]>([])
+  const [historyIds] = useState(() => readRecentlyViewed(owner).filter((id) => id !== product.id))
+  const [historyCleared, setHistoryCleared] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    void getProducts({ categoryId: product.category_id, size: 5, availableOnly: true })
+      .then((page) => { if (active) setRelated(page.content.filter((item) => item.id !== product.id).slice(0, 4)) })
+      .catch(() => { /* The purchase panel is still usable. */ })
+    return () => { active = false }
+  }, [product.category_id, product.id])
+
+  useEffect(() => {
+    rememberProduct(owner, product.id)
+    if (historyIds.length === 0) return
+    let active = true
+    void Promise.allSettled(historyIds.slice(0, 4).map(getProduct)).then((results) => {
+      if (active) setRecent(results.flatMap((result) => result.status === 'fulfilled' ? [result.value] : []))
+    })
+    return () => { active = false }
+  }, [historyIds, owner, product.id])
+
+  return <>
+    {related.length > 0 && <section className="rc-discovery" aria-labelledby="more-from-department">
+      <h2 id="more-from-department">More from {product.category_name}</h2>
+      <div className="product-grid rc-product-grid">{related.map((item) => <ProductCard key={item.id} product={item} canAdd={false} />)}</div>
+    </section>}
+    {!historyCleared && recent.length > 0 && <section className="rc-discovery" aria-labelledby="recently-viewed">
+      <header><h2 id="recently-viewed">Recently viewed</h2><Button variant="ghost" size="sm" onClick={() => { clearViewedProducts(owner); setHistoryCleared(true) }}>Clear history</Button></header>
+      <div className="product-grid rc-product-grid">{recent.map((item) => <ProductCard key={item.id} product={item} canAdd={false} />)}</div>
+    </section>}
+    {historyCleared && <p role="status">Browsing history cleared.</p>}
+  </>
+}
+
 export function ProductDetailPage() {
   const { id = '' } = useParams()
+  const navigate = useNavigate()
   const offline = useOffline()
-  const { user } = useAuth()
+  const { user, loading: authLoading } = useAuth()
   const { add } = useCart()
   const [product, setProduct] = useState<Product | null>(null)
   const [loading, setLoading] = useState(Boolean(id))
@@ -254,6 +399,11 @@ export function ProductDetailPage() {
   const [quantity, setQuantity] = useState(1)
   const [adding, setAdding] = useState(false)
   const [retryToken, setRetryToken] = useState(0)
+  const [variantGroup, setVariantGroup] = useState<ProductVariantGroup | null>(null)
+  const [variantLoading, setVariantLoading] = useState(true)
+  const [variantError, setVariantError] = useState('')
+  const [variantRetry, setVariantRetry] = useState(0)
+  const [variantSelecting, setVariantSelecting] = useState(false)
 
   useEffect(() => {
     // An empty route parameter must never reach the API.
@@ -270,6 +420,23 @@ export function ProductDetailPage() {
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [id, retryToken])
+
+  useEffect(() => {
+    if (!id) return undefined
+    let active = true
+    void getProductVariants(id).then((result) => {
+      if (!active) return
+      setVariantGroup(result)
+      setVariantError('')
+    }).catch((failure: unknown) => {
+      if (!active) return
+      setVariantGroup(null)
+      setVariantError(failure instanceof ApiError && failure.status === 404
+        ? 'Variant information is not available on this runtime.'
+        : 'Variant information could not be loaded.')
+    }).finally(() => { if (active) setVariantLoading(false) })
+    return () => { active = false }
+  }, [id, variantRetry])
 
   function unavailable() {
     const message = !id ? 'Product not found' : error
@@ -299,43 +466,148 @@ export function ProductDetailPage() {
     }
   }
 
+  async function selectVariant(variant: ProductVariant) {
+    if (!product || variant.id === product.id || variantSelecting) return
+    setVariantSelecting(true); setVariantError('')
+    try {
+      const canonical = await getProduct(variant.id)
+      setProduct(canonical)
+      setQuantity(1)
+      navigate(`/products/${encodeURIComponent(variant.id)}`, { replace: true })
+    } catch (failure) {
+      setVariantError(failure instanceof Error ? failure.message : 'This product option could not be opened.')
+    } finally { setVariantSelecting(false) }
+  }
+
   return <div className="page-content product-detail rc-detail" data-testid="product-detail">
     <Link className="back-link rc-back-link" to="/catalog"><span aria-hidden="true">←</span> Back to catalog</Link>
+    <CompareTray />
     {offline && <OfflineNotice onRetry={() => setRetryToken((value) => value + 1)} />}
     <span className="eyebrow">{product.category_name}</span>
     <div className="rc-detail-layout">
-      <ProductImage key={product.id} product={product} detail />
+      <ProductGallery key={product.id} product={product} />
       <div className="rc-detail-info">
         <h1>{product.name}</h1>
         <p>{customerDescription(product)}</p>
+        {variantLoading && <p className="rc-variant-loading" role="status">Checking product options…</p>}
+        {!variantLoading && variantGroup?.configured && variantGroup.variants.length > 1 && <section className="rc-variant-picker" aria-label="Product options">
+          <h2>Available options</h2>
+          <div className="rc-variant-options">
+            {variantGroup.variants.map((variant) => {
+              const values = Object.entries(variant.options ?? {}).map(([key, value]) => `${key}: ${value}`)
+              const optionLabel = values.length ? values.join(' · ') : variant.name
+              const imageUrl = variant.imageUrl && (variant.imageUrl.startsWith('/') && !variant.imageUrl.startsWith('//')
+                || (() => { try { return new URL(variant.imageUrl).origin === window.location.origin } catch { return false } })()) ? variant.imageUrl : null
+              return <button type="button" className="rc-variant-option" key={variant.id} aria-current={variant.id === product.id ? 'true' : undefined} aria-label={`${optionLabel}, ${variant.name}, ${variant.price} ${variant.currency}, ${variant.availableQuantity > 0 ? 'in stock' : 'out of stock'}`} disabled={variantSelecting} onClick={() => void selectVariant(variant)}>
+                {imageUrl ? <img src={imageUrl} alt="" width="72" height="90" loading="lazy" decoding="async" /> : <span className="rc-variant-image-empty" aria-hidden="true">{variant.sku}</span>}
+                <span className="rc-variant-option-copy"><strong>{optionLabel}</strong><small>{variant.sku} · {formatCurrency(variant.price, variant.currency)}</small><small>{variant.availableQuantity > 0 ? 'In stock' : 'Out of stock'}</small></span>
+              </button>
+            })}
+          </div>
+        </section>}
+        {variantError && <div className="rc-error-panel" role="alert"><p>{variantError}</p><Button variant="secondary" onClick={() => { setVariantLoading(true); setVariantRetry((value) => value + 1) }}>Retry options</Button>{user?.roles.includes('ADMIN') && <Link to={`/admin/product-variants?productId=${encodeURIComponent(variantGroup?.groupProductId ?? product.id)}`}>Manage product variants</Link>}</div>}
+        {!variantLoading && !variantGroup?.configured && user?.roles.includes('ADMIN') && <Link className="rc-variant-manage-link" to={`/admin/product-variants?productId=${encodeURIComponent(product.id)}`}>Manage product variants</Link>}
         <h2>{formatCurrency(product.price, product.currency)}</h2>
         <p className={product.available_quantity > 0 ? 'rc-stock-in' : 'rc-stock-out'}>{product.available_quantity > 0 ? 'In stock' : 'Out of stock'}</p>
-        {!user && <Link className="button-link" to="/login" state={{ from: `/products/${product.id}` }}>Sign in to shop</Link>}
-        {user?.roles.includes('CUSTOMER') && <label>Quantity <input type="number" min="1" max={product.available_quantity} value={quantity} onChange={event => setQuantity(Number(event.target.value))} /></label>}
-        {user?.roles.includes('CUSTOMER') && <Button disabled={adding || !Number.isInteger(quantity) || quantity < 1 || quantity > product.available_quantity} onClick={() => void addToCart()}>{adding ? 'Adding…' : 'Add to cart'}</Button>}
+        {(!user || user.roles.includes('CUSTOMER')) && <>
+          <label>Quantity <input type="number" min="1" max={product.available_quantity} value={quantity} onChange={event => setQuantity(Number(event.target.value))} /></label>
+          <Button disabled={authLoading || adding || !Number.isInteger(quantity) || quantity < 1 || quantity > product.available_quantity} onClick={() => void addToCart()}>
+            {adding ? 'Adding…' : user ? 'Add to cart' : 'Add to bag'}
+          </Button>
+        </>}
         {cartMessage && <p role="status" className="rc-inline-notice">{cartMessage}</p>}
+        <CompareProduct product={product} />
       </div>
     </div>
     <section className="rc-product-overview" aria-labelledby="product-overview-title">
       <div className="rc-product-overview-heading">
-        <span className="eyebrow">Product information</span>
+        <span className="eyebrow">The details</span>
         <h2 id="product-overview-title">Product overview</h2>
       </div>
-      <p>{customerDescription(product) || 'No additional description is recorded for this catalog item.'}</p>
+      <div className="rc-product-overview-copy">
+        <p>{customerDescription(product)}</p>
+        <p className="rc-demo-disclosure">This demo listing has no verified material, dimensions, or care information. The details below come directly from the current catalog record.</p>
+      </div>
       <dl className="rc-product-facts">
         <div><dt>Department</dt><dd>{product.category_name}</dd></div>
-        <div><dt>Product code</dt><dd>{product.sku}</dd></div>
         <div><dt>Availability</dt><dd>{product.available_quantity > 0 ? 'In stock' : 'Out of stock'}</dd></div>
+        <div><dt>Available quantity</dt><dd>{Math.max(0, product.available_quantity)}</dd></div>
         <div><dt>Price</dt><dd>{formatCurrency(product.price, product.currency)}</dd></div>
+        <div><dt>Item code</dt><dd>{product.sku}</dd></div>
       </dl>
     </section>
+    {!authLoading && <ProductReviewsSection key={`${user?.id ?? 'guest'}:${product.id}`} product={product} customerId={user?.roles.includes('CUSTOMER') ? user.id : undefined} signedIn={Boolean(user)} />}
+    {!authLoading && <ProductDiscovery key={`${user?.id ?? 'guest'}:${product.id}`} product={product} owner={user?.id ?? 'guest'} />}
   </div>
 }
 
-function ProductCard({ product, canAdd }: { product: Product; canAdd: boolean }) {
+function ProductCard({ product, canAdd, imagePriority = false }: { product: Product; canAdd: boolean; imagePriority?: boolean }) {
   const { add } = useCart()
+  const { user } = useAuth()
+  const wishlistOwner = user?.id ?? 'guest'
+  const customerId = user?.roles.includes('CUSTOMER') ? user.id : null
   const [message, setMessage] = useState('')
   const [pending, setPending] = useState(false)
+  const [wishlistPending, setWishlistPending] = useState(false)
+  const [remoteWishlistAvailable, setRemoteWishlistAvailable] = useState<boolean | null>(null)
+  const [wishlisted, setWishlisted] = useState(() => window.localStorage.getItem(wishlistStorageKey(wishlistOwner, product.id)) === 'true')
+
+  useEffect(() => {
+    if (!customerId) return undefined
+    let active = true
+    const sync = () => {
+      const cached = readAccountWishlistCache(customerId)
+      if (cached) setWishlisted(cached.has(product.id))
+    }
+    void loadAccountWishlist(customerId, getWishlist).then((ids) => {
+      if (active) { setWishlisted(ids.has(product.id)); setRemoteWishlistAvailable(true) }
+    }).catch((reason: unknown) => {
+      if (!active) return
+      if (reason instanceof ApiError && (reason.status === 403 || reason.status === 404)) {
+        setRemoteWishlistAvailable(false)
+        setWishlisted(window.localStorage.getItem(wishlistStorageKey(customerId, product.id)) === 'true')
+        setMessage('Wishlist sync is not available on this runtime; this selection stays in this browser.')
+      } else setMessage('Saved-product status is temporarily unavailable.')
+    })
+    window.addEventListener('cloudresilience:wishlist-change', sync)
+    return () => { active = false; window.removeEventListener('cloudresilience:wishlist-change', sync) }
+  }, [product.id, customerId])
+
+  async function toggleWishlist() {
+    if (wishlistPending) return
+    const current = customerId ? wishlisted : window.localStorage.getItem(wishlistStorageKey('guest', product.id)) === 'true'
+    const next = !current
+    setWishlistPending(true)
+    try {
+      if (customerId) {
+        if (remoteWishlistAvailable === false) {
+          setWishlistItem(customerId, product.id, next)
+          setMessage(next ? 'Saved in this browser; account sync is unavailable on this runtime.' : 'Removed from this browser’s saved products.')
+        } else {
+          try {
+            if (next) await saveWishlistProduct(product.id)
+            else await removeWishlistProduct(product.id)
+            setRemoteWishlistAvailable(true)
+            updateAccountWishlistCache(customerId, product.id, next)
+            setMessage(next ? 'Saved to your account wishlist.' : 'Removed from your account wishlist.')
+          } catch (reason) {
+            if (!(reason instanceof ApiError && (reason.status === 403 || reason.status === 404))) throw reason
+            setRemoteWishlistAvailable(false)
+            setWishlistItem(customerId, product.id, next)
+            setMessage(next ? 'Saved in this browser; account sync is unavailable on this runtime.' : 'Removed from this browser’s saved products.')
+          }
+        }
+      } else {
+        setWishlistItem('guest', product.id, next)
+        setMessage(next ? 'Saved in this browser.' : 'Removed from your wishlist.')
+      }
+      setWishlisted(next)
+    } catch (reason) {
+      setMessage(reason instanceof Error ? reason.message : 'Your wishlist could not be updated.')
+    } finally {
+      setWishlistPending(false)
+    }
+  }
 
   async function addToCart() {
     if (pending) return
@@ -358,11 +630,14 @@ function ProductCard({ product, canAdd }: { product: Product; canAdd: boolean })
     event.currentTarget.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`)
   }
 
+  const displayedWishlisted = customerId ? wishlisted : window.localStorage.getItem(wishlistStorageKey('guest', product.id)) === 'true'
+
   return <article className="product-card rc-product-card" data-testid="product-card" onPointerMove={trackPointer} onPointerLeave={(event) => {
     event.currentTarget.style.removeProperty('--pointer-x')
     event.currentTarget.style.removeProperty('--pointer-y')
   }}>
-    <ProductImage key={product.id} product={product} />
+    <ProductImage key={product.id} product={product} priority={imagePriority} />
+    <button className="rc-wishlist-button" type="button" disabled={wishlistPending} aria-label={`${displayedWishlisted ? 'Remove from' : 'Add to'} wishlist: ${product.name}`} aria-pressed={displayedWishlisted} onClick={() => void toggleWishlist()}><span aria-hidden="true">{displayedWishlisted ? '♥' : '♡'}</span></button>
     <div className="product-info rc-product-info">
       <small>{product.category_name}</small>
       <h2><Link to={`/products/${product.id}`}>{product.name}</Link></h2>
@@ -375,6 +650,71 @@ function ProductCard({ product, canAdd }: { product: Product; canAdd: boolean })
       {message && <span role="status">{message}</span>}
     </div>
   </article>
+}
+
+export function WishlistPage() {
+  const { user } = useAuth()
+  const wishlistUserId = user?.roles.includes('CUSTOMER') ? user.id : null
+  const [products, setProducts] = useState<Product[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [localOnly, setLocalOnly] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    const load = async () => {
+      setLoading(true)
+      setError('')
+      if (!wishlistUserId) { setProducts([]); setLoading(false); return }
+      let savedIds: string[]
+      try {
+        let ids: Set<string>
+        try {
+          ids = await loadAccountWishlist(wishlistUserId, getWishlist)
+          setLocalOnly(false)
+        } catch (reason) {
+          if (!(reason instanceof ApiError && (reason.status === 403 || reason.status === 404))) throw reason
+          clearAccountWishlistCache(wishlistUserId)
+          setLocalOnly(true)
+          savedIds = readWishlistProductIds(wishlistUserId)
+          ids = new Set(savedIds)
+        }
+        if (localOnly) {
+          savedIds = readWishlistProductIds(wishlistUserId)
+        } else {
+          const migrationKey = `aurora-wishlist-migrated:${encodeURIComponent(wishlistUserId)}`
+          if (window.localStorage.getItem(migrationKey) !== 'true') {
+            const legacy = readWishlistProductIds(wishlistUserId).filter((id) => !ids.has(id))
+            const migrated = await Promise.allSettled(legacy.map(saveWishlistProduct))
+            if (migrated.every((result) => result.status === 'fulfilled')) {
+              window.localStorage.setItem(migrationKey, 'true')
+              clearAccountWishlistCache(wishlistUserId)
+            }
+          }
+          const latest = await loadAccountWishlist(wishlistUserId, getWishlist)
+          savedIds = [...latest]
+        }
+      } catch {
+        if (active) { setError('Saved products could not be loaded. Please retry.'); setLoading(false) }
+        return
+      }
+      const results = await Promise.allSettled(savedIds.map((id) => getProduct(id)))
+      if (!active) return
+      const loaded = results.flatMap((result) => result.status === 'fulfilled' && result.value.status !== 'ARCHIVED' ? [result.value] : [])
+      setProducts(loaded)
+      setError(results.some((result) => result.status === 'rejected') && loaded.length === 0 ? 'Saved products could not be loaded. Please retry.' : '')
+      setLoading(false)
+    }
+    void load()
+    window.addEventListener('cloudresilience:wishlist-change', load)
+    return () => { active = false; window.removeEventListener('cloudresilience:wishlist-change', load) }
+  }, [wishlistUserId, localOnly])
+
+  return <div className="page-content rc-page rc-wishlist-page">
+    <div className="rc-page-heading"><div><span className="rc-eyebrow">YOUR SAVED EDIT</span><h1>Wishlist</h1><p>{localOnly ? 'Products saved in this browser for this account.' : 'Your saved products, synced to your account.'}</p></div></div>
+    {loading ? <SkeletonGrid /> : error ? <ErrorPanel message={error} onRetry={notifyWishlistChange} /> : products.length ? <div className="product-grid rc-product-grid">{products.map((product) => <ProductCard key={product.id} product={product} canAdd={Boolean(user)} />)}</div> : <section className="rc-empty-state"><span aria-hidden="true">♡</span><h2>Your saved edit is empty</h2><p>Tap the heart on a product to keep it here.</p><Link className="button-link" to="/catalog">Explore the collection</Link></section>}
+    {localOnly && !loading && <p className="rc-field-hint" role="status">This running API does not support wishlist sync yet. Selections stay on this browser until the account service is upgraded.</p>}
+  </div>
 }
 
 function trimmed(form: FormData, key: string) {

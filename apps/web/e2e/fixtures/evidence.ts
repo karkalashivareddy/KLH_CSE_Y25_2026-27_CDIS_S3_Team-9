@@ -19,15 +19,9 @@ export interface EvidenceEntry {
   axeViolations: Array<{ id: string; impact?: string | null; help: string; nodes?: string[] }>
 }
 
-export function evidencePath(testInfo: TestInfo, name: string): string {
-  const safe = name.replace(/[^a-z0-9-_]+/gi, '-').toLowerCase()
-  return path.join(testInfo.project.outputDir, `${safe}.json`)
-}
-
 export async function writeEvidence(testInfo: TestInfo, fileName: string, data: unknown): Promise<string> {
-  const dir = path.resolve(process.cwd(), '../..', 'docs/qa/evidence/phase-d')
-  await mkdir(dir, { recursive: true })
-  const fullPath = path.join(dir, fileName)
+  const fullPath = testInfo.outputPath(fileName)
+  await mkdir(path.dirname(fullPath), { recursive: true })
   await writeFile(fullPath, JSON.stringify(data, null, 2), 'utf8')
   await testInfo.attach(fileName, { path: fullPath, contentType: 'application/json' })
   return fullPath

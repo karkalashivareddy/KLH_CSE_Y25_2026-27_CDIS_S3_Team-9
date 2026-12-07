@@ -162,6 +162,19 @@ textarea,
   overflow: visible;
 }
 
+.error-screen {
+  max-width: 38rem;
+  margin: 15vh auto;
+  padding: var(--space-8);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-md);
+}
+
+.error-screen h1 { margin-block: var(--space-3); }
+.error-screen p { margin-block-end: var(--space-5); color: var(--text-2); }
+
 .visually-hidden {
   position: absolute;
   width: 1px;

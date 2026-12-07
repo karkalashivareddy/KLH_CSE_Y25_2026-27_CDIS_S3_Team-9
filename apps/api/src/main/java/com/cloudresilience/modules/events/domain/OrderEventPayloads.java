@@ -15,7 +15,8 @@ public final class OrderEventPayloads {
             PaymentStatus paymentStatus, BigDecimal totalAmount, String currency, int itemCount) {
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("orderId", orderId.toString());
-        payload.put("customerId", customerId.toString());
+        if (customerId == null) payload.put("customerType", "GUEST");
+        else payload.put("customerId", customerId.toString());
         payload.put("orderNumber", orderNumber);
         payload.put("status", status.name());
         payload.put("paymentStatus", paymentStatus.name());
@@ -35,7 +36,8 @@ public final class OrderEventPayloads {
             OrderStatus status, PaymentStatus paymentStatus, String currency, int itemCount, String reason) {
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("orderId", orderId.toString());
-        payload.put("customerId", customerId.toString());
+        if (customerId == null) payload.put("customerType", "GUEST");
+        else payload.put("customerId", customerId.toString());
         payload.put("orderNumber", orderNumber);
         payload.put("status", status.name());
         payload.put("paymentStatus", paymentStatus.name());

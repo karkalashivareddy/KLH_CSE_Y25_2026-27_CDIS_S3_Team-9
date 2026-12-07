@@ -81,6 +81,10 @@ public class OrderWorkflowService {
                 UPDATE customer_orders SET status='CANCELLED',payment_status='VOIDED',cancellation_reason=?,
                     version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=?
                 """, reason.strip(), order.id());
+        jdbc.update("""
+                UPDATE promotion_redemptions SET status='RELEASED',updated_at=CURRENT_TIMESTAMP
+                WHERE order_id=? AND status IN ('RESERVED','REDEEMED')
+                """, order.id());
         history(order.id(), order.status(), OrderStatus.CANCELLED, actorId, reason.strip());
         outbox.append(EventType.ORDER_CANCELLED, order.id(), OrderEventPayloads.cancellation(order.id(),
                 order.customerId(), order.orderNumber(), order.totalAmount(), order.currency()), order.id(), null);
@@ -107,9 +111,10 @@ public class OrderWorkflowService {
 
     private void history(UUID orderId, OrderStatus from, OrderStatus to, UUID actorId, String reason) {
         jdbc.update("""
-                INSERT INTO order_status_history(id,order_id,from_status,to_status,actor_user_id,reason)
-                VALUES(?,?,?,?,?,?)
-                """, UUID.randomUUID(), orderId, from.name(), to.name(), actorId, reason);
+                INSERT INTO order_status_history(id,order_id,from_status,to_status,actor_user_id,actor_kind,reason)
+                VALUES(?,?,?,?,?,?,?)
+                """, UUID.randomUUID(), orderId, from.name(), to.name(), actorId,
+                actorId == null ? "GUEST" : "USER", reason);
     }
 
     private String cleanReason(String reason) { return reason == null || reason.isBlank() ? null : reason.strip(); }

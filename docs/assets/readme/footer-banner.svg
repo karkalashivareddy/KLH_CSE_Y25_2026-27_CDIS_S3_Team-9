@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 260" role="img" aria-labelledby="title desc">
+  <title id="title">Built for experience. Engineered for resilience.</title>
+  <desc id="desc">A CloudResilience closing banner in deep forest green with a subtle champagne architectural line animation.</desc>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#07201a"/><stop offset=".65" stop-color="#0f3b2e"/><stop offset="1" stop-color="#183d32"/></linearGradient><linearGradient id="line" x2="1"><stop stop-color="#c9a66b" stop-opacity="0"/><stop offset=".5" stop-color="#c9a66b"/><stop offset="1" stop-color="#3fa895" stop-opacity=".2"/></linearGradient><style>text{font-family:Inter,Segoe UI,Arial,sans-serif}.eyebrow{fill:#d9bd88;font-size:12px;font-weight:700;letter-spacing:2.5px}.headline{fill:#fffdf8;font-size:42px;font-weight:700;letter-spacing:-1.4px}.accent{fill:#e0c58f;font-family:Georgia,serif;font-style:italic}.wire{fill:none;stroke:url(#line);stroke-width:1.5;stroke-dasharray:8 12;animation:flow 8s linear infinite}.node{fill:#d4bd8f;filter:drop-shadow(0 0 7px #c9a66b);animation:pulse 3s ease-in-out infinite}@keyframes flow{to{stroke-dashoffset:-160}}@keyframes pulse{50%{opacity:.4;transform:scale(.8)}}@media(prefers-reduced-motion:reduce){.wire,.node{animation:none}}</style></defs>
+  <rect width="1280" height="260" rx="24" fill="url(#bg)"/>
+  <path d="M700 0V260M700 130H1280M700 130 910 30M700 130 1060 230M910 30 1280 30M1060 230 1280 230" class="wire"/>
+  <circle cx="700" cy="130" r="5" class="node"/><circle cx="910" cy="30" r="4" class="node" style="animation-delay:-1s"/><circle cx="1060" cy="230" r="4" class="node" style="animation-delay:-2s"/>
+  <text x="58" y="77" class="eyebrow">CLOUDRESILIENCE · AURORA SIGNATURE</text>
+  <text x="58" y="143" class="headline">Built for experience.</text>
+  <text x="58" y="198" class="headline">Engineered for <tspan class="accent">resilience.</tspan></text>
+</svg>

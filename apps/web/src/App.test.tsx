@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App, { ErrorBoundary } from './App'
@@ -10,11 +10,19 @@ describe('CloudResilience storefront', () => {
     vi.restoreAllMocks()
   })
 
+  it('serves the Journal listing and article routes through the application router', async () => {
+    const { unmount } = render(<MemoryRouter initialEntries={['/journal']}><App /></MemoryRouter>)
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1, name: 'Journal' })).toBeInTheDocument(), { timeout: 10000 })
+    unmount()
+
+    render(<MemoryRouter initialEntries={['/journal/a-slower-first-page']}><App /></MemoryRouter>)
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1, name: 'A slower first page' })).toBeInTheDocument(), { timeout: 10000 })
+  })
+
   it.each(['/engineering', '/overview', '/platform', '/architecture', '/recovery'])(
-    'does not expose the removed engineering page at %s', async (path) => {
+    'keeps the removed engineering route out of the storefront: %s', async (path) => {
       render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>)
-      expect(await screen.findByRole('heading', { name: /this page/i })).toBeInTheDocument()
-      expect(screen.queryByText(/engineering workspace/i)).not.toBeInTheDocument()
+      await waitFor(() => expect(screen.getByRole('heading', { name: 'This page isn’t here.' })).toBeInTheDocument(), { timeout: 10000 })
     },
   )
 

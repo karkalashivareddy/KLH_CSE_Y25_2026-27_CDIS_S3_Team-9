@@ -3,6 +3,8 @@ import { Compass, LayoutGrid, ShoppingBag } from 'lucide-react'
 export const mainLinks = [
   { href: '/', label: 'Shop', icon: ShoppingBag },
   { href: '/catalog', label: 'Product catalog', icon: ShoppingBag },
+  { href: '/collections', label: 'Collections', icon: LayoutGrid },
+  { href: '/journal', label: 'Journal', icon: Compass },
 ]
 
 export function workspaceNavigation(path: string) {

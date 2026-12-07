@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 48" role="img" aria-label="Animated champagne and emerald resilience line">
+  <defs><linearGradient id="line" x2="1"><stop stop-color="#1f7a5c" stop-opacity="0"/><stop offset=".35" stop-color="#3fa895"/><stop offset=".68" stop-color="#c9a66b"/><stop offset="1" stop-color="#c9a66b" stop-opacity="0"/></linearGradient><style>.path{stroke-dasharray:12 18;animation:dash 6s linear infinite}.node{animation:pulse 3s ease-in-out infinite}@keyframes dash{to{stroke-dashoffset:-120}}@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}@media(prefers-reduced-motion:reduce){.path,.node{animation:none}}</style></defs>
+  <path d="M20 24H1260" stroke="url(#line)" stroke-width="1.5" class="path"/>
+  <circle cx="380" cy="24" r="3" fill="#3fa895" class="node"/><circle cx="820" cy="24" r="3" fill="#c9a66b" class="node" style="animation-delay:-1.4s"/>
+</svg>

@@ -21,6 +21,9 @@ public class OrderNotificationProjection {
 
     public void project(EventEnvelope envelope) {
         Map<String, Object> payload = envelope.payload();
+        // Guest orders have no customer account to notify. The event remains
+        // consumed normally; only the account-scoped notification projection is skipped.
+        if (payload.get("customerId") == null && "GUEST".equals(payload.get("customerType"))) return;
         UUID customerId = uuid(payload.get("customerId"), "customerId");
         UUID orderId = uuid(payload.get("orderId"), "orderId");
         String orderNumber = text(payload.get("orderNumber"), "orderNumber");
@@ -41,6 +44,7 @@ public class OrderNotificationProjection {
             case ORDER_PROCESSING_STARTED -> "Order processing started";
             case ORDER_SHIPPED -> "Order shipped";
             case ORDER_DELIVERED -> "Order delivered";
+            case ORDER_RETURN_UPDATED -> "Return update for " + orderNumber;
         };
     }
 
@@ -55,7 +59,21 @@ public class OrderNotificationProjection {
             case ORDER_PROCESSING_STARTED -> "Order " + orderNumber + " is being prepared for fulfilment.";
             case ORDER_SHIPPED -> "Order " + orderNumber + " has been shipped.";
             case ORDER_DELIVERED -> "Order " + orderNumber + " has been delivered.";
+            case ORDER_RETURN_UPDATED -> returnBody(payload, orderNumber);
         };
+    }
+
+    private String returnBody(Map<String, Object> payload, String orderNumber) {
+        String status = text(payload.get("returnStatus"), "returnStatus");
+        String label = switch (status) {
+            case "REQUESTED" -> "requested";
+            case "APPROVED" -> "approved";
+            case "REJECTED" -> "declined";
+            case "RECEIVED" -> "received";
+            case "REFUNDED" -> "completed with a simulated refund";
+            default -> throw new IllegalArgumentException("Event payload contains an invalid return status");
+        };
+        return "Your return for order " + orderNumber + " is " + label + ".";
     }
 
     private UUID uuid(Object value, String field) {

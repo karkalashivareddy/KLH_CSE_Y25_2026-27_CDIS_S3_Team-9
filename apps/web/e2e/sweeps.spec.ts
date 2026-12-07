@@ -50,9 +50,9 @@ for (const route of routes) {
         await page.goto(route.path, { waitUntil: 'load' })
         await page.evaluate(() => document.fonts.ready)
         await expect(page.getByRole('heading', { name: route.waitFor }).first()).toBeVisible()
-        // Wait for committed styles before axe. The storefront deliberately
-        // uses its own light AURORA palette even when the engineering theme is dark.
-        await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+        // The computed-style read below synchronously flushes committed styles.
+        // Waiting for two animation frames here can stall for tens of seconds in
+        // WebKit mobile under load without improving the accessibility snapshot.
         const contentStyle = await page.evaluate(() => {
           const content = document.querySelector('main .page-content') ?? document.body
           const style = getComputedStyle(content)

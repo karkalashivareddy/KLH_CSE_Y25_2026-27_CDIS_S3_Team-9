@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import { LogOut, UserRound } from 'lucide-react'
 import { useAuth } from '../../auth-context'
@@ -10,13 +10,15 @@ import { BackToTop } from './BackToTop'
 import { CartBadge } from './CartBadge'
 import { Footer } from './Footer'
 import { Header } from './Header'
-import { MobileNav } from './MobileNav'
 import { OfflineBanner } from './OfflineBanner'
 import { ScrollProgress } from './ScrollProgress'
 import { workspaceNavigation } from './nav-items'
 
+const MobileNav = lazy(() => import('./MobileNav').then(module => ({ default: module.MobileNav })))
+
 export function AppShell({ children }: { children: ReactNode }) {
   const location = useLocation()
+  const [initialLocationKey] = useState(location.key)
   const navigationType = useNavigationType()
   const previousRoute = useRef<{ key: string; pathname: string } | null>(null)
   const scrollPositions = useRef(new Map<string, number>())
@@ -25,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { cart } = useCart()
   const [menuOpen, setMenuOpen] = useState(false)
   const [logoutError, setLogoutError] = useState('')
-  const [scrollTone, setScrollTone] = useState(0)
+  const [atmosphereMood, setAtmosphereMood] = useState('cream')
   const { motion, systemReducedMotion } = useTheme()
   const motionPaused = motion === 'off' || systemReducedMotion
 
@@ -60,15 +62,17 @@ export function AppShell({ children }: { children: ReactNode }) {
     if (!previous) {
       if (location.hash) {
         requestAnimationFrame(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView())
-      } else {
+      } else if (window.scrollY !== 0) {
         window.scrollTo(0, 0)
       }
     } else if (previous.pathname !== location.pathname) {
       scrollPositions.current.set(previous.key, window.scrollY)
       if (navigationType === 'POP') {
         const target = scrollPositions.current.get(location.key) ?? 0
-        requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, target)))
-      } else {
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (window.scrollY !== target) window.scrollTo(0, target)
+        }))
+      } else if (window.scrollY !== 0) {
         window.scrollTo(0, 0)
       }
     }
@@ -77,31 +81,38 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!store) return undefined
-    let frame = 0
-    const updateTone = () => {
-      if (frame) return
-      frame = requestAnimationFrame(() => {
-        frame = 0
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-        const nextTone = Math.min(4, Math.floor((window.scrollY / maxScroll) * 5))
-        setScrollTone(current => current === nextTone ? current : nextTone)
+    if (!('IntersectionObserver' in window)) return undefined
+    let active = true
+    const observed = new WeakSet<Element>()
+    const observer = new IntersectionObserver((entries) => {
+      const candidates = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+      const mood = candidates[0]?.target.getAttribute('data-atmosphere')
+      if (active && mood) setAtmosphereMood((current) => current === mood ? current : mood)
+    }, { rootMargin: '-18% 0px -48% 0px', threshold: [0.05, 0.2, 0.45, 0.7] })
+    const observeAtmospheres = () => {
+      document.querySelectorAll('[data-atmosphere]').forEach((section) => {
+        if (observed.has(section)) return
+        observed.add(section)
+        observer.observe(section)
       })
     }
-    updateTone()
-    window.addEventListener('scroll', updateTone, { passive: true })
-    window.addEventListener('resize', updateTone)
+    observeAtmospheres()
+    const mutations = new MutationObserver(observeAtmospheres)
+    mutations.observe(document.querySelector('.main-area') ?? document.body, { childList: true, subtree: true })
     return () => {
-      window.removeEventListener('scroll', updateTone)
-      window.removeEventListener('resize', updateTone)
-      if (frame) cancelAnimationFrame(frame)
+      active = false
+      observer.disconnect()
+      mutations.disconnect()
     }
-  }, [store])
+  }, [location.pathname, store])
 
-  return <div className={store ? 'aurora-store' : 'workspace-layout'} data-scroll-tone={store ? scrollTone : undefined}>
+  return <div className={store ? 'aurora-store' : 'workspace-layout'} data-atmosphere-mood={store ? atmosphereMood : undefined}>
     {store && <div className="store-scroll-atmosphere" aria-hidden="true" />}
     <a className="skip-link" href="#main-content">Skip to main content</a>
     {location.pathname !== '/' && <ScrollProgress />}
-    <Header store={store} cartCount={cart?.totalQuantity ?? 0} signedIn={Boolean(user)} menuOpen={menuOpen} onMenu={openMenu} />
+    <Header store={store} cartCount={cart?.totalQuantity ?? 0} user={user} onLogout={() => void handleLogout()} logoutError={logoutError} menuOpen={menuOpen} onMenu={openMenu} />
     <div className="app-shell">
       {!store && <aside className="sidebar" aria-label="Administration sidebar">
         <p className="nav-caption">{navigation.label}</p>
@@ -139,18 +150,13 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="main-column">
         <div className="topbar"><span className="breadcrumb">CloudResilience <span aria-hidden="true">/</span> <strong>{currentLabel}</strong></span>{motionPaused && <span className="motion-pill" role="status">Motion paused{systemReducedMotion ? ' by system setting' : ''}</span>}</div>
         <OfflineBanner onRetry={() => window.location.reload()} />
-        <main className="main-area" id="main-content" tabIndex={-1}><div className="route-enter" key={location.pathname}>{children}</div></main>
+        <main className="main-area" id="main-content" tabIndex={-1}><div className={location.key === initialLocationKey ? 'route-enter route-enter-initial' : 'route-enter'} key={location.pathname}>{children}</div></main>
         <Footer />
       </div>
     </div>
-    <MobileNav
-      open={menuOpen}
-      onClose={closeMenu}
-      user={user}
-      cartCount={cart?.totalQuantity ?? 0}
-      logoutError={logoutError}
-      onLogout={() => void handleLogout()}
-    />
+    {menuOpen && <Suspense fallback={<div className="mobile-nav-loading" role="status">Opening navigation…</div>}>
+      <MobileNav open={menuOpen} onClose={closeMenu} user={user} cartCount={cart?.totalQuantity ?? 0} logoutError={logoutError} onLogout={() => void handleLogout()} />
+    </Suspense>}
     <BackToTop />
   </div>
 }

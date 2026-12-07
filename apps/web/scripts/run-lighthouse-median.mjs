@@ -6,7 +6,7 @@ const root = process.cwd()
 const outDir = path.resolve(root, '../..', 'docs/qa/evidence/gate1/lighthouse-median')
 const baseArg = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : 'http://127.0.0.1:4320'
 const routesArg = process.argv.find((arg) => arg.startsWith('--routes='))
-const routes = (routesArg ? routesArg.slice('--routes='.length) : '/,/platform,/catalog')
+const routes = (routesArg ? routesArg.slice('--routes='.length) : '/,/catalog,/login')
   .split(',').map((route) => route.trim()).filter(Boolean)
 const runsArg = process.argv.find((arg) => arg.startsWith('--runs='))
 const RUNS = runsArg ? Number(runsArg.slice('--runs='.length)) : 5

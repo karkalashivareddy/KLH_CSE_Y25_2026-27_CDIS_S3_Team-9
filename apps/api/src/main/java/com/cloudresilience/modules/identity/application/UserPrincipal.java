@@ -18,13 +18,19 @@ public record UserPrincipal(
         String lastName,
         boolean enabled,
         boolean accountLocked,
-        List<RoleName> roles) implements UserDetails, java.io.Serializable {
+        List<RoleName> roles,
+        UUID credentialVersion) implements UserDetails, java.io.Serializable {
     private static final long serialVersionUID = 1L;
+
+    public UserPrincipal(UUID id, String email, String passwordHash, String firstName, String lastName,
+            boolean enabled, boolean accountLocked, List<RoleName> roles) {
+        this(id, email, passwordHash, firstName, lastName, enabled, accountLocked, roles, null);
+    }
 
     public static UserPrincipal from(UserEntity user) {
         return new UserPrincipal(user.getId(), user.getEmail(), user.getPasswordHash(), user.getFirstName(),
                 user.getLastName(), user.isEnabled(), user.isAccountLocked(),
-                user.getRoles().stream().map(role -> role.getName()).sorted().toList());
+                user.getRoles().stream().map(role -> role.getName()).sorted().toList(), user.getCredentialVersion());
     }
 
     @Override public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -40,6 +46,6 @@ public record UserPrincipal(
     @Override public String toString() { return "UserPrincipal[id=" + id + ", roles=" + roles + "]"; }
 
     public UserPrincipal withoutCredentials() {
-        return new UserPrincipal(id, email, null, firstName, lastName, enabled, accountLocked, roles);
+        return new UserPrincipal(id, email, null, firstName, lastName, enabled, accountLocked, roles, credentialVersion);
     }
 }

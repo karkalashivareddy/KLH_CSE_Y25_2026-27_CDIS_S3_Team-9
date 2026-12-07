@@ -20,8 +20,13 @@ public class PricingCalculator {
     }
 
     public Totals totals(List<PricedLine> lines) {
+        return totals(lines, BigDecimal.ZERO.setScale(2));
+    }
+
+    public Totals totals(List<PricedLine> lines, BigDecimal discount) {
         BigDecimal subtotal = money(lines.stream().map(PricedLine::lineTotal).reduce(BigDecimal.ZERO, BigDecimal::add));
-        BigDecimal discount = money(BigDecimal.ZERO);
+        discount = money(discount);
+        if (discount.signum() < 0 || discount.compareTo(subtotal) > 0) throw new IllegalArgumentException("Invalid discount amount");
         BigDecimal tax = money(BigDecimal.ZERO);
         BigDecimal shipping = money(BigDecimal.ZERO);
         return new Totals(subtotal, discount, tax, shipping, money(subtotal.subtract(discount).add(tax).add(shipping)));

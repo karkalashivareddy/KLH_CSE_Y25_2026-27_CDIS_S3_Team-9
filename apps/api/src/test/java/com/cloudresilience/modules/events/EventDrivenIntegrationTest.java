@@ -17,6 +17,7 @@ import com.cloudresilience.modules.orders.api.CheckoutRequest;
 import com.cloudresilience.modules.orders.application.CheckoutService;
 import com.cloudresilience.modules.orders.domain.OrderStatus;
 import com.cloudresilience.modules.orders.domain.PaymentStatus;
+import com.cloudresilience.modules.orders.domain.DeliveryMethod;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
@@ -247,7 +248,7 @@ class EventDrivenIntegrationTest {
     }
 
     private UUID checkoutOrder(String key) {
-        checkout.checkout(customer, key, new CheckoutRequest(List.of(new CheckoutRequest.Line(product, 2)), shippingAddress()));
+        checkout.checkout(customer, key, new CheckoutRequest(List.of(new CheckoutRequest.Line(product, 2)), shippingAddress(), DeliveryMethod.STANDARD_DEMO));
         return jdbc.queryForObject("SELECT id FROM customer_orders WHERE customer_id=? AND idempotency_key=?",
                 UUID.class, customer, key);
     }

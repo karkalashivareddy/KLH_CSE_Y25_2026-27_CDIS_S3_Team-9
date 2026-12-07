@@ -40,7 +40,7 @@ test.describe('keyboard and motion', () => {
     await setMotion(page, 'off')
     await installMockApi(page, { role: 'guest' })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { name: /Make room for better/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Make room for better/i, level: 1 })).toBeVisible()
 
     const skip = page.getByRole('link', { name: 'Skip to main content' })
     // WebKit ships with "Tab highlights form controls only" as the default, so
@@ -56,7 +56,7 @@ test.describe('keyboard and motion', () => {
     // Start a fresh cycle. Navigate rather than reload: activating the skip link
     // leaves a #main-content fragment that Firefox/WebKit restore on reload.
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { name: /Make room for better/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Make room for better/i, level: 1 })).toBeVisible()
     if (linksInTabOrder) {
       expect(await focusFirstSkipLink(page)).toBe(true)
       await expect(skip).toBeFocused()
@@ -89,11 +89,19 @@ test.describe('keyboard and motion', () => {
 
     expect(completedCycle).toBe(true)
     expect(visibleFocusSeen).toBe(true)
-    expect([...reached]).toEqual(expect.arrayContaining([
-      expect.stringMatching(/Search products/i),
-      expect.stringMatching(/Sign in/i),
-      expect.stringMatching(/Shopping bag/i),
-    ]))
+    expect([...reached]).toEqual(expect.arrayContaining(linksInTabOrder
+      ? [expect.stringMatching(/Search products/i), expect.stringMatching(/Sign in/i), expect.stringMatching(/Shopping bag/i)]
+      : [expect.stringMatching(/Search products/i)]))
+    if (!linksInTabOrder) {
+      const header = page.getByRole('banner')
+      const account = header.locator('.account-menu-trigger')
+      await expect(account).toHaveAttribute('aria-label', /account|profile/i)
+      await account.focus()
+      await expect(account).toBeFocused()
+      const shoppingBag = header.getByRole('link', { name: /Shopping bag/i })
+      await shoppingBag.focus()
+      await expect(shoppingBag).toBeFocused()
+    }
     await page.setViewportSize({ width: 390, height: 844 })
     await page.getByRole('button', { name: 'Open navigation' }).click()
     const navigation = page.getByRole('dialog', { name: 'Navigation' })
@@ -134,7 +142,7 @@ test.describe('keyboard and motion', () => {
     await installMockApi(page, { role: 'guest' })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/', { waitUntil: 'domcontentloaded' })
-    await expect(page.getByRole('heading', { name: /Make room for better/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Make room for better/i, level: 1 })).toBeVisible()
 
     const state = await page.evaluate(() => {
       const style = window.getComputedStyle(document.querySelector('.route-enter') as Element)

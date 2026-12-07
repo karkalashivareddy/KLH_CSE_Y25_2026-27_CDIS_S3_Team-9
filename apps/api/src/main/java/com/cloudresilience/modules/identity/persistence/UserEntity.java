@@ -30,6 +30,9 @@ public class UserEntity {
     @Column(name = "password_hash", nullable = false, length = 100)
     private String passwordHash;
 
+    @Column(name = "credential_version")
+    private UUID credentialVersion;
+
     @Column(name = "first_name", nullable = false, length = 80)
     private String firstName;
 
@@ -82,6 +85,7 @@ public class UserEntity {
     public UUID getId() { return id; }
     public String getEmail() { return email; }
     public String getPasswordHash() { return passwordHash; }
+    public UUID getCredentialVersion() { return credentialVersion; }
     public String getFirstName() { return firstName; }
     public String getLastName() { return lastName; }
     public boolean isEnabled() { return enabled; }

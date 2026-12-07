@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ThemeProvider } from './ThemeProvider'
 import { useTheme } from './theme-context'
@@ -50,19 +50,20 @@ describe('theme and motion provider', () => {
     vi.unstubAllGlobals()
   })
 
-  it('defaults to dark with motion allowed', () => {
+  it('defaults to dark with motion allowed', async () => {
     renderProbe()
     expect(screen.getByTestId('setting')).toHaveTextContent('dark')
     expect(screen.getByTestId('resolved')).toHaveTextContent('dark')
-    expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
-    expect(document.documentElement).toHaveAttribute('data-motion', 'on')
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-theme', 'dark'))
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-motion', 'on'))
     expect(screen.getByTestId('allowed')).toHaveTextContent('yes')
   })
 
-  it('cycles dark, light and system while persisting the setting', () => {
+  it('cycles dark, light and system while persisting the setting', async () => {
     renderProbe()
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-theme', 'dark'))
     fireEvent.click(screen.getByRole('button', { name: 'Toggle theme' }))
-    expect(document.documentElement).toHaveAttribute('data-theme', 'light')
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-theme', 'light'))
     expect(window.localStorage.getItem('cr-theme')).toBe('light')
 
     fireEvent.click(screen.getByRole('button', { name: 'Toggle theme' }))
@@ -73,26 +74,26 @@ describe('theme and motion provider', () => {
     expect(screen.getByTestId('setting')).toHaveTextContent('dark')
   })
 
-  it('resolves the saved system setting from the colour-scheme query', () => {
+  it('resolves the saved system setting from the colour-scheme query', async () => {
     window.localStorage.setItem('cr-theme', 'system')
     mockMatchMedia(true, false)
     renderProbe()
-    expect(screen.getByTestId('resolved')).toHaveTextContent('light')
-    expect(document.documentElement).toHaveAttribute('data-theme', 'light')
+    await waitFor(() => expect(screen.getByTestId('resolved')).toHaveTextContent('light'))
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-theme', 'light'))
   })
 
-  it('persists the pause control and disables motion', () => {
+  it('persists the pause control and disables motion', async () => {
     renderProbe()
     fireEvent.click(screen.getByRole('button', { name: 'Toggle motion' }))
     expect(window.localStorage.getItem('cr-motion')).toBe('off')
-    expect(document.documentElement).toHaveAttribute('data-motion', 'off')
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-motion', 'off'))
     expect(screen.getByTestId('allowed')).toHaveTextContent('no')
   })
 
-  it('disables motion when the OS requests reduced motion', () => {
+  it('disables motion when the OS requests reduced motion', async () => {
     mockMatchMedia(false, true)
     renderProbe()
-    expect(document.documentElement).toHaveAttribute('data-motion', 'off')
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-motion', 'off'))
     expect(screen.getByTestId('allowed')).toHaveTextContent('no')
   })
 })

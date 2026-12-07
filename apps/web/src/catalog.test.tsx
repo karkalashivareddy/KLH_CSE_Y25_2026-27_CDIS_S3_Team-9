@@ -10,7 +10,7 @@ const page = { content: [product], page: 0, size: 12, totalElements: 13, totalPa
 const categories = [{ id: 'c-1', name: 'Lighting', slug: 'lighting', active: true }]
 const customer = { id: 'u-1', email: 'buyer@example.test', firstName: 'Test', lastName: 'Buyer', roles: ['CUSTOMER' as const] }
 const emptyCart = { cartId: null, itemCount: 0, totalQuantity: 0, subtotal: 0, currency: 'USD', items: [] }
-const anonymous: AuthContextValue = { user: null, loading: false, login: vi.fn(), register: vi.fn(), logout: vi.fn() }
+const anonymous: AuthContextValue = { user: null, loading: false, login: vi.fn(), register: vi.fn(), rename: vi.fn(), changePassword: vi.fn(), logout: vi.fn() }
 const signedIn: AuthContextValue = { ...anonymous, user: customer }
 
 function json(body: unknown, status = 200) {
@@ -43,7 +43,7 @@ describe('catalog page', () => {
     vi.stubGlobal('fetch', vi.fn(async (input: unknown) => {
       const url = String(input)
       if (url.includes('/categories')) return json(categories)
-      if (url.includes('q=CR-DESK-MAT')) return json({ ...page, content: [featuredProduct] })
+      if (url.includes('/products?')) return json({ ...page, content: [featuredProduct] })
       return json({ ...page, content: [], totalElements: 0, totalPages: 0 })
     }))
     render(<AuthContext.Provider value={anonymous}><CartProvider><MemoryRouter initialEntries={['/']}><CatalogPage storefront /></MemoryRouter></CartProvider></AuthContext.Provider>)
@@ -169,6 +169,7 @@ describe('product detail page', () => {
       const url = String(input)
       if (url.includes('/auth/csrf')) return json({ headerName: 'X-XSRF-TOKEN', token: 'csrf-token' })
       if (url.includes('/cart')) return json(emptyCart)
+      if (url.endsWith('/products/p-1/variants')) return json({ groupProductId: 'p-1', configured: false, variants: [{ id: 'p-1', sku: product.sku, name: product.name, price: product.price, currency: product.currency, imageUrl: null, availableQuantity: product.available_quantity, options: {} }] })
       if (url.endsWith('/products/p-1')) return json(product)
       return json({})
     })
@@ -176,9 +177,86 @@ describe('product detail page', () => {
     renderDetail('/products/:id', ['/products/p-1'])
     expect(await screen.findByRole('heading', { name: 'Desk lamp' })).toBeTruthy()
     expect(screen.getByRole('img', { name: 'Illustrated concept artwork for Desk lamp' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Product overview' })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Product options' })).not.toBeInTheDocument()
+    expect(screen.getByText('LAMP-1')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /discover/i })).not.toBeInTheDocument()
+    expect(screen.queryByText(/Product details such as materials/)).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Add to cart' }))
     expect(await screen.findByText('Added to your cart.')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Back to catalog' })).toBeTruthy()
+  })
+
+  it('opens an accessible enlarged view for a product with mapped media and closes with Escape', async () => {
+    const mappedProduct = { ...product, sku: 'CR-DESK-MAT', name: 'Arc desk mat' }
+    vi.stubGlobal('fetch', vi.fn(async (input: unknown) => {
+      const url = String(input)
+      if (url.endsWith('/products/p-1')) return json(mappedProduct)
+      if (url.includes('/products?')) return json({ ...page, content: [] })
+      return json({})
+    }))
+    renderDetail('/products/:id', ['/products/p-1'], anonymous)
+    expect(await screen.findByRole('heading', { name: 'Arc desk mat' })).toBeTruthy()
+    const zoomButton = screen.getByRole('button', { name: 'View larger image of Arc desk mat' })
+    zoomButton.focus()
+    fireEvent.click(zoomButton)
+    expect(screen.getByRole('dialog', { name: 'Product image: Arc desk mat' })).toBeInTheDocument()
+    fireEvent.keyDown(document, { key: 'Escape' })
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Product image: Arc desk mat' })).toBeNull())
+    expect(zoomButton).toHaveFocus()
+  })
+
+  it('loads only the active owner recent history and clears it from the product discovery rail', async () => {
+    localStorage.clear()
+    localStorage.setItem('cr-recent-products:guest', JSON.stringify(['past-1']))
+    const previous = { ...product, id: 'past-1', sku: 'LAMP-PAST', name: 'Previously viewed lamp' }
+    vi.stubGlobal('fetch', vi.fn(async (input: unknown) => {
+      const url = String(input)
+      if (url.endsWith('/products/p-1/variants')) return json({ groupProductId: 'p-1', configured: false, variants: [{ id: 'p-1', sku: product.sku, name: product.name, price: product.price, currency: product.currency, imageUrl: null, availableQuantity: product.available_quantity, options: {} }] })
+      if (url.endsWith('/products/p-1')) return json(product)
+      if (url.endsWith('/products/past-1')) return json(previous)
+      if (url.includes('/products?')) return json({ ...page, content: [] })
+      return json({})
+    }))
+    renderDetail('/products/:id', ['/products/p-1'], anonymous)
+
+    expect(await screen.findByRole('link', { name: 'Previously viewed lamp' })).toHaveAttribute('href', '/products/past-1')
+    fireEvent.click(screen.getByRole('button', { name: 'Clear history' }))
+    expect(await screen.findByText('Browsing history cleared.')).toBeVisible()
+    expect(localStorage.getItem('cr-recent-products:guest')).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Previously viewed lamp' })).not.toBeInTheDocument()
+  })
+
+  it('uses explicitly configured product variants and adds the selected canonical product to the cart', async () => {
+    const sibling = { ...product, id: 'p-2', sku: 'LAMP-2', name: 'Desk lamp · Forest', price: 42, image_url: '/images/test-lamp-forest.webp', available_quantity: 5 }
+    const group = { groupProductId: 'p-1', configured: true, variants: [
+      { id: 'p-1', sku: 'LAMP-1', name: 'Desk lamp', price: 29.5, currency: 'USD', imageUrl: '/images/test-lamp.webp', availableQuantity: 2, options: { color: 'Oat' } },
+      { id: 'p-2', sku: 'LAMP-2', name: 'Desk lamp · Forest', price: 42, currency: 'USD', imageUrl: '/images/test-lamp-forest.webp', availableQuantity: 5, options: { color: 'Forest' } },
+    ] }
+    const mutations: unknown[] = []
+    vi.stubGlobal('fetch', vi.fn(async (input: unknown, init?: RequestInit) => {
+      const url = String(input)
+      if (url.endsWith('/products/p-1/variants')) return json(group)
+      if (url.endsWith('/products/p-2/variants')) return json({ ...group, groupProductId: 'p-1' })
+      if (url.endsWith('/products/p-1')) return json(product)
+      if (url.endsWith('/products/p-2')) return json(sibling)
+      if (url.endsWith('/cart') || url.endsWith('/guest-cart')) return json(emptyCart)
+      if ((url.endsWith('/cart/items') || url.endsWith('/guest-cart/items')) && init?.method === 'POST') { mutations.push(JSON.parse(String(init.body))); return json(emptyCart) }
+      if (url.includes('/products?')) return json({ ...page, content: [] })
+      if (url.includes('/auth/csrf')) return json({ headerName: 'X-XSRF-TOKEN', token: 'csrf-token' })
+      return json({})
+    }))
+    renderDetail('/products/:id', ['/products/p-1'], anonymous)
+
+    const forestOption = await screen.findByRole('button', { name: /color: Forest/ })
+    fireEvent.click(forestOption)
+    expect(await screen.findByRole('heading', { name: 'Desk lamp · Forest' })).toBeVisible()
+    expect(screen.getByRole('img', { name: 'Desk lamp · Forest product image' })).toHaveAttribute('src', '/images/test-lamp-forest.webp')
+    expect(screen.getByRole('heading', { level: 2, name: '$42.00' })).toBeVisible()
+    expect(screen.getByText('5', { selector: '.rc-product-facts dd' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Add to bag' }))
+    await screen.findByText('Added to your cart.')
+    expect(mutations).toContainEqual({ productId: 'p-2', quantity: 1 })
   })
 
   it('shows Product not found for a 404 and never requests an empty id', async () => {
@@ -213,7 +291,7 @@ describe('admin catalog', () => {
       if (url.includes('/admin/products/p-1/status')) { statusUpdates.push(JSON.parse(String(init?.body))); return json(product) }
       return json({})
     }))
-    const admin = { user: { ...customer, roles: ['ADMIN' as const] }, loading: false, login: vi.fn(), register: vi.fn(), logout: vi.fn() }
+    const admin = { user: { ...customer, roles: ['ADMIN' as const] }, loading: false, login: vi.fn(), register: vi.fn(), rename: vi.fn(), changePassword: vi.fn(), logout: vi.fn() }
     render(<AuthContext.Provider value={admin}><MemoryRouter initialEntries={['/admin/catalog']}><AdminCatalogPage /></MemoryRouter></AuthContext.Provider>)
     expect(await screen.findByText('Recent movements')).toBeTruthy()
     expect(screen.getAllByText('10').length).toBeGreaterThan(0)

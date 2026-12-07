@@ -22,9 +22,9 @@
 .button-lg { min-height: 52px; padding: var(--space-3) var(--space-6); font-size: var(--text-base); }
 
 .button-primary { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); }
-.button-primary:hover:not(:disabled) { background: var(--primary-strong); transform: translateY(-1px); }
+.button-primary:hover:not(:disabled) { background: var(--primary-strong); box-shadow: 0 5px 14px rgb(7 32 26 / 16%); }
 .button-secondary { background: var(--secondary); color: var(--secondary-contrast); border-color: var(--secondary); }
-.button-secondary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+.button-secondary:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 4px 12px rgb(7 32 26 / 12%); }
 .button-ghost { background: transparent; color: var(--text-2); border-color: transparent; }
 .button-ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
 .button-danger { background: var(--danger); color: var(--danger-contrast); border-color: var(--danger); }
@@ -410,7 +410,18 @@
 .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
 .dialog-panel nav { display: grid; gap: 4px; }
 .dialog-panel .nav-caption { margin-block: var(--space-6) var(--space-2); color: var(--text-3); font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; }
-.drawer-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
+.drawer-actions {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-6) calc(-1 * var(--space-5)) calc(-1 * var(--space-5));
+  padding: var(--space-3) var(--space-5) var(--space-5);
+  border-top: 1px solid var(--border);
+  background: var(--surface-1);
+}
 .drawer-note { display: block; margin-top: var(--space-6); color: var(--text-3); font-size: var(--text-xs); }
 
 /* Offline, toasts, back-to-top */

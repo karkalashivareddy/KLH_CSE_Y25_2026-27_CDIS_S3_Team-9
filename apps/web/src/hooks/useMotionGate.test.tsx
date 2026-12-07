@@ -44,7 +44,7 @@ describe('useMotionGate', () => {
   it('blocks motion for system reduced-motion preference', async () => {
     stubMatchMedia(true)
     render(<ThemeProvider><Gate /></ThemeProvider>)
-    expect(screen.getByTestId('gate')).toHaveTextContent('false')
+    await waitFor(() => expect(screen.getByTestId('gate')).toHaveTextContent('false'))
     await waitFor(() => expect(document.documentElement.getAttribute('data-motion')).toBe('off'))
   })
 

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import type { Cart } from './api'
 import { AuthContext } from './auth-context'
@@ -16,13 +16,27 @@ function json(body: unknown, status = 200) {
 }
 
 function mountCart() {
-  const auth = { user: customer, loading: false, login: vi.fn(), register: vi.fn(), logout: vi.fn() }
+  const auth = { user: customer, loading: false, login: vi.fn(), register: vi.fn(), rename: vi.fn(), changePassword: vi.fn(), logout: vi.fn() }
+  return render(<AuthContext.Provider value={auth}><CartProvider><MemoryRouter initialEntries={['/cart']}><Routes><Route path="/cart" element={<CartPage />} /></Routes></MemoryRouter></CartProvider></AuthContext.Provider>)
+}
+
+function mountGuestCart() {
+  localStorage.setItem('cr-guest-cart', '1')
+  const auth = { user: null, loading: false, login: vi.fn(), register: vi.fn(), rename: vi.fn(), changePassword: vi.fn(), logout: vi.fn() }
+  return render(<AuthContext.Provider value={auth}><CartProvider><MemoryRouter initialEntries={['/cart']}><Routes><Route path="/cart" element={<CartPage />} /></Routes></MemoryRouter></CartProvider></AuthContext.Provider>)
+}
+
+function mountFirstVisitGuestCart() {
+  localStorage.removeItem('cr-guest-cart')
+  const auth = { user: null, loading: false, login: vi.fn(), register: vi.fn(), rename: vi.fn(), changePassword: vi.fn(), logout: vi.fn() }
   return render(<AuthContext.Provider value={auth}><CartProvider><MemoryRouter initialEntries={['/cart']}><Routes><Route path="/cart" element={<CartPage />} /></Routes></MemoryRouter></CartProvider></AuthContext.Provider>)
 }
 
 describe('customer cart page', () => {
   afterEach(() => {
     cleanup()
+    localStorage.clear()
+    sessionStorage.clear()
     vi.unstubAllGlobals()
     vi.restoreAllMocks()
     Object.defineProperty(window.navigator, 'onLine', { configurable: true, get: () => true })
@@ -37,6 +51,77 @@ describe('customer cart page', () => {
     expect(screen.getByText(/Quantity exceeds current availability/)).toBeTruthy()
     expect(screen.getByText('Availability and price will be checked again at checkout. Adding items does not reserve stock.')).toBeTruthy()
     expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/cart')
+  })
+
+  it('shows an accurate cart heading while the cart API is still pending', async () => {
+    const pending = new Promise<Response>(() => undefined)
+    vi.stubGlobal('fetch', vi.fn(() => pending))
+    mountCart()
+    expect(await screen.findByTestId('cart-loading')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Your shopping cart' })).toBeTruthy()
+    expect(screen.getByRole('status')).toHaveTextContent('Checking your cart and current availability')
+    expect(screen.getByTestId('cart-skeleton')).toBeTruthy()
+  })
+
+  it('lets a guest continue directly to the server-backed guest checkout', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(json(cart))
+    vi.stubGlobal('fetch', fetchMock)
+    mountGuestCart()
+    expect(await screen.findByText('Desk lamp')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Continue to checkout' })).toHaveAttribute('href', '/checkout')
+    expect(screen.queryByRole('link', { name: 'Sign in to check out' })).toBeNull()
+    expect(fetchMock).toHaveBeenCalledWith('/api/v1/guest-cart', expect.objectContaining({ credentials: 'same-origin' }))
+  })
+
+  it('does not show an empty guest cart until the server confirms the first-visit cart', async () => {
+    let resolveCart!: (response: Response) => void
+    const pending = new Promise<Response>((resolve) => { resolveCart = resolve })
+    const fetchMock = vi.fn(() => pending)
+    vi.stubGlobal('fetch', fetchMock)
+    mountFirstVisitGuestCart()
+    expect(await screen.findByTestId('cart-loading')).toBeTruthy()
+    expect(screen.queryByTestId('cart-empty')).toBeNull()
+    expect(fetchMock).toHaveBeenCalledWith('/api/v1/guest-cart', expect.objectContaining({ credentials: 'same-origin' }))
+    await act(async () => resolveCart(json(emptyCart)))
+    expect(await screen.findByTestId('cart-empty')).toBeTruthy()
+  })
+
+  it('checks the guest cart in parallel with the initial session lookup without exposing it early', async () => {
+    let resolveCart!: (response: Response) => void
+    const pending = new Promise<Response>((resolve) => { resolveCart = resolve })
+    const fetchMock = vi.fn(() => pending)
+    vi.stubGlobal('fetch', fetchMock)
+    const actions = { login: vi.fn(), register: vi.fn(), rename: vi.fn(), changePassword: vi.fn(), logout: vi.fn() }
+    const auth = { user: null, loading: true, ...actions }
+    const view = render(<AuthContext.Provider value={auth}><CartProvider prefetchGuestWhileAuth><MemoryRouter initialEntries={['/cart']}><Routes><Route path="/cart" element={<CartPage />} /></Routes></MemoryRouter></CartProvider></AuthContext.Provider>)
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/v1/guest-cart', expect.objectContaining({ credentials: 'same-origin' })))
+    expect(screen.getByTestId('cart-loading')).toBeTruthy()
+    expect(screen.queryByTestId('cart-empty')).toBeNull()
+
+    view.rerender(<AuthContext.Provider value={{ user: null, loading: false, ...actions }}><CartProvider prefetchGuestWhileAuth><MemoryRouter initialEntries={['/cart']}><Routes><Route path="/cart" element={<CartPage />} /></Routes></MemoryRouter></CartProvider></AuthContext.Provider>)
+    expect(screen.queryByTestId('cart-empty')).toBeNull()
+    await act(async () => resolveCart(json(emptyCart)))
+    expect(await screen.findByTestId('cart-empty')).toBeTruthy()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not expose a prefetched guest cart when session lookup resolves to a customer', async () => {
+    let resolveGuestCart!: (response: Response) => void
+    const guestRequest = new Promise<Response>((resolve) => { resolveGuestCart = resolve })
+    const guestOnlyCart: Cart = { ...cart, items: [{ ...cart.items[0], name: 'Guest-only item' }] }
+    const fetchMock = vi.fn((input: RequestInfo | URL) => String(input) === '/api/v1/guest-cart' ? guestRequest : Promise.resolve(json(cart)))
+    vi.stubGlobal('fetch', fetchMock)
+    const actions = { login: vi.fn(), register: vi.fn(), rename: vi.fn(), changePassword: vi.fn(), logout: vi.fn() }
+    const view = render(<AuthContext.Provider value={{ user: null, loading: true, ...actions }}><CartProvider prefetchGuestWhileAuth><MemoryRouter initialEntries={['/cart']}><Routes><Route path="/cart" element={<CartPage />} /></Routes></MemoryRouter></CartProvider></AuthContext.Provider>)
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/v1/guest-cart', expect.objectContaining({ credentials: 'same-origin' })))
+
+    view.rerender(<AuthContext.Provider value={{ user: customer, loading: false, ...actions }}><CartProvider prefetchGuestWhileAuth><MemoryRouter initialEntries={['/cart']}><Routes><Route path="/cart" element={<CartPage />} /></Routes></MemoryRouter></CartProvider></AuthContext.Provider>)
+    expect(await screen.findByText('Desk lamp')).toBeTruthy()
+    await act(async () => resolveGuestCart(json(guestOnlyCart)))
+    expect(screen.queryByText('Guest-only item')).toBeNull()
+    expect(screen.getByText('Desk lamp')).toBeTruthy()
+    expect(fetchMock).toHaveBeenCalledWith('/api/v1/cart', expect.objectContaining({ credentials: 'same-origin' }))
   })
 
   it('commits quantities only on blur or Enter and announces the new count politely', async () => {

@@ -1,4 +1,3 @@
-import { merchandiseImage } from './lib/merchandiseImage'
 import { formatCurrency } from './lib/formatCurrency'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -13,10 +12,26 @@ import { useOffline } from './components/commerce/useOffline'
 // eslint-disable-next-line react-refresh/only-export-components
 export { CartProvider, useCart } from './cart-context'
 
+function CartThumbnail({ sku }: { sku: string }) {
+  const [src, setSrc] = useState<string>()
+
+  useEffect(() => {
+    let active = true
+    void import('./lib/merchandiseImage').then(({ merchandiseImage }) => {
+      if (active) setSrc(merchandiseImage(sku))
+    }).catch(() => undefined)
+    return () => { active = false }
+  }, [sku])
+
+  return src
+    ? <img className="cart-thumb" src={src} width="64" height="64" alt="" />
+    : <span className="cart-product-mark rc-product-mark" aria-hidden="true">CR</span>
+}
+
 export function CartPage() {
-  const { user } = useAuth()
+  const { user, loading: authLoading } = useAuth()
   const offline = useOffline()
-  const { cart, loading, error, refresh, update, remove, clear } = useCart()
+  const { cart, loading, initialized, error, refresh, update, remove, clear } = useCart()
   const [actionError, setActionError] = useState('')
   const [pending, setPending] = useState('')
   const [drafts, setDrafts] = useState<Record<string, string>>({})
@@ -25,6 +40,10 @@ export function CartPage() {
   const pendingRef = useRef(false)
   const committed = useRef<Record<string, number>>({})
   const previousCount = useRef<number | null>(null)
+
+  useEffect(() => {
+    if (!authLoading && !user && !initialized) void refresh()
+  }, [authLoading, initialized, refresh, user])
 
   useEffect(() => {
     if (!cart) return
@@ -68,9 +87,8 @@ export function CartPage() {
     })
   }
 
-  if (!user?.roles.includes('CUSTOMER')) return <div className="page-content cart-page rc-cart" data-testid="cart-page"><header className="rc-page-heading"><span className="eyebrow">YOUR CART</span><h1>Sign in to view your cart</h1><p>Your saved cart is tied to your customer account.</p></header><Link className="button-link" to="/login">Sign in</Link></div>
-  if (loading && !cart) return <div className="page-content cart-page rc-cart" data-testid="cart-loading"><header className="rc-page-heading"><span className="eyebrow">YOUR CART</span><h1>Loading your cart…</h1></header><div className="cart-skeleton rc-skeleton-cart" aria-hidden="true" data-testid="cart-skeleton" /></div>
   if (error && !cart) return <div className="page-content cart-page rc-cart" data-testid="cart-page"><header className="rc-page-heading"><span className="eyebrow">YOUR CART</span><h1>Cart unavailable</h1></header>{offline && <OfflineNotice onRetry={() => void refresh()} />}{!offline && <><p role="alert">{error}</p><Button variant="secondary" onClick={() => void refresh()}>Retry</Button></>}</div>
+  if ((loading || authLoading || !initialized) && !cart) return <div className="page-content cart-page rc-cart" data-testid="cart-loading"><header className="rc-page-heading"><span className="eyebrow">YOUR CART</span><h1>Your shopping cart</h1><p className="page-lead" role="status">Checking your cart and current availability…</p></header><div className="cart-skeleton rc-skeleton-cart" aria-hidden="true" data-testid="cart-skeleton" /></div>
 
   const items = cart?.items ?? []
   return <div className="page-content cart-page rc-cart" data-testid="cart-page">
@@ -81,7 +99,7 @@ export function CartPage() {
     {loading && cart && <RefreshBadge label="Refreshing cart…" testId="cart-refreshing" />}
     {items.length === 0 ? <section className="empty-state cart-empty rc-empty" data-testid="cart-empty"><span aria-hidden="true">🛍</span><h2>Your cart is empty</h2><p>Browse the catalog and add products when you find something you like.</p><Link className="button-link" to="/catalog">Explore products</Link></section> : <div className="cart-layout rc-cart-layout">
       <section className="cart-items rc-cart-items" aria-label="Cart items" aria-busy={Boolean(pending)}>{items.map((item) => <article className="cart-line rc-cart-line" key={item.itemId} data-testid="cart-line">
-        <div className="cart-product rc-cart-product">{merchandiseImage(item.sku) ? <img className="cart-thumb" src={merchandiseImage(item.sku)} width="64" height="64" alt="" /> : <span className="cart-product-mark rc-product-mark" aria-hidden="true">CR</span>}<div><h2>{item.name}</h2><small>{item.sku}</small>{!item.productAvailable && <p className="availability-warning rc-availability-warning" role="status">This product is no longer active. Remove it before checkout.</p>}<p className={item.availableQuantity < item.quantity ? 'availability-warning rc-availability-warning' : 'availability-good rc-availability-good'}>{item.availableQuantity === 0 ? 'Currently unavailable' : 'In stock'}{item.availableQuantity < item.quantity && item.availableQuantity > 0 ? ' Quantity exceeds current availability.' : ''}</p></div></div>
+        <div className="cart-product rc-cart-product"><CartThumbnail sku={item.sku} /><div><h2>{item.name}</h2><small>{item.sku}</small>{!item.productAvailable && <p className="availability-warning rc-availability-warning" role="status">This product is no longer active. Remove it before checkout.</p>}<p className={item.availableQuantity < item.quantity ? 'availability-warning rc-availability-warning' : 'availability-good rc-availability-good'}>{item.availableQuantity === 0 ? 'Currently unavailable' : 'In stock'}{item.availableQuantity < item.quantity && item.availableQuantity > 0 ? ' Quantity exceeds current availability.' : ''}</p></div></div>
         <div className="cart-line-price rc-line-price"><strong>{formatCurrency(item.lineTotal, item.currency)}</strong><small>{formatCurrency(item.unitPrice, item.currency)} each</small></div>
         <div className="rc-quantity-field">
           <label htmlFor={`cart-qty-${item.itemId}`}>Quantity</label>
@@ -94,7 +112,10 @@ export function CartPage() {
         <Button variant="ghost" size="sm" className="text-button remove-item rc-remove-item" disabled={pending === item.itemId} onClick={() => void run(item.itemId, () => remove(item.itemId))}>Remove</Button>
       </article>)}</section>
       <aside className="cart-summary rc-cart-summary"><h2>Order summary</h2><p className="rc-summary-status"><span className="rc-source-dot" aria-hidden="true" />Live API cart · no stock reserved</p><div><span>Items</span><span>{cart?.itemCount ?? 0} lines · {cart?.totalQuantity ?? 0} total</span></div><div className="cart-subtotal"><strong>Current subtotal</strong><strong>{formatCurrency(cart?.subtotal ?? 0, cart?.currency ?? 'INR')}</strong></div><p>Prices use the current catalog price.</p>
-          <p>Availability and price will be checked again at checkout. Adding items does not reserve stock.</p><Link className="button-link rc-primary-link" to="/checkout">Continue to checkout</Link><Button variant="ghost" className="text-button clear-cart" disabled={Boolean(pending)} onClick={() => setConfirmClear(true)}>Clear cart</Button></aside>
+          <p>Availability and price will be checked again at checkout. Adding items does not reserve stock.</p>
+          {!user || user.roles.includes('CUSTOMER') ? <Link className="button-link rc-primary-link" to="/checkout">Continue to checkout</Link>
+            : <p className="field-hint" role="status">Checkout is available to customer accounts and guests. Sign out to continue as a guest.</p>}
+          <Button variant="ghost" className="text-button clear-cart" disabled={Boolean(pending)} onClick={() => setConfirmClear(true)}>Clear cart</Button></aside>
     </div>}
     <ConfirmDialog open={confirmClear} label="Clear cart confirmation" title="Remove every item from your cart?"
       description={<p>This cannot be undone. Availability and price are checked again at checkout.</p>}

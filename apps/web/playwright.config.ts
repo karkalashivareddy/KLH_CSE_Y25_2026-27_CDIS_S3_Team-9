@@ -3,6 +3,7 @@ import { defineConfig, devices, type Project } from '@playwright/test'
 const port = Number(process.env.E2E_WEB_PORT ?? 5174)
 const baseURL = `http://127.0.0.1:${port}`
 const isCI = Boolean(process.env.CI)
+const productionPreview = process.env.E2E_PRODUCTION_PREVIEW === '1'
 const browserFilter = (process.env.E2E_BROWSERS ?? 'chromium,firefox,webkit')
   .split(',')
   .map((value) => value.trim().toLowerCase())
@@ -59,9 +60,21 @@ export default defineConfig({
     use: { ...devices['Desktop Chrome'], ...commonUse },
   }],
   webServer: {
-    command: `node ./node_modules/vite/bin/vite.js --host 127.0.0.1 --port ${port}`,
+    // The built index contains prerendered home markup. Vite's generic SPA
+    // fallback serves that index for every route, which produces React
+    // hydration mismatches on non-home routes. Use the repository's integrated
+    // preview server, which serves the blank app-shell fallback and proxies the
+    // isolated API target used by release-candidate E2E runs.
+    command: productionPreview
+      ? 'node ./scripts/serve-integrated-preview.mjs'
+      : `node ./node_modules/vite/bin/vite.js --host 127.0.0.1 --port ${port} --strictPort`,
     url: baseURL,
-    reuseExistingServer: !isCI,
+    reuseExistingServer: !isCI && !productionPreview,
     timeout: 60_000,
+    env: productionPreview ? {
+      PREVIEW_HOST: '127.0.0.1',
+      PREVIEW_PORT: String(port),
+      PREVIEW_API_TARGET: process.env.E2E_API_TARGET ?? 'http://127.0.0.1:8080',
+    } : undefined,
   },
 })

@@ -4,6 +4,11 @@ import { installMockApi } from './fixtures/mockApp'
 test.describe('links and assets', () => {
   test('internal links/assets resolve same-origin and critical assets have metadata', async ({ page, baseURL }) => {
     await installMockApi(page, { role: 'customer' })
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    const campaignImage = page.locator('.home-campaign-image img')
+    await expect(campaignImage).toBeVisible()
+    await expect(campaignImage).toHaveAttribute('fetchpriority', 'high')
+
     await page.goto('/catalog', { waitUntil: 'domcontentloaded' })
     await expect(page.getByRole('heading', { name: 'Explore products' })).toBeVisible()
 

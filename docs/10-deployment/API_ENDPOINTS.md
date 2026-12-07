@@ -11,6 +11,13 @@ Base path: `/api/v1`. OpenAPI JSON is available at `/v3/api-docs`; local Swagger
 | `POST /api/v1/auth/login` | Public + CSRF | 200; user profile, starts server-side session |
 | `POST /api/v1/auth/logout` | Session + CSRF | 204; invalidates session |
 | `GET /api/v1/auth/me` | Authenticated | 200; current profile and roles; 401 otherwise |
+| `PATCH /api/v1/account/profile` | CUSTOMER + CSRF | 200; persisted first and last name and current read-only sign-in email |
+| `GET /api/v1/account/addresses`, `POST /api/v1/account/addresses` | CUSTOMER, CSRF for changes | 200; owned address list after reading or adding an address |
+| `PUT /api/v1/account/addresses/{id}`, `DELETE /api/v1/account/addresses/{id}`, `POST /api/v1/account/addresses/{id}/default` | CUSTOMER + CSRF | 200; updated owned address list |
+| `POST /api/v1/account/password` | CUSTOMER + CSRF | 204; updates password and revokes prior sessions |
+| `POST /api/v1/auth/password/recovery` | Public + CSRF | 202; same acknowledgment for eligible and unknown addresses. 503 when recovery mail is unavailable |
+| `POST /api/v1/auth/password/reset` | Public + CSRF | 204; consumes a valid recovery link and revokes prior sessions |
+| `GET /api/v1/guest-cart`, `POST /api/v1/guest-cart/items`, `PATCH /api/v1/guest-cart/items/{id}`, `DELETE /api/v1/guest-cart/items[/{id}]` | Browser session, CSRF for changes | 200; current guest cart with API prices and availability. Customer login merges it into the account cart |
 | `GET /api/v1/admin/access-check` | ADMIN | 200; demonstration authorization result; 401/403 otherwise |
 | `GET /actuator/health/readiness` | Public | DB-aware readiness; health details are hidden |
 | `GET /api/v1/categories[/{id}]` | Public | Active categories only |

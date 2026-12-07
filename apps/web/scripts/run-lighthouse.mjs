@@ -3,10 +3,10 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const root = process.cwd()
-const outDir = path.resolve(root, '../..', 'docs/qa/evidence/phase-d/lighthouse')
+const outDir = path.resolve(process.env.LIGHTHOUSE_OUT_DIR ?? path.resolve(root, '../..', 'docs/qa/evidence/phase-d/lighthouse'))
 const baseArg = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : 'http://127.0.0.1:5174'
 const routesArg = process.argv.find((arg) => arg.startsWith('--routes='))
-const routes = (routesArg ? routesArg.slice('--routes='.length) : '/,/platform,/catalog,/cart,/checkout')
+const routes = (routesArg ? routesArg.slice('--routes='.length) : '/,/catalog,/login,/register')
   .split(',')
   .map((route) => route.trim())
   .filter(Boolean)

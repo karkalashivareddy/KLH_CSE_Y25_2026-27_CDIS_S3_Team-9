@@ -1,0 +1,28 @@
+﻿{
+    "verifiedAtUtc":  "2026-12-07T02:57:46.0481122Z",
+    "candidateBuildSha256":  "21DBABD772492E4B9CA7EB0275D91CC35DA47DD715AD61378C2CA1EA933D8DC5",
+    "nginxConfigSha256":  "C6C399FFFC228C1B3E4B639CBEB53EB1D69C1D9F6883BCA7EBF2D2DFE9DED5DE",
+    "nginxRuntime":  "nginx:1.31.8-alpine3.24, isolated temporary container on cloudresilience-closure_application; stopped after verification",
+    "static":  {
+                   "status":  200,
+                   "headers":  {
+                                   "Content-Security-Policy":  "default-src \u0027self\u0027; base-uri \u0027self\u0027; object-src \u0027none\u0027; frame-ancestors \u0027none\u0027; form-action \u0027self\u0027; script-src \u0027self\u0027; style-src \u0027self\u0027; img-src \u0027self\u0027 https: data:; font-src \u0027self\u0027 data:; connect-src \u0027self\u0027",
+                                   "Referrer-Policy":  "strict-origin-when-cross-origin",
+                                   "X-Content-Type-Options":  "nosniff",
+                                   "X-Frame-Options":  "DENY",
+                                   "Permissions-Policy":  "camera=(), microphone=(), geolocation=()"
+                               }
+               },
+    "proxiedHealth":  {
+                          "status":  200,
+                          "body":  "{\"status\":\"UP\",\"application\":\"cloudresilience-api\"}",
+                          "headers":  {
+                                          "Content-Security-Policy":  "default-src \u0027self\u0027; base-uri \u0027self\u0027; object-src \u0027none\u0027; frame-ancestors \u0027none\u0027; form-action \u0027self\u0027; script-src \u0027self\u0027; style-src \u0027self\u0027; img-src \u0027self\u0027 https: data:; font-src \u0027self\u0027 data:; connect-src \u0027self\u0027",
+                                          "Referrer-Policy":  "strict-origin-when-cross-origin",
+                                          "X-Content-Type-Options":  "nosniff",
+                                          "X-Frame-Options":  "DENY",
+                                          "Permissions-Policy":  "camera=(), microphone=(), geolocation=()"
+                                      }
+                      },
+    "assertions":  "Static and proxied API responses return 200; security header values match exactly; no duplicate X-Content-Type-Options or X-Frame-Options."
+}

@@ -16,10 +16,9 @@ const viewports = [
 const themes = ['dark', 'light']
 const routes = [
   { name: 'home', path: '/' },
-  { name: 'platform', path: '/platform' },
-  { name: 'architecture', path: '/architecture' },
-  { name: 'recovery', path: '/recovery' },
   { name: 'catalog', path: '/catalog' },
+  { name: 'login', path: '/login' },
+  { name: 'register', path: '/register' },
 ]
 
 await mkdir(outDir, { recursive: true })

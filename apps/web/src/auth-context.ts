@@ -6,6 +6,8 @@ export type AuthContextValue = {
   loading: boolean
   login: (input: LoginInput) => Promise<User>
   register: (input: RegisterInput) => Promise<User>
+  rename: (input: { firstName: string; lastName: string }) => Promise<User>
+  changePassword: (current: string, replacement: string) => Promise<void>
   logout: () => Promise<void>
 }
 

@@ -1,0 +1,34 @@
+{
+  "verifiedAtUtc": "2026-12-07T03:28:00Z",
+  "environment": {
+    "api": "http://127.0.0.1:18082",
+    "database": "cloudresilience_closure",
+    "schema": "Flyway V24",
+    "rabbitContainer": "cloudresilience-closure-rabbitmq-1"
+  },
+  "procedure": "Stopped only the isolated RabbitMQ container, executed one Chromium live guest checkout through the integrated preview and V24 API, inspected the PostgreSQL order/outbox, restarted RabbitMQ, and waited for the new outbox event to publish and process.",
+  "checkoutTest": {
+    "command": "E2E_GUEST_CHECKOUT=1 E2E_CHECKOUT=1; shopper.spec.ts guest-order scenario; Chromium desktop; one worker",
+    "passed": 1,
+    "failed": 0,
+    "syntheticOrdersBefore": 48,
+    "syntheticOrdersAfter": 49,
+    "orderItemsForNewOrder": 1
+  },
+  "outbox": {
+    "statusBefore": "PUBLISHED=48",
+    "newOrderEventObservedWhileBrokerWasDown": "PROCESSING=1",
+    "statusAfterDrain": "PUBLISHED=49",
+    "processedEventsForNewOrder": 2,
+    "pendingEventsAfterRestart": 0,
+    "duplicateEventConsumerPairsObserved": 0,
+    "rabbitPingAfterRecovery": "pong",
+    "brokerRestartToOutboxDrainSeconds": 25.137
+  },
+  "dataIntegrity": {
+    "recentPaymentOrderAmountMismatches": 0,
+    "inventoryInvariantViolations": 0,
+    "primaryDatabaseTouched": false
+  },
+  "measurementNote": "The 25.137-second interval starts when the broker restart command was issued and ends after the outbox drained. It is an observed test-run duration, not a formal service RTO. RPO was not measured, regional failover was not tested, and exactly-once delivery is not claimed; consumers use deduplication."
+}

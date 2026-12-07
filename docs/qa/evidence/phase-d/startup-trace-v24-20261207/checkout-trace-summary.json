@@ -1,0 +1,316 @@
+{
+  "eventCount": 6064,
+  "names": [
+    "AnimationFrame::StyleAndLayout",
+    "BackgroundJSStreamManager::RunScriptStreamingTask",
+    "BackgroundJSStreamManager::TryStartStreamingTask",
+    "EvaluateScript",
+    "FunctionCall",
+    "GlobalFirstContentfulPaint",
+    "InvalidateLayout",
+    "LargestTextPaint::Candidate",
+    "Layout",
+    "LayoutShift",
+    "Paint",
+    "PaintImage",
+    "PaintTimingVisualizer::LayoutObjectPainted",
+    "PaintTimingVisualizer::Viewport",
+    "PrePaint",
+    "Profile",
+    "ProfileChunk",
+    "RasterTask",
+    "RunMicrotasks",
+    "RunTask",
+    "UpdateLayoutTree",
+    "firstContentfulPaint",
+    "firstMeaningfulPaint",
+    "firstMeaningfulPaintCandidate",
+    "firstPaint",
+    "largestContentfulPaint::Candidate"
+  ],
+  "topEvents": [
+    {
+      "name": "RunTask",
+      "durationMs": 561.21,
+      "startMs": 315288583.81
+    },
+    {
+      "name": "Layout",
+      "durationMs": 441.08,
+      "startMs": 315288651.29
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 437.26,
+      "startMs": 315290397.28
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 293.37,
+      "startMs": 315289202.82
+    },
+    {
+      "name": "Layout",
+      "durationMs": 239.65,
+      "startMs": 315289227.8
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 220.8,
+      "startMs": 315288362.93
+    },
+    {
+      "name": "FunctionCall",
+      "durationMs": 217.25,
+      "startMs": 315288363.44,
+      "url": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+      "functionName": "x"
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 76.33,
+      "startMs": 315288199.32
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 75.3,
+      "startMs": 315289569.49
+    },
+    {
+      "name": "FunctionCall",
+      "durationMs": 73.85,
+      "startMs": 315289569.51,
+      "url": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+      "functionName": "x"
+    },
+    {
+      "name": "UpdateLayoutTree",
+      "durationMs": 67.21,
+      "startMs": 315288583.89
+    },
+    {
+      "name": "Paint",
+      "durationMs": 38.76,
+      "startMs": 315289098.48
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 36.4,
+      "startMs": 315288321.45
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 35.9,
+      "startMs": 315289674.52
+    },
+    {
+      "name": "FunctionCall",
+      "durationMs": 34.49,
+      "startMs": 315289674.72,
+      "url": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+      "functionName": "x"
+    },
+    {
+      "name": "UpdateLayoutTree",
+      "durationMs": 24.55,
+      "startMs": 315289203.24
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 23.68,
+      "startMs": 315289514.2
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 21.7,
+      "startMs": 315289721.63
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 21.44,
+      "startMs": 315289167.8
+    },
+    {
+      "name": "FunctionCall",
+      "durationMs": 21.19,
+      "startMs": 315289167.82,
+      "url": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+      "functionName": "x"
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 19.51,
+      "startMs": 315289146
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 19.26,
+      "startMs": 315290131.08
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 19.22,
+      "startMs": 315289151.41
+    },
+    {
+      "name": "Paint",
+      "durationMs": 18.12,
+      "startMs": 315289472.43
+    },
+    {
+      "name": "FunctionCall",
+      "durationMs": 17.24,
+      "startMs": 315289146.02,
+      "url": "http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+      "functionName": "x"
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 16.88,
+      "startMs": 315289645.39
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 16.31,
+      "startMs": 315290100.73
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 14.98,
+      "startMs": 315290376.29
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 12.18,
+      "startMs": 315290055.38
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 10.72,
+      "startMs": 315288185.49
+    },
+    {
+      "name": "EventDispatch",
+      "durationMs": 10.56,
+      "startMs": 315289514.71
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 10.13,
+      "startMs": 315290088.9
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 9.71,
+      "startMs": 315288286.58
+    },
+    {
+      "name": "EvaluateScript",
+      "durationMs": 9.29,
+      "startMs": 315290089.55
+    },
+    {
+      "name": "RunTask",
+      "durationMs": 8.47,
+      "startMs": 315288305.66
+    }
+  ],
+  "profileKeys": [
+    "source",
+    "startTime"
+  ],
+  "profileSample": {
+    "source": "Internal",
+    "startTime": 315288227521
+  },
+  "profileChunkKeys": [
+    "columns",
+    "cpuProfile",
+    "lines",
+    "source",
+    "timeDeltas"
+  ],
+  "cpuProfileTopSelfTime": [
+    {
+      "frame": "(program) — (native)",
+      "ms": 70.7
+    },
+    {
+      "frame": " — http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js",
+      "ms": 10.77
+    },
+    {
+      "frame": "collectRoots — (native)",
+      "ms": 10.76
+    },
+    {
+      "frame": " — (native)",
+      "ms": 9.58
+    },
+    {
+      "frame": " — http://127.0.0.1:5174/assets/index-DshHp3yi.js",
+      "ms": 8.08
+    },
+    {
+      "frame": " — http://127.0.0.1:5174/assets/icons-vendor-BMu8y_XZ.js",
+      "ms": 7.74
+    },
+    {
+      "frame": " — http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+      "ms": 6.06
+    },
+    {
+      "frame": " — http://127.0.0.1:5174/assets/rolldown-runtime-WkwZ5CU-.js",
+      "ms": 5.95
+    },
+    {
+      "frame": "fetch — (native)",
+      "ms": 5.77
+    },
+    {
+      "frame": "Nu — http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+      "ms": 3.51
+    },
+    {
+      "frame": "El — http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+      "ms": 3.38
+    },
+    {
+      "frame": "sf — http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+      "ms": 3.38
+    },
+    {
+      "frame": "oe — http://127.0.0.1:5174/assets/router-vendor-UZrnO7m0.js",
+      "ms": 3.35
+    },
+    {
+      "frame": "Mu — http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+      "ms": 3.26
+    },
+    {
+      "frame": "vu — http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+      "ms": 3.09
+    },
+    {
+      "frame": "evaluate — (native)",
+      "ms": 2.84
+    },
+    {
+      "frame": "(idle) — (native)",
+      "ms": 2.77
+    },
+    {
+      "frame": "Rl — http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+      "ms": 2.72
+    },
+    {
+      "frame": "innerSerialize — (native)",
+      "ms": 2.63
+    },
+    {
+      "frame": "Gi — http://127.0.0.1:5174/assets/react-vendor-bmJ7Wo6W.js",
+      "ms": 2.35
+    }
+  ],
+  "largeCall": null
+}

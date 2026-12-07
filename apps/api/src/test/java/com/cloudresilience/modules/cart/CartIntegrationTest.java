@@ -27,6 +27,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
@@ -56,6 +57,7 @@ class CartIntegrationTest {
     @Autowired CartService carts;
     @Autowired JdbcTemplate jdbc;
     @Autowired MockMvc mvc;
+    @Autowired PasswordEncoder passwords;
     private UUID customerId;
     private UUID otherCustomerId;
     private UUID productId;
@@ -201,6 +203,45 @@ class CartIntegrationTest {
         mvc.perform(get("/api/v1/cart").with(authentication(token(customerId, RoleName.CUSTOMER))))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.totalQuantity").value(2))
                 .andExpect(jsonPath("$.items[0].lineTotal").value(25.0));
+    }
+
+    @Test
+    void guestCartIsPrivateAndMergesOnceOnCustomerSignIn() throws Exception {
+        var json = "{\"productId\":\"" + productId + "\",\"quantity\":2}";
+        mvc.perform(post("/api/v1/guest-cart/items").contentType("application/json").content(json))
+                .andExpect(status().isForbidden());
+        var result = mvc.perform(post("/api/v1/guest-cart/items").with(csrf())
+                .contentType("application/json").content(json)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalQuantity").value(2)).andReturn();
+        var guest = java.util.Arrays.stream(result.getResponse().getCookies())
+                .filter(cookie -> cookie.getName().equals("SESSION") || cookie.getName().equals("JSESSIONID")).findFirst().orElseThrow();
+        UUID item = jdbc.queryForObject("SELECT id FROM cart_items", UUID.class);
+        mvc.perform(get("/api/v1/guest-cart")).andExpect(status().isOk()).andExpect(jsonPath("$.items").isEmpty());
+        mvc.perform(get("/api/v1/guest-cart").cookie(guest)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalQuantity").value(2));
+        mvc.perform(patch("/api/v1/guest-cart/items/{id}", item).with(csrf())
+                .contentType("application/json").content("{\"quantity\":9}")).andExpect(status().isNotFound());
+
+        String password = "isolated-guest-merge-password";
+        jdbc.update("UPDATE users SET password_hash=? WHERE id=?", passwords.encode(password), customerId);
+        carts.add(customerId, productId, 5);
+        mvc.perform(post("/api/v1/auth/login").cookie(guest).with(csrf()).contentType("application/json")
+                .content("{\"email\":\"buyer@example.test\",\"password\":\"" + password + "\"}"))
+                .andExpect(status().isOk());
+        assertThat(carts.get(customerId).totalQuantity()).isEqualTo(7);
+        assertThat(carts.get(customerId).items()).hasSize(1);
+        assertThat(carts.get(otherCustomerId).totalQuantity()).isZero();
+        mvc.perform(get("/api/v1/guest-cart").cookie(guest)).andExpect(status().isOk()).andExpect(jsonPath("$.items").isEmpty());
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM carts WHERE guest_key IS NOT NULL AND status='CLOSED'", Integer.class))
+                .isEqualTo(1);
+    }
+
+    @Test
+    void emptyGuestCartUsesConfiguredCurrencyWithoutCreatingPersistentCart() {
+        var empty = carts.getGuest(null);
+        assertThat(empty.items()).isEmpty();
+        assertThat(empty.currency()).isEqualTo("INR");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM carts", Integer.class)).isZero();
     }
 
     private UUID user(String email) {

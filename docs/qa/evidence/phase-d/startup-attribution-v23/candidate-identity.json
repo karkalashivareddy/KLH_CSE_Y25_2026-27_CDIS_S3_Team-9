@@ -1,0 +1,11 @@
+{
+    "Utc":  "2026-12-06T13:52:35.1620207Z",
+    "BuildFingerprint":  "A1D31F4DE9A8022FAA28ECDDFEDE743A7221F5E2A0CFB466F49D91B7F31B1DF3",
+    "CpuLoadPercent":  74,
+    "FreePhysicalMemoryKiB":  2174124,
+    "TotalPhysicalMemoryKiB":  16412352,
+    "Preview":  "http://127.0.0.1:5174/",
+    "Api":  "http://127.0.0.1:18082/",
+    "Schema":  "V23",
+    "Catalog":  304
+}

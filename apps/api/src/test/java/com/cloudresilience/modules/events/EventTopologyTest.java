@@ -14,6 +14,8 @@ class EventTopologyTest {
         assertThat(EventType.ORDER_PLACED.routingKey()).isEqualTo("order.placed");
         assertThat(EventType.ORDER_PAYMENT_FAILED.routingKey()).isEqualTo("order.payment.failed");
         assertThat(EventType.fromWireName("OrderDelivered")).isEqualTo(EventType.ORDER_DELIVERED);
+        assertThat(EventType.ORDER_RETURN_UPDATED.routingKey()).isEqualTo("order.return.updated");
+        assertThat(EventType.fromWireName("OrderReturnUpdated")).isEqualTo(EventType.ORDER_RETURN_UPDATED);
     }
 
     @Test

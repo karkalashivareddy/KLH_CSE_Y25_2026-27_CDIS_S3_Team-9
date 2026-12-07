@@ -5,7 +5,8 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import type { Cart, Order } from './api'
 import { AuthContext } from './auth-context'
 import { CartProvider } from './cart'
-import { AdminOrdersPage, CheckoutPage, OrderDetailPage, OrderHistoryPage } from './orders'
+import { AdminOrdersPage, GuestOrderAccessPage, OrderDetailPage, OrderHistoryPage } from './orders'
+import { CheckoutPage } from './checkout'
 
 const order: Order = {
   id: 'order-1', orderNumber: 'CR-ABC123', status: 'CONFIRMED', paymentStatus: 'SUCCEEDED',
@@ -20,7 +21,7 @@ const cart: Cart = {
 }
 const customer = { id: 'u-1', email: 'buyer@example.test', firstName: 'Test', lastName: 'Buyer', roles: ['CUSTOMER' as const] }
 const admin = { ...customer, roles: ['ADMIN' as const] }
-const auth = (user: typeof customer | typeof admin | null) => ({ user, loading: false, login: vi.fn(), register: vi.fn(), logout: vi.fn() })
+const auth = (user: typeof customer | typeof admin | null) => ({ user, loading: false, login: vi.fn(), register: vi.fn(), rename: vi.fn(), changePassword: vi.fn(), logout: vi.fn() })
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status })
@@ -64,6 +65,21 @@ describe('customer order history', () => {
   })
 })
 
+describe('checkout loading state', () => {
+  afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
+
+  it('shows checkout context while cart validation is pending, without suggesting an order exists', async () => {
+    const pending = new Promise<Response>(() => undefined)
+    vi.stubGlobal('fetch', vi.fn(() => pending))
+    renderRoute('/checkout', ['/checkout'], <CheckoutPage />, customer, true)
+    expect(await screen.findByTestId('checkout-loading')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Checkout' })).toBeTruthy()
+    expect(screen.getByRole('status')).toHaveTextContent('Checking your account and current cart before continuing')
+    expect(screen.queryByText(/payment succeeded/i)).toBeNull()
+    expect(screen.getByTestId('checkout-skeleton')).toBeTruthy()
+  })
+})
+
 describe('order detail', () => {
   afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
@@ -87,6 +103,7 @@ describe('order detail', () => {
     renderRoute('/orders/:id', ['/orders/order-1'], <OrderDetailPage />)
     expect(await screen.findByRole('heading', { name: 'Order details' })).toBeTruthy()
     expect(screen.getByText('Payment succeeded', { exact: true })).toBeTruthy()
+    expect(screen.getByText('Delivery method was not recorded for this historical order.')).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: 'Cancel order' }))
     const dialog = screen.getByRole('dialog', { name: 'Confirm order cancellation' })
@@ -107,24 +124,53 @@ describe('order detail', () => {
     expect(await screen.findByText('Order not found')).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy()
   })
+
+  it('submits an eligible partial return request with an idempotency key', async () => {
+    const delivered = { ...order, status: 'DELIVERED' as const }
+    const posted: Array<{ init?: RequestInit; url: string }> = []
+    const fetchMock = vi.fn(async (input: unknown, init?: RequestInit) => {
+      const url = String(input)
+      if (url.endsWith(`/orders/${order.id}`) && !url.includes('/returns/')) return json(delivered)
+      if (url === '/api/v1/account/returns' && !init?.method) return json([])
+      if (url.endsWith('/auth/csrf')) return json({ headerName: 'X-XSRF-TOKEN', token: 'csrf-token' })
+      if (url.endsWith(`/account/returns/orders/${order.id}`) && init?.method === 'POST') {
+        posted.push({ url, init })
+        return json({ id: 'return-1', orderId: order.id, orderNumber: order.orderNumber, currency: order.currency,
+          status: 'REQUESTED', reason: 'Changed mind', resolutionReason: null, requestedAt: '2026-12-01T00:00:00Z',
+          items: [{ orderItemId: 'line-1', sku: 'LAMP-1', productName: 'Desk lamp', quantity: 1, refundAmount: 0 }], refundAmount: 0, history: [] })
+      }
+      return json({ message: `Unexpected request: ${url}` }, 404)
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    renderRoute('/orders/:id', ['/orders/order-1'], <OrderDetailPage />, customer)
+    expect(await screen.findByRole('heading', { name: 'Returns' })).toBeTruthy()
+    fireEvent.change(screen.getByLabelText('Return quantity for Desk lamp'), { target: { value: '1' } })
+    fireEvent.change(screen.getByLabelText('Reason for return'), { target: { value: 'Changed mind' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Request return' }))
+    expect(await screen.findByText('Your return request was sent. The status shown here will update after review.')).toBeTruthy()
+    expect(posted).toHaveLength(1)
+    expect(posted[0].init?.headers).toMatchObject({ 'Idempotency-Key': expect.any(String), 'X-XSRF-TOKEN': 'csrf-token' })
+    expect(JSON.parse(String(posted[0].init?.body))).toEqual({ reason: 'Changed mind', items: [{ orderItemId: 'line-1', quantity: 1 }] })
+  })
 })
 
 describe('simulated checkout', () => {
-  afterEach(() => { cleanup(); vi.unstubAllGlobals() })
+  afterEach(() => { cleanup(); localStorage.clear(); sessionStorage.clear(); vi.unstubAllGlobals() })
 
-  it('uses one idempotency key per attempt, guards double submit and rotates after failure', async () => {
+  it('uses one idempotency key per attempt, guards double submit and only rotates on explicit new attempt', async () => {
     const keys: string[] = []
-    let attempts = 0
+    let firstKey = ''
     vi.stubGlobal('fetch', vi.fn(async (input: unknown, init?: RequestInit) => {
       const url = String(input)
       if (url.includes('/auth/csrf')) return json({ headerName: 'X-XSRF-TOKEN', token: 'csrf-token' })
       if (url === '/api/v1/cart') return json(cart)
       if (url.includes('/checkout')) {
         expect(JSON.parse(String(init?.body)).shippingAddress.line1).toBe('17 Sample Road')
-        attempts += 1
         const headers = init?.headers as Record<string, string> | undefined
-        keys.push(headers?.['Idempotency-Key'] ?? '')
-        return attempts === 1 ? json({ message: 'Insufficient available inventory' }, 409) : json(order)
+        const key = headers?.['Idempotency-Key'] ?? ''
+        keys.push(key)
+        if (!firstKey) firstKey = key
+        return key === firstKey ? json({ message: 'Insufficient available inventory' }, 409) : json(order)
       }
       if (url.endsWith(`/orders/${order.id}`)) return json(order)
       return json({})
@@ -132,14 +178,15 @@ describe('simulated checkout', () => {
     renderRoute('/checkout', ['/checkout'], <CheckoutPage />, customer, true)
     expect(await screen.findByRole('heading', { name: 'Review and place order' })).toBeTruthy()
     expect(screen.getByText('Simulated payment: no real charge.')).toBeTruthy()
-    expect(screen.getByText('One key per attempt')).toBeTruthy()
-    expect(screen.getByText(/A fresh idempotency key is created for each submission/)).toBeTruthy()
+    expect(screen.getByText('Duplicate-safe retry')).toBeTruthy()
+    expect(screen.getByText(/Retry reuses the same key/)).toBeTruthy()
 
     fireEvent.change(screen.getByLabelText('Recipient name'), { target: { value: 'Test Shopper' } })
     fireEvent.change(screen.getByLabelText('Street address'), { target: { value: '17 Sample Road' } })
     fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Hyderabad' } })
     fireEvent.change(screen.getByLabelText('Postal code'), { target: { value: '500001' } })
     fireEvent.change(screen.getByLabelText('Two-letter country code'), { target: { value: 'IN' } })
+    fireEvent.click(screen.getByLabelText(/Standard delivery \(demo\)/))
     const placeOrder = screen.getByRole('button', { name: /Place order/ })
     await act(async () => {
       placeOrder.dispatchEvent(new MouseEvent('click', { bubbles: true }))
@@ -151,16 +198,91 @@ describe('simulated checkout', () => {
     expect(keys).toHaveLength(1)
     expect(keys[0]).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
-    expect(await screen.findByRole('heading', { name: 'Order details' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Retry same attempt' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Insufficient available inventory')
     expect(keys).toHaveLength(2)
-    expect(keys[1]).not.toBe(keys[0])
+    expect(keys[1]).toBe(keys[0])
+
+    fireEvent.click(screen.getByRole('button', { name: 'Start new attempt' }))
+    fireEvent.click(screen.getByRole('button', { name: /Place order/ }))
+    expect(await screen.findByRole('heading', { name: 'Order details' })).toBeTruthy()
+    expect(keys).toHaveLength(3)
+    expect(keys[2]).not.toBe(keys[0])
+  })
+
+  it('allows guest checkout with server-owned cart contents and gives an order access code', async () => {
+    const accessToken = 'a'.repeat(43)
+    const emptyCart = { ...cart, cartId: 'guest-c-1', items: [], itemCount: 0, totalQuantity: 0, subtotal: 0 }
+    const calls: Array<{ url: string; init?: RequestInit }> = []
+    localStorage.setItem('cr-guest-cart', '1')
+    vi.stubGlobal('fetch', vi.fn(async (input: unknown, init?: RequestInit) => {
+      const url = String(input)
+      calls.push({ url, init })
+      if (url.includes('/auth/csrf')) return json({ headerName: 'X-XSRF-TOKEN', token: 'csrf-token' })
+      if (url === '/api/v1/guest-cart') return json(calls.some((call) => call.url === '/api/v1/guest-checkout') ? emptyCart : cart)
+      if (url === '/api/v1/guest-checkout') return json({ order: { ...order, guestEmail: 'guest@example.test' }, accessToken })
+      return json({})
+    }))
+    const routes = <Routes><Route path="/checkout" element={<CheckoutPage />} /><Route path="/guest-order" element={<GuestOrderAccessPage />} /></Routes>
+    render(<AuthContext.Provider value={auth(null)}><CartProvider><MemoryRouter initialEntries={['/checkout']}>{routes}</MemoryRouter></CartProvider></AuthContext.Provider>)
+    expect(await screen.findByTestId('guest-checkout-note')).toBeTruthy()
+    fireEvent.change(screen.getByLabelText('Email for order updates'), { target: { value: 'guest@example.test' } })
+    fireEvent.change(screen.getByLabelText('Recipient name'), { target: { value: 'Guest Shopper' } })
+    fireEvent.change(screen.getByLabelText('Street address'), { target: { value: '17 Sample Road' } })
+    fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Hyderabad' } })
+    fireEvent.change(screen.getByLabelText('Postal code'), { target: { value: '500001' } })
+    fireEvent.change(screen.getByLabelText('Two-letter country code'), { target: { value: 'IN' } })
+    fireEvent.click(screen.getByLabelText(/Standard delivery \(demo\)/))
+    fireEvent.click(screen.getByRole('button', { name: /Place order/ }))
+    expect(await screen.findByRole('heading', { name: 'Your order is confirmed' })).toBeTruthy()
+    expect(screen.getByLabelText('Private order access code')).toHaveValue(accessToken)
+    const post = calls.find((call) => call.url === '/api/v1/guest-checkout')
+    expect(JSON.parse(String(post?.init?.body))).toEqual({ email: 'guest@example.test', shippingAddress: expect.objectContaining({ recipient: 'Guest Shopper', countryCode: 'IN' }), deliveryMethod: 'STANDARD_DEMO', couponCode: null })
+    expect(JSON.parse(String(post?.init?.body))).not.toHaveProperty('items')
+    expect(sessionStorage.getItem('cr-guest-order-access')).toBe(accessToken)
+  })
+
+  it('retrieves a guest order through a token POST without placing the token in the URL', async () => {
+    const accessToken = 'b'.repeat(43)
+    const calls: Array<{ input: unknown; init?: RequestInit }> = []
+    const fetchMock = vi.fn(async (input: unknown, init?: RequestInit) => {
+      calls.push({ input, init })
+      if (String(input).includes('/auth/csrf')) return json({ headerName: 'X-XSRF-TOKEN', token: 'csrf-token' })
+      return json(order)
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    sessionStorage.setItem('cr-guest-order-access', accessToken)
+    renderRoute('/guest-order', ['/guest-order'], <GuestOrderAccessPage />)
+    expect(await screen.findByRole('heading', { name: 'Your order is confirmed' })).toBeTruthy()
+    const accessRequest = calls.find(({ input }) => String(input).includes('/guest-orders/access'))
+    expect(String(accessRequest?.input)).toBe('/api/v1/guest-orders/access')
+    expect(JSON.parse(String(accessRequest?.init?.body))).toEqual({ accessToken })
+    expect(calls.every(({ input }) => !String(input).includes(accessToken))).toBe(true)
   })
 
   it('offers an honest empty checkout state', async () => {
-    vi.stubGlobal('fetch', vi.fn(async (input: unknown) => String(input).includes('/cart') ? json({ ...cart, items: [], itemCount: 0, totalQuantity: 0, subtotal: 0 }) : json({})))
+    const fetchMock = vi.fn(async (input: unknown) => String(input).includes('/cart') ? json({ ...cart, items: [], itemCount: 0, totalQuantity: 0, subtotal: 0 }) : json({}))
+    vi.stubGlobal('fetch', fetchMock)
     renderRoute('/checkout', ['/checkout'], <CheckoutPage />, customer, true)
     expect(await screen.findByText('Nothing to check out')).toBeTruthy()
+    expect(fetchMock.mock.calls.some(([input]) => String(input).includes('/account/addresses'))).toBe(false)
+  })
+
+  it('checks a first-visit guest cart before rendering the empty checkout state', async () => {
+    let resolveCart!: (response: Response) => void
+    const pending = new Promise<Response>((resolve) => { resolveCart = resolve })
+    const fetchMock = vi.fn((input: unknown) => String(input) === '/api/v1/guest-cart' ? pending : Promise.resolve(json({})))
+    vi.stubGlobal('fetch', fetchMock)
+    localStorage.removeItem('cr-guest-cart')
+    render(<AuthContext.Provider value={auth(null)}><CartProvider><MemoryRouter initialEntries={['/checkout']}>
+      <Routes><Route path="/checkout" element={<CheckoutPage />} /></Routes>
+    </MemoryRouter></CartProvider></AuthContext.Provider>)
+
+    expect(await screen.findByTestId('checkout-loading')).toBeTruthy()
+    expect(screen.queryByTestId('checkout-empty')).toBeNull()
+    expect(fetchMock).toHaveBeenCalledWith('/api/v1/guest-cart', expect.objectContaining({ credentials: 'same-origin' }))
+    await act(async () => resolveCart(json({ ...cart, cartId: null, items: [], itemCount: 0, totalQuantity: 0, subtotal: 0 })))
+    expect(await screen.findByTestId('checkout-empty')).toBeTruthy()
   })
 })
 

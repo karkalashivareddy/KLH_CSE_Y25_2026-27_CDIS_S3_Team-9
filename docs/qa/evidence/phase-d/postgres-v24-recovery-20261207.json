@@ -1,0 +1,59 @@
+﻿{
+    "verifiedAtUtc":  "2026-12-07T03:19:26.5457293Z",
+    "sourceDatabase":  "cloudresilience_closure",
+    "restoredDatabase":  "recovery_v24_20261207_verified",
+    "container":  "cloudresilience-closure-postgres-1",
+    "schema":  "Flyway V24",
+    "backup":  {
+                   "file":  "tmp/closure-v24-recovery-20261207.dump",
+                   "format":  "pg_dump custom",
+                   "bytes":  304457,
+                   "sha256":  "8c02ce6c6164412f7926a814556c2f626727301db42a57bfa0a75bedc9485d9b"
+               },
+    "restore":  {
+                    "startedAtUtc":  "2026-12-07T03:19:09.5285464Z",
+                    "validatedAtUtc":  "2026-12-07T03:19:26.5457293Z",
+                    "elapsedSeconds":  17.018,
+                    "archiveReadAndRestore":  true,
+                    "sourceAndRestoredSnapshotsMatch":  true
+                },
+    "sourceSnapshot":  {
+                           "flywayHead":  "24",
+                           "users":  198,
+                           "products":  305,
+                           "activeProducts":  304,
+                           "inventoryRows":  305,
+                           "inventoryMovements":  353,
+                           "orders":  48,
+                           "orderItems":  48,
+                           "payments":  48,
+                           "outboxEvents":  48,
+                           "processedEvents":  96,
+                           "notifications":  38,
+                           "inventoryInvariantViolations":  0,
+                           "ordersWithoutPayment":  0,
+                           "paymentOrderMismatches":  0,
+                           "orderItemSubtotalMismatches":  0
+                       },
+    "restoredSnapshot":  {
+                             "flywayHead":  "24",
+                             "users":  198,
+                             "products":  305,
+                             "activeProducts":  304,
+                             "inventoryRows":  305,
+                             "inventoryMovements":  353,
+                             "orders":  48,
+                             "orderItems":  48,
+                             "payments":  48,
+                             "outboxEvents":  48,
+                             "processedEvents":  96,
+                             "notifications":  38,
+                             "inventoryInvariantViolations":  0,
+                             "ordersWithoutPayment":  0,
+                             "paymentOrderMismatches":  0,
+                             "orderItemSubtotalMismatches":  0
+                         },
+    "releaseDatabaseSafety":  "Only isolated cloudresilience_closure container used; primary V10 database and volumes untouched.",
+    "rto":  "NOT MEASURED: no service outage/failure start was induced; restore procedure duration is not formal RTO.",
+    "rpo":  "NOT MEASURED: no failure cutoff and last-committed marker were established."
+}

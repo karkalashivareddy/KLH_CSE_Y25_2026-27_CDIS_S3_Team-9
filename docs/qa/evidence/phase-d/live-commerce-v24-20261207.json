@@ -1,0 +1,82 @@
+﻿{
+    "verifiedAtUtc":  "2026-12-07T03:14:09.1799695Z",
+    "candidate":  "http://127.0.0.1:5174/ -\u003e API :18082 -\u003e cloudresilience_closure PostgreSQL, Flyway V24",
+    "syntheticOnly":  true,
+    "targetProduct":  {
+                          "id":  "bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+                          "sku":  "CR-11-04-02",
+                          "name":  "Active Bottle carrier",
+                          "availableQuantityBeforeTests":  26
+                      },
+    "runs":  [
+                 {
+                     "suite":  "shopper.spec.ts",
+                     "projects":  [
+                                      "chromium-desktop",
+                                      "chromium-mobile"
+                                  ],
+                     "passed":  10,
+                     "failed":  0,
+                     "skipped":  2,
+                     "skipReason":  "Guest checkout separately enabled by its dedicated E2E_GUEST_CHECKOUT gate.",
+                     "workflows":  [
+                                       "account register/sign-in and catalog browse",
+                                       "guest cart persistence and authenticated merge",
+                                       "profile and saved-address persistence",
+                                       "wishlist persistence",
+                                       "simulated authenticated checkout and immutable shipping snapshot",
+                                       "demo order summary download",
+                                       "order notification read state",
+                                       "AURORA10 quote/redemption",
+                                       "insufficient stock rejection"
+                                   ]
+                 },
+                 {
+                     "suite":  "shopper.spec.ts --grep guest can place an isolated simulated order",
+                     "projects":  [
+                                      "chromium-desktop",
+                                      "chromium-mobile"
+                                  ],
+                     "passed":  2,
+                     "failed":  0,
+                     "skipped":  0,
+                     "workflows":  [
+                                       "guest checkout",
+                                       "persisted order confirmation",
+                                       "private guest order access after reload"
+                                   ]
+                 },
+                 {
+                     "suite":  "variants-live.spec.ts reviews-live.spec.ts support-live.spec.ts comparison-live.spec.ts",
+                     "projects":  [
+                                      "chromium-desktop",
+                                      "chromium-mobile"
+                                  ],
+                     "passed":  8,
+                     "failed":  0,
+                     "skipped":  0,
+                     "workflows":  [
+                                       "canonical singleton variant resolution",
+                                       "published-review and delivered-purchase gating",
+                                       "support ticket persistence and reload",
+                                       "comparison select/remove/clear"
+                                   ]
+                 },
+                 {
+                     "suite":  "account-recovery-live.spec.ts",
+                     "projects":  [
+                                      "chromium-desktop",
+                                      "chromium-mobile"
+                                  ],
+                     "passed":  4,
+                     "failed":  0,
+                     "skipped":  0,
+                     "workflows":  [
+                                       "local Mailpit recovery request",
+                                       "single-use token rejection",
+                                       "password change invalidates session"
+                                   ]
+                 }
+             ],
+    "primaryDatabase":  "unchanged; no primary V10 data used"
+}

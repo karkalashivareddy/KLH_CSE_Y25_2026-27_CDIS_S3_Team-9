@@ -5,7 +5,9 @@ import refresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage'] },
+  // Local Playwright/Lighthouse traces and scratch artifacts are generated,
+  // gitignored files rather than application source.
+  { ignores: ['dist', 'coverage', 'tmp/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
