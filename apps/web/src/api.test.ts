@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { checkout, getApiHealth, getCollection, getCollections, getProducts, login, logout, quotePromotion } from './api'
+import { checkout, clearPrefetchedDefaultCatalogProducts, getApiHealth, getCollection, getCollections, getProducts, login, logout, peekPrefetchedDefaultCatalogProducts, preloadDefaultCatalogProducts, quotePromotion } from './api'
 
 describe('getApiHealth', () => {
   afterEach(() => vi.unstubAllGlobals())
@@ -28,6 +28,53 @@ describe('getApiHealth', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ results: [] }), { status: 200 })))
 
     await expect(getProducts()).rejects.toThrow('The server returned an unexpected response.')
+  })
+
+  it('deduplicates concurrent identical catalog page requests without caching stale results', async () => {
+    const page = { content: [], page: 0, size: 12, totalElements: 0, totalPages: 0 }
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify(page), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify(page), { status: 200 }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    await Promise.all([
+      getProducts({ page: 0, size: 12, sort: 'name', direction: 'asc' }),
+      getProducts({ page: 0, size: 12, sort: 'name', direction: 'asc' }),
+    ])
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+
+    await getProducts({ page: 0, size: 12, sort: 'name', direction: 'asc' })
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('reuses early default catalog data once and refreshes subsequent visits', async () => {
+    const page = { content: [], page: 0, size: 12, totalElements: 0, totalPages: 0 }
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify(page), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify(page), { status: 200 }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    await preloadDefaultCatalogProducts()
+    await expect(getProducts({ page: 0, size: 12, sort: 'name', direction: 'asc' })).resolves.toEqual(page)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+
+    await getProducts({ page: 0, size: 12, sort: 'name', direction: 'asc' })
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('exposes resolved default catalog data for the first synchronous route render', async () => {
+    const page = { content: [], page: 0, size: 12, totalElements: 0, totalPages: 0 }
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify(page), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify(page), { status: 200 }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    await preloadDefaultCatalogProducts()
+    expect(peekPrefetchedDefaultCatalogProducts()).toEqual(page)
+    clearPrefetchedDefaultCatalogProducts()
+    expect(peekPrefetchedDefaultCatalogProducts()).toBeNull()
+    await getProducts({ page: 0, size: 12, sort: 'name', direction: 'asc' })
+    expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
   it('loads database-backed collection index and detail through public catalog APIs', async () => {

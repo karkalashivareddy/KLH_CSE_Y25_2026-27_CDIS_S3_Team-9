@@ -1,10 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const enabled = process.env.E2E_LIVE_COMPARISON === '1'
-
 test('comparison selects, removes and clears real same-department catalog products', async ({ page, request }) => {
-  test.skip(!enabled, 'Requires the isolated full-catalog API; this read-only browser journey is opt-in.')
-
   const byDepartment = new Map<string, Array<{ id: string; name: string }>>()
   let pair: Array<{ id: string; name: string }> | undefined
   for (let pageNumber = 0; pageNumber < 4 && !pair; pageNumber += 1) {

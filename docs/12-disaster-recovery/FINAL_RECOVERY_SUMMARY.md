@@ -2,6 +2,12 @@
 
 **Status:** partial capability with verified local and hosted synthetic restores. No production/cloud DR claim is made.
 
+## Current V31 local observations — 2027-01-01 UTC
+
+The current isolated release project has separate V31 PostgreSQL, Redis and RabbitMQ observations; these do not establish formal DR acceptance. The PostgreSQL restore matched 22 recorded snapshot/integrity checks, passed temporary API readiness/catalog smoke, measured 66 seconds through validation, and had a 62-second recovery-point-age upper bound; exact RPO is null. Redis returned session/cart behavior after outage with 10,963 ms first business recovery. RabbitMQ restart drained the persisted outbox to two processed consumers in 15,624 ms without a duplicate business order. Evidence is in `docs/release/RESILIENCE_VERIFICATION.md` and its sanitized JSON files.
+
+Still open: DR-001 proposed RTO 4h/RPO 15m requires stakeholder approval; backup encryption/access/retention policy is not approved; API interruption, cloud/AZ failover and authorized cutover are not evidenced. These isolated drills are local observations, not production guarantees.
+
 ## Verified evidence
 
 ### Local archive drills

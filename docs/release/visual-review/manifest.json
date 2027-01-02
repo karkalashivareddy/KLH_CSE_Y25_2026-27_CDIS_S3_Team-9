@@ -1,0 +1,1200 @@
+{
+    "generatedAt":  "2027-01-02T06:58:41.719Z",
+    "base":  "http://127.0.0.1:15180",
+    "productId":  "bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+    "scope":  "Public routes only; protected customer and administrator states require authorized synthetic credentials.",
+    "captures":  [
+                     {
+                         "name":  "collections-before",
+                         "path":  "/collections",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme; preserved pre-repair baseline",
+                         "file":  "screenshots/collections-desktop-1440.png",
+                         "reviewStatus":  "historical-baseline-preserved",
+                         "candidateIdentity":  "not established for this pre-repair baseline",
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "collections-before",
+                         "path":  "/collections",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme; preserved pre-repair baseline",
+                         "file":  "screenshots/collections-mobile-390.png",
+                         "reviewStatus":  "historical-baseline-preserved",
+                         "candidateIdentity":  "not established for this pre-repair baseline",
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "home",
+                         "path":  "/",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/home-desktop-1440.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "department-menu-open",
+                         "path":  "/",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/department-menu-desktop-1440.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "catalog",
+                         "path":  "/catalog",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/catalog-desktop-1440.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "product-detail",
+                         "path":  "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/product-detail-desktop-1440.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "gallery-pilot",
+                         "path":  "/products/264587f3-688e-54e3-b767-54a1dfe35944",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/gallery-pilot-desktop-1440.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "compare",
+                         "path":  "/compare",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/compare-desktop-1440.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "cart",
+                         "path":  "/cart",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/cart-desktop-1440.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "journal",
+                         "path":  "/journal",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/journal-desktop-1440.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "login",
+                         "path":  "/login",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/login-desktop-1440.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "register",
+                         "path":  "/register",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/register-desktop-1440.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "home",
+                         "path":  "/",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/home-mobile-390.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "mobile-navigation-open",
+                         "path":  "/",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/mobile-navigation-open-390.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "mobile-departments-open",
+                         "path":  "/",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/mobile-departments-open-390.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "catalog",
+                         "path":  "/catalog",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/catalog-mobile-390.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "product-detail",
+                         "path":  "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/product-detail-mobile-390.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "gallery-pilot",
+                         "path":  "/products/264587f3-688e-54e3-b767-54a1dfe35944",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/gallery-pilot-mobile-390.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "compare",
+                         "path":  "/compare",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/compare-mobile-390.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "cart",
+                         "path":  "/cart",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/cart-mobile-390.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "journal",
+                         "path":  "/journal",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/journal-mobile-390.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "login",
+                         "path":  "/login",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/login-mobile-390.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "register",
+                         "path":  "/register",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/register-mobile-390.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-home",
+                         "path":  "/",
+                         "viewport":  "320x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/home-320.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  320,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-catalog",
+                         "path":  "/catalog",
+                         "viewport":  "320x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/catalog-320.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  320,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-product",
+                         "path":  "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+                         "viewport":  "320x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/product-320.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  320,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-collection",
+                         "path":  "/collections/workspace-edit",
+                         "viewport":  "320x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/collection-320.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  320,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-home",
+                         "path":  "/",
+                         "viewport":  "360x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/home-360.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  360,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-catalog",
+                         "path":  "/catalog",
+                         "viewport":  "360x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/catalog-360.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  360,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-product",
+                         "path":  "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+                         "viewport":  "360x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/product-360.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  360,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-collection",
+                         "path":  "/collections/workspace-edit",
+                         "viewport":  "360x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/collection-360.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  360,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-home",
+                         "path":  "/",
+                         "viewport":  "390x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/home-390.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  390,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-catalog",
+                         "path":  "/catalog",
+                         "viewport":  "390x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/catalog-390.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  390,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-product",
+                         "path":  "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+                         "viewport":  "390x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/product-390.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  390,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-collection",
+                         "path":  "/collections/workspace-edit",
+                         "viewport":  "390x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/collection-390.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  390,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-home",
+                         "path":  "/",
+                         "viewport":  "414x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/home-414.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  414,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-catalog",
+                         "path":  "/catalog",
+                         "viewport":  "414x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/catalog-414.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  414,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-product",
+                         "path":  "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+                         "viewport":  "414x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/product-414.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  414,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-collection",
+                         "path":  "/collections/workspace-edit",
+                         "viewport":  "414x844",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/collection-414.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  414,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-home",
+                         "path":  "/",
+                         "viewport":  "768x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/home-768.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  768,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-catalog",
+                         "path":  "/catalog",
+                         "viewport":  "768x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/catalog-768.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  768,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-product",
+                         "path":  "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+                         "viewport":  "768x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/product-768.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  768,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-collection",
+                         "path":  "/collections/workspace-edit",
+                         "viewport":  "768x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/collection-768.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  768,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-home",
+                         "path":  "/",
+                         "viewport":  "1024x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/home-1024.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1024,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-catalog",
+                         "path":  "/catalog",
+                         "viewport":  "1024x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/catalog-1024.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1024,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-product",
+                         "path":  "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+                         "viewport":  "1024x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/product-1024.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1024,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-collection",
+                         "path":  "/collections/workspace-edit",
+                         "viewport":  "1024x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/collection-1024.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1024,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-home",
+                         "path":  "/",
+                         "viewport":  "1280x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/home-1280.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1280,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-catalog",
+                         "path":  "/catalog",
+                         "viewport":  "1280x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/catalog-1280.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1280,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-product",
+                         "path":  "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+                         "viewport":  "1280x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/product-1280.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1280,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-collection",
+                         "path":  "/collections/workspace-edit",
+                         "viewport":  "1280x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/collection-1280.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1280,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-home",
+                         "path":  "/",
+                         "viewport":  "1440x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/home-1440.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1440,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-catalog",
+                         "path":  "/catalog",
+                         "viewport":  "1440x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/catalog-1440.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1440,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-product",
+                         "path":  "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+                         "viewport":  "1440x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/product-1440.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1440,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-collection",
+                         "path":  "/collections/workspace-edit",
+                         "viewport":  "1440x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/collection-1440.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1440,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-home",
+                         "path":  "/",
+                         "viewport":  "1920x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/home-1920.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1920,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-catalog",
+                         "path":  "/catalog",
+                         "viewport":  "1920x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/catalog-1920.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1920,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-product",
+                         "path":  "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+                         "viewport":  "1920x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/product-1920.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1920,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-collection",
+                         "path":  "/collections/workspace-edit",
+                         "viewport":  "1920x1000",
+                         "theme":  "persisted application theme; reduced motion",
+                         "file":  "responsive-20270102/collection-1920.png",
+                         "horizontalOverflow":  false,
+                         "measuredDocumentWidth":  1920,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "home-departments-after",
+                         "path":  "/",
+                         "viewport":  "desktop-1440",
+                         "theme":  "light; reduced motion; CTA clicked; 12 departments and 8 decoded featured products confirmed; reveal sections activated",
+                         "file":  "screenshots/home-departments-after-desktop-1440.png",
+                         "capturedAt":  "2027-01-02T03:20:40.742Z",
+                         "bytes":  6007765,
+                         "sha256":  "B448ED9022A8368E31B50604144333887B4256CFD97ACB2F713E09C827C9DEDC",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:27c3314135e7dd2728c679d67736b12104b4c34b1e6dede1364629f18b56cc20",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "revealedDepartmentCount":  12,
+                         "decodedFeaturedProducts":  8,
+                         "reviewStatus":  "historical-candidate-capture",
+                         "statusNote":  "Historical home departments capture from the prior candidate; retained for comparison, not current-candidate evidence.",
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "home-departments-after",
+                         "path":  "/",
+                         "viewport":  "mobile-390",
+                         "theme":  "light; reduced motion; CTA clicked; 12 departments and 8 decoded featured products confirmed; reveal sections activated",
+                         "file":  "screenshots/home-departments-after-mobile-390.png",
+                         "capturedAt":  "2027-01-02T03:20:47.555Z",
+                         "bytes":  2391729,
+                         "sha256":  "9108AC2AF9A61443E5ECE89E401F59379E2FB5EF884ACC7564F22D98CE5D4D54",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:27c3314135e7dd2728c679d67736b12104b4c34b1e6dede1364629f18b56cc20",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "revealedDepartmentCount":  12,
+                         "decodedFeaturedProducts":  8,
+                         "reviewStatus":  "historical-candidate-capture",
+                         "statusNote":  "Historical home departments capture from the prior candidate; retained for comparison, not current-candidate evidence.",
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "home-departments-after",
+                         "path":  "/",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme; CTA clicked; department images decoded",
+                         "file":  "screenshots/home-departments-after-desktop-1440-3c.png",
+                         "departmentCount":  12,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "evidenceStatus":  "current public browser capture",
+                         "captureNotes":  "This full-page capture materializes all 12 department cards after the CTA and decodes their images. The featured rail uses content-visibility and may appear blank in a full-page capture; see the separately captured live 8-card rail.",
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "home-departments-after",
+                         "path":  "/",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme; CTA clicked; department images decoded",
+                         "file":  "screenshots/home-departments-after-mobile-390-3c.png",
+                         "departmentCount":  12,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "evidenceStatus":  "current public browser capture",
+                         "captureNotes":  "This full-page capture materializes all 12 department cards after the CTA and decodes their images. The featured rail uses content-visibility and may appear blank in a full-page capture; see the separately captured live 8-card rail.",
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "home-featured-rail",
+                         "path":  "/",
+                         "viewport":  "desktop-1440x1000",
+                         "theme":  "persisted application theme; rail intersection-triggered; eight product images decoded",
+                         "file":  "screenshots/home-featured-rail-desktop-1440-3c.png",
+                         "productCount":  8,
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "evidenceStatus":  "current public browser capture",
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "responsive-contact-sheet",
+                         "path":  "/",
+                         "viewport":  "all 9 approved widths",
+                         "theme":  "derived contact sheet from current decoded screenshots",
+                         "file":  "contact-sheets/responsive-20270102-3c.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "evidenceStatus":  "derived visual-review contact sheet",
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "collections-contact-sheet",
+                         "path":  "/collections",
+                         "viewport":  "8 collections; desktop/mobile",
+                         "theme":  "derived contact sheet from current decoded detail screenshots",
+                         "file":  "contact-sheets/collections-20270102-3c.png",
+                         "candidateImageDigests":  {
+                                                       "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                                   },
+                         "evidenceStatus":  "derived visual-review contact sheet",
+                         "currentCandidate":  false
+                     },
+                     {
+                         "name":  "customer-dashboard-after",
+                         "path":  "/account",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme; authenticated synthetic customer",
+                         "file":  "screenshots/customer-dashboard-after-20270101.png",
+                         "capturedAt":  "2027-01-02T06:14:38.520Z",
+                         "bytes":  681871,
+                         "sha256":  "557D1B5B51F952F6E2E19F6E2B944D0CA3F6B4969E1E9C7C127A499F0AC0127A",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "customer-dashboard-after",
+                         "path":  "/account",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme; authenticated synthetic customer",
+                         "file":  "screenshots/customer-dashboard-after-20270102-mobile.png",
+                         "capturedAt":  "2027-01-02T06:14:38.520Z",
+                         "bytes":  288133,
+                         "sha256":  "05D3100FEC293FEB5EF117F0B32FFE7DE99141537FF644E097E66FDA3085835F",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collections-after",
+                         "path":  "/collections",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collections-after-desktop-1440.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collections-after",
+                         "path":  "/collections",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collections-after-mobile-390.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-workspace-edit",
+                         "path":  "/collections/workspace-edit",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-workspace-edit-desktop-1440.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-workspace-edit",
+                         "path":  "/collections/workspace-edit",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-workspace-edit-mobile-390.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-technology-edit",
+                         "path":  "/collections/technology-edit",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-technology-edit-desktop-1440.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-technology-edit",
+                         "path":  "/collections/technology-edit",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-technology-edit-mobile-390.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-audio-experience",
+                         "path":  "/collections/audio-experience",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-audio-experience-desktop-1440.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-audio-experience",
+                         "path":  "/collections/audio-experience",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-audio-experience-mobile-390.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-travel-essentials",
+                         "path":  "/collections/travel-essentials",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-travel-essentials-desktop-1440.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-travel-essentials",
+                         "path":  "/collections/travel-essentials",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-travel-essentials-mobile-390.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-everyday-carry",
+                         "path":  "/collections/everyday-carry",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-everyday-carry-desktop-1440.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-everyday-carry",
+                         "path":  "/collections/everyday-carry",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-everyday-carry-mobile-390.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-home-and-living",
+                         "path":  "/collections/home-and-living",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-home-and-living-desktop-1440.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-home-and-living",
+                         "path":  "/collections/home-and-living",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-home-and-living-mobile-390.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-creative-studio",
+                         "path":  "/collections/creative-studio",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-creative-studio-desktop-1440.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-creative-studio",
+                         "path":  "/collections/creative-studio",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-creative-studio-mobile-390.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-wellbeing-edit",
+                         "path":  "/collections/wellbeing-edit",
+                         "viewport":  "desktop-1440",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-wellbeing-edit-desktop-1440.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     },
+                     {
+                         "name":  "collection-detail-wellbeing-edit",
+                         "path":  "/collections/wellbeing-edit",
+                         "viewport":  "mobile-390",
+                         "theme":  "persisted application theme",
+                         "file":  "screenshots/collection-detail-wellbeing-edit-mobile-390.png",
+                         "currentCandidate":  true,
+                         "candidateImageDigests":  {
+                                                       "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                       "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                   },
+                         "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                         "candidateIdentity":  "web 3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1 / API 48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                     }
+                 ],
+    "candidateImageDigests":  {
+                                  "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                  "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                              },
+    "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+    "releaseCandidate":  "3dadf623 / V31",
+    "evidenceSource":  "Current public/responsive/collection captures are per-entry bound to image IDs; prior authenticated captures remain stale unless refreshed with authorized review credentials.",
+    "currentCandidateCaptureCounts":  {
+                                          "responsiveScreenshots":  0,
+                                          "collectionContactSheets":  0,
+                                          "customerAccountScreenshots":  2,
+                                          "collectionIndexAndDetailViews":  18,
+                                          "responsiveContactSheets":  0,
+                                          "publicScreenshotViews":  18,
+                                          "focusedFeaturedRailViews":  0,
+                                          "homeDepartmentCtaViews":  0
+                                      },
+    "visualReviewLimits":  [
+                               "Customer dashboard screenshots are historical and stale; no current authenticated customer capture was performed.",
+                               "No current authenticated administrator capture was performed.",
+                               "The rail screenshot is a focused viewport capture; its full-page capture can skip content-visibility deferred cards."
+                           ]
+}

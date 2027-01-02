@@ -1,7 +1,7 @@
 import { defineConfig, devices, type Project } from '@playwright/test'
 
 const port = Number(process.env.E2E_WEB_PORT ?? 5174)
-const baseURL = `http://127.0.0.1:${port}`
+const baseURL = process.env.E2E_BASE_URL ?? `http://127.0.0.1:${port}`
 const isCI = Boolean(process.env.CI)
 const productionPreview = process.env.E2E_PRODUCTION_PREVIEW === '1'
 const browserFilter = (process.env.E2E_BROWSERS ?? 'chromium,firefox,webkit')
@@ -32,6 +32,22 @@ const projects: Project[] = [
   shouldRunProject('firefox') && {
     name: 'firefox-desktop',
     use: { ...devices['Desktop Firefox'], ...commonUse, launchOptions: undefined },
+  },
+  shouldRunProject('firefox') && {
+    name: 'firefox-mobile',
+    // Playwright's Pixel 7 descriptor is Chromium-only. Firefox does not
+    // provide native mobile-device emulation, so exercise its responsive
+    // layout at a phone-sized viewport while keeping the real Firefox engine.
+    use: {
+      ...devices['Desktop Firefox'],
+      ...commonUse,
+      browserName: 'firefox',
+      viewport: { width: 412, height: 839 },
+      screen: { width: 412, height: 915 },
+      isMobile: false,
+      hasTouch: false,
+      launchOptions: undefined,
+    },
   },
   shouldRunProject('webkit') && {
     name: 'webkit-desktop',
@@ -69,12 +85,15 @@ export default defineConfig({
       ? 'node ./scripts/serve-integrated-preview.mjs'
       : `node ./node_modules/vite/bin/vite.js --host 127.0.0.1 --port ${port} --strictPort`,
     url: baseURL,
-    reuseExistingServer: !isCI && !productionPreview,
+    // Reuse an explicitly started production preview locally. Playwright-managed
+    // Node HTTP servers can outlive the worker teardown on Windows after all
+    // browser projects have completed; CI still owns its clean service process.
+    reuseExistingServer: !isCI,
     timeout: 60_000,
     env: productionPreview ? {
       PREVIEW_HOST: '127.0.0.1',
       PREVIEW_PORT: String(port),
-      PREVIEW_API_TARGET: process.env.E2E_API_TARGET ?? 'http://127.0.0.1:8080',
+      ...(process.env.E2E_API_TARGET ? { PREVIEW_API_TARGET: process.env.E2E_API_TARGET } : {}),
     } : undefined,
   },
 })

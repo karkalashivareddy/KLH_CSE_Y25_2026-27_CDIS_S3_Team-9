@@ -95,6 +95,8 @@ export interface MockApiOptions {
   cartEmpty?: boolean
   staleCart?: boolean
   partialProduct?: boolean
+  /** Match the mock catalog lead item to the production image preload SKU. */
+  catalogPreloadProduct?: boolean
 }
 
 const now = '2026-11-28T12:00:00Z'
@@ -223,6 +225,14 @@ export async function installMockApi(page: Page, options: MockApiOptions = {}): 
   let registeredUser: MockUser | undefined = role === 'guest' ? undefined : mockUsers[role]
   const cart = buildCart(options)
   const orders = [buildOrder()]
+  const catalogProducts = options.catalogPreloadProduct
+    ? [{
+        ...mockProducts[0],
+        sku: 'CR-11-04-02',
+        name: 'Active Bottle carrier',
+        slug: 'active-bottle-carrier-cr-11-04-02',
+      }, ...mockProducts.slice(1)]
+    : mockProducts
 
   await page.route('**/api/v1/**', async (route) => {
     if (options.offline) {
@@ -277,7 +287,7 @@ export async function installMockApi(page: Page, options: MockApiOptions = {}): 
       if (options.failProducts) return json(route, 500, { message: 'Products could not be loaded. Please retry.' })
       const q = (url.searchParams.get('q') ?? '').toLowerCase()
       const categoryId = url.searchParams.get('categoryId') ?? ''
-      const filtered = mockProducts.filter((product) => {
+      const filtered = catalogProducts.filter((product) => {
         const matchesQ = !q || product.name.toLowerCase().includes(q) || product.sku.toLowerCase().includes(q)
         const matchesCategory = !categoryId || product.category_id === categoryId
         return matchesQ && matchesCategory
@@ -288,7 +298,7 @@ export async function installMockApi(page: Page, options: MockApiOptions = {}): 
     if (/^\/api\/v1\/products\/[^/]+$/.test(path) && method === 'GET') {
       if (options.failProductDetail) return json(route, 404, { message: 'This active product could not be found.' })
       const id = path.split('/').pop()
-      const product = mockProducts.find((item) => item.id === id)
+      const product = catalogProducts.find((item) => item.id === id)
       if (!product) return json(route, 404, { message: 'This active product could not be found.' })
       return json(route, 200, product)
     }

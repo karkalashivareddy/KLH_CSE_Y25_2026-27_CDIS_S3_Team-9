@@ -1,0 +1,97 @@
+﻿{
+    "schemaVersion":  1,
+    "kind":  "live-collection-verification",
+    "recordedAt":  "2027-01-02T02:45:52.7867249Z",
+    "candidate":  {
+                      "webImage":  "sha256:27c3314135e7dd2728c679d67736b12104b4c34b1e6dede1364629f18b56cc20",
+                      "apiImage":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                      "sourceFingerprint":  "e675adc431b984fdab3b138863d1447c76e8a1200284be25e9bf05f9edd8c1f5",
+                      "databaseCheckpoint":  "V31",
+                      "endpoint":  "http://127.0.0.1:15180/"
+                  },
+    "totals":  {
+                   "collections":  8,
+                   "flags":  0
+               },
+    "collections":  [
+                        {
+                            "slug":  "workspace-edit",
+                            "count":  25,
+                            "detailRows":  25,
+                            "coverSku":  "CR-01-05-01",
+                            "flags":  [
+
+                                      ]
+                        },
+                        {
+                            "slug":  "technology-edit",
+                            "count":  50,
+                            "detailRows":  50,
+                            "coverSku":  "CR-09-02-04",
+                            "flags":  [
+
+                                      ]
+                        },
+                        {
+                            "slug":  "audio-experience",
+                            "count":  25,
+                            "detailRows":  25,
+                            "coverSku":  "CR-03-05-05",
+                            "flags":  [
+
+                                      ]
+                        },
+                        {
+                            "slug":  "travel-essentials",
+                            "count":  25,
+                            "detailRows":  25,
+                            "coverSku":  "CR-04-01-03",
+                            "flags":  [
+
+                                      ]
+                        },
+                        {
+                            "slug":  "everyday-carry",
+                            "count":  25,
+                            "detailRows":  25,
+                            "coverSku":  "CR-06-03-03",
+                            "flags":  [
+
+                                      ]
+                        },
+                        {
+                            "slug":  "home-and-living",
+                            "count":  50,
+                            "detailRows":  50,
+                            "coverSku":  "CR-05-02-01",
+                            "flags":  [
+
+                                      ]
+                        },
+                        {
+                            "slug":  "creative-studio",
+                            "count":  50,
+                            "detailRows":  50,
+                            "coverSku":  "CR-07-01-01",
+                            "flags":  [
+
+                                      ]
+                        },
+                        {
+                            "slug":  "wellbeing-edit",
+                            "count":  25,
+                            "detailRows":  25,
+                            "coverSku":  "CR-11-04-02",
+                            "flags":  [
+
+                                      ]
+                        }
+                    ],
+    "diagnosticTests":  {
+                            "command":  "node --test tmp/CloudResilience-Sprint/collections-check.test.mjs",
+                            "passed":  7,
+                            "failed":  0,
+                            "skipped":  0,
+                            "runCandidate":  "Static diagnostic tests; live API output above is bound to candidate."
+                        }
+}

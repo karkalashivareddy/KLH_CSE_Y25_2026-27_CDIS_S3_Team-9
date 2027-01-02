@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test'
 
 test('isolated customer can submit and reload a persisted support request', async ({ page }) => {
-  test.skip(process.env.E2E_SUPPORT !== '1', 'Requires the isolated V21 release-candidate API.')
-
   if (process.env.E2E_DIAGNOSTICS === '1') {
     page.on('response', async (response) => {
       if (/\/api\/v1\/auth\/(register|login)$/.test(response.url()))

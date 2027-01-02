@@ -17,6 +17,7 @@ RUN addgroup -S app && adduser -S -G app app
 WORKDIR /app
 COPY --from=build /workspace/target/cloudresilience-api-0.1.0-SNAPSHOT.jar app.jar
 USER app
-EXPOSE 8080
-HEALTHCHECK --interval=30s --timeout=3s --start-period=30s --retries=3 CMD wget -q -O /dev/null http://127.0.0.1:8080/actuator/health/liveness || exit 1
+ENV MANAGEMENT_SERVER_PORT=8081
+EXPOSE 8080 8081
+HEALTHCHECK --interval=30s --timeout=3s --start-period=30s --retries=3 CMD wget -q -O /dev/null http://127.0.0.1:8081/actuator/health/liveness || exit 1
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "/app/app.jar"]

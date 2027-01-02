@@ -1,0 +1,69 @@
+{
+    "schemaVersion":  1,
+    "kind":  "sanitized-frontend-verification-summary",
+    "summarizedAtUtc":  "2027-01-02T01:22:51Z",
+    "candidate":  {
+                      "sourceCommit":  "ff6530987c4e01c7ba2e9f3addd34248b548a2d7",
+                      "sourceFingerprint":  "0e576277bd65009ea6592e76674c4c838b6961d7e6dfe17b3327e9213ccdd41c",
+                      "webImage":  "sha256:5df2b76e9ce9b6b1beb443502108e5cfec65cd1c1e0a529307fcba2b9f8c1400",
+                      "apiImage":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                  },
+    "toolchain":  {
+                      "node":  "v24.19.0",
+                      "npm":  "11.17.0"
+                  },
+    "checks":  [
+                   {
+                       "name":  "lint",
+                       "command":  "npm.cmd run lint",
+                       "status":  "PASS",
+                       "exitCode":  0,
+                       "recordedAtUtc":  "2027-01-02T01:13:10.2523429Z"
+                   },
+                   {
+                       "name":  "typecheck",
+                       "command":  "npm.cmd run typecheck",
+                       "status":  "PASS",
+                       "exitCode":  0,
+                       "recordedAtUtc":  "2027-01-02T01:13:42.1041558Z"
+                   },
+                   {
+                       "name":  "full-frontend-tests",
+                       "command":  "npm.cmd run test -- --reporter=dot",
+                       "status":  "PASS",
+                       "exitCode":  0,
+                       "recordedAtUtc":  "2027-01-02T01:14:48.3511853Z",
+                       "testFilesPassed":  62,
+                       "testsPassed":  237
+                   },
+                   {
+                       "name":  "contrast",
+                       "command":  "npm.cmd run check:contrast",
+                       "status":  "PASS",
+                       "exitCode":  0,
+                       "recordedAtUtc":  "2027-01-02T01:14:50.4195208Z"
+                   },
+                   {
+                       "name":  "production-build",
+                       "command":  "npm.cmd run build",
+                       "status":  "PASS",
+                       "exitCode":  0,
+                       "recordedAtUtc":  "2027-01-02T01:15:38.9995472Z",
+                       "gzipBytes":  107421,
+                       "gzipBudgetBytes":  184320
+                   },
+                   {
+                       "name":  "npm-audit",
+                       "command":  "npm.cmd audit",
+                       "status":  "PASS",
+                       "exitCode":  0,
+                       "recordedAtUtc":  "2027-01-02T01:15:45.7824918Z",
+                       "vulnerabilities":  0
+                   }
+               ],
+    "evidenceChecker":  {
+                            "status":  "PENDING_CURRENT_CANDIDATE_LIGHTHOUSE",
+                            "note":  "Frontend command evidence is current for this source/image pair. The evidence checker remains pending because current Lighthouse evidence/binding is not yet accepted for this pair."
+                        },
+    "scopeNote":  "Sanitized command outcomes only. Raw command logs, local paths, and machine-specific output are omitted. This summary does not assert authenticated administration, final Gitleaks, recovery approval, complete commerce lifecycle, or release acceptance."
+}

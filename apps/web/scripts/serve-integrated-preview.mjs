@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 const appDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distributionDirectory = path.join(appDirectory, 'dist')
-const apiTarget = new URL(process.env.PREVIEW_API_TARGET ?? 'http://127.0.0.1:8080')
+const apiTarget = process.env.PREVIEW_API_TARGET ? new URL(process.env.PREVIEW_API_TARGET) : null
 const host = process.env.PREVIEW_HOST ?? '127.0.0.1'
 const port = Number(process.env.PREVIEW_PORT ?? 5174)
 const contentTypes = new Map([
@@ -18,6 +18,11 @@ const contentTypes = new Map([
 
 http.createServer((request, response) => {
   if (request.url?.startsWith('/api/')) {
+    if (!apiTarget) {
+      response.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
+      response.end('{"message":"The isolated API target is not configured for this frontend-only preview."}')
+      return
+    }
     const upstream = http.request(new URL(request.url, apiTarget), {
       method: request.method,
       headers: { ...request.headers, host: apiTarget.host },
@@ -72,7 +77,7 @@ http.createServer((request, response) => {
 
   response.writeHead(200, { ...baseHeaders, 'Content-Length': fileStats.size })
   createReadStream(file).pipe(response)
-}).listen(port, host, () => console.log(`Integrated production preview: http://${host}:${port} -> ${apiTarget.origin}`))
+}).listen(port, host, () => console.log(`Integrated production preview: http://${host}:${port} -> ${apiTarget?.origin ?? 'frontend-only (API disabled)'}`))
 
 function statSyncSafe(file) {
   try { return statSync(file).isFile() } catch { return false }

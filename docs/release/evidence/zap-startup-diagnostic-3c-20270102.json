@@ -1,0 +1,44 @@
+﻿{
+    "schemaVersion":  1,
+    "kind":  "sanitized-passive-zap-startup-diagnostic",
+    "recordedAtUtc":  "2027-01-02T06:03:24Z",
+    "candidate":  {
+                      "webImage":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                      "apiImage":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                      "database":  "V31",
+                      "sourceFingerprintAtScan":  "b94c372a3e5e054aacb9edbca472e5f46289b22fc251aebde1d94304b3c4f97b"
+                  },
+    "scanner":  {
+                    "name":  "OWASP ZAP Baseline",
+                    "version":  "2.17.0",
+                    "image":  "ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af",
+                    "containerId":  "4c6a061e56ea9572aac5bf3ae117fb74a2436426db86c6727f0feee10e9f5f71",
+                    "containerName":  "tender_thompson",
+                    "startedAt":  "2027-01-02T05:33:17.549731231Z",
+                    "state":  "running",
+                    "health":  "unhealthy",
+                    "network":  "cloudresilience-release-20261230_application",
+                    "mounts":  [
+                                   {
+                                       "destination":  "/zap/wrk",
+                                       "readWrite":  true,
+                                       "type":  "bind"
+                                   }
+                               ],
+                    "command":  "zap-baseline.py -t http://web:8080 -m 2 -I -r zap-baseline.html -J zap-baseline.json",
+                    "addonUpdate":  true,
+                    "addonLogLast":  "ExtensionAutoUpdate: 21 newer addons at 2027-01-02T05:33:37Z",
+                    "javaPidInContainer":  9,
+                    "processCpuSample":  "1000 94157 94155 75 05:33 ? 00:22:43 java -Xmx1940m -jar /zap/zap-2.17.0.jar -cmd -port 48921 -host 0.0.0.0 -config database.recoverylog=false -config api.disablekey=true -config api.addrs.addr.name=.* -config api.addrs.addr.regex=true -addonupdate -addoninstall pscanrulesBeta",
+                    "dockerStats":  "113.09%|1.299GiB / 7.581GiB"
+                },
+    "observations":  {
+                         "targetReadOnlyGet":  "HTTP 200, text/html from http://web:8080/",
+                         "zapApiPort":  "48921; connection refused when checked",
+                         "reports":  "none; output directory contained only zap.yaml (847 bytes)",
+                         "dockerLogs":  "no stdout/stderr lines",
+                         "diagnosis":  "No baseline requests or report completion observed; ZAP remained in addon-update startup. Scanner process was consuming CPU and contacting addon endpoints, so this run was stopped by coordinator direction.",
+                         "exitStatus":  "137 (terminated after coordinator docker stop; no ZAP reports produced; incomplete, not a pass)",
+                         "stopResult":  "Coordinator issued docker stop --time 10 for the exact scanner container; docker run --rm removed the stopped container."
+                     }
+}

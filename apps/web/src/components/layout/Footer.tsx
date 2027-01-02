@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDownRight, ArrowUp, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { useAuthUser } from '../../auth-context'
 import { BrandMark } from './BrandMark'
 
 export function Footer() {
+  const user = useAuthUser()
   const footerRef = useRef<HTMLElement>(null)
   const [revealReady, setRevealReady] = useState(false)
   const [visible, setVisible] = useState(false)
@@ -57,8 +59,10 @@ export function Footer() {
           </nav>
           <nav aria-label="Your account">
             <h3>Your account</h3>
-            <Link to="/login">Sign in</Link>
-            <Link to="/register">Create an account</Link>
+            {!user && <>
+              <Link to="/login">Sign in</Link>
+              <Link to="/register">Create an account</Link>
+            </>}
             <Link to="/account">My account</Link>
           </nav>
           <div className="footer-owner">
@@ -68,7 +72,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="footer-bottom"><small className="footer-legal">© {new Date().getFullYear()} CloudResilience · AURORA Signature</small><span className="footer-bottom-note">Designed for everyday rituals.</span></div>
+      <div className="footer-bottom"><small className="footer-legal">© CloudResilience · AURORA Signature</small><span className="footer-bottom-note">Designed for everyday rituals.</span></div>
     </div>
   </footer>
 }

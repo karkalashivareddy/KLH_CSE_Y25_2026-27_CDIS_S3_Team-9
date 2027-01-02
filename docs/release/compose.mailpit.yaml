@@ -1,0 +1,13 @@
+services:
+  api:
+    environment:
+      SPRING_MAIL_HOST: mailpit
+      SPRING_MAIL_PORT: 1025
+      APP_RECOVERY_SENDER: ${APP_RECOVERY_SENDER:-noreply@cloudresilience.local}
+      APP_RECOVERY_RESET_PAGE: ${RELEASE_WEB_ORIGIN:-http://127.0.0.1:15180}/reset-password
+  mailpit:
+    image: axllent/mailpit:v1.27.4
+    ports:
+      - "127.0.0.1:18027:8025"
+    networks: [application]
+    restart: unless-stopped

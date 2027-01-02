@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "kind": "isolated-storefront-business-gates",
+  "date": "2027-01-02",
+  "candidate": {
+    "applicationUrl": "http://127.0.0.1:15180/",
+    "webImageDigest": "sha256:10bea482660a26fc67095a6ed9cbbc748cd1d30334797ae84a4f1e96afaaec03",
+    "apiImageDigest": "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+    "sourceFingerprint": "513bb556a81202e86a1b9c769088fa35470a4ca4708b505c987cc3df2b85be4b"
+  },
+  "executionPolicy": {
+    "browserProject": "chromium-desktop",
+    "workers": 1,
+    "retries": 0,
+    "runsSerially": true,
+    "credentialsRecorded": false,
+    "guestAccessCodeRecorded": false
+  },
+  "baselineProduct": {
+    "sku": "CR-11-05-02",
+    "id": "fdb4d79a-d985-54d1-ae1a-ed15125115b5"
+  },
+  "gates": [
+    {
+      "name": "authenticated AURORA10 promotion checkout",
+      "test": "customer can quote and redeem the server-owned AURORA10 demo promotion",
+      "optIn": "E2E_CHECKOUT=1",
+      "result": { "passed": 1, "skipped": 0, "failed": 0 },
+      "before": {
+        "orders": 96,
+        "payments": 96,
+        "notifications": 77,
+        "inventory": { "onHand": 18, "reserved": 3, "available": 15 }
+      },
+      "after": {
+        "orders": 97,
+        "payments": 97,
+        "notifications": 78,
+        "inventory": { "onHand": 18, "reserved": 4, "available": 14 }
+      },
+      "order": {
+        "id": "c024d472-b313-468b-9e13-a2b9749d5086",
+        "orderNumber": "CR-B803864DD142739550B014D4",
+        "status": "CONFIRMED",
+        "paymentStatus": "SUCCEEDED",
+        "currency": "INR",
+        "itemQuantity": 1,
+        "subtotal": 1299.0,
+        "discount": 129.9,
+        "tax": 0.0,
+        "shipping": 0.0,
+        "total": 1169.1,
+        "promotion": "AURORA10",
+        "redemptionStatus": "REDEEMED",
+        "paymentProvider": "SIMULATED",
+        "paymentAmount": 1169.1,
+        "inventoryReservation": "RESERVED"
+      },
+      "notification": { "eventType": "OrderPlaced", "read": false }
+    },
+    {
+      "name": "guest order and private access-code reopen",
+      "test": "guest can place an isolated simulated order and reopen it with the private access code",
+      "optIn": "E2E_GUEST_CHECKOUT=1",
+      "result": { "passed": 1, "skipped": 0, "failed": 0 },
+      "before": {
+        "orders": 97,
+        "payments": 97,
+        "notifications": 78,
+        "inventory": { "onHand": 18, "reserved": 4, "available": 14 }
+      },
+      "after": {
+        "orders": 98,
+        "payments": 98,
+        "notifications": 78,
+        "inventory": { "onHand": 18, "reserved": 5, "available": 13 }
+      },
+      "order": {
+        "id": "ef2d6b30-a90c-4494-bcdd-5b9b206c3a6f",
+        "orderNumber": "CR-C3EC2FCC68BDA8893F30F4AC",
+        "guestOwned": true,
+        "status": "CONFIRMED",
+        "paymentStatus": "SUCCEEDED",
+        "currency": "INR",
+        "itemSku": "CR-11-05-02",
+        "itemQuantity": 1,
+        "subtotal": 1299.0,
+        "discount": 0.0,
+        "tax": 0.0,
+        "shipping": 0.0,
+        "total": 1299.0,
+        "paymentProvider": "SIMULATED",
+        "paymentAmount": 1299.0,
+        "inventoryReservation": "RESERVED"
+      },
+      "privateAccess": {
+        "tokenRowCount": 1,
+        "reloadAndReopenAssertionsPassed": true,
+        "privateCodeRecorded": false
+      },
+      "notification": { "inAppNotificationRowsForOrder": 0 }
+    },
+    {
+      "name": "oversell rejection",
+      "test": "checkout rejects a cart quantity that exceeds currently available stock",
+      "optIn": "E2E_CHECKOUT=1",
+      "result": { "passed": 1, "skipped": 0, "failed": 0 },
+      "before": {
+        "orders": 98,
+        "payments": 98,
+        "notifications": 78,
+        "inventory": { "onHand": 18, "reserved": 5, "available": 13 }
+      },
+      "after": {
+        "orders": 98,
+        "payments": 98,
+        "notifications": 78,
+        "inventory": { "onHand": 18, "reserved": 5, "available": 13 }
+      },
+      "sinceBaseline": {
+        "orders": 0,
+        "payments": 0,
+        "reservations": 0,
+        "inventoryMovements": 0,
+        "notifications": 0
+      }
+    }
+  ],
+  "notes": [
+    "Each gate ran once in a separate Chromium desktop Playwright process with only that gate's opt-in enabled; every run used one worker and zero retries.",
+    "The guest access code and all synthetic account emails/passwords were kept out of this evidence.",
+    "Promotion and guest orders each created one pending inventory reservation; on-hand stock stayed constant while available stock decreased by one.",
+    "The guest flow persisted one access-token row and passed reload/reopen assertions; no guest in-app notification row was created.",
+    "Oversell rejection changed no order, payment, reservation, inventory movement, notification or stock count."
+  ]
+}

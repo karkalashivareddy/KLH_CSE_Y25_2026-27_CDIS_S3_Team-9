@@ -23,14 +23,26 @@ const CatalogPage = lazy(() => import('./catalog').then((module) => ({ default: 
 const CollectionsPage = lazy(() => import('./pages/CollectionsPage').then((module) => ({ default: module.CollectionsPage })))
 const JournalPage = lazy(() => import('./pages/Journal').then((module) => ({ default: module.JournalPage })))
 const JournalArticlePage = lazy(() => import('./pages/Journal').then((module) => ({ default: module.JournalArticlePage })))
-const ProductDetailPage = lazy(() => import('./catalog').then((module) => ({ default: module.ProductDetailPage })))
+const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage').then((module) => ({ default: module.ProductDetailPage })))
 const AdminCatalogPage = lazy(async () => {
   await import('./styles.css')
-  return import('./catalog').then((module) => ({ default: module.AdminCatalogPage }))
+  return import('./pages/AdminCatalogPage').then((module) => ({ default: module.AdminCatalogPage }))
 })
 const AdminProductVariantsPage = lazy(async () => {
   await import('./styles.css')
   return import('./pages/AdminProductVariantsPage').then((module) => ({ default: module.AdminProductVariantsPage }))
+})
+const AdminProductMediaPage = lazy(async () => {
+  await import('./styles.css')
+  return import('./pages/AdminProductMediaPage').then((module) => ({ default: module.AdminProductMediaPage }))
+})
+const AdminCustomersPage = lazy(async () => {
+  await import('./styles.css')
+  return import('./pages/AdminCustomersPage').then((module) => ({ default: module.AdminCustomersPage }))
+})
+const AdminCustomerDetailPage = lazy(async () => {
+  await import('./styles.css')
+  return import('./pages/AdminCustomersPage').then((module) => ({ default: module.AdminCustomerDetailPage }))
 })
 const AdminReviewsPage = lazy(async () => {
   await import('./styles.css')
@@ -57,14 +69,22 @@ const AdminReturnsPage = lazy(async () => {
   await import('./styles.css')
   return import('./pages/AdminReturnsPage').then((module) => ({ default: module.AdminReturnsPage }))
 })
+const AdminAnalyticsPage = lazy(async () => {
+  await import('./styles.css')
+  return import('./pages/AdminAnalyticsPage').then((module) => ({ default: module.AdminAnalyticsPage }))
+})
+const AdminAuditPage = lazy(async () => {
+  await import('./styles.css')
+  return import('./pages/AdminAuditPage').then((module) => ({ default: module.AdminAuditPage }))
+})
 const AdminSupportPage = lazy(async () => {
   await import('./styles.css')
   return import('./pages/AdminSupportPage').then((module) => ({ default: module.AdminSupportPage }))
 })
 const SupportTicketsPage = lazy(() => import('./pages/SupportTicketsPage').then((module) => ({ default: module.SupportTicketsPage })))
 const CartPage = lazy(() => import('./cart').then((module) => ({ default: module.CartPage })))
-const LoginPage = lazy(() => import('./pages/AuthRoutes').then((module) => ({ default: module.LoginPage })))
-const RegisterPage = lazy(() => import('./pages/AuthRoutes').then((module) => ({ default: module.RegisterPage })))
+const LoginPage = lazy(() => import('./pages/SignInRoutes').then((module) => ({ default: module.LoginPage })))
+const RegisterPage = lazy(() => import('./pages/SignInRoutes').then((module) => ({ default: module.RegisterPage })))
 const AccountPage = lazy(() => import('./pages/AuthRoutes').then((module) => ({ default: module.AccountPage })))
 const NotificationsPage = lazy(() => import('./pages/AuthRoutes').then((module) => ({ default: module.NotificationsPage })))
 const AccountAddresses = lazy(() => import('./pages/AccountAddresses').then((module) => ({ default: module.AccountAddresses })))
@@ -72,21 +92,57 @@ const AccountSecurityPage = lazy(() => import('./pages/AccountCredentials').then
 const RequestPasswordRecoveryPage = lazy(() => import('./pages/AccountCredentials').then((module) => ({ default: module.RequestPasswordRecoveryPage })))
 const ResetPasswordPage = lazy(() => import('./pages/AccountCredentials').then((module) => ({ default: module.ResetPasswordPage })))
 const ComparePage = lazy(() => import('./pages/Compare').then((module) => ({ default: module.ComparePage })))
-const WishlistPage = lazy(() => import('./catalog').then((module) => ({ default: module.WishlistPage })))
+const WishlistPage = lazy(() => import('./pages/WishlistPage').then((module) => ({ default: module.WishlistPage })))
 const AdminPage = lazy(async () => {
   await import('./styles.css')
   return import('./pages/AuthRoutes').then((module) => ({ default: module.AdminPage }))
 })
 const NotFound = lazy(() => import('./components/NotFound').then((module) => ({ default: module.NotFound })))
+function CatalogRouteHeading({ title }: { title: string }) {
+  return <header className="rc-page-heading">
+    <nav aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true"> / </span><Link to="/catalog">Shop</Link></nav>
+    <h1>{title}</h1>
+    <p>Products for work, travel and everyday use.</p>
+  </header>
+}
+
+function CatalogRouteLoading() {
+  return <div className="route-loading" data-testid="catalog-route-loading">
+    <p role="status">Loading catalog…</p>
+    <div className="skeleton" aria-hidden="true" />
+  </div>
+}
+
+function CatalogRouteShell({ title }: { title: string }) {
+  return <div className="page-content catalog-page rc-catalog shop-listing" data-testid="catalog-page">
+    <CatalogRouteHeading title={title} />
+    <Suspense fallback={<CatalogRouteLoading />}>
+      <CatalogPage embedded omitHeading />
+    </Suspense>
+  </div>
+}
+
+function CatalogRoute() {
+  const { search } = useLocation()
+  const params = new URLSearchParams(search)
+  const query = params.get('q')?.trim() ?? ''
+  if (params.has('categoryId') && !query) return <CatalogPage />
+  return <CatalogRouteShell title={query ? `Results for “${query}”` : 'Explore products'} />
+}
+
 function RouteFallback() {
   const { pathname } = useLocation()
+  // Nginx serves the same pre-rendered /catalog document for query-string
+  // variants. Keep this exact shell during hydration; category/search-specific
+  // content is rendered by CatalogRoute once the live route tree is mounted.
+  if (pathname === '/catalog') return <CatalogRouteShell title="Explore products" />
   const routeTitle = pathname === '/catalog' ? 'Explore products'
     : pathname === '/collections' || pathname.startsWith('/collections/') ? 'Considered collections'
     : pathname === '/journal' || pathname.startsWith('/journal/') ? 'The AURORA Journal'
     : pathname === '/cart' ? 'Your cart'
       : pathname === '/checkout' ? 'Checking your account'
-        : pathname === '/login' ? 'Welcome back'
-          : pathname === '/register' ? 'Create your account'
+          : pathname === '/login' ? 'Welcome back'
+            : pathname === '/register' ? 'Create your account'
             : pathname.startsWith('/products/') ? 'Product details'
               : pathname === '/orders' ? 'Your orders'
                 : pathname.startsWith('/account') ? 'Your account'
@@ -140,7 +196,7 @@ function HomeDiscovery() {
     }
   }, [])
 
-  return <div ref={anchor} className="home-discovery-anchor">
+  return <div ref={anchor} id="home-departments" className="home-discovery-anchor" tabIndex={-1}>
     {!visible && <section className="home-discovery-prompt" aria-label="Explore the CloudResilience collection">
       <span className="home-kicker">A CONSIDERED EDIT</span>
       <p>Explore objects for work, travel and home.</p>
@@ -179,7 +235,6 @@ export default function App({ prerenderedRoute = false }: { prerenderedRoute?: b
     routeHydrationComplete,
     () => prerenderedRoute,
   )
-
   return <ThemeProvider>
     <MotionProvider>
       <ToastProvider>
@@ -193,7 +248,7 @@ export default function App({ prerenderedRoute = false }: { prerenderedRoute?: b
                       <div className="page-content catalog-page rc-catalog store-home"><HomeCampaign /></div>
                       <HomeDiscovery />
                     </>} />
-                    <Route path="/catalog" element={<CatalogPage />} />
+                    <Route path="/catalog" element={<CatalogRoute />} />
                     <Route path="/collections" element={<CollectionsPage />} />
                     <Route path="/collections/:slug" element={<CollectionsPage />} />
                     <Route path="/journal" element={<JournalPage />} />
@@ -207,11 +262,16 @@ export default function App({ prerenderedRoute = false }: { prerenderedRoute?: b
                     <Route path="/orders/:id" element={<ProtectedRoute requiredRole="CUSTOMER"><OrderDetailPage /></ProtectedRoute>} />
                     <Route path="/admin/catalog" element={<ProtectedRoute requiredRole="ADMIN"><AdminCatalogPage /></ProtectedRoute>} />
                     <Route path="/admin/product-variants" element={<ProtectedRoute requiredRole="ADMIN"><AdminProductVariantsPage /></ProtectedRoute>} />
+                    <Route path="/admin/product-media" element={<ProtectedRoute requiredRole="ADMIN"><AdminProductMediaPage /></ProtectedRoute>} />
+                    <Route path="/admin/customers" element={<ProtectedRoute requiredRole="ADMIN"><AdminCustomersPage /></ProtectedRoute>} />
+                    <Route path="/admin/customers/:customerId" element={<ProtectedRoute requiredRole="ADMIN"><AdminCustomerDetailPage /></ProtectedRoute>} />
                     <Route path="/admin/reviews" element={<ProtectedRoute requiredRole="ADMIN"><AdminReviewsPage /></ProtectedRoute>} />
                     <Route path="/admin/orders" element={<ProtectedRoute requiredRole="ADMIN"><AdminOrdersPage /></ProtectedRoute>} />
                     <Route path="/admin/orders/:id" element={<ProtectedRoute requiredRole="ADMIN"><AdminOrderDetailPage /></ProtectedRoute>} />
                     <Route path="/admin/promotions" element={<ProtectedRoute requiredRole="ADMIN"><AdminPromotionsPage /></ProtectedRoute>} />
                     <Route path="/admin/returns" element={<ProtectedRoute requiredRole="ADMIN"><AdminReturnsPage /></ProtectedRoute>} />
+                    <Route path="/admin/analytics" element={<ProtectedRoute requiredRole="ADMIN"><AdminAnalyticsPage /></ProtectedRoute>} />
+                    <Route path="/admin/audit" element={<ProtectedRoute requiredRole="ADMIN"><AdminAuditPage /></ProtectedRoute>} />
                     <Route path="/admin/support" element={<ProtectedRoute requiredRole="ADMIN"><AdminSupportPage /></ProtectedRoute>} />
                     <Route path="/login" element={<LoginPage />} />
                     <Route path="/register" element={<RegisterPage />} />

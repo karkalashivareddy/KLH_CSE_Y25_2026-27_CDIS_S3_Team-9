@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import './styles/routes-commerce.css'
-import { ApiError, cancelOrder, getCustomerReturns, getGuestOrder, getAdminOrder, getAdminOrderSummary, getAdminOrders, getOrder, getOrders, requestCustomerReturn, updateOrderStatus, type CustomerReturn, type CustomerReturnInput, type Order, type OrderStatus, type OrderSummary } from './api'
+import { ApiError, addFulfillmentEvent, cancelOrder, getAdminFulfillment, getCustomerReturns, getGuestOrder, getAdminOrder, getAdminOrderSummary, getAdminOrders, getOrder, getOrderTracking, getOrders, requestCustomerReturn, startOrderFulfillment, updateOrderStatus, type CustomerReturn, type CustomerReturnInput, type Order, type OrderStatus, type OrderSummary, type Shipment } from './api'
 import { useAuth } from './auth-context'
 import { Button } from './components/ui/Button'
 import { ConfirmDialog, ErrorPanel, OfflineNotice, RefreshBadge, SkeletonLines } from './components/commerce/CommerceStates'
@@ -9,6 +9,7 @@ import { useOffline } from './components/commerce/useOffline'
 import { formatCurrency } from './lib/formatCurrency'
 import { GUEST_ORDER_ACCESS_KEY } from './lib/checkoutStorage'
 import { downloadDemoOrderSummary } from './lib/demoOrderSummary'
+import { downloadDemoInvoice } from './lib/demoInvoice'
 
 const statuses: OrderStatus[] = ['PENDING_PAYMENT', 'CONFIRMED', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED', 'PAYMENT_FAILED']
 const money = formatCurrency
@@ -34,6 +35,75 @@ function OrderItems({ order }: { order: Order }) {
     <div><strong>{item.productName}</strong><small>{item.sku} · {item.quantity} × {money(item.unitPrice, order.currency)}</small>{(item.discountAmount ?? 0) > 0 && <small>Allocated coupon discount −{money(item.discountAmount ?? 0, order.currency)}</small>}</div>
     <strong>{money(item.lineTotal, order.currency)}</strong>
   </article>)}</div>
+}
+
+const nextFulfillmentStates: Record<string, string[]> = {
+  ALLOCATED: ['PICKED'], PICKED: ['PACKED'], PACKED: ['IN_TRANSIT'],
+  IN_TRANSIT: ['EXCEPTION', 'DELIVERED'], EXCEPTION: ['IN_TRANSIT'],
+}
+
+function AdminFulfillmentPanel({ order, onUpdated }: { order: Order; onUpdated: () => void }) {
+  const [shipment, setShipment] = useState<Shipment | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState('')
+  const [location, setLocation] = useState('')
+  const [retryToken, setRetryToken] = useState(0)
+  useEffect(() => {
+    let active = true
+    getAdminFulfillment(order.id).then((result) => { if (active) setShipment(result) }).catch((failure: unknown) => {
+      if (active) {
+        if (failure instanceof ApiError && failure.status === 404) setShipment(null)
+        else setError('Fulfillment data is unavailable.')
+      }
+    }).finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [order.id, retryToken])
+
+  async function start() {
+    if (pending) return
+    setPending(true); setError('')
+    try { setShipment(await startOrderFulfillment(order.id)); onUpdated() }
+    catch (failure) { setError(failure instanceof Error ? failure.message : 'Fulfillment could not start.') }
+    finally { setPending(false) }
+  }
+  async function record(state: string) {
+    if (!shipment || pending) return
+    setPending(true); setError('')
+    const descriptions: Record<string, string> = { PICKED: 'Items picked for this order.', PACKED: 'Parcel packed and ready for carrier.', IN_TRANSIT: 'Simulated carrier accepted the parcel.', DELIVERED: 'Delivery confirmed.', EXCEPTION: 'Carrier reported a delivery exception.' }
+    try {
+      const updated = await addFulfillmentEvent(order.id, { eventKey: crypto.randomUUID(), state, description: descriptions[state], location: location.trim() || null })
+      setShipment(updated); setLocation(''); onUpdated()
+    } catch (failure) { setError(failure instanceof Error ? failure.message : 'Tracking event could not be recorded.') }
+    finally { setPending(false) }
+  }
+  if (loading) return <section aria-label="Fulfillment"><h2>Fulfillment</h2><p role="status">Loading fulfillment…</p></section>
+  const nextStates = shipment ? nextFulfillmentStates[shipment.state] ?? [] : []
+  return <section aria-label="Fulfillment"><h2>Fulfillment and simulated tracking</h2>
+    {error && <p role="alert">{error}</p>}
+    {!shipment ? <><p>No fulfillment record has been created.</p>{order.status === 'PROCESSING' && <Button variant="secondary" disabled={pending} onClick={() => void start()}>{pending ? 'Starting…' : 'Start picking and packing'}</Button>}</> : <>
+      <p><strong>{shipment.trackingNumber}</strong> · {shipment.carrierCode} · {pretty(shipment.state)}</p>
+      <ol aria-label="Persisted carrier events">{shipment.events.map((event) => <li key={event.id}><strong>{pretty(event.state)}</strong> — {event.description}{event.location && ` · ${event.location}`} <time dateTime={event.occurredAt}>{new Date(event.occurredAt).toLocaleString()}</time></li>)}</ol>
+      {nextStates.length > 0 && <><label htmlFor="fulfillment-location">Event location (optional)</label><input id="fulfillment-location" maxLength={120} value={location} onChange={(event) => setLocation(event.target.value)} /><div className="rc-order-actions">{nextStates.map((state) => <Button key={state} variant="secondary" disabled={pending} onClick={() => void record(state)}>{pending ? 'Saving…' : `Record ${pretty(state)}`}</Button>)}</div></>}
+    </>}
+    {!error && shipment === null && order.status !== 'PROCESSING' && <Button variant="secondary" onClick={() => setRetryToken((value) => value + 1)}>Refresh fulfillment</Button>}
+  </section>
+}
+
+function CustomerTrackingPanel({ order }: { order: Order }) {
+  const [shipment, setShipment] = useState<Shipment | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [retryToken, setRetryToken] = useState(0)
+  useEffect(() => {
+    let active = true
+    getOrderTracking(order.id).then((result) => { if (active) setShipment(result) })
+      .catch(() => { if (active) setShipment(null) }).finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [order.id, retryToken])
+  if (loading) return <section aria-label="Shipment tracking"><h2>Shipment tracking</h2><p role="status">Loading tracking events…</p></section>
+  return <section aria-label="Shipment tracking"><h2>Shipment tracking</h2>
+    {shipment ? <><p><strong>{shipment.trackingNumber}</strong> · {shipment.carrierCode} · {pretty(shipment.state)}</p><ol>{shipment.events.map((event) => <li key={event.id}><strong>{pretty(event.state)}</strong> — {event.description}{event.location && ` · ${event.location}`} <time dateTime={event.occurredAt}>{new Date(event.occurredAt).toLocaleString()}</time></li>)}</ol></> : <><p>Tracking events are not available yet.</p><Button variant="secondary" onClick={() => setRetryToken((value) => value + 1)}>Retry tracking</Button></>}
+  </section>
 }
 
 function OrderCard({ order }: { order: Order }) {
@@ -253,16 +323,18 @@ export function OrderDetailPage() {
       <OrderItems order={order} />
       <ShipTo address={order.shippingAddress} />
       <DeliveryDetails order={order} />
+      {(order.status === 'SHIPPED' || order.status === 'DELIVERED') && <CustomerTrackingPanel order={order} />}
       {order.couponCode && <p>Demo promotion {order.couponCode} applied.</p>}
       <dl className="order-totals rc-order-totals">
         <div><dt>Subtotal</dt><dd>{money(order.subtotal, order.currency)}</dd></div>
-        <div><dt>Discount</dt><dd>−{money(order.discountAmount, order.currency)}</dd></div>
+        <div><dt>Discount</dt><dd>{order.discountAmount > 0 ? `−${money(order.discountAmount, order.currency)}` : money(0, order.currency)}</dd></div>
         <div><dt>Tax</dt><dd>{money(order.taxAmount, order.currency)}</dd></div>
         <div><dt>Shipping</dt><dd>{money(order.shippingAmount, order.currency)}</dd></div>
         <div className="rc-order-grand-total"><dt>Total</dt><dd>{money(order.totalAmount, order.currency)}</dd></div>
       </dl>
       {order.status === 'PAYMENT_FAILED' && <p className="planned-banner rc-notice">Simulated payment did not complete. No money was charged. Review your cart to start a new checkout.</p>}
       <div className="rc-order-actions">
+        <Button variant="secondary" size="sm" disabled={order.id !== id} onClick={() => downloadDemoInvoice(order)}>Download demo invoice</Button>
         <Button variant="secondary" size="sm" disabled={order.id !== id} onClick={() => downloadDemoOrderSummary(order)}>Download demo order summary</Button>
         {checkedOut && <Button variant="secondary" size="sm" onClick={() => void copyOrderNumber()}>Copy order number</Button>}
         {cancellable && <Button variant="danger" size="sm" disabled={pending} onClick={() => setDialogOpen(true)}>Cancel order</Button>}
@@ -471,8 +543,6 @@ export function AdminOrdersPage() {
         <div className="order-actions rc-order-actions">
           <Link to={`/admin/orders/${order.id}`}>Details</Link>
           {order.status === 'CONFIRMED' && <Button size="sm" variant="secondary" disabled={Boolean(pending)} onClick={() => setTransition({ order, target: 'PROCESSING' })}>Start processing</Button>}
-          {order.status === 'PROCESSING' && <Button size="sm" variant="secondary" disabled={Boolean(pending)} onClick={() => setTransition({ order, target: 'SHIPPED' })}>Mark shipped</Button>}
-          {order.status === 'SHIPPED' && <Button size="sm" variant="secondary" disabled={Boolean(pending)} onClick={() => setTransition({ order, target: 'DELIVERED' })}>Mark delivered</Button>}
           {order.status === 'CONFIRMED' && <Button size="sm" variant="danger" disabled={Boolean(pending)} onClick={() => setTransition({ order, target: 'CANCELLED' })}>Cancel</Button>}
         </div>
       </article>)}
@@ -526,6 +596,7 @@ export function AdminOrderDetailPage() {
       <OrderItems order={order} />
       <ShipTo address={order.shippingAddress} />
       <DeliveryDetails order={order} />
+      {['PROCESSING', 'SHIPPED', 'DELIVERED'].includes(order.status) && <AdminFulfillmentPanel order={order} onUpdated={() => setRetryToken((value) => value + 1)} />}
       <section className="order-timeline rc-order-timeline"><h2>Status history</h2>{order.history.map((event) => <p key={event.eventId}>{pretty(event.toStatus)} · {new Date(event.createdAt).toLocaleString()}</p>)}</section>
     </>}
   </div>

@@ -15,9 +15,17 @@ export type AccountReviewPage = { page: number; size: number; totalElements: num
 export type AdminReview = AccountReview & { customerId: string; customerDisplayName: string }
 export type AdminReviewPage = { status: ReviewStatus; page: number; size: number; totalElements: number; totalPages: number; items: AdminReview[] }
 export type ProductPage = { content: Product[]; page: number; size: number; totalElements: number; totalPages: number }
+export type AdminCustomerStatusFilter = 'ALL' | 'ENABLED' | 'DISABLED' | 'LOCKED'
+export type AdminCustomerSummary = { id: string; email: string; firstName: string; lastName: string; enabled: boolean; accountLocked: boolean; createdAt: string; updatedAt: string; orderCount: number; lastOrderAt: string | null }
+export type AdminCustomerOrder = { id: string; orderNumber: string; status: string; paymentStatus: string; totalAmount: number; currency: string; createdAt: string }
+export type AdminCustomerDetail = { customer: AdminCustomerSummary; recentOrders: AdminCustomerOrder[] }
+export type AdminCustomerPage = { content: AdminCustomerSummary[]; page: number; size: number; totalElements: number; totalPages: number }
+export type ProductMediaAsset = { id: string; product_id: string; src: string; alt: string; width: number; height: number; view: 'front' | 'side' | 'detail' | 'lifestyle'; source: string; license: string; classification: 'original-generated' | 'licensed-representative' | 'verified-manufacturer'; position: number }
+export type ProductMediaInput = Omit<ProductMediaAsset, 'id' | 'product_id' | 'position'>
 export type ProductCollection = { id: string; slug: string; title: string; description: string; displayOrder: number; productCount: number; coverSku: string | null; coverName: string | null }
 export type ProductCollectionDetail = ProductCollection & { products: Product[] }
-export type Category = { id: string; name: string; slug: string; description?: string; active: boolean }
+export type Category = { id: string; name: string; slug: string; description?: string; active: boolean; parent_category_id?: string | null }
+export type CategoryInput = { name: string; slug: string; description: string; active: boolean; parentCategoryId: string | null }
 export type CartItem = { itemId: string; productId: string; sku: string; name: string; status: string; unitPrice: number; currency: string; quantity: number; lineTotal: number; availableQuantity: number; productAvailable: boolean }
 export type Cart = { cartId: string | null; items: CartItem[]; itemCount: number; totalQuantity: number; subtotal: number; currency: string }
 export type OrderStatus = 'PENDING_PAYMENT' | 'CONFIRMED' | 'PROCESSING' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED' | 'PAYMENT_FAILED'
@@ -27,7 +35,7 @@ export type OrderHistory = { eventId: string; fromStatus: OrderStatus | null; to
 export type ShippingAddress = { recipient: string; line1: string; line2?: string; city: string; region?: string; postalCode: string; countryCode: string }
 export type DeliveryMethod = 'STANDARD_DEMO'
 export type PromotionQuote = { applied: boolean; code: string; message: string; subtotal: number; eligibleSubtotal: number; discountAmount: number; totalAfterDiscount: number; currency: string }
-export type AdminPromotion = { id: string; code: string; discountType: 'PERCENTAGE' | 'FIXED'; discountValue: number; currency: string | null; minimumSubtotal: number; startsAt: string; endsAt: string; maxRedemptions: number; maxPerCustomer: number; active: boolean; redemptions: number; createdAt: string }
+export type AdminPromotion = { id: string; code: string; discountType: 'PERCENTAGE' | 'FIXED'; discountValue: number; currency: string | null; minimumSubtotal: number; startsAt: string; endsAt: string; maxRedemptions: number; maxPerCustomer: number; active: boolean; redemptions: number; createdAt: string; eligibleProductIds: string[]; eligibleCategoryIds: string[] }
 export type AdminPromotionInput = Omit<AdminPromotion, 'id' | 'active' | 'redemptions' | 'createdAt'>
 export type SavedAddress = { id: string; label: string; shipping: ShippingAddress; isDefault: boolean }
 export type AddressInput = { label: string; shipping: ShippingAddress; makeDefault: boolean }
@@ -36,6 +44,17 @@ export type GuestCheckoutResult = { order: Order; accessToken: string }
 export type Page<T> = { content: T[]; page: number; size: number; totalElements: number; totalPages: number }
 export type Payment = { id: string; status: PaymentStatus; amount: number; currency: string; failureCategory?: string; simulated: boolean; createdAt: string; updatedAt: string }
 export type OrderSummary = { totalOrders: number; byStatus: Record<string, number> }
+export type AdminAnalyticsReport = {
+  from: string; through: string; timeZone: 'UTC'; totalOrders: number; deliveredOrders: number
+  cancelledOrders: number; paidOrders: number; returnedOrders: number; byStatus: Record<string, number>
+  currencies: Array<{ currency: string; paidOrders: number; capturedRevenue: number; refundedRevenue: number; netRevenue: number; averagePaidOrderValue: number }>
+  topProducts: Array<{ sku: string; productName: string; currency: string; quantity: number; netSales: number }>
+  categories: Array<{ category: string; currency: string; quantity: number; netSales: number }>
+  processingOrders: number; shippedOrders: number; activeDeliveryExceptions: number; lowStockProducts: number
+}
+export type AdminAuditPage = { content: Array<{ id: string; actorUserId: string; action: string; resourceType: string; resourceId: string; summary: string; correlationId: string | null; occurredAt: string }>; page: number; limit: number; totalElements: number; totalPages: number }
+export type FulfillmentEvent = { id: string; eventKey: string; state: string; description: string; location: string | null; occurredAt: string }
+export type Shipment = { id: string; orderId: string; carrierCode: string; trackingNumber: string; state: string; createdAt: string; events: FulfillmentEvent[] }
 export type SavedProduct = { productId: string; createdAt: string }
 export type InAppNotification = { id: string; orderId: string | null; eventType: string; title: string; body: string; readAt: string | null; createdAt: string }
 export type SupportTicketStatus = 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | string
@@ -48,6 +67,11 @@ export type CustomerReturnInput = { reason: string; items: Array<{ orderItemId: 
 
 const apiBase = import.meta.env.VITE_API_BASE_URL ?? ''
 let csrf: { headerName: string; token: string } | null = null
+const pendingProductPages = new Map<string, Promise<ProductPage>>()
+const defaultCatalogProductPath = '/api/v1/products?page=0&size=12&sort=name&direction=asc'
+let prefetchedDefaultCatalogProducts: Promise<ProductPage> | null = null
+let resolvedDefaultCatalogProducts: ProductPage | null = null
+let defaultCatalogPrefetchConsumed = false
 
 export class ApiError extends Error {
   constructor(readonly status: number, message: string) {
@@ -93,6 +117,14 @@ function assertPayload(path: string, payload: unknown, method: string): void {
     if (!Array.isArray(payload)) invalid()
     return
   }
+  if (/^\/api\/v1\/(?:admin\/)?products\/[^/]+\/media$/.test(pathname)) {
+    if (!Array.isArray(payload) || !payload.every((asset) => isRecord(asset)
+      && typeof asset.id === 'string' && typeof asset.src === 'string' && typeof asset.alt === 'string'
+      && typeof asset.width === 'number' && typeof asset.height === 'number' && typeof asset.view === 'string'
+      && typeof asset.source === 'string' && typeof asset.license === 'string' && typeof asset.classification === 'string'
+      && typeof asset.position === 'number')) invalid()
+    return
+  }
   if (pathname === '/api/v1/collections' || pathname === '/api/v1/admin/collections') {
     if (!Array.isArray(payload) || !payload.every((entry) => isRecord(entry)
       && typeof entry.id === 'string' && typeof entry.slug === 'string' && typeof entry.title === 'string'
@@ -106,6 +138,15 @@ function assertPayload(path: string, payload: unknown, method: string): void {
   }
   if (pathname === '/api/v1/admin/orders/summary') {
     if (!isRecord(payload) || typeof payload.totalOrders !== 'number' || !isRecord(payload.byStatus)) invalid()
+    return
+  }
+  if (pathname === '/api/v1/admin/customers') {
+    if (!isRecord(payload) || !Array.isArray(payload.content) || typeof payload.totalElements !== 'number'
+      || typeof payload.page !== 'number' || typeof payload.size !== 'number' || typeof payload.totalPages !== 'number') invalid()
+    return
+  }
+  if (/^\/api\/v1\/admin\/customers\/[^/]+$/.test(pathname)) {
+    if (!isRecord(payload) || !isRecord(payload.customer) || !Array.isArray(payload.recentOrders)) invalid()
     return
   }
   if (payload !== null && typeof payload !== 'object') invalid()
@@ -159,7 +200,55 @@ export function getProducts(params: { page?: number; size?: number; sort?: 'name
   if (params.maxPrice) query.set('maxPrice', params.maxPrice)
   if (params.availableOnly) query.set('availableOnly', 'true')
   if (params.categoryId) query.set('categoryId', params.categoryId)
-  return request(`/api/v1/products?${query}`)
+  const path = `/api/v1/products?${query}`
+  if (path === defaultCatalogProductPath && prefetchedDefaultCatalogProducts) {
+    const prefetched = prefetchedDefaultCatalogProducts
+    prefetchedDefaultCatalogProducts = null
+    resolvedDefaultCatalogProducts = null
+    defaultCatalogPrefetchConsumed = true
+    return prefetched
+  }
+  return requestProductPage(path)
+}
+
+function requestProductPage(path: string): Promise<ProductPage> {
+  const pending = pendingProductPages.get(path)
+  if (pending) return pending
+  const requestPromise = request<ProductPage>(path).finally(() => {
+    if (pendingProductPages.get(path) === requestPromise) pendingProductPages.delete(path)
+  })
+  pendingProductPages.set(path, requestPromise)
+  return requestPromise
+}
+
+export function preloadDefaultCatalogProducts(): Promise<ProductPage> {
+  if (!prefetchedDefaultCatalogProducts) {
+    defaultCatalogPrefetchConsumed = false
+    resolvedDefaultCatalogProducts = null
+    const requestPromise = requestProductPage(defaultCatalogProductPath)
+    const prefetchPromise = requestPromise.then((page) => {
+      if (!defaultCatalogPrefetchConsumed) resolvedDefaultCatalogProducts = page
+      return page
+    })
+    prefetchedDefaultCatalogProducts = prefetchPromise
+    void prefetchPromise.catch(() => {
+      if (prefetchedDefaultCatalogProducts === prefetchPromise) {
+        prefetchedDefaultCatalogProducts = null
+        resolvedDefaultCatalogProducts = null
+      }
+    })
+  }
+  return prefetchedDefaultCatalogProducts
+}
+
+export function peekPrefetchedDefaultCatalogProducts(): ProductPage | null {
+  return resolvedDefaultCatalogProducts
+}
+
+export function clearPrefetchedDefaultCatalogProducts(): void {
+  defaultCatalogPrefetchConsumed = true
+  resolvedDefaultCatalogProducts = null
+  prefetchedDefaultCatalogProducts = null
 }
 export function getCollections(): Promise<ProductCollection[]> { return request('/api/v1/collections') }
 export function getCollection(slug: string): Promise<ProductCollectionDetail> { return request(`/api/v1/collections/${encodeURIComponent(slug)}`) }
@@ -170,10 +259,20 @@ export function getAdminProducts(page: number, q: string, status: string): Promi
   return request(`/api/v1/admin/products?${params}`)
 }
 export function getAdminCategories(): Promise<Category[]> { return request('/api/v1/admin/categories') }
+export function getAdminCustomers(options: { page: number; size: number; q: string; status: AdminCustomerStatusFilter; sort: string; direction: 'asc' | 'desc' }): Promise<AdminCustomerPage> {
+  const query = new URLSearchParams({ page: String(options.page), size: String(options.size), q: options.q, status: options.status, sort: options.sort, direction: options.direction })
+  return request(`/api/v1/admin/customers?${query}`)
+}
+export function getAdminCustomer(id: string): Promise<AdminCustomerDetail> { return request(`/api/v1/admin/customers/${encodeURIComponent(id)}`) }
 export function getAdminPromotions(): Promise<AdminPromotion[]> { return request('/api/v1/admin/promotions') }
 export function createAdminPromotion(input: AdminPromotionInput): Promise<AdminPromotion> { return mutate('/api/v1/admin/promotions', input) }
 export function setAdminPromotionActive(id: string, active: boolean): Promise<AdminPromotion> { return write(`/api/v1/admin/promotions/${id}/active`, 'PATCH', { active }) }
 export function getProduct(id: string): Promise<Product> { return request(`/api/v1/products/${id}`) }
+export function getProductMedia(productId: string): Promise<ProductMediaAsset[]> { return request(`/api/v1/products/${encodeURIComponent(productId)}/media`) }
+export function getAdminProductMedia(productId: string): Promise<ProductMediaAsset[]> { return request(`/api/v1/admin/products/${encodeURIComponent(productId)}/media`) }
+export function replaceAdminProductMedia(productId: string, assets: ProductMediaInput[]): Promise<ProductMediaAsset[]> {
+  return write(`/api/v1/admin/products/${encodeURIComponent(productId)}/media`, 'PUT', { assets })
+}
 export function getProductVariants(productId: string): Promise<ProductVariantGroup> { return request(`/api/v1/products/${encodeURIComponent(productId)}/variants`) }
 export function getProductReviews(productId: string, page = 0, size = 10): Promise<ProductReviewPage> {
   const query = new URLSearchParams({ page: String(Math.max(0, page)), size: String(Math.max(1, Math.min(size, 50))), sort: 'recent' })
@@ -204,8 +303,8 @@ export async function removeAdminProductVariants(groupProductId: string): Promis
 }
 export function getCategories(): Promise<Category[]> { return request('/api/v1/categories') }
 export function createProduct(input: Record<string, unknown>): Promise<Product> { return mutate('/api/v1/admin/products', input) }
-export function createCategory(input: Record<string, unknown>): Promise<Category> { return mutate('/api/v1/admin/categories', input) }
-export function updateCategory(id: string, input: Record<string, unknown>): Promise<Category> { return write(`/api/v1/admin/categories/${id}`, 'PUT', input) }
+export function createCategory(input: CategoryInput): Promise<Category> { return mutate('/api/v1/admin/categories', input) }
+export function updateCategory(id: string, input: CategoryInput): Promise<Category> { return write(`/api/v1/admin/categories/${id}`, 'PUT', input) }
 export function updateProduct(id: string, input: Record<string, unknown>): Promise<Product> { return write(`/api/v1/admin/products/${id}`, 'PUT', input) }
 export function updateProductStatus(id: string, status: string): Promise<Product> { return write(`/api/v1/admin/products/${id}/status`, 'PATCH', { status }) }
 export function initializeInventory(id: string, quantity: number, reason: string): Promise<unknown> { return mutate(`/api/v1/admin/inventory/${id}`, { quantity, reason }) }
@@ -343,10 +442,28 @@ export function getAdminOrders(params: { page?: number; size?: number; status?: 
   return request(`/api/v1/admin/orders?${query}`)
 }
 export function getAdminOrderSummary(): Promise<OrderSummary> { return request('/api/v1/admin/orders/summary') }
+export function getAdminAnalytics(from?: string, through?: string): Promise<AdminAnalyticsReport> {
+  const query = new URLSearchParams()
+  if (from) query.set('from', from)
+  if (through) query.set('through', through)
+  return request(`/api/v1/admin/analytics${query.size ? `?${query}` : ''}`)
+}
+export function getAdminAuditActivity(page = 0, action?: string, resourceType?: string): Promise<AdminAuditPage> {
+  const query = new URLSearchParams({ page: String(Math.max(0, page)), limit: '50' })
+  if (action) query.set('action', action.trim())
+  if (resourceType) query.set('resourceType', resourceType.trim())
+  return request(`/api/v1/admin/audit-activity?${query}`)
+}
 export function getAdminOrder(id: string): Promise<Order> { return request(`/api/v1/admin/orders/${id}`) }
 export function updateOrderStatus(id: string, status: OrderStatus, reason?: string): Promise<Order> {
   return write(`/api/v1/admin/orders/${id}/status`, 'PATCH', { status, reason })
 }
+export function startOrderFulfillment(id: string): Promise<Shipment> { return mutate(`/api/v1/admin/orders/${id}/fulfillment`, {}) }
+export function getAdminFulfillment(id: string): Promise<Shipment> { return request(`/api/v1/admin/orders/${id}/fulfillment`) }
+export function addFulfillmentEvent(id: string, input: { eventKey: string; state: string; description: string; location: string | null }): Promise<Shipment> {
+  return mutate(`/api/v1/admin/orders/${id}/fulfillment/events`, input)
+}
+export function getOrderTracking(id: string): Promise<Shipment> { return request(`/api/v1/orders/${id}/tracking`) }
 
 export function getCurrentUser(): Promise<User> {
   return request('/api/v1/auth/me')

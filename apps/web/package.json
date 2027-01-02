@@ -29,6 +29,8 @@
     "check:evidence": "node scripts/check-evidence.mjs",
     "check:lighthouse": "node scripts/run-lighthouse.mjs http://127.0.0.1:5174 --routes=/,/catalog,/cart,/checkout,/login,/register",
     "capture:screenshots": "node scripts/capture-ui-screenshots.mjs",
+    "capture:review": "node scripts/capture-review-screenshots.mjs",
+    "serve:review": "node scripts/serve-review-dashboard.mjs",
     "media:handoff": "node scripts/prepare-product-media-handoff.mjs"
   },
   "dependencies": {
@@ -67,6 +69,6 @@
     "vitest": "5.1.0"
   },
   "overrides": {
-    "minimatch": "11.0.8"
+    "minimatch": "11.0.25"
   }
 }

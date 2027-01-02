@@ -1,0 +1,19 @@
+﻿{
+    "verification":  "focused-backend-integration",
+    "verifiedAt":  "2027-01-02T02:36:22+05:30",
+    "command":  ".\\mvnw.cmd -ntp -DrunIntegrationTests=true -Dtest=FulfillmentIdempotencyIntegrationTest,AdminAnalyticsIntegrationTest,AdminAnalyticsReturnedOrdersIntegrationTest,AdminAnalyticsCurrencyAndEmptyIntegrationTest,AdminAnalyticsUtcBoundaryIntegrationTest test",
+    "tool":  "Maven Wrapper; Testcontainers 1.21.4; PostgreSQL 17.7; Redis 8.4",
+    "isolation":  "Disposable Testcontainers database and Redis; no release database mutations",
+    "tests":  7,
+    "failures":  0,
+    "errors":  0,
+    "skipped":  0,
+    "classes":  {
+                    "FulfillmentIdempotencyIntegrationTest":  2,
+                    "AdminAnalyticsIntegrationTest":  2,
+                    "AdminAnalyticsCurrencyAndEmptyIntegrationTest":  1,
+                    "AdminAnalyticsReturnedOrdersIntegrationTest":  1,
+                    "AdminAnalyticsUtcBoundaryIntegrationTest":  1
+                },
+    "result":  "PASS"
+}

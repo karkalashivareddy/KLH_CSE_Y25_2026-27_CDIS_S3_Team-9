@@ -1,6 +1,6 @@
-# Local development
+﻿# Local development
 
-**Purpose/scope:** repeatable local setup; cloud accounts/services are not used. Java 25, Node 24/npm 11 and Docker are required. Maven is required for API development unless using Compose's Maven build stage. Docker Compose v2 plugin required.
+**Purpose/scope:** repeatable local setup; cloud accounts/services are not used. Java 25 for the API build, Node 24/npm 11 and Docker Compose v2 are required. The current isolated release candidate is validated at schema V31 by the release wrapper; the default local `5173`/`8080` Compose setup remains separate.
 
 ## Start
 
@@ -12,7 +12,7 @@ docker compose up --build
 docker compose --profile two-api up --build
 ```
 
-Open `http://localhost:5173`; catalog is `/catalog`, customer cart is `/cart`, orders are `/orders`, and the web container reverse-proxies the API. API A is loopback-accessible at `http://localhost:8080`; API B is at `http://localhost:8081` when enabled with `docker compose --profile two-api up --build`. Both share the `api` network alias, and Nginx resolves it dynamically. Readiness is available at port 8081 inside each API container at `/actuator/health/readiness`; `/actuator/health/messaging` reports outbox and broker state. PostgreSQL is loopback-published by default; Redis and RabbitMQ are private to the Compose data network, with RabbitMQ AMQP/management loopback-published for inspection. API instances require PostgreSQL, Redis and RabbitMQ. Current source includes Flyway migrations through V15; the latest recorded isolated candidate verification is V14, so V15 must be applied and verified in an isolated candidate before describing it as a verified runtime. Spring Session uses Redis (`APP_SESSION_REDIS_NAMESPACE`, `APP_SESSION_TIMEOUT`). Order lifecycle changes write to the PostgreSQL outbox, and a scheduled publisher drains it to RabbitMQ; consumers persist in-app notifications and an activity projection. `.env.example` is local-only; `APP_SECURITY_COOKIE_SECURE=false` is for local HTTP and production must set it true behind HTTPS. `REDIS_PASSWORD` and `RABBITMQ_PASSWORD` are optional locally and must be protected deployment secrets. These are single local nodes, not HA. Stop with `docker compose down` to preserve PostgreSQL/Redis/RabbitMQ volumes. There is no default administrator account.
+Open `http://localhost:5173`; catalog is `/catalog`, customer cart is `/cart`, orders are `/orders`, and the web container reverse-proxies the API. API A is loopback-accessible at `http://localhost:8080`; API B is at `http://localhost:8081` when enabled with `docker compose --profile two-api up --build`. Both share the `api` network alias, and Nginx resolves it dynamically. Readiness is available at port 8081 inside each API container at `/actuator/health/readiness`; `/actuator/health/messaging` reports outbox and broker state. PostgreSQL is loopback-published by default; Redis and RabbitMQ are private to the Compose data network, with RabbitMQ AMQP/management loopback-published for inspection. API instances require PostgreSQL, Redis and RabbitMQ. The repository contains Flyway migrations through V31. The isolated release wrapper applies and validates the V31 candidate migrations only in its project-scoped database; do not apply them to a primary/customer database without separate authorization. Spring Session uses Redis (`APP_SESSION_REDIS_NAMESPACE`, `APP_SESSION_TIMEOUT`). Order lifecycle changes write to the PostgreSQL outbox, and a scheduled publisher drains it to RabbitMQ; consumers persist in-app notifications and an activity projection. `.env.example` is local-only; `APP_SECURITY_COOKIE_SECURE=false` is for local HTTP and production must set it true behind HTTPS. `REDIS_PASSWORD` and `RABBITMQ_PASSWORD` are optional locally and must be protected deployment secrets. These are single local nodes, not HA. Stop with `docker compose down` to preserve PostgreSQL/Redis/RabbitMQ volumes. There is no default administrator account.
 
 ## Common tasks
 
@@ -34,13 +34,13 @@ After the API has applied Flyway migrations, load four development products into
 Get-Content -Raw scripts/seed-development-catalog.sql | docker compose exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
 
-### Rehearse and release the V10 to V14 upgrade
+### Rehearse the V30 to V31 migration (isolated only)
 
-1. Build and tag the candidate API separately. Retain the running V10 image. Take an authorized PostgreSQL custom-format backup and record its checksum, schema version and timestamp. Store it outside the repository with restricted access.
-2. Restore the backup into a separate Compose project with distinct volumes, ports and credentials. Verify the destination database name and that Flyway history ends at V10. Start the candidate against the restored database and confirm V11 through V14 apply. Restart the candidate to verify Flyway validation.
-3. Compare the preexisting catalog, user, cart, order, payment, inventory and outbox records against the backup. Exercise profile editing, address book ownership and wishlist persistence using synthetic accounts. Confirm that editing a saved address preserves the historical order address.
-4. After the owner authorizes the primary upgrade, pause writes, create and validate a fresh backup, then start one candidate API against the primary database. Check Flyway history and readiness before switching the frontend and releasing traffic.
-5. If rollback is needed before accepting writes, stop the candidate and redeploy the retained image with the matching frontend. If customer traffic used the candidate, assess credential revocations and guest carts before rolling back application behavior. Leave the migrations intact and rehearse any backup restoration in a separate database. Account for writes made since the backup before a database cutover.
+1. For a V31 migration rehearsal, use a synthetic V30 database snapshot or fixture, never the live demo/customer database. Record the source database name, Flyway version, backup checksum and timestamp; keep backups outside the repository.
+2. Restore into a separate Compose project with distinct project name, volumes, ports and credentials. Verify the restored database identity and that `flyway_schema_history` ends at V30. Start the V31 API candidate and verify V31 applies once; restart it and confirm Flyway validation and application readiness.
+3. Compare the preexisting catalog, memberships, users, carts, orders, payments, inventory and outbox rows against the isolated snapshot. For V31, verify only missing eligible collection memberships were backfilled and existing curated membership order was preserved. Use synthetic accounts for any account workflow.
+4. Do not run a candidate migration against a primary/customer database without explicit owner authorization. Before any authorized production change, create and verify a fresh backup, pause writes as required by the approved plan, then check Flyway history and readiness before routing traffic.
+5. Flyway migrations are forward-only; there is no automatic schema downgrade. A retained application image is a safe rollback only if it remains compatible with the migrated schema and the post-migration data. Otherwise stop writes and rehearse restoring the verified backup into an isolated target; reconcile writes made since the backup before any authorized cutover. Do not delete or rewrite migration history.
 
 ### Recovery email in a synthetic environment
 

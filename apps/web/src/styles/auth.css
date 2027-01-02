@@ -131,11 +131,14 @@
 @media(max-width:600px) { .account-notifications { padding:18px 14px; } .account-notifications > .rc-page-heading { align-items:start; flex-direction:column; } .account-notification { grid-template-columns:34px minmax(0,1fr); gap:11px; padding:14px; } .account-notification-icon { width:34px; height:34px; } .account-notification > button { grid-column:2; justify-self:start; } }
 @media(prefers-reduced-motion:reduce) { .account-notification { transition:none; } .account-notification:hover { transform:none; } }
 .account-profile-details { display:grid; gap:16px; padding:20px; border:1px solid var(--border); border-radius:12px; background:var(--surface-1); }
+.account-profile-details .button-secondary { background:#123d31; border-color:#123d31; color:#fffefa; }
 .account-profile-details h2 { margin:5px 0 0; color:var(--text); font:600 21px/1.15 'Space Grotesk Variable',sans-serif; letter-spacing:-.035em; }
 .account-profile-details > div > p { margin:6px 0 0; color:var(--text-2); font-size:12px; line-height:1.5; }
 .account-profile-details .account-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0; }
 .account-profile-details .account-details > div { min-width:0; padding:12px; border-radius:8px; background:var(--surface-2); }
+.account-profile-details .account-details > div.account-email-row { grid-column:1/-1; }
 .account-profile-details .account-details dd { margin:5px 0 0; color:var(--text); font-size:13px; font-weight:600; overflow-wrap:anywhere; }
+.account-profile-details .account-details dd.account-email { overflow-wrap:normal; word-break:normal; }
 .account-admin-link { display:inline-flex; justify-self:start; gap:8px; color:var(--primary); font-size:13px; font-weight:650; text-underline-offset:4px; }
 .account-signout { justify-self:start; }
 

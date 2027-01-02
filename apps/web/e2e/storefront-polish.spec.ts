@@ -1,6 +1,34 @@
 import { expect, test } from '@playwright/test'
 import { installMockApi } from './fixtures/mockApp'
 
+test('homepage department CTA reveals populated departments and routes to the selected category', async ({ page }) => {
+  await installMockApi(page, { role: 'guest' })
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+
+  await page.getByRole('link', { name: /Explore departments/i }).click()
+  const departments = page.getByRole('navigation', { name: 'Shop by department' })
+  await expect(departments).toBeVisible()
+  await expect(departments.getByRole('link')).toHaveCount(2)
+
+  const coreKits = departments.getByRole('link', { name: /Core Kits/ })
+  await expect(coreKits).toHaveAttribute('href', '/catalog?categoryId=cat-core')
+  await coreKits.click()
+  await expect(page).toHaveURL(/\/catalog\?categoryId=cat-core$/)
+  await expect(page.getByRole('heading', { name: 'Core Kits' })).toBeVisible()
+})
+
+test('mobile catalog stacks product price and stock status in card metadata', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await installMockApi(page, { role: 'guest' })
+  await page.goto('/catalog', { waitUntil: 'domcontentloaded' })
+
+  const metadata = page.getByTestId('product-card').first().locator('.rc-card-meta')
+  await expect(metadata).toBeVisible()
+  await expect(metadata.locator('strong')).toBeVisible()
+  await expect(metadata.locator('span')).toBeVisible()
+  await expect.poll(() => metadata.evaluate(element => getComputedStyle(element).flexDirection)).toBe('column')
+})
+
 test('lazy storefront routes keep cumulative layout shift below the release limit', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'The Layout Instability API used for CLS is Chromium-specific.')
   await installMockApi(page, { role: 'guest' })

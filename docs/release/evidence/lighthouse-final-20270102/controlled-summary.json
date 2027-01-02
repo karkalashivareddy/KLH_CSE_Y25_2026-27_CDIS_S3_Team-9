@@ -1,0 +1,712 @@
+{
+  "schemaVersion": 1,
+  "kind": "controlled-lighthouse-current-candidate",
+  "recordedDate": "2027-01-02",
+  "candidate": {
+    "gitCommit": "ff6530987c4e01c7ba2e9f3addd34248b548a2d7",
+    "sourceFingerprint": "0e576277bd65009ea6592e76674c4c838b6961d7e6dfe17b3327e9213ccdd41c",
+    "images": {
+      "web": "sha256:5df2b76e9ce9b6b1beb443502108e5cfec65cd1c1e0a529307fcba2b9f8c1400",
+      "api": "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+    },
+    "applicationUrl": "http://127.0.0.1:15180/"
+  },
+  "runner": {
+    "name": "Lighthouse",
+    "version": "13.9.1",
+    "node": "v24.19.0",
+    "throttling": "simulated; desktop explicit unthrottled profile",
+    "runsPerRouteDevice": 3,
+    "retryLimit": 2,
+    "routeList": [
+      "/",
+      "/catalog",
+      "/cart",
+      "/checkout",
+      "/login",
+      "/register"
+    ],
+    "formFactors": [
+      "mobile",
+      "desktop"
+    ]
+  },
+  "counts": {
+    "routeDeviceGroups": 12,
+    "validSamples": 36,
+    "invalidInfrastructureAttempts": 5,
+    "invalidReasonCounts": {
+      "NO_NAVSTART": 5
+    }
+  },
+  "acceptance": {
+    "performance": {
+      "threshold": 90,
+      "mobilePassed": 0,
+      "mobileFailed": 18,
+      "desktopPassed": 18,
+      "desktopFailed": 0
+    },
+    "accessibility": {
+      "threshold": 95,
+      "passed": 36,
+      "failed": 0
+    },
+    "bestPractices": {
+      "threshold": 95,
+      "passed": 36,
+      "failed": 0
+    },
+    "publicSeo": {
+      "threshold": 95,
+      "passed": 36,
+      "failed": 0
+    },
+    "lcp": {
+      "thresholdMs": 2500,
+      "failed": 9,
+      "failedRoutes": [
+        "/catalog",
+        "/cart",
+        "/checkout"
+      ],
+      "device": "mobile"
+    },
+    "cls": {
+      "threshold": 0.1,
+      "passed": 36,
+      "failed": 0
+    },
+    "inp": {
+      "status": "BLOCKED",
+      "reason": "Navigation-only Lighthouse does not measure INP from real interactions or field data.",
+      "samplesMissing": 36
+    },
+    "tbt": {
+      "status": "reported; no TBT numeric gate in this runner policy"
+    }
+  },
+  "invalidAttempts": [
+    {
+      "attemptId": "home-mobile-valid03-attempt03",
+      "route": "/",
+      "formFactor": "mobile",
+      "reason": "NO_NAVSTART",
+      "cleanupFailure": false
+    },
+    {
+      "attemptId": "login-mobile-valid03-attempt03",
+      "route": "/login",
+      "formFactor": "mobile",
+      "reason": "NO_NAVSTART",
+      "cleanupFailure": false
+    },
+    {
+      "attemptId": "register-mobile-valid03-attempt03",
+      "route": "/register",
+      "formFactor": "mobile",
+      "reason": "NO_NAVSTART",
+      "cleanupFailure": false
+    },
+    {
+      "attemptId": "cart-desktop-valid03-attempt03",
+      "route": "/cart",
+      "formFactor": "desktop",
+      "reason": "NO_NAVSTART",
+      "cleanupFailure": false
+    },
+    {
+      "attemptId": "checkout-desktop-valid03-attempt03",
+      "route": "/checkout",
+      "formFactor": "desktop",
+      "reason": "NO_NAVSTART",
+      "cleanupFailure": false
+    }
+  ],
+  "groups": [
+    {
+      "route": "/",
+      "formFactor": "desktop",
+      "validSamples": [
+        {
+          "attemptId": "home-desktop-valid01-attempt01",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 280.186425,
+          "tbtMs": 53.5,
+          "cls": 0.0003509085583016448,
+          "inpMs": null
+        },
+        {
+          "attemptId": "home-desktop-valid02-attempt02",
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 288.002475,
+          "tbtMs": 100.5,
+          "cls": 0.0003509085583016448,
+          "inpMs": null
+        },
+        {
+          "attemptId": "home-desktop-valid03-attempt03",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 249.06779999999998,
+          "tbtMs": 59,
+          "cls": 0.0003509085583016448,
+          "inpMs": null
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100,
+        "lcpMs": 280.186425,
+        "tbtMs": 59,
+        "cls": 0.0003509085583016448
+      }
+    },
+    {
+      "route": "/cart",
+      "formFactor": "desktop",
+      "validSamples": [
+        {
+          "attemptId": "cart-desktop-valid01-attempt01",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 392.1670500000001,
+          "tbtMs": 61,
+          "cls": 0.0002006751325067906,
+          "inpMs": null
+        },
+        {
+          "attemptId": "cart-desktop-valid02-attempt02",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 443.1966500000002,
+          "tbtMs": 77.50000000000006,
+          "cls": 0.0002006751325067906,
+          "inpMs": null
+        },
+        {
+          "attemptId": "cart-desktop-valid03-attempt04",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 370.6464000000001,
+          "tbtMs": 61.500000000000114,
+          "cls": 0.0002006751325067906,
+          "inpMs": null
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100,
+        "lcpMs": 392.1670500000001,
+        "tbtMs": 61.500000000000114,
+        "cls": 0.0002006751325067906
+      }
+    },
+    {
+      "route": "/catalog",
+      "formFactor": "desktop",
+      "validSamples": [
+        {
+          "attemptId": "catalog-desktop-valid01-attempt01",
+          "performance": 93,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 592.4352000000003,
+          "tbtMs": 201.5000000000003,
+          "cls": 0.0002006751325067906,
+          "inpMs": null
+        },
+        {
+          "attemptId": "catalog-desktop-valid02-attempt02",
+          "performance": 97,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 429.9716000000001,
+          "tbtMs": 140.0000000000002,
+          "cls": 0.0002006751325067906,
+          "inpMs": null
+        },
+        {
+          "attemptId": "catalog-desktop-valid03-attempt03",
+          "performance": 97,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 406.7062500000002,
+          "tbtMs": 155.00000000000009,
+          "cls": 0.006236909740782425,
+          "inpMs": null
+        }
+      ],
+      "median": {
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100,
+        "lcpMs": 429.9716000000001,
+        "tbtMs": 155.00000000000009,
+        "cls": 0.0002006751325067906
+      }
+    },
+    {
+      "route": "/checkout",
+      "formFactor": "desktop",
+      "validSamples": [
+        {
+          "attemptId": "checkout-desktop-valid01-attempt01",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 431.11675000000014,
+          "tbtMs": 71.5,
+          "cls": 0.0002006751325067906,
+          "inpMs": null
+        },
+        {
+          "attemptId": "checkout-desktop-valid02-attempt02",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 384.5517,
+          "tbtMs": 70,
+          "cls": 0.0002006751325067906,
+          "inpMs": null
+        },
+        {
+          "attemptId": "checkout-desktop-valid03-attempt04",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 412.19860000000006,
+          "tbtMs": 64,
+          "cls": 0.0002006751325067906,
+          "inpMs": null
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100,
+        "lcpMs": 412.19860000000006,
+        "tbtMs": 70,
+        "cls": 0.0002006751325067906
+      }
+    },
+    {
+      "route": "/login",
+      "formFactor": "desktop",
+      "validSamples": [
+        {
+          "attemptId": "login-desktop-valid01-attempt01",
+          "performance": 97,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 35.3852,
+          "tbtMs": 143.00000000000003,
+          "cls": 0.0002006751325067906,
+          "inpMs": null
+        },
+        {
+          "attemptId": "login-desktop-valid02-attempt02",
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 40.9937,
+          "tbtMs": 127.99999999999997,
+          "cls": 0.0002006751325067906,
+          "inpMs": null
+        },
+        {
+          "attemptId": "login-desktop-valid03-attempt03",
+          "performance": 97,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 38.8497,
+          "tbtMs": 150.69939999999997,
+          "cls": 0.0002006751325067906,
+          "inpMs": null
+        }
+      ],
+      "median": {
+        "performance": 97,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100,
+        "lcpMs": 38.8497,
+        "tbtMs": 143.00000000000003,
+        "cls": 0.0002006751325067906
+      }
+    },
+    {
+      "route": "/register",
+      "formFactor": "desktop",
+      "validSamples": [
+        {
+          "attemptId": "register-desktop-valid01-attempt01",
+          "performance": 96,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 34.9411,
+          "tbtMs": 160.5,
+          "cls": 0.0002006751325067906,
+          "inpMs": null
+        },
+        {
+          "attemptId": "register-desktop-valid02-attempt02",
+          "performance": 97,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 28.982299999999995,
+          "tbtMs": 140.00000000000006,
+          "cls": 0.0002006751325067906,
+          "inpMs": null
+        },
+        {
+          "attemptId": "register-desktop-valid03-attempt03",
+          "performance": 96,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 38.5977,
+          "tbtMs": 154.50000000000009,
+          "cls": 0.0002006751325067906,
+          "inpMs": null
+        }
+      ],
+      "median": {
+        "performance": 96,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100,
+        "lcpMs": 34.9411,
+        "tbtMs": 154.50000000000009,
+        "cls": 0.0002006751325067906
+      }
+    },
+    {
+      "route": "/",
+      "formFactor": "mobile",
+      "validSamples": [
+        {
+          "attemptId": "home-mobile-valid01-attempt01",
+          "performance": 82,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 2071.8578749999997,
+          "tbtMs": 652,
+          "cls": 0,
+          "inpMs": null
+        },
+        {
+          "attemptId": "home-mobile-valid02-attempt02",
+          "performance": 78,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 2395.6971250000006,
+          "tbtMs": 793.1605749999999,
+          "cls": 0.00002363398247240283,
+          "inpMs": null
+        },
+        {
+          "attemptId": "home-mobile-valid03-attempt04",
+          "performance": 80,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 2078.0768749999997,
+          "tbtMs": 767.5,
+          "cls": 0,
+          "inpMs": null
+        }
+      ],
+      "median": {
+        "performance": 80,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100,
+        "lcpMs": 2078.0768749999997,
+        "tbtMs": 767.5,
+        "cls": 0
+      }
+    },
+    {
+      "route": "/cart",
+      "formFactor": "mobile",
+      "validSamples": [
+        {
+          "attemptId": "cart-mobile-valid01-attempt01",
+          "performance": 68,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 3255.9286,
+          "tbtMs": 1201.5,
+          "cls": 0.00000218673815122682,
+          "inpMs": null
+        },
+        {
+          "attemptId": "cart-mobile-valid02-attempt02",
+          "performance": 69,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 3250.3262,
+          "tbtMs": 1197.5,
+          "cls": 0.00000218673815122682,
+          "inpMs": null
+        },
+        {
+          "attemptId": "cart-mobile-valid03-attempt03",
+          "performance": 70,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 3238.4094,
+          "tbtMs": 1036.3238249999997,
+          "cls": 0.00000218673815122682,
+          "inpMs": null
+        }
+      ],
+      "median": {
+        "performance": 69,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100,
+        "lcpMs": 3250.3262,
+        "tbtMs": 1197.5,
+        "cls": 0.00000218673815122682
+      }
+    },
+    {
+      "route": "/catalog",
+      "formFactor": "mobile",
+      "validSamples": [
+        {
+          "attemptId": "catalog-mobile-valid01-attempt01",
+          "performance": 71,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 3082.1458249999996,
+          "tbtMs": 1090.3660750000004,
+          "cls": 0.00000218673815122682,
+          "inpMs": null
+        },
+        {
+          "attemptId": "catalog-mobile-valid02-attempt02",
+          "performance": 68,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 3146.6695499999996,
+          "tbtMs": 1314.6652250000006,
+          "cls": 0.00000218673815122682,
+          "inpMs": null
+        },
+        {
+          "attemptId": "catalog-mobile-valid03-attempt03",
+          "performance": 70,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 3011.1728000000003,
+          "tbtMs": 1246.0688000000002,
+          "cls": 0.00000218673815122682,
+          "inpMs": null
+        }
+      ],
+      "median": {
+        "performance": 70,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100,
+        "lcpMs": 3082.1458249999996,
+        "tbtMs": 1246.0688000000002,
+        "cls": 0.00000218673815122682
+      }
+    },
+    {
+      "route": "/checkout",
+      "formFactor": "mobile",
+      "validSamples": [
+        {
+          "attemptId": "checkout-mobile-valid01-attempt01",
+          "performance": 75,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 2896.0669999999996,
+          "tbtMs": 886.5,
+          "cls": 0,
+          "inpMs": null
+        },
+        {
+          "attemptId": "checkout-mobile-valid02-attempt02",
+          "performance": 71,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 3036.0402,
+          "tbtMs": 1077.0000000000005,
+          "cls": 0.00000218673815122682,
+          "inpMs": null
+        },
+        {
+          "attemptId": "checkout-mobile-valid03-attempt03",
+          "performance": 70,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 3060.0814,
+          "tbtMs": 1188.5,
+          "cls": 0.00000218673815122682,
+          "inpMs": null
+        }
+      ],
+      "median": {
+        "performance": 71,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100,
+        "lcpMs": 3036.0402,
+        "tbtMs": 1077.0000000000005,
+        "cls": 0.00000218673815122682
+      }
+    },
+    {
+      "route": "/login",
+      "formFactor": "mobile",
+      "validSamples": [
+        {
+          "attemptId": "login-mobile-valid01-attempt01",
+          "performance": 78,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 932.6839,
+          "tbtMs": 968.829025,
+          "cls": 0,
+          "inpMs": null
+        },
+        {
+          "attemptId": "login-mobile-valid02-attempt02",
+          "performance": 79,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 925.1261,
+          "tbtMs": 916.93695,
+          "cls": 0,
+          "inpMs": null
+        },
+        {
+          "attemptId": "login-mobile-valid03-attempt04",
+          "performance": 78,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 926.5459000000001,
+          "tbtMs": 952.590575,
+          "cls": 0,
+          "inpMs": null
+        }
+      ],
+      "median": {
+        "performance": 78,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100,
+        "lcpMs": 926.5459000000001,
+        "tbtMs": 952.590575,
+        "cls": 0
+      }
+    },
+    {
+      "route": "/register",
+      "formFactor": "mobile",
+      "validSamples": [
+        {
+          "attemptId": "register-mobile-valid01-attempt01",
+          "performance": 79,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 926.0141000000001,
+          "tbtMs": 909.9894250000004,
+          "cls": 0,
+          "inpMs": null
+        },
+        {
+          "attemptId": "register-mobile-valid02-attempt02",
+          "performance": 78,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 939.3182999999999,
+          "tbtMs": 966.5,
+          "cls": 0,
+          "inpMs": null
+        },
+        {
+          "attemptId": "register-mobile-valid03-attempt04",
+          "performance": 77,
+          "accessibility": 100,
+          "bestPractices": 96,
+          "seo": 100,
+          "lcpMs": 927.9359,
+          "tbtMs": 1023.5160250000004,
+          "cls": 0,
+          "inpMs": null
+        }
+      ],
+      "median": {
+        "performance": 78,
+        "accessibility": 100,
+        "bestPractices": 96,
+        "seo": 100,
+        "lcpMs": 927.9359,
+        "tbtMs": 966.5,
+        "cls": 0
+      }
+    }
+  ],
+  "rawEvidence": {
+    "relativeDirectory": "docs/release/evidence/lighthouse-final-20270102",
+    "invocationIds": [
+      "2027-01-02T01-30-13-089Z-pid12428",
+      "2027-01-02T01-39-13-217Z-pid38692"
+    ],
+    "rawJsonAndTraceArtifactsPreserved": true
+  }
+}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ThemeContext, type MotionSetting, type ResolvedTheme, type ThemeSetting, type ThemeState } from './theme-context'
 
 const THEME_KEY = 'cr-theme'
@@ -44,7 +44,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [motion, setMotionState] = useState<MotionSetting>('on')
   const [prefersLight, setPrefersLight] = useState(false)
   const [systemReducedMotion, setSystemReducedMotion] = useState(false)
-  const [settingsReady, setSettingsReady] = useState(false)
+  const settingsInitialized = useRef(false)
 
   const resolvedTheme: ResolvedTheme = theme === 'system' ? (prefersLight ? 'light' : 'dark') : theme
 
@@ -70,13 +70,21 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Defer the nonvisual React settings synchronization until after the
     // browser's first paint. theme-init.js has already applied these values
-    // directly to <html>, so this does not create a theme flash.
+    // directly to <html>. Avoid a no-op context update for the default values.
     const timer = window.setTimeout(() => {
-      setThemeState(readTheme())
-      setMotionState(readMotion())
-      setPrefersLight(mediaMatches('(prefers-color-scheme: light)'))
-      setSystemReducedMotion(mediaMatches('(prefers-reduced-motion: reduce)'))
-      setSettingsReady(true)
+      const nextTheme = readTheme()
+      const nextMotion = readMotion()
+      const nextPrefersLight = mediaMatches('(prefers-color-scheme: light)')
+      const nextSystemReducedMotion = mediaMatches('(prefers-reduced-motion: reduce)')
+      const root = document.documentElement
+      root.setAttribute('data-theme', nextTheme === 'system' ? (nextPrefersLight ? 'light' : 'dark') : nextTheme)
+      root.setAttribute('data-theme-setting', nextTheme)
+      root.setAttribute('data-motion', nextMotion === 'off' || nextSystemReducedMotion ? 'off' : 'on')
+      settingsInitialized.current = true
+      setThemeState(nextTheme)
+      setMotionState(nextMotion)
+      setPrefersLight(nextPrefersLight)
+      setSystemReducedMotion(nextSystemReducedMotion)
     }, 0)
     return () => window.clearTimeout(timer)
   }, [])
@@ -85,7 +93,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => subscribeToMedia('(prefers-reduced-motion: reduce)', setSystemReducedMotion), [])
 
   useEffect(() => {
-    if (!settingsReady) return undefined
+    if (!settingsInitialized.current) return undefined
     const root = document.documentElement
     const previous = root.getAttribute('data-theme')
     root.setAttribute('data-theme', resolvedTheme)
@@ -98,12 +106,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       window.clearTimeout(timer)
       root.removeAttribute('data-theme-transition')
     }
-  }, [resolvedTheme, theme, systemReducedMotion, motion, settingsReady])
+  }, [resolvedTheme, theme, systemReducedMotion, motion])
 
   useEffect(() => {
-    if (!settingsReady) return
+    if (!settingsInitialized.current) return
     document.documentElement.setAttribute('data-motion', motion === 'off' || systemReducedMotion ? 'off' : 'on')
-  }, [motion, systemReducedMotion, settingsReady])
+  }, [motion, systemReducedMotion])
 
   const value = useMemo<ThemeState>(() => ({
     theme,

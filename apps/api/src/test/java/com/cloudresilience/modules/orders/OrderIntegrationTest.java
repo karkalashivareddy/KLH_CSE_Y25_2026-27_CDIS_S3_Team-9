@@ -20,6 +20,7 @@ import com.cloudresilience.modules.orders.api.GuestCheckoutRequest;
 import com.cloudresilience.modules.orders.api.GuestCheckoutController;
 import com.cloudresilience.modules.orders.application.OrderQueryService;
 import com.cloudresilience.modules.orders.application.OrderWorkflowService;
+import com.cloudresilience.modules.orders.application.FulfillmentService;
 import com.cloudresilience.modules.orders.domain.IllegalOrderTransitionException;
 import com.cloudresilience.modules.orders.domain.OrderStatus;
 import com.cloudresilience.modules.orders.domain.PaymentStatus;
@@ -46,6 +47,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import com.cloudresilience.modules.events.application.EventConsumptionService;
+import com.cloudresilience.modules.events.application.EventEnvelopeCodec;
 import com.cloudresilience.modules.events.application.OrderNotificationProjection;
 import com.cloudresilience.modules.events.domain.EventEnvelope;
 import com.cloudresilience.modules.events.domain.EventType;
@@ -79,10 +81,12 @@ class OrderIntegrationTest {
     @Autowired CheckoutTransactionService checkoutTransactions;
     @Autowired OrderQueryService queries;
     @Autowired OrderWorkflowService workflow;
+    @Autowired FulfillmentService fulfillment;
     @Autowired MockMvc mvc;
     @Autowired GuestCheckoutService guestCheckout;
     @Autowired EventConsumptionService eventConsumption;
     @Autowired OrderNotificationProjection notifications;
+    @Autowired EventEnvelopeCodec eventCodec;
 
     private UUID customer;
     private UUID otherCustomer;
@@ -116,7 +120,7 @@ class OrderIntegrationTest {
     @Test
     void guestCheckoutPricesServerCartAndIssuesReusableHashedAccessToken() {
         var request = new GuestCheckoutRequest("  guest@example.test  ", shippingAddress(), DeliveryMethod.STANDARD_DEMO);
-        var first = guestCheckout.checkout(guestKey, "guest-order-key-0001", request);
+        var first = guestCheckout.checkout(guestKey, "00000000-0000-4000-8000-000000000001", request);
         assertThat(first.order().status()).isEqualTo(OrderStatus.CONFIRMED);
         assertThat(first.order().paymentStatus()).isEqualTo(PaymentStatus.SUCCEEDED);
         assertThat(first.order().guestEmail()).isEqualTo("guest@example.test");
@@ -140,7 +144,7 @@ class OrderIntegrationTest {
         assertThat(queries.guestOrderByAccessToken(first.accessToken()).id()).isEqualTo(first.order().id());
         assertThat(queries.guestOrderByAccessToken(first.accessToken()).id()).isEqualTo(first.order().id());
 
-        var replay = guestCheckout.checkout(guestKey, "guest-order-key-0001", request);
+        var replay = guestCheckout.checkout(guestKey, "00000000-0000-4000-8000-000000000001", request);
         assertThat(replay.order().id()).isEqualTo(first.order().id());
         assertThat(replay.accessToken()).isNotEqualTo(first.accessToken());
         assertThat(jdbc.queryForObject("SELECT count(*) FROM customer_orders WHERE id=?", Integer.class,
@@ -152,7 +156,7 @@ class OrderIntegrationTest {
 
     @Test
     void guestOrderAccessRejectsWrongAndExpiredTokensAndGuestIsSearchableByAdmin() {
-        var result = guestCheckout.checkout(guestKey, "guest-order-key-0002",
+        var result = guestCheckout.checkout(guestKey, "00000000-0000-4000-8000-000000000002",
                 new GuestCheckoutRequest("guest-search@example.test", shippingAddress(), DeliveryMethod.STANDARD_DEMO));
         assertThat(catchThrowableOfType(() -> queries.guestOrderByAccessToken("A".repeat(43)), ResponseStatusException.class)
                 .getStatusCode().value()).isEqualTo(404);
@@ -171,7 +175,7 @@ class OrderIntegrationTest {
     @Test
     void guestCheckoutStockFailureRollsBackClaimOrderAndReservation() {
         jdbc.update("UPDATE inventory SET quantity_on_hand=1 WHERE product_id=?", product);
-        var failure = catchThrowableOfType(() -> guestCheckout.checkout(guestKey, "guest-stock-fail-0001",
+        var failure = catchThrowableOfType(() -> guestCheckout.checkout(guestKey, "00000000-0000-4000-8000-000000000004",
                 new GuestCheckoutRequest("guest@example.test", shippingAddress(), DeliveryMethod.STANDARD_DEMO)), ResponseStatusException.class);
         assertThat(failure.getStatusCode().value()).isEqualTo(409);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM customer_orders WHERE cart_id=(SELECT id FROM carts WHERE guest_key=?)",
@@ -185,14 +189,14 @@ class OrderIntegrationTest {
         // The MockMvc Spring Session filter does not adapt a MockHttpSession
         // into its Redis-backed repository. Verify the public route and exercise
         // its actual controller with a servlet session for the integrated path.
-        mvc.perform(post("/api/v1/guest-checkout").with(csrf()).header("Idempotency-Key", "guest-api-key-0001")
+        mvc.perform(post("/api/v1/guest-checkout").with(csrf()).header("Idempotency-Key", "00000000-0000-4000-8000-000000000003")
                 .contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(status().isBadRequest());
         MockHttpServletRequest servletRequest = new MockHttpServletRequest();
         servletRequest.getSession(true).setAttribute("cloudresilienceGuestCart", guestKey.toString());
         MockHttpServletResponse servletResponse = new MockHttpServletResponse();
         var checkoutResult = new GuestCheckoutController(guestCheckout, queries).checkout(servletRequest, servletResponse,
-                "guest-api-key-0001", new GuestCheckoutRequest("api-guest@example.test", shippingAddress(), DeliveryMethod.STANDARD_DEMO));
+                "00000000-0000-4000-8000-000000000003", new GuestCheckoutRequest("api-guest@example.test", shippingAddress(), DeliveryMethod.STANDARD_DEMO));
         assertThat(servletResponse.getHeader("Cache-Control")).isEqualTo("no-store, private");
         assertThat(checkoutResult.order().guestEmail()).isEqualTo("api-guest@example.test");
         String tokenValue = checkoutResult.accessToken();
@@ -310,12 +314,12 @@ class OrderIntegrationTest {
     void invalidPromotionCreatesNoOrderReservationOrIdempotencyClaim() {
         long ordersBefore = jdbc.queryForObject("SELECT count(*) FROM customer_orders", Long.class);
         long reservationsBefore = jdbc.queryForObject("SELECT count(*) FROM inventory_reservations", Long.class);
-        var failure = catchThrowableOfType(() -> checkout.checkout(customer, "coupon-invalid-0001",
+        var failure = catchThrowableOfType(() -> checkout.checkout(customer, "00000000-0000-4000-8000-000000000005",
                 new CheckoutRequest(List.of(new CheckoutRequest.Line(product, 2)), shippingAddress(), DeliveryMethod.STANDARD_DEMO, "NOTREAL")), ResponseStatusException.class);
         assertThat(failure.getStatusCode().value()).isEqualTo(409);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM customer_orders", Long.class)).isEqualTo(ordersBefore);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM inventory_reservations", Long.class)).isEqualTo(reservationsBefore);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM checkout_idempotency WHERE customer_id=? AND idempotency_key='coupon-invalid-0001'", Integer.class, customer)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM checkout_idempotency WHERE customer_id=? AND idempotency_key='00000000-0000-4000-8000-000000000005'", Integer.class, customer)).isZero();
     }
 
     @Test
@@ -379,6 +383,94 @@ class OrderIntegrationTest {
         assertThat(jdbc.query("SELECT event_type FROM outbox_events WHERE aggregate_id=? ORDER BY created_at,event_type",
                 (rs, row) -> rs.getString(1), lifecycle.id()))
                 .containsExactly("OrderPlaced", "OrderProcessingStarted", "OrderShipped", "OrderDelivered");
+    }
+
+    @Test
+    void fulfillmentPersistsPickPackCarrierEventsAndAdvancesOrderExactlyOnce() throws Exception {
+        assertThat(jdbc.queryForObject("SELECT quantity_on_hand FROM inventory WHERE product_id=?", Long.class, product)).isEqualTo(10L);
+        var order = checkout.checkout(customer, "fulfillment-" + UUID.randomUUID(), request(product, 2));
+        assertThat(jdbc.queryForObject("SELECT quantity_on_hand FROM inventory WHERE product_id=?", Long.class, product)).isEqualTo(10L);
+        assertThat(jdbc.queryForObject("SELECT quantity_reserved FROM inventory WHERE product_id=?", Long.class, product)).isEqualTo(2L);
+        workflow.transitionAdmin(admin, order.id(), OrderStatus.PROCESSING, "Begin fulfillment");
+        assertThat(jdbc.queryForObject("SELECT quantity_on_hand FROM inventory WHERE product_id=?", Long.class, product)).isEqualTo(8L);
+        assertThat(jdbc.queryForObject("SELECT quantity_reserved FROM inventory WHERE product_id=?", Long.class, product)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM inventory_movements WHERE reference_id IN (SELECT id FROM inventory_reservations WHERE order_id=?) AND movement_type='ORDER_COMMIT'", Integer.class, order.id())).isEqualTo(1);
+        mvc.perform(patch("/api/v1/admin/orders/{id}/status", order.id())
+                        .with(authentication(token(admin, RoleName.ADMIN))).with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"SHIPPED\"}"))
+                .andExpect(status().isConflict());
+        var started = fulfillment.start(admin, order.id());
+        assertThat(started.state()).isEqualTo("ALLOCATED");
+        assertThat(started.trackingNumber()).startsWith("CRS-");
+        var repeatedStart = fulfillment.start(admin, order.id());
+        assertThat(repeatedStart.id()).isEqualTo(started.id());
+        assertThat(jdbc.queryForObject("SELECT quantity_on_hand FROM inventory WHERE product_id=?", Long.class, product)).isEqualTo(8L);
+        var invalidSequence = catchThrowableOfType(() -> fulfillment.append(admin, order.id(), UUID.randomUUID(), "PACKED", "Skip pick", null), ResponseStatusException.class);
+        assertThat(invalidSequence.getStatusCode()).isEqualTo(org.springframework.http.HttpStatus.CONFLICT);
+
+        var pickedKey = UUID.randomUUID();
+        fulfillment.append(admin, order.id(), pickedKey, "PICKED", "Picked", "Warehouse A");
+        fulfillment.append(admin, order.id(), UUID.randomUUID(), "PACKED", "Packed", "Warehouse A");
+        var transitKey = UUID.randomUUID();
+        var inTransit = fulfillment.append(admin, order.id(), transitKey, "IN_TRANSIT", "Carrier accepted", "Hub 1");
+        assertThat(inTransit.state()).isEqualTo("IN_TRANSIT");
+        assertThat(queries.customerOrder(customer, order.id()).status()).isEqualTo(OrderStatus.SHIPPED);
+
+        fulfillment.append(admin, order.id(), transitKey, "IN_TRANSIT", "Carrier accepted", "Hub 1");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM order_fulfillment_events WHERE fulfillment_id=? AND event_key=?",
+                Integer.class, started.id(), transitKey)).isEqualTo(1);
+        var reusedKey = catchThrowableOfType(() -> fulfillment.append(admin, order.id(), transitKey, "IN_TRANSIT", "Different event", "Hub 2"), ResponseStatusException.class);
+        assertThat(reusedKey.getStatusCode()).isEqualTo(org.springframework.http.HttpStatus.CONFLICT);
+        fulfillment.append(admin, order.id(), UUID.randomUUID(), "EXCEPTION", "Delivery attempt missed.", "Hub 2");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM outbox_events WHERE aggregate_id=? AND event_type='ShipmentException'",
+                Integer.class, order.id())).isEqualTo(1);
+        UUID exceptionEventId = jdbc.queryForObject("SELECT id FROM outbox_events WHERE aggregate_id=? AND event_type='ShipmentException'", UUID.class, order.id());
+        String exceptionPayload = jdbc.queryForObject("SELECT payload::text FROM outbox_events WHERE id=?", String.class, exceptionEventId);
+        var exceptionEnvelope = eventCodec.decode(exceptionPayload.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        assertThat(eventConsumption.consume(exceptionEnvelope, "fulfillment-notifications.test", () -> notifications.project(exceptionEnvelope))).isTrue();
+        assertThat(eventConsumption.consume(exceptionEnvelope, "fulfillment-notifications.test", () -> notifications.project(exceptionEnvelope))).isFalse();
+        UUID notificationId = jdbc.queryForObject("SELECT id FROM in_app_notifications WHERE event_id=? AND customer_id=?", UUID.class, exceptionEventId, customer);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM in_app_notifications WHERE event_id=?", Integer.class, exceptionEventId)).isEqualTo(1);
+        mvc.perform(post("/api/v1/notifications/{notificationId}/read", notificationId)
+                        .with(authentication(token(customer, RoleName.CUSTOMER))).with(csrf()))
+                .andExpect(status().isNoContent());
+        assertThat(jdbc.queryForObject("SELECT read_at FROM in_app_notifications WHERE id=?", java.sql.Timestamp.class, notificationId)).isNotNull();
+        fulfillment.append(admin, order.id(), UUID.randomUUID(), "IN_TRANSIT", "Parcel moving again.", "Hub 2");
+        var delivered = fulfillment.append(admin, order.id(), UUID.randomUUID(), "DELIVERED", "Delivered", "Doorstep");
+        assertThat(delivered.state()).isEqualTo("DELIVERED");
+        assertThat(queries.customerOrder(customer, order.id()).status()).isEqualTo(OrderStatus.DELIVERED);
+        assertThat(fulfillment.forCustomer(customer, order.id()).events()).hasSize(7);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM admin_audit_activity WHERE resource_type='ORDER' AND resource_id=? AND action IN ('FULFILLMENT_STARTED','FULFILLMENT_EVENT_RECORDED')",
+                Integer.class, order.id().toString())).isEqualTo(7);
+        mvc.perform(get("/api/v1/orders/{id}/tracking", order.id()).with(authentication(token(customer, RoleName.CUSTOMER))))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.trackingNumber").value(delivered.trackingNumber()))
+                .andExpect(jsonPath("$.events.length()").value(7));
+        mvc.perform(get("/api/v1/orders/{id}/tracking", order.id()).with(authentication(token(otherCustomer, RoleName.CUSTOMER))))
+                .andExpect(status().isNotFound());
+        assertThat(catchThrowableOfType(() -> fulfillment.forCustomer(otherCustomer, order.id()), ResponseStatusException.class)
+                .getStatusCode()).isEqualTo(org.springframework.http.HttpStatus.NOT_FOUND);
+    }
+
+    @Test
+    void adminAnalyticsUsesUtcOrderDatesAndPersistedPaymentSnapshots() throws Exception {
+        var order = checkout.checkout(customer, "analytics-" + UUID.randomUUID(), request(product, 2));
+        var reportDate = java.time.LocalDate.of(2099, 1, 1);
+        jdbc.update("UPDATE customer_orders SET created_at=? WHERE id=?",
+                java.sql.Timestamp.from(reportDate.atStartOfDay(java.time.ZoneOffset.UTC).toInstant()), order.id());
+        var adminAuth = authentication(token(admin, RoleName.ADMIN));
+        mvc.perform(get("/api/v1/admin/analytics").param("from", reportDate.toString()).param("through", reportDate.toString()).with(adminAuth))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.timeZone").value("UTC"))
+                .andExpect(jsonPath("$.totalOrders").value(1)).andExpect(jsonPath("$.paidOrders").value(1))
+                .andExpect(jsonPath("$.currencies[0].capturedRevenue").value(24.70)).andExpect(jsonPath("$.currencies[0].refundedRevenue").value(0))
+                .andExpect(jsonPath("$.currencies[0].netRevenue").value(24.70)).andExpect(jsonPath("$.currencies[0].averagePaidOrderValue").value(24.70))
+                .andExpect(jsonPath("$.topProducts[0].sku").value(org.hamcrest.Matchers.startsWith("ORD-")))
+                .andExpect(jsonPath("$.topProducts[0].quantity").value(2)).andExpect(jsonPath("$.topProducts[0].netSales").value(24.70));
+        mvc.perform(get("/api/v1/admin/analytics").with(authentication(token(customer, RoleName.CUSTOMER))))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/api/v1/admin/analytics").param("from", reportDate.toString()).param("through", reportDate.minusDays(1).toString()).with(adminAuth))
+                .andExpect(status().isBadRequest());
+        mvc.perform(get("/api/v1/admin/analytics").param("from", reportDate.minusDays(366).toString()).param("through", reportDate.toString()).with(adminAuth))
+                .andExpect(status().isBadRequest());
     }
 
     @Test
@@ -468,6 +560,12 @@ class OrderIntegrationTest {
         assertThat(jdbc.queryForObject("SELECT status FROM inventory_reservations WHERE order_id=?", String.class, cancelled.id())).isEqualTo("RELEASED");
         assertThat(catchThrowableOfType(() -> workflow.cancelCustomerOrder(customer, cancelled.id(), "again"),
                 IllegalOrderTransitionException.class)).isNotNull();
+        assertThat(jdbc.queryForObject("SELECT quantity_on_hand FROM inventory WHERE product_id=?", Long.class, product)).isEqualTo(10L);
+        assertThat(jdbc.queryForObject("SELECT quantity_reserved FROM inventory WHERE product_id=?", Long.class, product)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM inventory_movements WHERE reference_id=(SELECT id FROM inventory_reservations WHERE order_id=?) AND movement_type='ORDER_RESERVATION_RELEASE'",
+                Integer.class, cancelled.id())).isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM outbox_events WHERE aggregate_id=? AND event_type='OrderCancelled'",
+                Integer.class, cancelled.id())).isEqualTo(1);
 
         // A second fixture/order demonstrates the consume transition independently.
         UUID processingCustomer = createUser("processing");

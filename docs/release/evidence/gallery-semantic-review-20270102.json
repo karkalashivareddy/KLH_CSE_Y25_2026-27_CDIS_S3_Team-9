@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2027-01-02",
+  "candidate": {
+    "webImage": "sha256:5df2b76e9ce9b6b1beb443502108e5cfec65cd1c1e0a529307fcba2b9f8c1400",
+    "apiImage": "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+  },
+  "sourceFingerprint": "015fc9fbbfa6071e2aa3a28a15f905f04797db20315e84b3c6c7715eb3c97b22",
+  "manualSemanticReviewCandidate": {
+    "webImage": "sha256:8dd509fe873535b039d5721277fda5761c98453f7f37aa77dd30fa27ed620ca3",
+    "note": "The listed asset hashes and generated-fictional-visualization semantic decisions come from the earlier paired contact-sheet review; this run adds current-candidate browser mapping and interaction checks without claiming manufacturer photography or physical-product accuracy."
+  },
+  "method": "Compared the mapped primary and additional image for each listed SKU in a locally generated paired contact sheet. The source files were decoded with Pillow 13.0.0 before visual inspection. Contact sheet is a temporary review aid and is not included.",
+  "result": "PASS",
+  "reviewedAdditionalViews": 10,
+  "allViewsMatched": true,
+  "mediaClassNote": "All ten additional views are original generated fictional product visualizations; this review makes no manufacturer-photography or physical-product accuracy claim.",
+  "liveCandidateBrowserVerification": {
+    "verifiedDate": "2027-01-02",
+    "result": "PASS",
+    "checked": 10,
+    "skuScopedSecondViewLoaded": 10,
+    "thumbnailSelection": 10,
+    "arrowKeyNavigation": 10,
+    "lightboxEscapeDismissal": 10,
+    "imageRequestsFailed": 0,
+    "singleImageFallback": "NOT EXERCISED BY THE LIVE PILOT SCRIPT; its ten SKUs each have two views.",
+    "focusRestoration": "NOT EXERCISED BY THE LIVE PILOT SCRIPT.",
+    "temporaryMobileScreenshots": "apps/web/test-results/gallery-pilot-*-mobile.png"
+  },
+  "products": [
+    {
+      "sku": "CR-07-03-01",
+      "productName": "Archive Rollerball pen",
+      "view": "side",
+      "mediaClass": "generated-fictional-product-visualization",
+      "semanticDecision": "MATCH_TO_LISTED_PRODUCT_TYPE",
+      "visualObservation": "Bronze rollerball pen with dark green grip; additional side profile retains the matching barrel and grip.",
+      "assets": [
+        {
+          "role": "primary",
+          "path": "/images/products/responsive/CR-07-03-01-1122.webp",
+          "sha256": "c704d3c29588269a07efab4cf31e7c73de9397e2924ad7de2eedeb53cc84483b",
+          "format": "WEBP",
+          "dimensions": [
+            1122,
+            1402
+          ]
+        },
+        {
+          "role": "additional",
+          "path": "/images/products/gallery/CR-07-03-01-side.webp",
+          "sha256": "c74fb223d1bedb1f7a10f4b35a08caae749edde3a400fc66038129775a08f80e",
+          "format": "WEBP",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "CR-07-02-01",
+      "productName": "Archive Weekly planner",
+      "view": "side",
+      "mediaClass": "generated-fictional-product-visualization",
+      "semanticDecision": "MATCH_TO_LISTED_PRODUCT_TYPE",
+      "visualObservation": "Green cloth weekly planner with cream pages; additional closed-cover view matches the same notebook.",
+      "assets": [
+        {
+          "role": "primary",
+          "path": "/images/products/responsive/CR-07-02-01-1122.webp",
+          "sha256": "928206e259d0728ef368a81ba6e4f5832c3e89c60517c73db812819dae8a9543",
+          "format": "WEBP",
+          "dimensions": [
+            1122,
+            1402
+          ]
+        },
+        {
+          "role": "additional",
+          "path": "/images/products/gallery/CR-07-02-01-side.webp",
+          "sha256": "2fff7ba505d967667fcf6aad7980c2eef1d60143bde937e23f8676425ae88e36",
+          "format": "WEBP",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "CR-11-04-05",
+      "productName": "Balance Bottle carrier",
+      "view": "side",
+      "mediaClass": "generated-fictional-product-visualization",
+      "semanticDecision": "MATCH_TO_LISTED_PRODUCT_TYPE",
+      "visualObservation": "Bottle with beige carrier sleeve and green strap; additional view retains sleeve, bottle, and strap.",
+      "assets": [
+        {
+          "role": "primary",
+          "path": "/images/products/responsive/CR-11-04-05-1122.webp",
+          "sha256": "e02eee3e43ee64dfddd5cb32208532434d4084c71c5cd4f9d5d19000edf9dfa9",
+          "format": "WEBP",
+          "dimensions": [
+            1122,
+            1402
+          ]
+        },
+        {
+          "role": "additional",
+          "path": "/images/products/gallery/CR-11-04-05-side.webp",
+          "sha256": "49bee08ba25ac6ad56d5c8d0889752420e29e106107893a37f0682c12a8d9e8a",
+          "format": "WEBP",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "CR-11-05-05",
+      "productName": "Balance Recovery ball set",
+      "view": "side",
+      "mediaClass": "generated-fictional-product-visualization",
+      "semanticDecision": "MATCH_TO_LISTED_PRODUCT_TYPE",
+      "visualObservation": "Three differently textured balls in green, cream, and rust; additional angle preserves the same set and colors.",
+      "assets": [
+        {
+          "role": "primary",
+          "path": "/images/products/responsive/CR-11-05-05-1122.webp",
+          "sha256": "06f8c127763437ce4d6d46a0ea025dfffd4a94e27386c1e57ef1059385dd2b8d",
+          "format": "WEBP",
+          "dimensions": [
+            1122,
+            1402
+          ]
+        },
+        {
+          "role": "additional",
+          "path": "/images/products/gallery/CR-11-05-05-side.webp",
+          "sha256": "147e9b30013654cb2bf63e0089ca3cdefa4f1a593e227dab1b7874f2fffbe94c",
+          "format": "WEBP",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "CR-11-03-05",
+      "productName": "Balance Yoga strap",
+      "view": "detail",
+      "mediaClass": "generated-fictional-product-visualization",
+      "semanticDecision": "MATCH_TO_LISTED_PRODUCT_TYPE",
+      "visualObservation": "Rolled green yoga strap with dark metal D-ring; additional close detail matches the strap and hardware.",
+      "assets": [
+        {
+          "role": "primary",
+          "path": "/images/products/responsive/CR-11-03-05-1122.webp",
+          "sha256": "25667a25c005e18faf3c21cc624487f8e5ec21287ca532c77e2612b8a6b90c22",
+          "format": "WEBP",
+          "dimensions": [
+            1122,
+            1402
+          ]
+        },
+        {
+          "role": "additional",
+          "path": "/images/products/gallery/CR-11-03-05-detail.webp",
+          "sha256": "802a58712a9e2c7ed6c229e13aa0b6312193e50f1310a8515f46463330649a10",
+          "format": "WEBP",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "CR-05-02-01",
+      "productName": "Calm Catchall tray",
+      "view": "side",
+      "mediaClass": "generated-fictional-product-visualization",
+      "semanticDecision": "MATCH_TO_LISTED_PRODUCT_TYPE",
+      "visualObservation": "Pale sage catchall tray with softly rounded rim; additional oblique view preserves shape and finish.",
+      "assets": [
+        {
+          "role": "primary",
+          "path": "/images/products/responsive/CR-05-02-01-1122.webp",
+          "sha256": "52d6b5c47a8da7bcd3555fadd5457240ce0512bddfa5c00bf0f229822750e87a",
+          "format": "WEBP",
+          "dimensions": [
+            1122,
+            1402
+          ]
+        },
+        {
+          "role": "additional",
+          "path": "/images/products/gallery/CR-05-02-01-side.webp",
+          "sha256": "56a6f89a12b77ad4c8fbb9ec7531144190d10e8ff0a5d8a9977672b402e624f1",
+          "format": "WEBP",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "CR-05-03-01",
+      "productName": "Calm Drawer divider set",
+      "view": "side",
+      "mediaClass": "generated-fictional-product-visualization",
+      "semanticDecision": "MATCH_TO_LISTED_PRODUCT_TYPE",
+      "visualObservation": "Light wood drawer dividers with olive panels and brass knobs; additional view shows the same set and construction.",
+      "assets": [
+        {
+          "role": "primary",
+          "path": "/images/products/responsive/CR-05-03-01-1122.webp",
+          "sha256": "a4ba010aadb21226a04980e2e1907b6ca4d2a5a6f15d92ebe07604472d76b42a",
+          "format": "WEBP",
+          "dimensions": [
+            1122,
+            1402
+          ]
+        },
+        {
+          "role": "additional",
+          "path": "/images/products/gallery/CR-05-03-01-side.webp",
+          "sha256": "4e978db1d46d3bf323b7a5552327721ebe17815414c61847e87e88e5fc4ba59c",
+          "format": "WEBP",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "CR-05-04-01",
+      "productName": "Calm Shelf organizer",
+      "view": "side",
+      "mediaClass": "generated-fictional-product-visualization",
+      "semanticDecision": "MATCH_TO_LISTED_PRODUCT_TYPE",
+      "visualObservation": "Two-tier light oak shelf organizer; additional angle retains the same two-tier frame.",
+      "assets": [
+        {
+          "role": "primary",
+          "path": "/images/products/responsive/CR-05-04-01-1122.webp",
+          "sha256": "7545920468c79c7fe4a5ba92027fb4a8d1e43c475a5d41d2d5d1a32ef4d144c8",
+          "format": "WEBP",
+          "dimensions": [
+            1122,
+            1402
+          ]
+        },
+        {
+          "role": "additional",
+          "path": "/images/products/gallery/CR-05-04-01-side.webp",
+          "sha256": "68015410b41a104ed77c283deda618d6fa482b43ef6f1575d2fcaaa42bff001b",
+          "format": "WEBP",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "CR-04-01-03",
+      "productName": "Carry Day backpack",
+      "view": "side",
+      "mediaClass": "generated-fictional-product-visualization",
+      "semanticDecision": "MATCH_TO_LISTED_PRODUCT_TYPE",
+      "visualObservation": "Olive/beige flap day backpack; additional rear view shows matching straps and colorway.",
+      "assets": [
+        {
+          "role": "primary",
+          "path": "/images/products/responsive/CR-04-01-03-1122.webp",
+          "sha256": "9bf5cf9953a552e3b44dde92ccf12eac45f3167fec25b4a5d105e46e2b98f765",
+          "format": "WEBP",
+          "dimensions": [
+            1122,
+            1402
+          ]
+        },
+        {
+          "role": "additional",
+          "path": "/images/products/gallery/CR-04-01-03-side.webp",
+          "sha256": "e2ee77c60bb655142197273463b4c9a598c808cfe7df08ebcd145c6c1b376f6d",
+          "format": "WEBP",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ]
+    },
+    {
+      "sku": "CR-04-04-03",
+      "productName": "Carry Luggage organizer",
+      "view": "side",
+      "mediaClass": "generated-fictional-product-visualization",
+      "semanticDecision": "MATCH_TO_LISTED_PRODUCT_TYPE",
+      "visualObservation": "Beige luggage organizer with mesh pocket; additional closed exterior view matches the organizer shown open in the primary.",
+      "assets": [
+        {
+          "role": "primary",
+          "path": "/images/products/responsive/CR-04-04-03-1122.webp",
+          "sha256": "9bd5e6a5f3ffc3fb98e83f8529793a9b79a8eafef56f9bc04ff849913ced2974",
+          "format": "WEBP",
+          "dimensions": [
+            1122,
+            1402
+          ]
+        },
+        {
+          "role": "additional",
+          "path": "/images/products/gallery/CR-04-04-03-side.webp",
+          "sha256": "9f2234fc0a612ac928eeef40cd183313571320c85fbace12d1eb950ca54453cc",
+          "format": "WEBP",
+          "dimensions": [
+            1254,
+            1254
+          ]
+        }
+      ]
+    }
+  ]
+}

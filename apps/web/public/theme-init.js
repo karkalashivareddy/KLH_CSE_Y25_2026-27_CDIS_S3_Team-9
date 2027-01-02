@@ -16,10 +16,10 @@
     var heroImage = document.createElement('link');
     heroImage.rel = 'preload';
     heroImage.as = 'image';
-    heroImage.href = '/images/hero/aurora-signature-campaign-1200.webp';
     heroImage.setAttribute('imagesrcset', '/images/hero/aurora-signature-campaign-640.webp 640w, /images/hero/aurora-signature-campaign-1200.webp 1200w');
     heroImage.setAttribute('imagesizes', '(max-width: 600px) calc(100vw - 40px), 55vw');
     heroImage.setAttribute('fetchpriority', 'high');
+    heroImage.href = '/images/hero/aurora-signature-campaign-1200.webp';
     document.head.appendChild(heroImage);
   }
   if (window.location.pathname === '/login') {

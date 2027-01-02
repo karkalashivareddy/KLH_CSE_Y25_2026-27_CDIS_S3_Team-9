@@ -1,0 +1,49 @@
+﻿{
+    "schemaVersion":  1,
+    "kind":  "sanitized-container-vulnerability-summary",
+    "recordedAtUtc":  "2027-01-02T07:28:04Z",
+    "tool":  {
+                 "name":  "Trivy",
+                 "version":  "0.76.2",
+                 "imageDigest":  "sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb"
+             },
+    "candidate":  {
+                      "webImage":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1",
+                      "apiImage":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                      "sourceFingerprintAtScan":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                      "databaseCheckpoint":  "V31"
+                  },
+    "scan":  {
+                 "targetKind":  "local Docker image ID",
+                 "targetImageId":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1",
+                 "reference":  "cloudresilience-release-20261230-web:latest",
+                 "artifactType":  "container_image"
+             },
+    "policy":  {
+                   "scanners":  [
+                                    "vuln"
+                                ],
+                   "severities":  [
+                                      "HIGH",
+                                      "CRITICAL"
+                                  ],
+                   "exitCodeOnFindings":  1,
+                   "dbUpdates":  "disabled; repository-approved cached Trivy database",
+                   "offlineScan":  true
+               },
+    "result":  {
+                   "status":  "PASS",
+                   "exitCode":  0,
+                   "operatingSystem":  "Alpine 3.24.4",
+                   "osPackages":  72,
+                   "languageSpecificFiles":  0,
+                   "totalVulnerabilities":  0,
+                   "highFindings":  0,
+                   "criticalFindings":  0
+               },
+    "scopeNote":  "This scan covers OS/library vulnerabilities in the exact static web image under the HIGH/CRITICAL exit policy. It does not replace npm lockfile auditing, source/dependency scans, API-image scanning, or DAST.",
+    "evidence":  {
+                     "rawReportPath":  "docs/release/evidence/container-scan-20270102/web-3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1.json",
+                     "rawReportSha256":  "1db1d6d5dee25bf74fbe247184eccfdd6d7ac5901fc8ddb888c9779052550574"
+                 }
+}

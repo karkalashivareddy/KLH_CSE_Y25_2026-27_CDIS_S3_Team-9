@@ -1,7 +1,7 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { merchandiseImage, productMedia, productMediaManifest } from './merchandiseImage'
+import { distinctProductMediaViews, merchandiseImage, productMedia, productMediaManifest } from './merchandiseImage'
 
 const mappedSkus = [
   'CR-03-01-01', 'CR-03-01-02', 'CR-03-01-03', 'CR-03-01-04', 'CR-03-01-05',
@@ -68,6 +68,16 @@ describe('SKU-specific storefront media', () => {
     expect(merchandiseImage('UNKNOWN-SKU')).toBeUndefined()
   })
 
+  it('keeps only distinct local image views and rejects duplicate or remote gallery entries', () => {
+    const primary = '/images/products/test/primary.webp'
+    const second = '/images/products/test/side-view.webp'
+    expect(distinctProductMediaViews({
+      primary,
+      gallery: [primary, second, second, 'https://images.example.invalid/other.webp', '/images/products/../private.webp'],
+    })).toEqual([primary, second])
+    expect(distinctProductMediaViews(undefined)).toEqual([])
+  })
+
   it('records honest provenance and dimensions for each mapped SKU', () => {
     const manifest = productMediaManifest()
     expect(manifest.size).toBe(mappedSkus.length)
@@ -86,5 +96,20 @@ describe('SKU-specific storefront media', () => {
     }
     expect([...manifest.values()].some(media => media.status === 'generated-concept-photo')).toBe(true)
     expect([...manifest.values()].some(media => media.status === 'licensed-product-type-photo')).toBe(true)
+  })
+
+  it('keeps complete provenance in the source manifest and only display fields in the runtime projection', () => {
+    const source = JSON.parse(readFileSync(resolve(process.cwd(), 'src/assets/mappedProductMedia.json'), 'utf8')) as Record<string, Record<string, unknown>>
+    const runtime = JSON.parse(readFileSync(resolve(process.cwd(), 'src/assets/runtimeProductMedia.json'), 'utf8')) as Record<string, Record<string, unknown>>
+    expect(Object.keys(source)).toHaveLength(mappedSkus.length)
+    expect(Object.keys(runtime).sort()).toEqual(Object.keys(source).sort())
+    for (const sku of mappedSkus) {
+      expect(source[sku]?.sourceProvenance, sku).toBeTruthy()
+      expect(source[sku]?.sourceVisualReview, sku).toBeTruthy()
+      expect(runtime[sku]?.sourceProvenance, sku).toBeUndefined()
+      expect(runtime[sku]?.sourceVisualReview, sku).toBeUndefined()
+      expect(runtime[sku]?.primary, sku).toBe(source[sku]?.primary)
+      expect(runtime[sku]?.approved, sku).toEqual(expect.any(Boolean))
+    }
   })
 })

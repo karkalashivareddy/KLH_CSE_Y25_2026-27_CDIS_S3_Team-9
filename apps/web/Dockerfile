@@ -4,10 +4,12 @@ WORKDIR /workspace
 COPY package*.json ./
 RUN npm ci
 COPY . .
+ARG CATALOG_LEAD_IMAGE=
+ARG CATALOG_LEAD_SRCSET=
 RUN npm run build
 
-# nginx:1.31.8-alpine3.24
-FROM nginx@sha256:fed7e14be83cbd2661a75cdc5b872d936cf155d46c327084d30b8df19ae88d72
+# nginx:1.31.11-alpine3.24
+FROM nginx@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
 RUN apk upgrade --no-cache
 RUN mkdir -p /tmp/nginx /var/cache/nginx/client_temp /var/cache/nginx/proxy_temp \
     /var/cache/nginx/fastcgi_temp /var/cache/nginx/uwsgi_temp /var/cache/nginx/scgi_temp \

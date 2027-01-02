@@ -1,0 +1,10 @@
+{
+  "command": "npm.cmd audit --audit-level=high",
+  "workingDirectory": "apps/web",
+  "startedAtUtc": "2027-01-01T21:09:17.2384590Z",
+  "completedAtUtc": "2027-01-01T21:09:22.9567963Z",
+  "exitCode": 0,
+  "summary": "found 0 vulnerabilities",
+  "auditedLockfile": "apps/web/package-lock.json",
+  "lockfileSha256": "E34258C1475AC55E9EE9AAE30FE3B02761BF32D2ED57D90474DF58A045DD0FCA"
+}

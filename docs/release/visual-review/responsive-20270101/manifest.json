@@ -1,0 +1,332 @@
+{
+  "generatedAt": "2027-01-01T19:03:39.931Z",
+  "base": "http://127.0.0.1:15180",
+  "scope": "Public production-Nginx routes at approved widths; API-backed product and collection identities.",
+  "captures": [
+    {
+      "name": "responsive-home",
+      "path": "/",
+      "viewport": "320x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/home-320.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 320
+    },
+    {
+      "name": "responsive-catalog",
+      "path": "/catalog",
+      "viewport": "320x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/catalog-320.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 320
+    },
+    {
+      "name": "responsive-product",
+      "path": "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+      "viewport": "320x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/product-320.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 320
+    },
+    {
+      "name": "responsive-collection",
+      "path": "/collections/workspace-edit",
+      "viewport": "320x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/collection-320.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 320
+    },
+    {
+      "name": "responsive-home",
+      "path": "/",
+      "viewport": "360x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/home-360.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 360
+    },
+    {
+      "name": "responsive-catalog",
+      "path": "/catalog",
+      "viewport": "360x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/catalog-360.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 360
+    },
+    {
+      "name": "responsive-product",
+      "path": "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+      "viewport": "360x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/product-360.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 360
+    },
+    {
+      "name": "responsive-collection",
+      "path": "/collections/workspace-edit",
+      "viewport": "360x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/collection-360.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 360
+    },
+    {
+      "name": "responsive-home",
+      "path": "/",
+      "viewport": "390x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/home-390.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 390
+    },
+    {
+      "name": "responsive-catalog",
+      "path": "/catalog",
+      "viewport": "390x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/catalog-390.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 390
+    },
+    {
+      "name": "responsive-product",
+      "path": "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+      "viewport": "390x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/product-390.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 390
+    },
+    {
+      "name": "responsive-collection",
+      "path": "/collections/workspace-edit",
+      "viewport": "390x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/collection-390.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 390
+    },
+    {
+      "name": "responsive-home",
+      "path": "/",
+      "viewport": "414x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/home-414.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 414
+    },
+    {
+      "name": "responsive-catalog",
+      "path": "/catalog",
+      "viewport": "414x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/catalog-414.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 414
+    },
+    {
+      "name": "responsive-product",
+      "path": "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+      "viewport": "414x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/product-414.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 414
+    },
+    {
+      "name": "responsive-collection",
+      "path": "/collections/workspace-edit",
+      "viewport": "414x844",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/collection-414.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 414
+    },
+    {
+      "name": "responsive-home",
+      "path": "/",
+      "viewport": "768x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/home-768.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 768
+    },
+    {
+      "name": "responsive-catalog",
+      "path": "/catalog",
+      "viewport": "768x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/catalog-768.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 768
+    },
+    {
+      "name": "responsive-product",
+      "path": "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+      "viewport": "768x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/product-768.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 768
+    },
+    {
+      "name": "responsive-collection",
+      "path": "/collections/workspace-edit",
+      "viewport": "768x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/collection-768.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 768
+    },
+    {
+      "name": "responsive-home",
+      "path": "/",
+      "viewport": "1024x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/home-1024.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1024
+    },
+    {
+      "name": "responsive-catalog",
+      "path": "/catalog",
+      "viewport": "1024x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/catalog-1024.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1024
+    },
+    {
+      "name": "responsive-product",
+      "path": "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+      "viewport": "1024x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/product-1024.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1024
+    },
+    {
+      "name": "responsive-collection",
+      "path": "/collections/workspace-edit",
+      "viewport": "1024x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/collection-1024.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1024
+    },
+    {
+      "name": "responsive-home",
+      "path": "/",
+      "viewport": "1280x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/home-1280.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1280
+    },
+    {
+      "name": "responsive-catalog",
+      "path": "/catalog",
+      "viewport": "1280x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/catalog-1280.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1280
+    },
+    {
+      "name": "responsive-product",
+      "path": "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+      "viewport": "1280x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/product-1280.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1280
+    },
+    {
+      "name": "responsive-collection",
+      "path": "/collections/workspace-edit",
+      "viewport": "1280x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/collection-1280.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1280
+    },
+    {
+      "name": "responsive-home",
+      "path": "/",
+      "viewport": "1440x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/home-1440.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1440
+    },
+    {
+      "name": "responsive-catalog",
+      "path": "/catalog",
+      "viewport": "1440x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/catalog-1440.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1440
+    },
+    {
+      "name": "responsive-product",
+      "path": "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+      "viewport": "1440x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/product-1440.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1440
+    },
+    {
+      "name": "responsive-collection",
+      "path": "/collections/workspace-edit",
+      "viewport": "1440x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/collection-1440.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1440
+    },
+    {
+      "name": "responsive-home",
+      "path": "/",
+      "viewport": "1920x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/home-1920.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1920
+    },
+    {
+      "name": "responsive-catalog",
+      "path": "/catalog",
+      "viewport": "1920x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/catalog-1920.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1920
+    },
+    {
+      "name": "responsive-product",
+      "path": "/products/bcfd1ab1-7c08-5bd1-b21b-7741dc2706a6",
+      "viewport": "1920x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/product-1920.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1920
+    },
+    {
+      "name": "responsive-collection",
+      "path": "/collections/workspace-edit",
+      "viewport": "1920x1000",
+      "theme": "persisted application theme; reduced motion",
+      "file": "responsive-20270101/collection-1920.png",
+      "horizontalOverflow": false,
+      "measuredDocumentWidth": 1920
+    }
+  ],
+  "horizontalOverflow": []
+}

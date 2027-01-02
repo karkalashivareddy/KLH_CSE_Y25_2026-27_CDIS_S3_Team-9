@@ -19,6 +19,13 @@ describe('CloudResilience storefront', () => {
     await waitFor(() => expect(screen.getByRole('heading', { level: 1, name: 'A slower first page' })).toBeInTheDocument(), { timeout: 10000 })
   })
 
+  it('keeps the catalog heading node while the deferred product listing mounts', async () => {
+    render(<MemoryRouter initialEntries={['/catalog']}><App /></MemoryRouter>)
+    const heading = screen.getByRole('heading', { level: 1, name: 'Explore products' })
+    await screen.findByTestId('catalog-route-content')
+    expect(screen.getByRole('heading', { level: 1, name: 'Explore products' })).toBe(heading)
+  })
+
   it.each(['/engineering', '/overview', '/platform', '/architecture', '/recovery'])(
     'keeps the removed engineering route out of the storefront: %s', async (path) => {
       render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>)

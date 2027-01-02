@@ -133,6 +133,8 @@ class ReturnsIntegrationTest {
         assertThat(jdbc.queryForObject("SELECT refunded_amount FROM payments WHERE order_id=?", java.math.BigDecimal.class, order)).isEqualByComparingTo("20.00");
         assertThat(jdbc.queryForObject("SELECT count(*) FROM simulated_refunds WHERE return_request_id=? AND status='SIMULATED'", Integer.class, returnId)).isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM inventory_movements WHERE reference_id=? AND movement_type='RETURN_RESTOCK'", Integer.class, returnId)).isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM admin_audit_activity WHERE resource_type='RETURN' AND resource_id=? AND action='RETURN_STATUS_CHANGED'",
+                Integer.class, returnId.toString())).isEqualTo(3);
 
         List<String> returnEvents = jdbc.query("SELECT payload::text FROM outbox_events WHERE event_type='OrderReturnUpdated' AND aggregate_id=? ORDER BY occurred_at,id",
                 (rs, row) -> rs.getString(1), order);
@@ -148,6 +150,58 @@ class ReturnsIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON).content("{\"status\":\"REFUNDED\"}"))
                 .andExpect(status().isOk());
         assertThat(jdbc.queryForObject("SELECT quantity_on_hand FROM inventory WHERE product_id=?", Long.class, product)).isEqualTo(5L);
+        assertThat(jdbc.queryForObject("SELECT refunded_amount FROM payments WHERE order_id=?", java.math.BigDecimal.class, order))
+                .isEqualByComparingTo("20.00");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM simulated_refunds WHERE return_request_id=? AND status='SIMULATED'",
+                Integer.class, returnId)).isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM inventory_movements WHERE reference_id=? AND movement_type='RETURN_RESTOCK'",
+                Integer.class, returnId)).isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM admin_audit_activity WHERE resource_type='RETURN' AND resource_id=? AND action='RETURN_STATUS_CHANGED'",
+                Integer.class, returnId.toString())).isEqualTo(3);
+    }
+
+    @Test
+    void splitPartialRefundsAllocateFinalCentWithoutOverRefunding() throws Exception {
+        order = UUID.randomUUID();
+        orderItem = UUID.randomUUID();
+        String suffix = UUID.randomUUID().toString().substring(0, 8);
+        UUID promotionId = UUID.randomUUID();
+        String couponCode = "SPLIT" + suffix.toUpperCase();
+        jdbc.update("""
+                INSERT INTO promotions(id,code,discount_type,discount_value,currency,minimum_subtotal,starts_at,ends_at,max_redemptions,max_per_customer)
+                VALUES(?,?,'FIXED',0.01,'INR',0,CURRENT_TIMESTAMP - INTERVAL '1 day',CURRENT_TIMESTAMP + INTERVAL '1 day',10,1)
+                """, promotionId, couponCode);
+        jdbc.update("""
+                INSERT INTO customer_orders(id,order_number,customer_id,status,payment_status,subtotal,discount_amount,
+                    tax_amount,shipping_amount,total_amount,currency,idempotency_key,request_hash,promotion_id,coupon_code_snapshot)
+                VALUES(?,?,?,'DELIVERED','SUCCEEDED',9.99,0.01,0,0,9.98,'INR',?,?,?,?)
+                """, order, "CR-SPLIT-" + suffix, customer, "split-refund-order-" + suffix,
+                "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", promotionId, couponCode);
+        jdbc.update("""
+                INSERT INTO order_items(id,order_id,product_id,sku_snapshot,product_name_snapshot,unit_price,quantity,line_total,discount_amount)
+                VALUES(?,?,?,?,?,3.33,3,9.99,0.01)
+                """, orderItem, order, product, "RET-SPLIT-" + suffix.toUpperCase(), "Return item snapshot");
+        jdbc.update("INSERT INTO payments(id,order_id,request_id,provider,status,amount,currency) VALUES(?,?,?,'SIMULATED','SUCCEEDED',9.98,'INR')",
+                UUID.randomUUID(), order, UUID.randomUUID());
+
+        for (int index = 1; index <= 3; index++) {
+            UUID returnId = requestReturn("split-refund-" + index, 1);
+            transition(returnId, "APPROVED");
+            transition(returnId, "RECEIVED");
+            mvc.perform(patch("/api/v1/admin/returns/{id}/status", returnId)
+                            .with(authentication(token(admin, RoleName.ADMIN))).with(csrf())
+                            .contentType(MediaType.APPLICATION_JSON).content("{\"status\":\"REFUNDED\"}"))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("REFUNDED"));
+        }
+
+        assertThat(jdbc.query("SELECT refund_amount FROM customer_return_items ri JOIN customer_return_requests rr ON rr.id=ri.return_request_id ORDER BY rr.requested_at,rr.id",
+                (rs, row) -> rs.getBigDecimal(1))).containsExactly(
+                        new java.math.BigDecimal("3.32"), new java.math.BigDecimal("3.32"), new java.math.BigDecimal("3.34"));
+        assertThat(jdbc.queryForObject("SELECT refunded_amount FROM payments WHERE order_id=?", java.math.BigDecimal.class, order))
+                .isEqualByComparingTo("9.98");
+        assertThat(jdbc.queryForObject("SELECT quantity_on_hand FROM inventory WHERE product_id=?", Long.class, product)).isEqualTo(6L);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM simulated_refunds r JOIN payments p ON p.id=r.payment_id WHERE p.order_id=? AND r.status='SIMULATED'",
+                Integer.class, order)).isEqualTo(3);
     }
 
     @Test

@@ -9,14 +9,21 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import com.cloudresilience.modules.events.application.AdminAuditService;
+import com.cloudresilience.modules.identity.application.UserPrincipal;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Locale;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Collections;
+import java.util.Map;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -35,7 +42,8 @@ import org.springframework.web.server.ResponseStatusException;
 public class AdminPromotionController {
     public record PromotionView(UUID id, String code, String discountType, BigDecimal discountValue,
             String currency, BigDecimal minimumSubtotal, OffsetDateTime startsAt, OffsetDateTime endsAt,
-            int maxRedemptions, int maxPerCustomer, boolean active, long redemptions, OffsetDateTime createdAt) {}
+            int maxRedemptions, int maxPerCustomer, boolean active, long redemptions, OffsetDateTime createdAt,
+            List<UUID> eligibleProductIds, List<UUID> eligibleCategoryIds) {}
 
     public record CreatePromotionRequest(
             @NotBlank @Size(min = 3, max = 32) @Pattern(regexp = "[A-Za-z0-9_-]+") String code,
@@ -46,18 +54,21 @@ public class AdminPromotionController {
             @NotNull OffsetDateTime startsAt,
             @NotNull OffsetDateTime endsAt,
             @Min(1) @Max(10000000) int maxRedemptions,
-            @Min(1) @Max(10000000) int maxPerCustomer) {}
+            @Min(1) @Max(10000000) int maxPerCustomer,
+            @Size(max = 300) List<@NotNull UUID> eligibleProductIds,
+            @Size(max = 100) List<@NotNull UUID> eligibleCategoryIds) {}
 
     public record ActiveRequest(@NotNull Boolean active) {}
     public enum DiscountType { PERCENTAGE, FIXED }
 
     private final JdbcTemplate jdbc;
+    private final AdminAuditService audit;
 
-    public AdminPromotionController(JdbcTemplate jdbc) { this.jdbc = jdbc; }
+    public AdminPromotionController(JdbcTemplate jdbc, AdminAuditService audit) { this.jdbc = jdbc; this.audit = audit; }
 
     @GetMapping
     public List<PromotionView> list() {
-        return jdbc.query("""
+        List<PromotionView> promotions = jdbc.query("""
                 SELECT p.id,p.code,p.discount_type,p.discount_value,p.currency,p.minimum_subtotal,
                        p.starts_at,p.ends_at,p.max_redemptions,p.max_per_customer,p.active,p.created_at,
                        count(r.id) FILTER (WHERE r.status IN ('RESERVED','REDEEMED')) AS redemptions
@@ -68,13 +79,14 @@ public class AdminPromotionController {
                 rs.getBigDecimal("minimum_subtotal"), rs.getObject("starts_at", OffsetDateTime.class),
                 rs.getObject("ends_at", OffsetDateTime.class), rs.getInt("max_redemptions"),
                 rs.getInt("max_per_customer"), rs.getBoolean("active"), rs.getLong("redemptions"),
-                rs.getObject("created_at", OffsetDateTime.class)));
+                rs.getObject("created_at", OffsetDateTime.class), List.of(), List.of()));
+        return attachEligibility(promotions);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Transactional
-    public PromotionView create(@Valid @RequestBody CreatePromotionRequest request) {
+    public PromotionView create(@AuthenticationPrincipal UserPrincipal admin, @Valid @RequestBody CreatePromotionRequest request) {
         String code = request.code().strip().toUpperCase(Locale.ROOT);
         String currency = request.currency() == null || request.currency().isBlank()
                 ? null : request.currency().strip().toUpperCase(Locale.ROOT);
@@ -86,6 +98,12 @@ public class AdminPromotionController {
         } else if (currency == null || !currency.matches("[A-Z]{3}")) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Fixed discounts require a three-letter currency.");
         }
+        List<UUID> productIds = request.eligibleProductIds() == null ? List.of() : List.copyOf(request.eligibleProductIds());
+        List<UUID> categoryIds = request.eligibleCategoryIds() == null ? List.of() : List.copyOf(request.eligibleCategoryIds());
+        if (new java.util.HashSet<>(productIds).size() != productIds.size() || new java.util.HashSet<>(categoryIds).size() != categoryIds.size())
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Promotion eligibility entries must be unique.");
+        requireActiveTargets("products", productIds);
+        requireActiveTargets("categories", categoryIds);
 
         UUID id = UUID.randomUUID();
         try {
@@ -96,22 +114,30 @@ public class AdminPromotionController {
                     """, id, code, request.discountType().name(), request.discountValue(), currency,
                     request.minimumSubtotal(), request.startsAt(), request.endsAt(),
                     request.maxRedemptions(), request.maxPerCustomer());
+            for (UUID productId : productIds) jdbc.update("INSERT INTO promotion_eligible_products(promotion_id,product_id) VALUES(?,?)", id, productId);
+            for (UUID categoryId : categoryIds) jdbc.update("INSERT INTO promotion_eligible_categories(promotion_id,category_id) VALUES(?,?)", id, categoryId);
         } catch (org.springframework.dao.DuplicateKeyException duplicate) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "A promotion with this code already exists.");
         }
+        audit.record(admin.id(), "PROMOTION_CREATED", "PROMOTION", id.toString(), "Created promotion " + code + " with " + request.discountType().name() + " discount.");
         return byId(id);
     }
 
     @PatchMapping("/{id}/active")
     @Transactional
-    public PromotionView setActive(@PathVariable UUID id, @Valid @RequestBody ActiveRequest request) {
-        int updated = jdbc.update("UPDATE promotions SET active=? WHERE id=?", request.active(), id);
-        if (updated == 0) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Promotion not found.");
+    public PromotionView setActive(@AuthenticationPrincipal UserPrincipal admin, @PathVariable UUID id, @Valid @RequestBody ActiveRequest request) {
+        List<Boolean> current = jdbc.query("SELECT active FROM promotions WHERE id=? FOR UPDATE", (rs, row) -> rs.getBoolean(1), id);
+        if (current.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Promotion not found.");
+        if (!current.getFirst().equals(request.active())) {
+            jdbc.update("UPDATE promotions SET active=? WHERE id=?", request.active(), id);
+            audit.record(admin.id(), request.active() ? "PROMOTION_ACTIVATED" : "PROMOTION_DEACTIVATED", "PROMOTION",
+                    id.toString(), request.active() ? "Activated promotion." : "Deactivated promotion.");
+        }
         return byId(id);
     }
 
     private PromotionView byId(UUID id) {
-        return jdbc.query("""
+        List<PromotionView> promotion = jdbc.query("""
                 SELECT p.id,p.code,p.discount_type,p.discount_value,p.currency,p.minimum_subtotal,
                        p.starts_at,p.ends_at,p.max_redemptions,p.max_per_customer,p.active,p.created_at,
                        count(r.id) FILTER (WHERE r.status IN ('RESERVED','REDEEMED')) AS redemptions
@@ -122,8 +148,36 @@ public class AdminPromotionController {
                 rs.getBigDecimal("minimum_subtotal"), rs.getObject("starts_at", OffsetDateTime.class),
                 rs.getObject("ends_at", OffsetDateTime.class), rs.getInt("max_redemptions"),
                 rs.getInt("max_per_customer"), rs.getBoolean("active"), rs.getLong("redemptions"),
-                rs.getObject("created_at", OffsetDateTime.class)), id).stream().findFirst()
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Promotion not found."));
+                rs.getObject("created_at", OffsetDateTime.class), List.of(), List.of()), id);
+        if (promotion.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Promotion not found.");
+        return attachEligibility(promotion).getFirst();
+    }
+
+    private void requireActiveTargets(String table, List<UUID> ids) {
+        if (ids.isEmpty()) return;
+        String condition = table.equals("products") ? "p.status='ACTIVE' AND c.active" : "active";
+        String sql = table.equals("products")
+                ? "SELECT count(*) FROM products p JOIN categories c ON c.id=p.category_id WHERE p.id IN (%s) AND " + condition
+                : "SELECT count(*) FROM categories WHERE id IN (%s) AND " + condition;
+        String placeholders = String.join(",", Collections.nCopies(ids.size(), "?"));
+        long count = jdbc.queryForObject(sql.formatted(placeholders), ids.toArray(), Long.class);
+        if (count != ids.size()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Every promotion target must be an active product or category.");
+    }
+
+    private List<PromotionView> attachEligibility(List<PromotionView> promotions) {
+        if (promotions.isEmpty()) return promotions;
+        List<UUID> ids = promotions.stream().map(PromotionView::id).toList();
+        String placeholders = String.join(",", Collections.nCopies(ids.size(), "?"));
+        Map<UUID,List<UUID>> products = new HashMap<>();
+        Map<UUID,List<UUID>> categories = new HashMap<>();
+        jdbc.query("SELECT promotion_id,product_id FROM promotion_eligible_products WHERE promotion_id IN (" + placeholders + ") ORDER BY promotion_id,product_id",
+                ids.toArray(), (org.springframework.jdbc.core.RowCallbackHandler) rs -> products.computeIfAbsent(rs.getObject(1, UUID.class), ignored -> new ArrayList<>()).add(rs.getObject(2, UUID.class)));
+        jdbc.query("SELECT promotion_id,category_id FROM promotion_eligible_categories WHERE promotion_id IN (" + placeholders + ") ORDER BY promotion_id,category_id",
+                ids.toArray(), (org.springframework.jdbc.core.RowCallbackHandler) rs -> categories.computeIfAbsent(rs.getObject(1, UUID.class), ignored -> new ArrayList<>()).add(rs.getObject(2, UUID.class)));
+        return promotions.stream().map(item -> new PromotionView(item.id(), item.code(), item.discountType(), item.discountValue(),
+                item.currency(), item.minimumSubtotal(), item.startsAt(), item.endsAt(), item.maxRedemptions(), item.maxPerCustomer(),
+                item.active(), item.redemptions(), item.createdAt(), products.getOrDefault(item.id(), List.of()),
+                categories.getOrDefault(item.id(), List.of()))).toList();
     }
 
     private static String trimCurrency(String currency) { return currency == null ? null : currency.trim(); }

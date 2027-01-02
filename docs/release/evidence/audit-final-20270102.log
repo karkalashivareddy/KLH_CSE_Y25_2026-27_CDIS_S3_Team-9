@@ -1,0 +1,2 @@
+Command: npm.cmd audit --audit-level=high --json
+Observed result: 0 info, low, moderate, high or critical vulnerabilities; exit 0.

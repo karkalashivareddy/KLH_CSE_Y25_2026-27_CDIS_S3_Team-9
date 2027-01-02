@@ -1,0 +1,148 @@
+{
+    "schemaVersion":  1,
+    "kind":  "current-candidate-playwright-matrix",
+    "recordedAt":  "2027-01-02T06:58:41.293Z",
+    "candidate":  {
+                      "applicationUrl":  "http://127.0.0.1:15180/",
+                      "gitCommit":  "ff6530987c4e01c7ba2e9f3addd34248b548a2d7",
+                      "sourceFingerprint":  "30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5",
+                      "images":  {
+                                     "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1",
+                                     "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                 },
+                      "databaseCheckpoint":  "V31"
+                  },
+    "execution":  {
+                      "runner":  "Playwright 1.65.1",
+                      "baseUrl":  "http://127.0.0.1:15180",
+                      "workers":  1,
+                      "retries":  0,
+                      "projects":  [
+                                       "chromium-desktop",
+                                       "chromium-mobile",
+                                       "firefox-desktop",
+                                       "firefox-mobile",
+                                       "webkit-desktop",
+                                       "webkit-mobile"
+                                   ],
+                      "mutationGates":  {
+                                            "recovery":  false,
+                                            "checkout":  false,
+                                            "guestCheckout":  false,
+                                            "customerAccount":  false,
+                                            "fullSweep":  false,
+                                            "captureScreenshots":  false,
+                                            "diagnostics":  false,
+                                            "productionPreview":  false
+                                        },
+                      "durationSeconds":  2016
+                  },
+    "result":  {
+                   "status":  "failed",
+                   "tests":  342,
+                   "passed":  280,
+                   "skipped":  61,
+                   "failed":  1,
+                   "projects":  [
+                                    {
+                                        "skipped":  10,
+                                        "name":  "chromium-desktop",
+                                        "tests":  57,
+                                        "failed":  0,
+                                        "passed":  47
+                                    },
+                                    {
+                                        "skipped":  9,
+                                        "name":  "chromium-mobile",
+                                        "tests":  57,
+                                        "failed":  0,
+                                        "passed":  48
+                                    },
+                                    {
+                                        "skipped":  11,
+                                        "name":  "firefox-desktop",
+                                        "tests":  57,
+                                        "failed":  1,
+                                        "passed":  45
+                                    },
+                                    {
+                                        "skipped":  10,
+                                        "name":  "firefox-mobile",
+                                        "tests":  57,
+                                        "failed":  0,
+                                        "passed":  47
+                                    },
+                                    {
+                                        "skipped":  11,
+                                        "name":  "webkit-desktop",
+                                        "tests":  57,
+                                        "failed":  0,
+                                        "passed":  46
+                                    },
+                                    {
+                                        "skipped":  10,
+                                        "name":  "webkit-mobile",
+                                        "tests":  57,
+                                        "failed":  0,
+                                        "passed":  47
+                                    }
+                                ],
+                   "interrupted":  0
+               },
+    "skipCategories":  [
+                           {
+                               "id":  "recovery-opt-in",
+                               "count":  12,
+                               "classification":  "EXPECTED_NOT_RUN",
+                               "reason":  "Recovery tests require explicit E2E_RECOVERY opt-in; it was disabled for this non-mutating consolidated matrix."
+                           },
+                           {
+                               "id":  "customer-account-provisioning-opt-in",
+                               "count":  6,
+                               "classification":  "EXPECTED_NOT_RUN",
+                               "reason":  "Persistent customer-account provisioning requires explicit E2E_CUSTOMER_ACCOUNT opt-in; it was disabled."
+                           },
+                           {
+                               "id":  "checkout-flow-opt-ins",
+                               "count":  30,
+                               "classification":  "EXPECTED_NOT_RUN",
+                               "reason":  "Guest/authenticated checkout cases require explicit checkout opt-ins; E2E_CHECKOUT and E2E_GUEST_CHECKOUT were disabled."
+                           },
+                           {
+                               "id":  "cls-layout-instability-api-browser-scope",
+                               "count":  4,
+                               "classification":  "EXPECTED_NOT_RUN",
+                               "reason":  "The CLS Layout Instability API assertion is Chromium-only and is not applicable in Firefox or WebKit projects."
+                           },
+                           {
+                               "id":  "mobile-drawer-desktop-viewport-scope",
+                               "count":  3,
+                               "classification":  "EXPECTED_NOT_RUN",
+                               "reason":  "The mobile drawer case is not applicable to the three desktop viewport projects."
+                           }
+                       ],
+    "integrity":  {
+                      "classifiedSkippedCases":  61,
+                      "skipCategoryCount":  5,
+                      "allSkippedCasesClassified":  true,
+                      "authenticatedCustomerReview":  "not run by this matrix; separate opt-in evidence is required",
+                      "authenticatedAdministrativeReview":  "not run",
+                      "commerceWrites":  "No checkout, recovery, customer-account, or admin write gates enabled; support E2E created synthetic support requests in isolated V31.",
+                      "limitations":  [
+                                          "A passed browser matrix does not close backend, performance, security, recovery, authenticated-review, or release-package gates.",
+                                          "The zoom-reflow spec uses a 640 CSS pixel viewport and is not evidence of browser-chrome 200% zoom.",
+                                          "Firefox desktop gallery-lightbox accessibility check failed because the page crashed during AxeBuilder analysis; this is not an axe violation result and remains unresolved."
+                                      ],
+                      "releaseCandidateImagePair":  {
+                                                        "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                                                        "web":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1"
+                                                    },
+                      "heroPreloadWarning":  "not observed in Chromium or Firefox home sweeps after preload-order correction",
+                      "failure":  {
+                                      "classification":  "Firefox page crashed while AxeBuilder.analyze evaluated the lightbox; no axe violation result was produced",
+                                      "evidence":  "apps/web/test-results/artifacts/accessibility-routes-produ-0d0e3-xe-WCAG-2-2-A-AA-violations-firefox-desktop/error-context.md",
+                                      "retry":  "not run",
+                                      "test":  "[firefox-desktop] product detail gallery lightbox has no axe WCAG 2.2 A/AA violations"
+                                  }
+                  }
+}

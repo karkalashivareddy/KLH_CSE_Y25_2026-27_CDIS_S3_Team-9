@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2027-01-02T11:02:40+05:30",
+  "candidate": {
+    "web": "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+    "api": "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+    "database": "V31",
+    "testSourceFingerprint": "852d20aa9b537b85d7dc4c79a3561c9bc5ce26d58308c34e3780bace452a3efd"
+  },
+  "command": "cd apps/api; .\\mvnw.cmd -B -ntp -DrunIntegrationTests=true \"-Dtest=FulfillmentIdempotencyIntegrationTest,AdminAnalyticsIntegrationTest\" verify",
+  "tests": [
+    {
+      "class": "com.cloudresilience.modules.orders.AdminAnalyticsIntegrationTest",
+      "run": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "class": "com.cloudresilience.modules.orders.FulfillmentIdempotencyIntegrationTest",
+      "run": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "result": {
+    "total": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "build": "SUCCESS",
+    "elapsedSeconds": 81
+  },
+  "environment": "Testcontainers isolated PostgreSQL 17.7 and Redis 8.4; no isolated application database mutations."
+}

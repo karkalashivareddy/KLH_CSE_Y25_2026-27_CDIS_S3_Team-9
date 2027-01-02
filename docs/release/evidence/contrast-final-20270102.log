@@ -1,0 +1,2 @@
+Command: npm.cmd run check:contrast
+Observed result: 58/58 pairs, zero failures, exit 0.

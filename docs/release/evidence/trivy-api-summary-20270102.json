@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "sanitized-container-vulnerability-summary",
+  "completedAtUtc": "2027-01-01T23:35:56Z",
+  "tool": {
+    "name": "Trivy",
+    "version": "0.76.2",
+    "image": "aquasec/trivy:0.76.2"
+  },
+  "candidate": {
+    "apiImage": "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+    "sourceFingerprintAtScanStart": "d58035a054c87f404055e0c00529dc3f28b6f2427efca748df0cbaf81573e0f0"
+  },
+  "policy": {
+    "scanners": ["vulnerability"],
+    "packageTypes": ["os", "library"],
+    "severity": ["HIGH", "CRITICAL"],
+    "exitCodeOnFindings": 1
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "INCOMPLETE",
+      "exitCode": 1,
+      "reason": "Default scan timeout during image-layer analysis: context deadline exceeded. No accepted result was recorded."
+    },
+    {
+      "attempt": 2,
+      "commandTimeout": "15m",
+      "status": "PASS",
+      "exitCode": 0,
+      "operatingSystem": "Alpine 3.24.4",
+      "packageTypesScanned": ["alpine", "jar"],
+      "packagesObserved": 221,
+      "highFindings": 0,
+      "criticalFindings": 0
+    }
+  ],
+  "scopeNote": "Successful attempt used the CI severity and exit policy. The first timeout is retained as incomplete. This is an image vulnerability scan only; it does not replace DAST, dependency audit, secrets scanning, or release acceptance."
+}

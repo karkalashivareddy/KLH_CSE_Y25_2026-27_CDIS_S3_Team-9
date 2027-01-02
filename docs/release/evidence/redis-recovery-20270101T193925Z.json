@@ -1,0 +1,82 @@
+{
+  "startedAt": "2027-01-01T19:38:55.538Z",
+  "preflight": {
+    "project": "cloudresilience-release-20261230",
+    "database": "cloudresilience_release_20261230",
+    "redisContainer": "cloudresilience-release-20261230-redis-1",
+    "services": {
+      "redis": {
+        "container": "cloudresilience-release-20261230-redis-1",
+        "projectLabelVerified": true,
+        "serviceLabelVerified": true,
+        "health": "healthy"
+      },
+      "api": {
+        "container": "cloudresilience-release-20261230-api-1",
+        "projectLabelVerified": true,
+        "serviceLabelVerified": true,
+        "health": "healthy"
+      },
+      "postgres": {
+        "container": "cloudresilience-release-20261230-postgres-1",
+        "projectLabelVerified": true,
+        "serviceLabelVerified": true,
+        "health": "healthy"
+      }
+    }
+  },
+  "before": {
+    "status": 200
+  },
+  "cartBefore": {
+    "status": 200,
+    "itemCount": 1,
+    "totalQuantity": 1,
+    "items": [
+      {
+        "productId": "457083d6-10da-5c2e-be17-e60e06dea0b8",
+        "quantity": 1,
+        "sku": "CR-11-02-02"
+      }
+    ]
+  },
+  "fixtureCreated": true,
+  "outageStartedAt": "2027-01-01T19:39:08.577Z",
+  "redisStoppedAt": "2027-01-01T19:39:09.143Z",
+  "during": {
+    "status": 503
+  },
+  "cartDuring": {
+    "status": 503,
+    "itemCount": null,
+    "totalQuantity": null,
+    "items": []
+  },
+  "authenticatedAccessDeniedOrFailedDuringOutage": true,
+  "redisStartRequestedAt": "2027-01-01T19:39:13.186Z",
+  "redisStartCommandCompletedAt": "2027-01-01T19:39:13.705Z",
+  "redisHealth": "healthy",
+  "redisHealthyAt": "2027-01-01T19:39:24.080Z",
+  "after": {
+    "status": 200
+  },
+  "cartAfter": {
+    "status": 200,
+    "itemCount": 1,
+    "totalQuantity": 1,
+    "items": [
+      {
+        "productId": "457083d6-10da-5c2e-be17-e60e06dea0b8",
+        "quantity": 1,
+        "sku": "CR-11-02-02"
+      }
+    ]
+  },
+  "firstSuccessfulBusinessOperationAt": "2027-01-01T19:39:24.149Z",
+  "redisHealthRecoveryMs": 10894,
+  "redisBusinessRecoveryMs": 10963,
+  "cartConsistent": true,
+  "rpoObservation": "Known acknowledged synthetic cart items and quantities were unchanged across the interruption.",
+  "candidateFingerprint": "9fa75b07de218d749d12dbdafa090014d418f2f287a3817ff84b1cbe9783fafa",
+  "finishedAt": "2027-01-01T19:39:25.483Z"
+}

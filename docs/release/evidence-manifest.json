@@ -1,0 +1,60 @@
+{
+    "commit":  "ff6530987c4e01c7ba2e9f3addd34248b548a2d7",
+    "sourceFingerprint":  "ba4760d1dd22b3191f637df8d0d09b897ea50884dbd3de845d4a8dd63543f0dc",
+    "entries":  [
+                    {
+                        "sha256":  "78ae6a4e182fd71f1a14c95f46c120ae5d3abf997c3bac4eb3ecac3decbf31dd",
+                        "name":  "lint",
+                        "exitCode":  0,
+                        "createdAt":  "2027-01-02T07:52:48.9569635Z",
+                        "path":  "docs/release/evidence/lint-final-20270102.log",
+                        "command":  "npm.cmd run lint",
+                        "toolVersion":  "node v24.19.0; npm 11.17.0"
+                    },
+                    {
+                        "sha256":  "7f9ffe305fad5f17e1dc3328a8f46014b01004f20ccc8f5baab669cf4e5fb278",
+                        "name":  "typecheck",
+                        "exitCode":  0,
+                        "createdAt":  "2027-01-02T07:52:48.9569635Z",
+                        "path":  "docs/release/evidence/typecheck-final-20270102.log",
+                        "command":  "npm.cmd run typecheck",
+                        "toolVersion":  "node v24.19.0; npm 11.17.0"
+                    },
+                    {
+                        "sha256":  "d7a5ebe23afa2a1d6dde11eb686e333a53f4a8f058aee57a510747c7180d5175",
+                        "name":  "test",
+                        "exitCode":  0,
+                        "createdAt":  "2027-01-02T07:52:48.9569635Z",
+                        "path":  "docs/release/evidence/test-final-20270102.log",
+                        "command":  "npm.cmd run test -- --reporter=dot --maxWorkers=1",
+                        "toolVersion":  "node v24.19.0; npm 11.17.0"
+                    },
+                    {
+                        "sha256":  "cdc1631066b52bcf07770c439cff8674816e88e6c0c4f8feccba9c00eebb1092",
+                        "name":  "contrast",
+                        "exitCode":  0,
+                        "createdAt":  "2027-01-02T07:52:48.9569635Z",
+                        "path":  "docs/release/evidence/contrast-final-20270102.log",
+                        "command":  "npm.cmd run check:contrast",
+                        "toolVersion":  "node v24.19.0; npm 11.17.0"
+                    },
+                    {
+                        "sha256":  "c16274a75374f869b0d14d6ff11bd18762586061df2d685cf8c6b1250e9a2c29",
+                        "name":  "build",
+                        "exitCode":  0,
+                        "createdAt":  "2027-01-02T07:52:48.9569635Z",
+                        "path":  "docs/release/evidence/build-final-20270102.log",
+                        "command":  "npm.cmd run build",
+                        "toolVersion":  "node v24.19.0; npm 11.17.0"
+                    },
+                    {
+                        "sha256":  "2a7275018047c6a1474bd782c2d4ecd415b7aa0fe7fe7baee90cdd0858e1b3fc",
+                        "name":  "audit",
+                        "exitCode":  0,
+                        "createdAt":  "2027-01-02T07:52:48.9569635Z",
+                        "path":  "docs/release/evidence/audit-final-20270102.log",
+                        "command":  "npm.cmd audit --audit-level=high --json",
+                        "toolVersion":  "node v24.19.0; npm 11.17.0"
+                    }
+                ]
+}

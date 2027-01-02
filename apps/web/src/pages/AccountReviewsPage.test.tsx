@@ -29,4 +29,49 @@ describe('account reviews', () => {
     const patch = requests.find(({ init }) => init?.method === 'PATCH')
     expect(JSON.parse(String(patch?.init?.body))).toEqual({ rating: 4, title: 'Updated experience', body: review.body })
   })
+
+  it('shows a useful empty state when the account has no submitted reviews', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => json(200, { page: 0, size: 20, totalElements: 0, totalPages: 0, items: [] })))
+    render(<MemoryRouter><AccountReviewsPage /></MemoryRouter>)
+
+    expect(await screen.findByRole('heading', { name: 'No reviews submitted' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'View your orders' })).toHaveAttribute('href', '/orders')
+  })
+
+  it('offers retry after a failed review request and replaces the error after success', async () => {
+    let calls = 0
+    vi.stubGlobal('fetch', vi.fn(async () => {
+      calls += 1
+      return calls === 1 ? json(503, { message: 'Temporarily unavailable' }) : json(200, page)
+    }))
+    render(<MemoryRouter><AccountReviewsPage /></MemoryRouter>)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Temporarily unavailable')
+    fireEvent.click(screen.getByRole('button', { name: 'Retry reviews' }))
+    expect(await screen.findByText('Moderator note: Please avoid comparative claims.')).toBeVisible()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(calls).toBe(2)
+  })
+
+  it('loads the next persisted review page and reflects the page position', async () => {
+    const secondReview = { ...review, id: 'review-2', title: 'Second page review' }
+    const requests: string[] = []
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input)
+      requests.push(url)
+      return url.includes('page=1')
+        ? json(200, { page: 1, size: 20, totalElements: 21, totalPages: 2, items: [secondReview] })
+        : json(200, { ...page, totalElements: 21, totalPages: 2 })
+    }))
+    render(<MemoryRouter><AccountReviewsPage /></MemoryRouter>)
+
+    expect(await screen.findByText('A useful light')).toBeVisible()
+    expect(screen.getByRole('navigation', { name: 'Your review pages' })).toHaveTextContent('Page 1 of 2')
+    expect(screen.getByText('Page 1 of 2')).toHaveAttribute('aria-current', 'page')
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    expect(await screen.findByRole('heading', { name: 'Second page review' })).toBeVisible()
+    expect(screen.getByRole('navigation', { name: 'Your review pages' })).toHaveTextContent('Page 2 of 2')
+    expect(screen.getByText('Page 2 of 2')).toHaveAttribute('aria-current', 'page')
+    expect(requests.some((url) => url.includes('page=1&size=20'))).toBe(true)
+  })
 })

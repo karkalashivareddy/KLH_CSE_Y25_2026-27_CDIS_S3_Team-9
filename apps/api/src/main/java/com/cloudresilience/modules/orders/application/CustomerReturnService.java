@@ -1,5 +1,6 @@
 package com.cloudresilience.modules.orders.application;
 
+import com.cloudresilience.modules.events.application.AdminAuditService;
 import com.cloudresilience.modules.events.application.OutboxWriter;
 import com.cloudresilience.modules.events.domain.EventType;
 import java.math.BigDecimal;
@@ -36,10 +37,12 @@ public class CustomerReturnService {
 
     private final JdbcTemplate jdbc;
     private final OutboxWriter outbox;
+    private final AdminAuditService audit;
 
-    public CustomerReturnService(JdbcTemplate jdbc, OutboxWriter outbox) {
+    public CustomerReturnService(JdbcTemplate jdbc, OutboxWriter outbox, AdminAuditService audit) {
         this.jdbc = jdbc;
         this.outbox = outbox;
+        this.audit = audit;
     }
 
     @Transactional
@@ -48,7 +51,10 @@ public class CustomerReturnService {
         if (!IDEMPOTENCY_KEY.matcher(key).matches())
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A valid Idempotency-Key header is required.");
         String reason = rawReason == null ? "" : rawReason.strip();
-        List<RequestedLine> canonical = lines == null ? List.of() : lines.stream()
+        List<RequestedLine> submitted = lines == null ? List.of() : lines;
+        if (submitted.stream().anyMatch(line -> line == null || line.orderItemId() == null || line.quantity() < 1 || line.quantity() > 9999))
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Return item identifiers and quantities must be valid.");
+        List<RequestedLine> canonical = submitted.stream()
                 .sorted(Comparator.comparing(line -> line.orderItemId().toString())).toList();
         String hash = requestHash(orderId, reason, canonical);
 
@@ -72,8 +78,6 @@ public class CustomerReturnService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Select between one and fifty order items.");
         for (int index = 0; index < canonical.size(); index++) {
             RequestedLine line = canonical.get(index);
-            if (line.orderItemId() == null || line.quantity() < 1 || line.quantity() > 9999)
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Return item identifiers and quantities must be valid.");
             if (index > 0 && canonical.get(index - 1).orderItemId().equals(line.orderItemId()))
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Each order item can appear only once per request.");
         }
@@ -170,6 +174,7 @@ public class CustomerReturnService {
         OrderEligibility order = jdbc.queryForObject("SELECT status,payment_status,order_number FROM customer_orders WHERE id=?",
                 (rs, row) -> new OrderEligibility(rs.getString("status"), rs.getString("payment_status"), rs.getString("order_number")), request.orderId());
         appendReturnEvent(returnId, request.orderId(), request.customerId(), order.orderNumber(), order.status(), target.name());
+        audit.record(adminId, "RETURN_STATUS_CHANGED", "RETURN", returnId.toString(), "Changed return status to " + target.name() + ".");
         return view(returnId, null, false);
     }
 

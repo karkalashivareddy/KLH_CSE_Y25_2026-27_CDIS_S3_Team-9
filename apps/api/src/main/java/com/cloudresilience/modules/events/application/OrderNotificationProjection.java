@@ -44,6 +44,7 @@ public class OrderNotificationProjection {
             case ORDER_PROCESSING_STARTED -> "Order processing started";
             case ORDER_SHIPPED -> "Order shipped";
             case ORDER_DELIVERED -> "Order delivered";
+            case SHIPMENT_EXCEPTION -> "Delivery exception for " + orderNumber;
             case ORDER_RETURN_UPDATED -> "Return update for " + orderNumber;
         };
     }
@@ -59,6 +60,7 @@ public class OrderNotificationProjection {
             case ORDER_PROCESSING_STARTED -> "Order " + orderNumber + " is being prepared for fulfilment.";
             case ORDER_SHIPPED -> "Order " + orderNumber + " has been shipped.";
             case ORDER_DELIVERED -> "Order " + orderNumber + " has been delivered.";
+            case SHIPMENT_EXCEPTION -> "The simulated carrier reported a delivery exception for order " + orderNumber + ". Check the latest tracking events for updates.";
             case ORDER_RETURN_UPDATED -> returnBody(payload, orderNumber);
         };
     }

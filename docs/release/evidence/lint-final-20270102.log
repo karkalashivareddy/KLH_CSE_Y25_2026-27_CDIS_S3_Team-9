@@ -1,0 +1,2 @@
+Command: npm.cmd run lint
+Observed result: exit 0.

@@ -1,0 +1,53 @@
+{
+    "schemaVersion":  1,
+    "kind":  "sanitized-passive-zap-baseline-summary",
+    "candidate":  {
+                      "webImage":  "sha256:5df2b76e9ce9b6b1beb443502108e5cfec65cd1c1e0a529307fcba2b9f8c1400",
+                      "apiImage":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                  },
+    "tool":  {
+                 "name":  "OWASP ZAP Baseline",
+                 "version":  "2.17.0",
+                 "containerImageDigest":  "sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af"
+             },
+    "commandPolicy":  {
+                          "mode":  "passive baseline",
+                          "target":  "http://web:8080",
+                          "hostPortEquivalent":  15180,
+                          "maximumSpiderMinutes":  2,
+                          "ignoreWarningsForExit":  true
+                      },
+    "result":  {
+                   "status":  "PASS_WITH_WARNINGS",
+                   "exitCode":  0,
+                   "urls":  33,
+                   "passAlerts":  65,
+                   "failAlerts":  0,
+                   "warningAlertTypes":  3,
+                   "warningInstances":  11,
+                   "warnings":  [
+                                    {
+                                        "instances":  1,
+                                        "pluginId":  "10027",
+                                        "name":  "Information Disclosure - Suspicious Comments"
+                                    },
+                                    {
+                                        "instances":  5,
+                                        "pluginId":  "10049",
+                                        "name":  "Storable and Cacheable Content"
+                                    },
+                                    {
+                                        "instances":  5,
+                                        "pluginId":  "10109",
+                                        "name":  "Modern Web Application"
+                                    }
+                                ]
+               },
+    "scopeNote":  "Unauthenticated passive CI-equivalent scan of the exact validated image pair. The -I policy allows warning-only results to exit zero; all three informational warning types remain visible. Authenticated administrator security evidence is not covered.",
+    "recordedAtUtc":  "2027-01-02T00:43:59Z",
+    "priorAttempt":  {
+                         "status":  "SCAN_COMPLETED_REPORT_GENERATION_FAILED",
+                         "exitCode":  0,
+                         "reason":  "Absolute report paths were prefixed by the ZAP wrapper, so HTML/JSON output files were not created; rerun used CI-equivalent relative report names and succeeded."
+                     }
+}

@@ -1,8 +1,8 @@
 # Isolated PostgreSQL restore runbook
 
-**Status:** procedural runbook; no restore drill has been executed. These commands are examples for a disposable local environment, not production instructions. Never target production or overwrite a source database.
+**Status:** procedural runbook for isolated local restores; the V31 PostgreSQL restore drill is documented in `docs/release/RESILIENCE_VERIFICATION.md`. The measured drill used the dedicated recovery evidence procedure, not the helper below; this runbook helper has parser validation but its own Docker execution is not established. These are not production instructions. Never target production or overwrite a source database.
 
-The implemented helper is `infrastructure/scripts/Restore-Postgres-Isolated.ps1`. Its PowerShell syntax passed parser validation; Docker behavior has not been executed. It accepts `-BackupPath`, a target database matching `recovery_<lowercase-name>`, and mandatory `-ConfirmRestore`; it supports only `-Environment local`. It verifies the JSON sidecar checksum, parses the archive, creates a new database in the local Compose PostgreSQL service, restores there, and performs a basic schema-table-count query. It does not itself validate Flyway or business invariants, so complete the checks below before treating a restore as successful.
+The helper `infrastructure/scripts/Restore-Postgres-Isolated.ps1` accepts `-BackupPath`, a target database matching `recovery_<lowercase-name>`, and mandatory `-ConfirmRestore`; it supports only `-Environment local`. Its PowerShell syntax passed parser validation, but this specific helper has not been executed against Docker. It verifies the JSON sidecar checksum, parses the archive, creates a new database in the local Compose PostgreSQL service, restores there, and performs a basic schema-table-count query. It does not itself validate Flyway or business invariants, so complete the checks below before treating a restore as successful. The current isolated V31 drill and its measured boundaries are documented separately in the release evidence.
 
 ## Preconditions and stop conditions
 

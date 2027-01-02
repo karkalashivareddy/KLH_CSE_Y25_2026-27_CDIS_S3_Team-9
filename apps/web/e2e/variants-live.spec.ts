@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test'
 
 test('integrated candidate resolves real catalog products to canonical singleton variants', async ({ page, request }) => {
-  test.skip(process.env.E2E_VARIANTS !== '1', 'Requires the isolated V22 release-candidate API.')
-
   const catalogResponse = await request.get('/api/v1/products?page=0&size=1')
   expect(catalogResponse.ok()).toBeTruthy()
   const catalog = await catalogResponse.json() as { content: Array<{ id: string; sku: string; name: string }> }

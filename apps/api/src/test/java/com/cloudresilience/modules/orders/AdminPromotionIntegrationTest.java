@@ -10,6 +10,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.cloudresilience.modules.identity.application.UserPrincipal;
 import com.cloudresilience.modules.identity.domain.RoleName;
+import com.cloudresilience.modules.orders.application.PromotionService;
+import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -19,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -47,6 +50,8 @@ class AdminPromotionIntegrationTest {
     }
 
     @Autowired MockMvc mvc;
+    @Autowired JdbcTemplate jdbc;
+    @Autowired PromotionService promotions;
 
     @Test
     void administratorCanCreateListAndDeactivatePromotion() throws Exception {
@@ -65,6 +70,14 @@ class AdminPromotionIntegrationTest {
                         .with(authentication(token(RoleName.ADMIN))).with(csrf())
                         .contentType(MediaType.APPLICATION_JSON).content("{\"active\":false}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.active").value(false));
+        mvc.perform(get("/api/v1/admin/audit-activity?action=PROMOTION_CREATED&resourceType=PROMOTION")
+                        .with(authentication(token(RoleName.ADMIN))))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totalElements").value(org.hamcrest.Matchers.greaterThanOrEqualTo(1)));
+        org.assertj.core.api.Assertions.assertThat(jdbc.queryForObject(
+                "SELECT summary FROM admin_audit_activity WHERE resource_id=? AND action='PROMOTION_CREATED'",
+                String.class, promotionId)).isEqualTo("Created promotion " + code + " with PERCENTAGE discount.");
+        org.assertj.core.api.Assertions.assertThat(jdbc.queryForObject("SELECT count(*) FROM admin_audit_activity WHERE resource_id=?",
+                Integer.class, promotionId)).isEqualTo(2);
     }
 
     @Test
@@ -81,6 +94,85 @@ class AdminPromotionIntegrationTest {
                 .andExpect(status().isBadRequest());
     }
 
+    @Test
+    void categoryEligibilityIncludesDescendantProductsAndPersists() throws Exception {
+        String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 10);
+        UUID root = UUID.randomUUID();
+        UUID child = UUID.randomUUID();
+        UUID product = UUID.randomUUID();
+        UUID directCategory = UUID.randomUUID();
+        UUID directProduct = UUID.randomUUID();
+        UUID unrelatedProduct = UUID.randomUUID();
+        jdbc.update("INSERT INTO categories(id,name,slug,active) VALUES(?,?,?,true)", root, "Promo root", "promo-root-" + suffix);
+        jdbc.update("INSERT INTO categories(id,name,slug,active,parent_category_id) VALUES(?,?,?,true,?)", child, "Promo child", "promo-child-" + suffix, root);
+        jdbc.update("INSERT INTO products(id,sku,name,slug,price,category_id,status) VALUES(?,?,?,?,10.00,?,'ACTIVE')",
+                product, "PROMO-" + suffix.toUpperCase(), "Promo product", "promo-product-" + suffix, child);
+        jdbc.update("INSERT INTO categories(id,name,slug,active) VALUES(?,?,?,true)", directCategory, "Direct target", "direct-target-" + suffix);
+        jdbc.update("INSERT INTO products(id,sku,name,slug,price,category_id,status) VALUES(?,?,?,?,10.00,?,'ACTIVE')",
+                directProduct, "DIRECT-" + suffix.toUpperCase(), "Direct product", "direct-product-" + suffix, directCategory);
+        jdbc.update("INSERT INTO products(id,sku,name,slug,price,category_id,status) VALUES(?,?,?,?,30.00,?,'ACTIVE')",
+                unrelatedProduct, "OTHER-" + suffix.toUpperCase(), "Unrelated product", "unrelated-product-" + suffix, directCategory);
+        String code = "TREE_" + suffix.substring(0, 6).toUpperCase();
+        String payload = request(code, "PERCENTAGE", "10", "null").replace("}", ",\"eligibleCategoryIds\":[\"" + root
+                + "\"],\"eligibleProductIds\":[\"" + directProduct + "\"]}");
+
+        mvc.perform(post("/api/v1/admin/promotions").with(authentication(token(RoleName.ADMIN))).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON).content(payload))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.eligibleCategoryIds[0]").value(root.toString()))
+                .andExpect(jsonPath("$.eligibleProductIds[0]").value(directProduct.toString()));
+        mvc.perform(get("/api/v1/admin/promotions").with(authentication(token(RoleName.ADMIN))))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[?(@.code == '" + code + "')].eligibleCategoryIds[0]").value(root.toString()));
+
+        PromotionService.Quote quote = promotions.quote(code, List.of(new PromotionService.CartLine(product, new BigDecimal("10.00")),
+                new PromotionService.CartLine(directProduct, new BigDecimal("20.00")),
+                new PromotionService.CartLine(unrelatedProduct, new BigDecimal("30.00"))),
+                null, "guest@example.test", "USD");
+        org.junit.jupiter.api.Assertions.assertTrue(quote.applied());
+        org.junit.jupiter.api.Assertions.assertEquals(new BigDecimal("30.00"), quote.eligibleSubtotal());
+        org.junit.jupiter.api.Assertions.assertEquals(new BigDecimal("3.00"), quote.discountAmount());
+        org.junit.jupiter.api.Assertions.assertEquals(new BigDecimal("60.00"), quote.subtotal());
+        org.junit.jupiter.api.Assertions.assertEquals(new BigDecimal("57.00"), quote.totalAfterDiscount());
+    }
+
+    @Test
+    void categoryEligibilityExcludesInactiveDescendantsAndProducts() throws Exception {
+        String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 10);
+        UUID root = UUID.randomUUID();
+        UUID activeChild = UUID.randomUUID();
+        UUID inactiveChild = UUID.randomUUID();
+        UUID eligibleProduct = UUID.randomUUID();
+        UUID hiddenCategoryProduct = UUID.randomUUID();
+        UUID inactiveProduct = UUID.randomUUID();
+        jdbc.update("INSERT INTO categories(id,name,slug,active) VALUES(?,?,?,true)", root, "Promo root", "active-root-" + suffix);
+        jdbc.update("INSERT INTO categories(id,name,slug,active,parent_category_id) VALUES(?,?,?,true,?)",
+                activeChild, "Active child", "active-child-" + suffix, root);
+        jdbc.update("INSERT INTO categories(id,name,slug,active,parent_category_id) VALUES(?,?,?,false,?)",
+                inactiveChild, "Inactive child", "inactive-child-" + suffix, root);
+        insertPromotionProduct(eligibleProduct, "ACTIVE-" + suffix.toUpperCase(), "eligible-" + suffix, activeChild, "ACTIVE");
+        insertPromotionProduct(hiddenCategoryProduct, "HIDDEN-" + suffix.toUpperCase(), "hidden-" + suffix, inactiveChild, "ACTIVE");
+        insertPromotionProduct(inactiveProduct, "DRAFT-" + suffix.toUpperCase(), "draft-" + suffix, activeChild, "DRAFT");
+        String code = "ACTIVE_TREE_" + suffix.substring(0, 6).toUpperCase();
+        String payload = request(code, "PERCENTAGE", "10", "null").replace("}", ",\"eligibleCategoryIds\":[\"" + root + "\"]}");
+
+        mvc.perform(post("/api/v1/admin/promotions").with(authentication(token(RoleName.ADMIN))).with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON).content(payload))
+                .andExpect(status().isCreated());
+
+        PromotionService.Quote quote = promotions.quote(code, List.of(
+                new PromotionService.CartLine(eligibleProduct, new BigDecimal("10.00")),
+                new PromotionService.CartLine(hiddenCategoryProduct, new BigDecimal("20.00")),
+                new PromotionService.CartLine(inactiveProduct, new BigDecimal("30.00"))),
+                null, "guest@example.test", "USD");
+        org.junit.jupiter.api.Assertions.assertTrue(quote.applied());
+        org.junit.jupiter.api.Assertions.assertEquals(new BigDecimal("10.00"), quote.eligibleSubtotal());
+        org.junit.jupiter.api.Assertions.assertEquals(new BigDecimal("1.00"), quote.discountAmount());
+    }
+
+    private void insertPromotionProduct(UUID id, String sku, String slug, UUID categoryId, String status) {
+        jdbc.update("INSERT INTO products(id,sku,name,slug,price,category_id,status) VALUES(?,?,?,?,10.00,?,?)",
+                id, sku, sku, slug, categoryId, status);
+    }
+
     private static String request(String code, String type, String value, String currency) {
         OffsetDateTime now = OffsetDateTime.now();
         return "{\"code\":\"" + code + "\",\"discountType\":\"" + type + "\",\"discountValue\":" + value
@@ -89,7 +181,11 @@ class AdminPromotionIntegrationTest {
     }
 
     private UsernamePasswordAuthenticationToken token(RoleName role) {
-        UserPrincipal principal = new UserPrincipal(UUID.randomUUID(), "admin-test@example.test", null,
+        UUID id = UUID.randomUUID();
+        jdbc.update("INSERT INTO users(id,email,password_hash,first_name,last_name,enabled,account_locked) VALUES(?,?,?,'Admin','Test',true,false)",
+                id, "admin-test-" + id + "@example.test", "unused-test-hash");
+        jdbc.update("INSERT INTO user_roles(user_id,role_id) SELECT ?,id FROM roles WHERE name=?", id, role.name());
+        UserPrincipal principal = new UserPrincipal(id, "admin-test@example.test", null,
                 "Test", "Operator", true, false, List.of(role));
         return UsernamePasswordAuthenticationToken.authenticated(principal, null, principal.getAuthorities());
     }

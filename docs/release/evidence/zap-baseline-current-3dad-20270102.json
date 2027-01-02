@@ -1,0 +1,55 @@
+﻿{
+    "schemaVersion":  1,
+    "kind":  "sanitized-passive-zap-baseline-summary",
+    "recordedAtUtc":  "2027-01-02T07:38:08Z",
+    "candidate":  {
+                      "webImage":  "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1",
+                      "apiImage":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                      "databaseCheckpoint":  "V31"
+                  },
+    "tool":  {
+                 "name":  "OWASP ZAP Baseline",
+                 "version":  "2.17.0",
+                 "containerImageDigest":  "sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af"
+             },
+    "commandPolicy":  {
+                          "mode":  "passive baseline",
+                          "target":  "http://web:8080",
+                          "hostPortEquivalent":  15180,
+                          "maximumSpiderMinutes":  2,
+                          "warningExitPolicy":  "-I",
+                          "betaPassiveRulesAddon":  "pscanrulesBeta"
+                      },
+    "result":  {
+                   "status":  "PASS_WITH_WARNINGS",
+                   "exitCode":  0,
+                   "urls":  33,
+                   "passAlerts":  65,
+                   "failAlerts":  0,
+                   "warningAlertTypes":  3,
+                   "warningInstances":  8,
+                   "warnings":  [
+                                    {
+                                        "pluginId":  "10027",
+                                        "name":  "Information Disclosure - Suspicious Comments",
+                                        "instances":  1
+                                    },
+                                    {
+                                        "pluginId":  "10049",
+                                        "name":  "Storable and Cacheable Content",
+                                        "instances":  2
+                                    },
+                                    {
+                                        "pluginId":  "10109",
+                                        "name":  "Modern Web Application",
+                                        "instances":  5
+                                    }
+                                ]
+               },
+    "scopeNote":  "Unauthenticated passive scan of the exact current web/API image pair. It does not establish authenticated administrator security acceptance.",
+    "evidence":  {
+                     "jsonReportPath":  "docs/release/evidence/dast-20270102-3dad/report.json",
+                     "jsonReportSha256":  "8d10d7c3bf659d040be8a1dd5d375e8dac98dd29745cb2f75a80585da8e8c327",
+                     "htmlReportPath":  "docs/release/evidence/dast-20270102-3dad/report.html"
+                 }
+}

@@ -1,0 +1,17 @@
+# Use only after verifying these /24 networks do not overlap host or Docker routes.
+# The normal Compose file keeps automatic IPAM for ordinary installations.
+services:
+  api:
+    environment:
+      APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:-${RELEASE_WEB_ORIGIN:-http://127.0.0.1:15180}}
+
+networks:
+  application:
+    ipam:
+      config:
+        - subnet: 10.254.240.0/24
+  data:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.254.241.0/24

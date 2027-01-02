@@ -1,6 +1,6 @@
 # Disaster recovery architecture
 
-**Purpose/scope:** target recovery workflow; not implemented or exercised. Proposed RTO/RPO in DR-001 (4 h/15 min) require stakeholder approval and feasibility/cost testing.
+**Purpose/scope:** target recovery workflow. Isolated PostgreSQL backup/restore, Redis interruption and RabbitMQ/outbox drills are documented in `docs/release/RESILIENCE_VERIFICATION.md`; comprehensive cloud recovery and traffic cutover have not been implemented or exercised. Proposed RTO/RPO in DR-001 (4 h/15 min) require stakeholder approval and feasibility/cost testing.
 
 ```mermaid
 flowchart TD
@@ -17,4 +17,4 @@ flowchart TD
   Observe --> Review[Evidence, measured RTO/RPO, lessons]
 ```
 
-Recover from immutable encrypted backups and documented infrastructure, not untested snapshots alone. Define recovery roles, separation of duties, backup retention, keys, provider dependencies, data loss communication, and isolated restore tests. Validate last known-good point, integrity, application compatibility and authorized cutover. Abuse risks include ransomware deletion of backups, forged recovery requests, and stale-data rollback; use MFA, immutable retention, scoped roles and dual approval. No recovery has been performed; target architecture alone does not meet RTO/RPO.
+Recover from immutable encrypted backups and documented infrastructure, not untested snapshots alone. Define recovery roles, separation of duties, backup retention, keys, provider dependencies, data loss communication, and isolated restore tests. Validate last known-good point, integrity, application compatibility and authorized cutover. Abuse risks include ransomware deletion of backups, forged recovery requests, and stale-data rollback; use MFA, immutable retention, scoped roles and dual approval. Component-specific local recovery drills have been performed and documented, but they do not establish formal RTO/RPO acceptance or production recovery capability. API interruption, approved backup encryption/access/retention policy, cloud failover, and authorized cutover remain unverified.

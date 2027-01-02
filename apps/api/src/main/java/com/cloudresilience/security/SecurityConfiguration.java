@@ -119,7 +119,7 @@ public class SecurityConfiguration {
                      .requestMatchers(HttpMethod.POST, "/api/v1/guest-checkout", "/api/v1/guest-orders/access").permitAll()
                      .requestMatchers(HttpMethod.POST, "/api/v1/promotions/quote").permitAll()
                      .requestMatchers(HttpMethod.POST, "/api/v1/auth/password/recovery", "/api/v1/auth/password/reset").permitAll()
-                     .requestMatchers(HttpMethod.GET, "/api/v1/products", "/api/v1/products/*", "/api/v1/products/*/availability", "/api/v1/products/*/variants", "/api/v1/products/*/reviews", "/api/v1/categories", "/api/v1/categories/*", "/api/v1/collections", "/api/v1/collections/*").permitAll()
+                     .requestMatchers(HttpMethod.GET, "/api/v1/products", "/api/v1/products/*", "/api/v1/products/*/availability", "/api/v1/products/*/variants", "/api/v1/products/*/reviews", "/api/v1/products/*/media", "/api/v1/categories", "/api/v1/categories/*", "/api/v1/categories/*/children", "/api/v1/collections", "/api/v1/collections/*").permitAll()
                     .requestMatchers("/actuator/health/**", "/actuator/prometheus", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                      .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                      .requestMatchers("/api/v1/checkout", "/api/v1/orders", "/api/v1/orders/**").hasRole("CUSTOMER")

@@ -1,5 +1,6 @@
 package com.cloudresilience.modules.orders.api;
 
+import com.cloudresilience.modules.events.application.AdminAuditService;
 import com.cloudresilience.modules.identity.application.UserPrincipal;
 import com.cloudresilience.modules.orders.application.OrderQueryService;
 import com.cloudresilience.modules.orders.application.OrderViews.AdminSummary;
@@ -13,6 +14,7 @@ import jakarta.validation.constraints.Size;
 import java.util.UUID;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,10 +31,12 @@ public class AdminOrderController {
 
     private final OrderQueryService queries;
     private final OrderWorkflowService workflow;
+    private final AdminAuditService audit;
 
-    public AdminOrderController(OrderQueryService queries, OrderWorkflowService workflow) {
+    public AdminOrderController(OrderQueryService queries, OrderWorkflowService workflow, AdminAuditService audit) {
         this.queries = queries;
         this.workflow = workflow;
+        this.audit = audit;
     }
 
     @GetMapping
@@ -49,9 +53,14 @@ public class AdminOrderController {
     public Order order(@PathVariable UUID orderId) { return queries.adminOrder(orderId); }
 
     @PatchMapping("/{orderId}/status")
+    @Transactional
     public Order transition(@AuthenticationPrincipal UserPrincipal admin, @PathVariable UUID orderId,
             @Valid @RequestBody StatusRequest request) {
+        if (request.status() == OrderStatus.SHIPPED || request.status() == OrderStatus.DELIVERED)
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.CONFLICT,
+                    "Use the fulfillment workflow to record shipment and delivery events.");
         workflow.transitionAdmin(admin.id(), orderId, request.status(), request.reason());
+        audit.record(admin.id(), "ORDER_STATUS_CHANGED", "ORDER", orderId.toString(), "Changed order status to " + request.status().name() + ".");
         return queries.adminOrder(orderId);
     }
 }

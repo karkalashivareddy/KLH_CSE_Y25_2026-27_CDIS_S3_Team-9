@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "capturedAtUtc": "2027-01-02",
+  "candidate": {
+    "web": "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+    "api": "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+    "database": "V31",
+    "testSourceFingerprint": "852d20aa9b537b85d7dc4c79a3561c9bc5ce26d58308c34e3780bace452a3efd"
+  },
+  "execution": {
+    "workers": 1,
+    "retries": 0,
+    "eligiblePassed": 43,
+    "sourceGuardSkipped": 5,
+    "failed": 0,
+    "interrupted": 0
+  },
+  "rows": [
+    {
+      "row": 1,
+      "project": "chromium-desktop",
+      "workflow": "password recovery single-use link",
+      "status": "passed"
+    },
+    {
+      "row": 2,
+      "project": "chromium-mobile",
+      "workflow": "password recovery single-use link",
+      "status": "passed"
+    },
+    {
+      "row": 3,
+      "project": "firefox-desktop",
+      "workflow": "password recovery single-use link",
+      "status": "passed"
+    },
+    {
+      "row": 4,
+      "project": "firefox-mobile",
+      "workflow": "password recovery single-use link",
+      "status": "passed"
+    },
+    {
+      "row": 5,
+      "project": "webkit-desktop",
+      "workflow": "password recovery single-use link",
+      "status": "passed"
+    },
+    {
+      "row": 6,
+      "project": "webkit-mobile",
+      "workflow": "password recovery single-use link",
+      "status": "passed"
+    },
+    {
+      "row": 7,
+      "project": "chromium-desktop",
+      "workflow": "password change invalidates session",
+      "status": "passed"
+    },
+    {
+      "row": 8,
+      "project": "chromium-mobile",
+      "workflow": "password change invalidates session",
+      "status": "passed"
+    },
+    {
+      "row": 9,
+      "project": "firefox-desktop",
+      "workflow": "password change invalidates session",
+      "status": "passed"
+    },
+    {
+      "row": 10,
+      "project": "firefox-mobile",
+      "workflow": "password change invalidates session",
+      "status": "passed"
+    },
+    {
+      "row": 11,
+      "project": "webkit-desktop",
+      "workflow": "password change invalidates session",
+      "status": "passed"
+    },
+    {
+      "row": 12,
+      "project": "webkit-mobile",
+      "workflow": "password change invalidates session",
+      "status": "passed"
+    },
+    {
+      "row": 13,
+      "project": "chromium-desktop",
+      "workflow": "synthetic customer account overview",
+      "status": "passed"
+    },
+    {
+      "row": 14,
+      "project": "chromium-desktop",
+      "workflow": "synthetic customer account overview",
+      "status": "skipped-source-guard"
+    },
+    {
+      "row": 15,
+      "project": "chromium-mobile",
+      "workflow": "synthetic customer account overview",
+      "status": "skipped-source-guard"
+    },
+    {
+      "row": 16,
+      "project": "firefox-desktop",
+      "workflow": "synthetic customer account overview",
+      "status": "skipped-source-guard"
+    },
+    {
+      "row": 17,
+      "project": "firefox-mobile",
+      "workflow": "synthetic customer account overview",
+      "status": "skipped-source-guard"
+    },
+    {
+      "row": 18,
+      "project": "webkit-desktop",
+      "workflow": "synthetic customer account overview",
+      "status": "skipped-source-guard"
+    },
+    {
+      "row": 19,
+      "project": "chromium-desktop",
+      "workflow": "guest bag reload and sign-in merge",
+      "status": "passed"
+    },
+    {
+      "row": 20,
+      "project": "chromium-mobile",
+      "workflow": "guest bag reload and sign-in merge",
+      "status": "passed"
+    },
+    {
+      "row": 21,
+      "project": "firefox-desktop",
+      "workflow": "guest bag reload and sign-in merge",
+      "status": "passed"
+    },
+    {
+      "row": 22,
+      "project": "firefox-mobile",
+      "workflow": "guest bag reload and sign-in merge",
+      "status": "passed"
+    },
+    {
+      "row": 23,
+      "project": "webkit-desktop",
+      "workflow": "guest bag reload and sign-in merge",
+      "status": "passed"
+    },
+    {
+      "row": 24,
+      "project": "webkit-mobile",
+      "workflow": "guest bag reload and sign-in merge",
+      "status": "passed"
+    },
+    {
+      "row": 25,
+      "project": "chromium-desktop",
+      "workflow": "guest checkout and private-code reopen",
+      "status": "passed"
+    },
+    {
+      "row": 26,
+      "project": "chromium-mobile",
+      "workflow": "guest checkout and private-code reopen",
+      "status": "passed"
+    },
+    {
+      "row": 27,
+      "project": "firefox-desktop",
+      "workflow": "guest checkout and private-code reopen",
+      "status": "passed"
+    },
+    {
+      "row": 28,
+      "project": "firefox-mobile",
+      "workflow": "guest checkout and private-code reopen",
+      "status": "passed"
+    },
+    {
+      "row": 29,
+      "project": "webkit-desktop",
+      "workflow": "guest checkout and private-code reopen",
+      "status": "passed"
+    },
+    {
+      "row": 30,
+      "project": "webkit-mobile",
+      "workflow": "guest checkout and private-code reopen",
+      "status": "passed"
+    },
+    {
+      "row": 31,
+      "project": "chromium-desktop",
+      "workflow": "authenticated synthetic checkout, invoice, immutable address and notification",
+      "status": "passed"
+    },
+    {
+      "row": 32,
+      "project": "chromium-mobile",
+      "workflow": "authenticated synthetic checkout, invoice, immutable address and notification",
+      "status": "passed"
+    },
+    {
+      "row": 33,
+      "project": "firefox-desktop",
+      "workflow": "authenticated synthetic checkout, invoice, immutable address and notification",
+      "status": "passed"
+    },
+    {
+      "row": 34,
+      "project": "firefox-mobile",
+      "workflow": "authenticated synthetic checkout, invoice, immutable address and notification",
+      "status": "passed"
+    },
+    {
+      "row": 35,
+      "project": "webkit-desktop",
+      "workflow": "authenticated synthetic checkout, invoice, immutable address and notification",
+      "status": "passed"
+    },
+    {
+      "row": 36,
+      "project": "webkit-mobile",
+      "workflow": "authenticated synthetic checkout, invoice, immutable address and notification",
+      "status": "passed"
+    },
+    {
+      "row": 37,
+      "project": "chromium-desktop",
+      "workflow": "AURORA10 quote and promotion checkout",
+      "status": "passed"
+    },
+    {
+      "row": 38,
+      "project": "chromium-mobile",
+      "workflow": "AURORA10 quote and promotion checkout",
+      "status": "passed"
+    },
+    {
+      "row": 39,
+      "project": "firefox-desktop",
+      "workflow": "AURORA10 quote and promotion checkout",
+      "status": "passed"
+    },
+    {
+      "row": 40,
+      "project": "firefox-mobile",
+      "workflow": "AURORA10 quote and promotion checkout",
+      "status": "passed"
+    },
+    {
+      "row": 41,
+      "project": "webkit-desktop",
+      "workflow": "AURORA10 quote and promotion checkout",
+      "status": "passed"
+    },
+    {
+      "row": 42,
+      "project": "webkit-mobile",
+      "workflow": "AURORA10 quote and promotion checkout",
+      "status": "passed"
+    },
+    {
+      "row": 43,
+      "project": "chromium-desktop",
+      "workflow": "oversell rejection",
+      "status": "passed"
+    },
+    {
+      "row": 44,
+      "project": "chromium-mobile",
+      "workflow": "oversell rejection",
+      "status": "passed"
+    },
+    {
+      "row": 45,
+      "project": "firefox-desktop",
+      "workflow": "oversell rejection",
+      "status": "passed"
+    },
+    {
+      "row": 46,
+      "project": "firefox-mobile",
+      "workflow": "oversell rejection",
+      "status": "passed"
+    },
+    {
+      "row": 47,
+      "project": "webkit-desktop",
+      "workflow": "oversell rejection",
+      "status": "passed"
+    },
+    {
+      "row": 48,
+      "project": "webkit-mobile",
+      "workflow": "oversell rejection",
+      "status": "passed"
+    }
+  ],
+  "aggregateGroups": [
+    {
+      "rows": "25-30",
+      "name": "guest checkout",
+      "before": {
+        "users": 375,
+        "carts": 429,
+        "cartLines": 83,
+        "cartQuantity": 38046,
+        "orders": 98,
+        "payments": 98,
+        "notifications": 78,
+        "reservations": 98,
+        "inventoryMovements": 398,
+        "promotionRedemptions": 31,
+        "recoveryRows": 0,
+        "guestAccessTokens": 20,
+        "inventoryRows": 300,
+        "onHand": 8275,
+        "reserved": 98,
+        "available": 8177
+      },
+      "after": {
+        "users": 375,
+        "carts": 435,
+        "cartLines": 83,
+        "cartQuantity": 38046,
+        "orders": 104,
+        "payments": 104,
+        "notifications": 78,
+        "reservations": 104,
+        "inventoryMovements": 404,
+        "promotionRedemptions": 31,
+        "recoveryRows": 0,
+        "guestAccessTokens": 26,
+        "inventoryRows": 300,
+        "onHand": 8275,
+        "reserved": 104,
+        "available": 8171
+      },
+      "verified": "six guest simulated orders/payments/reservations/access-token rows and six stock movements; no account or notification delta"
+    },
+    {
+      "rows": "31-36",
+      "name": "authenticated customer checkout",
+      "before": {
+        "users": 375,
+        "carts": 435,
+        "cartLines": 83,
+        "cartQuantity": 38046,
+        "orders": 104,
+        "payments": 104,
+        "notifications": 78,
+        "reservations": 104,
+        "inventoryMovements": 404,
+        "promotionRedemptions": 31,
+        "guestAccessTokens": 26,
+        "inventoryRows": 300,
+        "onHand": 8275,
+        "reserved": 104,
+        "available": 8171
+      },
+      "after": {
+        "users": 381,
+        "carts": 441,
+        "cartLines": 83,
+        "cartQuantity": 38046,
+        "orders": 110,
+        "payments": 110,
+        "notifications": 84,
+        "reservations": 110,
+        "inventoryMovements": 410,
+        "promotionRedemptions": 31,
+        "guestAccessTokens": 26,
+        "inventoryRows": 300,
+        "onHand": 8275,
+        "reserved": 110,
+        "available": 8165
+      },
+      "verified": "six synthetic customer checkouts, simulated payments/reservations, notifications and movements"
+    },
+    {
+      "rows": "37-42",
+      "name": "AURORA10 promotion checkout",
+      "before": {
+        "users": 381,
+        "carts": 441,
+        "cartLines": 83,
+        "cartQuantity": 38046,
+        "orders": 110,
+        "payments": 110,
+        "notifications": 84,
+        "reservations": 110,
+        "inventoryMovements": 410,
+        "promotionRedemptions": 31,
+        "guestAccessTokens": 26,
+        "inventoryRows": 300,
+        "onHand": 8275,
+        "reserved": 110,
+        "available": 8165
+      },
+      "after": {
+        "users": 387,
+        "carts": 447,
+        "cartLines": 83,
+        "cartQuantity": 38046,
+        "orders": 116,
+        "payments": 116,
+        "notifications": 90,
+        "reservations": 116,
+        "inventoryMovements": 416,
+        "promotionRedemptions": 37,
+        "guestAccessTokens": 26,
+        "inventoryRows": 300,
+        "onHand": 8275,
+        "reserved": 116,
+        "available": 8159
+      },
+      "verified": "six synthetic promoted checkouts; each created one redemption, order, payment, reservation, notification and stock movement"
+    }
+  ],
+  "notes": [
+    "Row 19 initial attempt failed before database mutation due to a fixture omission; source was corrected, a read-only preflight was added, and the corrected single execution passed.",
+    "Only aggregate counts are recorded. No emails, identifiers, tokens, access codes, addresses, or customer-level data are included.",
+    "All successful customer and guest financial flows were single attempts with zero retries; no ambiguous submissions occurred.",
+    "Five account project rows were skipped by the explicit source guard; they are not passes.",
+    "The six oversell rows passed separately with no order/payment/reservation/movement or inventory delta; cart setup was recorded in an earlier sanitized Temp summary."
+  ]
+}

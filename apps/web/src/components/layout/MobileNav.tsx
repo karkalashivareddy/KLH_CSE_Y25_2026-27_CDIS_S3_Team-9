@@ -21,6 +21,7 @@ export function MobileNav({ open, onClose, user, cartCount, logoutError, onLogou
 }) {
   const navigation = workspaceNavigation(useLocation().pathname)
   const [categories, setCategories] = useState<Category[]>([])
+  const [departmentsOpen, setDepartmentsOpen] = useState(false)
   const isCustomer = Boolean(user?.roles.includes('CUSTOMER'))
   const isAdmin = Boolean(user?.roles.includes('ADMIN'))
 
@@ -41,12 +42,12 @@ export function MobileNav({ open, onClose, user, cartCount, logoutError, onLogou
         <Link key={href} className="nav-link" to={href} onClick={onClose}><Icon size={18} aria-hidden="true" />{label}</Link>
       ))}
     </nav>
-    {navigation.label === 'Store' && <details className="mobile-departments">
+    {navigation.label === 'Store' && <details className="mobile-departments" onToggle={(event) => setDepartmentsOpen(event.currentTarget.open)}>
       <summary>Shop departments</summary>
-      <nav aria-label="Shop departments">
+      {departmentsOpen && <nav aria-label="Shop departments">
         {categories.map(category => <Link key={category.id} className="nav-link" to={`/catalog?categoryId=${encodeURIComponent(category.id)}`} onClick={onClose}>{category.name}</Link>)}
         <Link className="nav-link" to="/catalog" onClick={onClose}>Shop all products</Link>
-      </nav>
+      </nav>}
     </details>}
     <p className="nav-caption">ACCOUNT</p>
     <nav aria-label="Mobile account navigation">
@@ -59,6 +60,8 @@ export function MobileNav({ open, onClose, user, cartCount, logoutError, onLogou
         {isAdmin && <>
           <Link className="nav-link" to="/admin/catalog" onClick={onClose}>Admin catalog</Link>
           <Link className="nav-link" to="/admin/orders" onClick={onClose}>Orders</Link>
+          <Link className="nav-link" to="/admin/analytics" onClick={onClose}>Order analytics</Link>
+          <Link className="nav-link" to="/admin/audit" onClick={onClose}>Administrative activity</Link>
         </>}
         <button className="nav-link nav-button" onClick={() => { onLogout(); onClose() }}><LogOut size={18} aria-hidden="true" />Sign out</button>
       </> : <>

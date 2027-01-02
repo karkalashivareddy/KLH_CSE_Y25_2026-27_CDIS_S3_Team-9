@@ -1,0 +1,4 @@
+Command: npm.cmd run test -- --reporter=dot --maxWorkers=1
+Test Files: 62 passed (62).
+Tests: 237 passed (237).
+Started 2027-01-02 13:08:33 Asia/Kolkata; duration 455.20 seconds.

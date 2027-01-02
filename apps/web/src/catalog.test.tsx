@@ -1,9 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { AdminCatalogPage, CatalogPage, ProductDetailPage } from './catalog'
-import { AuthContext, type AuthContextValue } from './auth-context'
+import { AdminCatalogPage } from './pages/AdminCatalogPage'
+import { ProductDetailPage } from './pages/ProductDetailPage'
+import { CatalogPage } from './catalog'
+import { AuthContext, AuthUserContext, type AuthContextValue } from './auth-context'
 import { CartProvider } from './cart'
+import { addComparison, clearComparison } from './lib/compare'
 
 const product = { id: 'p-1', sku: 'LAMP-1', name: 'Desk lamp', slug: 'desk-lamp', price: 29.5, currency: 'USD', category_id: 'c-1', category_name: 'Lighting', available_quantity: 2 }
 const page = { content: [product], page: 0, size: 12, totalElements: 13, totalPages: 2 }
@@ -18,11 +21,11 @@ function json(body: unknown, status = 200) {
 }
 
 function renderCatalog(initialEntries = ['/catalog']) {
-  return render(<AuthContext.Provider value={anonymous}><CartProvider><MemoryRouter initialEntries={initialEntries}><CatalogPage /></MemoryRouter></CartProvider></AuthContext.Provider>)
+  return render(<AuthContext.Provider value={anonymous}><AuthUserContext.Provider value={anonymous.user}><CartProvider><MemoryRouter initialEntries={initialEntries}><CatalogPage /></MemoryRouter></CartProvider></AuthUserContext.Provider></AuthContext.Provider>)
 }
 
 function renderDetail(path: string, initialEntries: string[], auth: AuthContextValue = signedIn) {
-  return render(<AuthContext.Provider value={auth}><CartProvider><MemoryRouter initialEntries={initialEntries}><Routes><Route path={path} element={<ProductDetailPage />} /></Routes></MemoryRouter></CartProvider></AuthContext.Provider>)
+  return render(<AuthContext.Provider value={auth}><AuthUserContext.Provider value={auth.user}><CartProvider><MemoryRouter initialEntries={initialEntries}><Routes><Route path={path} element={<ProductDetailPage />} /></Routes></MemoryRouter></CartProvider></AuthUserContext.Provider></AuthContext.Provider>)
 }
 
 function HistoryControls() {
@@ -46,7 +49,7 @@ describe('catalog page', () => {
       if (url.includes('/products?')) return json({ ...page, content: [featuredProduct] })
       return json({ ...page, content: [], totalElements: 0, totalPages: 0 })
     }))
-    render(<AuthContext.Provider value={anonymous}><CartProvider><MemoryRouter initialEntries={['/']}><CatalogPage storefront /></MemoryRouter></CartProvider></AuthContext.Provider>)
+    render(<AuthContext.Provider value={anonymous}><AuthUserContext.Provider value={anonymous.user}><CartProvider><MemoryRouter initialEntries={['/']}><CatalogPage storefront /></MemoryRouter></CartProvider></AuthUserContext.Provider></AuthContext.Provider>)
 
     expect(await screen.findByRole('heading', { name: /make room/i })).toBeTruthy()
     expect(screen.getByRole('link', { name: /explore the collection/i })).toHaveAttribute('href', '/catalog')
@@ -74,6 +77,34 @@ describe('catalog page', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(4))
     expect(String(fetchMock.mock.calls[3][0])).toContain('page=1')
+  })
+
+  it('keeps the expanded storefront filter form inside one visual surface', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(json(categories))
+      .mockResolvedValueOnce(json(page)))
+    renderCatalog()
+    await screen.findByRole('link', { name: 'Desk lamp' })
+    const trigger = screen.getByRole('button', { name: 'Filter and sort' })
+    if (trigger.getAttribute('aria-expanded') !== 'true') fireEvent.click(trigger)
+    const form = screen.getByRole('button', { name: 'Apply filters' }).closest('form')!
+    expect(window.getComputedStyle(form).borderTopWidth).toBe('0px')
+    expect(window.getComputedStyle(form).boxShadow).toMatch(/none$/)
+  })
+
+
+  it('loads the comparison tray only when a saved product selection exists', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(json(categories))
+      .mockResolvedValueOnce(json(page)))
+    renderCatalog()
+
+    expect(await screen.findByRole('link', { name: 'Desk lamp' })).toBeTruthy()
+    expect(screen.queryByRole('complementary', { name: 'Product comparison' })).not.toBeInTheDocument()
+    act(() => { addComparison({ id: product.id, name: product.name, categoryId: product.category_id }) })
+    expect(await screen.findByRole('complementary', { name: 'Product comparison' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'View comparison' })).toHaveAttribute('href', '/compare')
+    act(() => { clearComparison() })
   })
 
   it('shows honest empty and API failure states', async () => {
@@ -133,9 +164,9 @@ describe('catalog page', () => {
 
   it('restores query, category, page, sort and direction from router history', async () => {
     vi.stubGlobal('fetch', vi.fn(async (input: unknown) => String(input).includes('/categories') ? json(categories) : json(page)))
-    render(<AuthContext.Provider value={anonymous}><CartProvider><MemoryRouter initialEntries={['/catalog', '/catalog?q=lamp&categoryId=c-1&page=1&sort=price&direction=desc']} initialIndex={1}>
+    render(<AuthContext.Provider value={anonymous}><AuthUserContext.Provider value={anonymous.user}><CartProvider><MemoryRouter initialEntries={['/catalog', '/catalog?q=lamp&categoryId=c-1&page=1&sort=price&direction=desc']} initialIndex={1}>
       <HistoryControls /><CatalogPage />
-    </MemoryRouter></CartProvider></AuthContext.Provider>)
+    </MemoryRouter></CartProvider></AuthUserContext.Provider></AuthContext.Provider>)
     expect(await screen.findByText('Desk lamp')).toBeTruthy()
     fireEvent.click(screen.getByText('Filter and sort'))
     expect(screen.getByLabelText('Search products')).toHaveValue('lamp')
@@ -187,6 +218,22 @@ describe('product detail page', () => {
     expect(screen.getByRole('link', { name: 'Back to catalog' })).toBeTruthy()
   })
 
+  it('does not offer a quantity selector or purchase action when the product is out of stock', async () => {
+    const unavailableProduct = { ...product, available_quantity: 0 }
+    vi.stubGlobal('fetch', vi.fn(async (input: unknown) => {
+      const url = String(input)
+      if (url.endsWith('/products/p-1/variants')) return json({ groupProductId: 'p-1', configured: false, variants: [] })
+      if (url.endsWith('/products/p-1')) return json(unavailableProduct)
+      return json({})
+    }))
+    renderDetail('/products/:id', ['/products/p-1'], anonymous)
+
+    expect(await screen.findByRole('heading', { name: 'Desk lamp' })).toBeInTheDocument()
+    expect(screen.getByText(/This item is currently unavailable/i)).toHaveAttribute('role', 'status')
+    expect(screen.queryByLabelText('Quantity')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Add to bag' })).not.toBeInTheDocument()
+  })
+
   it('opens an accessible enlarged view for a product with mapped media and closes with Escape', async () => {
     const mappedProduct = { ...product, sku: 'CR-DESK-MAT', name: 'Arc desk mat' }
     vi.stubGlobal('fetch', vi.fn(async (input: unknown) => {
@@ -197,13 +244,52 @@ describe('product detail page', () => {
     }))
     renderDetail('/products/:id', ['/products/p-1'], anonymous)
     expect(await screen.findByRole('heading', { name: 'Arc desk mat' })).toBeTruthy()
+    const zoomButton = await screen.findByRole('button', { name: 'View larger image of Arc desk mat' })
+    zoomButton.focus()
+    fireEvent.click(zoomButton)
+    expect(screen.getByRole('dialog', { name: 'Product image: Arc desk mat' })).toBeInTheDocument()
+    const closeButton = screen.getByRole('button', { name: 'Close product image' })
+    expect(closeButton).toHaveFocus()
+    fireEvent.keyDown(closeButton, { key: 'Tab' })
+    expect(closeButton).toHaveFocus()
+    fireEvent.keyDown(document, { key: 'Escape' })
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Product image: Arc desk mat' })).toBeNull())
+    expect(zoomButton).toHaveFocus()
+  })
+
+  it('renders persisted product media views and supports thumbnail and lightbox keyboard navigation', async () => {
+    const mappedProduct = { ...product, sku: 'CR-DESK-MAT', name: 'Arc desk mat' }
+    const managedViews = [
+      { id: 'media-side', product_id: 'p-1', src: 'https://media.example.test/lamp-side.webp', alt: 'Side view of the desk lamp', width: 1200, height: 1200, view: 'side', source: 'Synthetic integration fixture', license: 'fixture-only', classification: 'original-generated', position: 0 },
+      { id: 'media-detail', product_id: 'p-1', src: 'https://media.example.test/lamp-detail.webp', alt: 'Close detail of the lamp switch', width: 1200, height: 1200, view: 'detail', source: 'Synthetic integration fixture', license: 'fixture-only', classification: 'original-generated', position: 1 },
+    ]
+    vi.stubGlobal('fetch', vi.fn(async (input: unknown) => {
+      const url = String(input)
+      if (url.endsWith('/products/p-1')) return json(mappedProduct)
+      if (url.endsWith('/products/p-1/media')) return json(managedViews)
+      if (url.includes('/products?')) return json({ ...page, content: [] })
+      return json({})
+    }))
+    renderDetail('/products/:id', ['/products/p-1'], anonymous)
+
+    const sideView = await screen.findByRole('button', { name: 'Show product image 2 of 3' })
+    fireEvent.click(sideView)
+    expect(await screen.findByRole('img', { name: 'Side view of the desk lamp' })).toBeInTheDocument()
+    const detailView = screen.getByRole('button', { name: 'Show product image 3 of 3' })
+    sideView.focus()
+    fireEvent.keyDown(sideView, { key: 'ArrowRight' })
+    expect(detailView).toHaveFocus()
+    expect(await screen.findByRole('img', { name: 'Close detail of the lamp switch' })).toBeInTheDocument()
+
     const zoomButton = screen.getByRole('button', { name: 'View larger image of Arc desk mat' })
     zoomButton.focus()
     fireEvent.click(zoomButton)
     expect(screen.getByRole('dialog', { name: 'Product image: Arc desk mat' })).toBeInTheDocument()
+    fireEvent.keyDown(document, { key: 'ArrowLeft' })
+    expect(await within(screen.getByRole('dialog', { name: 'Product image: Arc desk mat' })).findByRole('img', { name: 'Side view of the desk lamp' })).toBeInTheDocument()
     fireEvent.keyDown(document, { key: 'Escape' })
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Product image: Arc desk mat' })).toBeNull())
-    expect(zoomButton).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'View larger image of Arc desk mat' })).toHaveFocus()
   })
 
   it('loads only the active owner recent history and clears it from the product discovery rail', async () => {
@@ -292,7 +378,7 @@ describe('admin catalog', () => {
       return json({})
     }))
     const admin = { user: { ...customer, roles: ['ADMIN' as const] }, loading: false, login: vi.fn(), register: vi.fn(), rename: vi.fn(), changePassword: vi.fn(), logout: vi.fn() }
-    render(<AuthContext.Provider value={admin}><MemoryRouter initialEntries={['/admin/catalog']}><AdminCatalogPage /></MemoryRouter></AuthContext.Provider>)
+    render(<AuthContext.Provider value={admin}><AuthUserContext.Provider value={admin.user}><MemoryRouter initialEntries={['/admin/catalog']}><AdminCatalogPage /></MemoryRouter></AuthUserContext.Provider></AuthContext.Provider>)
     expect(await screen.findByText('Recent movements')).toBeTruthy()
     expect(screen.getAllByText('10').length).toBeGreaterThan(0)
     expect(screen.getByText('Seed')).toBeTruthy()

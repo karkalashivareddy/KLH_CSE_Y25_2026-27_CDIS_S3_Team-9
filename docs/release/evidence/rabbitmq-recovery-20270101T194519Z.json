@@ -1,0 +1,55 @@
+{
+  "startedAtUtc": "2027-01-01T19:44:27.379Z",
+  "environment": "isolated synthetic CloudResilience release Compose project",
+  "candidateFingerprint": "9fa75b07de218d749d12dbdafa090014d418f2f287a3817ff84b1cbe9783fafa",
+  "brokerContainer": "cloudresilience-release-20261230-rabbitmq-1",
+  "preflight": {
+    "project": "cloudresilience-release-20261230",
+    "database": "cloudresilience_release_20261230",
+    "services": {
+      "rabbitmq": {
+        "container": "cloudresilience-release-20261230-rabbitmq-1",
+        "projectLabelVerified": true,
+        "serviceLabelVerified": true,
+        "health": "healthy"
+      },
+      "api": {
+        "container": "cloudresilience-release-20261230-api-1",
+        "projectLabelVerified": true,
+        "serviceLabelVerified": true,
+        "health": "healthy"
+      },
+      "postgres": {
+        "container": "cloudresilience-release-20261230-postgres-1",
+        "projectLabelVerified": true,
+        "serviceLabelVerified": true,
+        "health": "healthy"
+      }
+    }
+  },
+  "cartBefore": "1",
+  "syntheticCustomer": true,
+  "ordersBefore": 0,
+  "brokerStopRequestedAtUtc": "2027-01-01T19:44:51.704Z",
+  "brokerStoppedAtUtc": "2027-01-01T19:44:53.339Z",
+  "orderId": "fe4a8efd-22c3-4b8c-b4a8-e48ff518f79d",
+  "orderNumber": "CR-80D8F35ADC4A8372A324FC62",
+  "outboxRowsBeforeRestart": 1,
+  "outboxStatusesBeforeRestart": "PROCESSING",
+  "databaseOrderPersistedWhileBrokerDown": true,
+  "brokerRestartRequestedAtUtc": "2027-01-01T19:45:00.828Z",
+  "brokerStartCommandCompletedAtUtc": "2027-01-01T19:45:01.388Z",
+  "brokerHealth": "healthy",
+  "brokerHealthyAtUtc": "2027-01-01T19:45:13.135Z",
+  "outboxStatus": "PUBLISHED",
+  "processedConsumerCount": 2,
+  "outboxRowsAfterRestart": 1,
+  "outboxDrainedAtUtc": "2027-01-01T19:45:16.452Z",
+  "ordersAfter": 1,
+  "orderCountDelta": 1,
+  "rabbitBusinessRecoveryMs": 15624,
+  "noDuplicateBusinessOrder": true,
+  "durableOutboxAndConsumerRecovery": true,
+  "rpoObservation": "The acknowledged synthetic order and its outbox event remained in PostgreSQL while RabbitMQ was unavailable; this is observed drill behavior, not an RPO guarantee.",
+  "finishedAtUtc": "2027-01-01T19:45:19.879Z"
+}

@@ -45,7 +45,7 @@ class CustomerSchemaUpgradeIntegrationTest {
         var latest = Flyway.configure().dataSource(database).load();
         latest.migrate();
         latest.validate();
-        assertThat(latest.info().current().getVersion().getVersion()).isEqualTo("24");
+        assertThat(latest.info().current().getVersion().getVersion()).isEqualTo("31");
         assertThat(latest.migrate().migrationsExecuted).isZero();
         assertThat(jdbc.queryForObject("SELECT count(*) FROM product_collections", Integer.class)).isEqualTo(8);
         assertThat(jdbc.queryForMap("SELECT total_amount, currency FROM customer_orders WHERE order_number='UPGRADE-1'"))

@@ -1,0 +1,41 @@
+{
+    "schemaVersion":  1,
+    "kind":  "sanitized-container-vulnerability-summary",
+    "recordedAtUtc":  "2027-01-02T01:21:06Z",
+    "tool":  {
+                 "name":  "Trivy",
+                 "version":  "0.76.2",
+                 "imageDigest":  "sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb"
+             },
+    "candidate":  {
+                      "webImage":  "sha256:5df2b76e9ce9b6b1beb443502108e5cfec65cd1c1e0a529307fcba2b9f8c1400",
+                      "apiImage":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                      "sourceFingerprintAtScan":  "0e576277bd65009ea6592e76674c4c838b6961d7e6dfe17b3327e9213ccdd41c",
+                      "imageConfigId":  "sha256:ac7b545b97549083a9c4ccb1d28d010841df425d7877203fc32147a04df94797"
+                  },
+    "policy":  {
+                   "scanners":  [
+                                    "vulnerability"
+                                ],
+                   "packageTypes":  [
+                                        "os",
+                                        "library"
+                                    ],
+                   "severity":  [
+                                    "HIGH",
+                                    "CRITICAL"
+                                ],
+                   "exitCodeOnFindings":  1,
+                   "timeout":  "15m"
+               },
+    "result":  {
+                   "status":  "PASS",
+                   "exitCode":  0,
+                   "operatingSystem":  "alpine 3.24.4",
+                   "osPackages":  72,
+                   "languageSpecificFiles":  0,
+                   "highFindings":  0,
+                   "criticalFindings":  0
+               },
+    "scopeNote":  "The exact web image was exported and scanned with the pinned container and requested OS/library HIGH/CRITICAL policy. Trivy detected the Alpine OS package inventory; no language-specific package files were present in this Nginx static web image. This does not replace the npm lockfile audit or final source security checks."
+}

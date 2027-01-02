@@ -1,0 +1,34 @@
+﻿{
+  "schemaVersion": 1,
+  "kind": "sanitized-security-header-check-summary",
+  "checkedAtUtc": "2027-01-02T06:16:24Z",
+  "candidate": {
+    "webImage": "sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1",
+    "apiImage": "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+    "sourceFingerprint": "a9300183f8cae6a2fc3445f1925cdb28e68c6158777bc0900e5e7bf6946638bf"
+  },
+  "checks": [
+    {
+      "method": "GET",
+      "target": "http://127.0.0.1:15180/",
+      "status": 200,
+      "headerNamesObserved": [
+        "Content-Security-Policy",
+        "Referrer-Policy",
+        "X-Content-Type-Options",
+        "X-Frame-Options",
+        "Permissions-Policy"
+      ]
+    },
+    {
+      "method": "HEAD",
+      "target": "http://127.0.0.1:18180/api/v1/health",
+      "status": 401,
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      }
+    }
+  ],
+  "scopeNote": "Observed unauthenticated loopback responses on the exact current image pair. Header names are listed only where values were not supplied; this does not establish authenticated security coverage or close broader security requirements."
+}

@@ -7,6 +7,8 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.HashSet;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -132,16 +134,25 @@ public class PromotionService {
         List<UUID> categories = jdbc.query("SELECT category_id FROM promotion_eligible_categories WHERE promotion_id=?",
                 (rs, row) -> rs.getObject(1, UUID.class), promotionId);
         if (direct.isEmpty() && categories.isEmpty()) return cartProductIds;
-        List<UUID> eligible = new ArrayList<>();
-        for (UUID product : cartProductIds) {
-            boolean matches = direct.contains(product);
-            if (!matches && !categories.isEmpty()) {
-                UUID categoryId = jdbc.queryForObject("SELECT category_id FROM products WHERE id=?", UUID.class, product);
-                matches = categories.contains(categoryId);
-            }
-            if (matches) eligible.add(product);
+        Set<UUID> eligible = new HashSet<>(direct);
+        if (!categories.isEmpty()) {
+            String placeholders = String.join(",", java.util.Collections.nCopies(categories.size(), "?"));
+            Object[] parameters = categories.toArray();
+            List<UUID> categoryProducts = jdbc.query("""
+                    WITH RECURSIVE eligible_categories(id) AS (
+                        SELECT id FROM categories WHERE id IN (%s) AND active
+                        UNION
+                        SELECT child.id FROM categories child
+                        JOIN eligible_categories parent ON child.parent_category_id=parent.id
+                        WHERE child.active
+                    )
+                    SELECT p.id FROM products p JOIN eligible_categories c ON c.id=p.category_id
+                    WHERE p.status='ACTIVE'
+                    """.formatted(placeholders), parameters,
+                    (rs, row) -> rs.getObject(1, UUID.class));
+            eligible.addAll(categoryProducts);
         }
-        return eligible;
+        return cartProductIds.stream().filter(eligible::contains).distinct().toList();
     }
 
     private Map<UUID, BigDecimal> allocate(List<CartLine> cart, List<UUID> eligible, BigDecimal eligibleSubtotal,

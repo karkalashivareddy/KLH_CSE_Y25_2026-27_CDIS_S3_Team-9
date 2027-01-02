@@ -1,0 +1,274 @@
+{
+    "schemaVersion":  1,
+    "candidate":  {
+                      "webImage":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                      "apiImage":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916",
+                      "application":  "http://127.0.0.1:15180/",
+                      "sourceHead":  "ff6530987c4e01c7ba2e9f3addd34248b548a2d7",
+                      "sourceFingerprint":  "edb5710633372bc3e65649665399665b93780f1aa53c7a00c52aa22734c4447b",
+                      "sourceFingerprintAtMeasurement":  "edb5710633372bc3e65649665399665b93780f1aa53c7a00c52aa22734c4447b",
+                      "fingerprintCapturePoint":  "Fresh working-tree fingerprint recorded for the controlled 3c Lighthouse batch."
+                  },
+    "tools":  {
+                  "lighthouse":  "13.9.1",
+                  "browser":  "Chrome/159.0.8154.113",
+                  "node":  "v24.19.0",
+                  "runner":  "apps/web/scripts/run-lighthouse.mjs"
+              },
+    "acceptance":  {
+                       "thresholds":  {
+                                          "performance":  90,
+                                          "accessibility":  95,
+                                          "best-practices":  95,
+                                          "seo":  95,
+                                          "largest-contentful-paint":  2500,
+                                          "cumulative-layout-shift":  0.1,
+                                          "interaction-to-next-paint":  200
+                                      },
+                       "requiredRoutes":  [
+                                              "/",
+                                              "/catalog",
+                                              "/cart",
+                                              "/checkout",
+                                              "/login",
+                                              "/register"
+                                          ],
+                       "requiredFactors":  [
+                                               "mobile",
+                                               "desktop"
+                                           ],
+                       "samplesPerRouteFactor":  3
+                   },
+    "batches":  [
+                    {
+                        "formFactor":  "mobile",
+                        "command":  "node ./scripts/run-lighthouse.mjs http://127.0.0.1:15180 --routes=/,/catalog,/cart,/checkout,/login,/register --runs=3 --retries=2 --form-factor=mobile",
+                        "toolRunner":  "apps/web/scripts/run-lighthouse.mjs",
+                        "validSamples":  18,
+                        "validSamplesPerRoute":  3,
+                        "invalidInfrastructureAttempts":  2,
+                        "invalidInfrastructureCodes":  [
+                                                           "NO_NAVSTART"
+                                                       ],
+                        "blockedMeasurements":  18,
+                        "blockedReason":  "INP requires a real interaction/field trace; navigation-only Lighthouse does not measure it.",
+                        "gateResults":  [
+                                            {
+                                                "route":  "/",
+                                                "gateStatus":  {
+                                                                   "performance":  "FAIL",
+                                                                   "accessibility":  "PASS",
+                                                                   "best-practices":  "PASS",
+                                                                   "seo":  "PASS",
+                                                                   "largest-contentful-paint":  "PASS",
+                                                                   "cumulative-layout-shift":  "PASS"
+                                                               },
+                                                "failures":  [
+                                                                 "performance: 88 breaches 90"
+                                                             ]
+                                            },
+                                            {
+                                                "route":  "/catalog",
+                                                "gateStatus":  {
+                                                                   "performance":  "FAIL",
+                                                                   "accessibility":  "PASS",
+                                                                   "best-practices":  "PASS",
+                                                                   "seo":  "PASS",
+                                                                   "largest-contentful-paint":  "FAIL",
+                                                                   "cumulative-layout-shift":  "PASS"
+                                                               },
+                                                "failures":  [
+                                                                 "performance: 66 breaches 90",
+                                                                 "largest-contentful-paint: 2916.559799999999ms breaches 2500",
+                                                                 "performance: 81 breaches 90",
+                                                                 "largest-contentful-paint: 2865.4899999999993ms breaches 2500",
+                                                                 "performance: 80 breaches 90",
+                                                                 "largest-contentful-paint: 2986.8184ms breaches 2500"
+                                                             ]
+                                            },
+                                            {
+                                                "route":  "/cart",
+                                                "gateStatus":  {
+                                                                   "performance":  "FAIL",
+                                                                   "accessibility":  "PASS",
+                                                                   "best-practices":  "PASS",
+                                                                   "seo":  "PASS",
+                                                                   "largest-contentful-paint":  "FAIL",
+                                                                   "cumulative-layout-shift":  "PASS"
+                                                               },
+                                                "failures":  [
+                                                                 "performance: 80 breaches 90",
+                                                                 "largest-contentful-paint: 2758.7348ms breaches 2500",
+                                                                 "performance: 77 breaches 90",
+                                                                 "largest-contentful-paint: 2835.0944ms breaches 2500",
+                                                                 "largest-contentful-paint: 2664.9928ms breaches 2500"
+                                                             ]
+                                            },
+                                            {
+                                                "route":  "/checkout",
+                                                "gateStatus":  {
+                                                                   "performance":  "FAIL",
+                                                                   "accessibility":  "PASS",
+                                                                   "best-practices":  "PASS",
+                                                                   "seo":  "PASS",
+                                                                   "largest-contentful-paint":  "FAIL",
+                                                                   "cumulative-layout-shift":  "PASS"
+                                                               },
+                                                "failures":  [
+                                                                 "performance: 80 breaches 90",
+                                                                 "largest-contentful-paint: 2817.6679999999997ms breaches 2500",
+                                                                 "performance: 83 breaches 90",
+                                                                 "largest-contentful-paint: 2774.7924ms breaches 2500",
+                                                                 "performance: 70 breaches 90",
+                                                                 "largest-contentful-paint: 2807.1178ms breaches 2500"
+                                                             ]
+                                            },
+                                            {
+                                                "route":  "/login",
+                                                "gateStatus":  {
+                                                                   "performance":  "FAIL",
+                                                                   "accessibility":  "PASS",
+                                                                   "best-practices":  "PASS",
+                                                                   "seo":  "PASS",
+                                                                   "largest-contentful-paint":  "PASS",
+                                                                   "cumulative-layout-shift":  "PASS"
+                                                               },
+                                                "failures":  [
+                                                                 "performance: 78 breaches 90",
+                                                                 "performance: 87 breaches 90"
+                                                             ]
+                                            },
+                                            {
+                                                "route":  "/register",
+                                                "gateStatus":  {
+                                                                   "performance":  "FAIL",
+                                                                   "accessibility":  "PASS",
+                                                                   "best-practices":  "PASS",
+                                                                   "seo":  "PASS",
+                                                                   "largest-contentful-paint":  "PASS",
+                                                                   "cumulative-layout-shift":  "PASS"
+                                                               },
+                                                "failures":  [
+                                                                 "performance: 77 breaches 90",
+                                                                 "performance: 84 breaches 90",
+                                                                 "performance: 87 breaches 90"
+                                                             ]
+                                            }
+                                        ],
+                        "lcpTelemetryCrossCheck":  {
+                                                       "sampleRows":  18,
+                                                       "rowsDifferingByMoreThan100ms":  16,
+                                                       "note":  "Raw LCP numericValue and lcp-breakdown-insight table totals differ in these samples. Preserve both values; do not infer equivalence."
+                                                   }
+                    },
+                    {
+                        "formFactor":  "desktop",
+                        "command":  "node ./scripts/run-lighthouse.mjs http://127.0.0.1:15180 --routes=/,/catalog,/cart,/checkout,/login,/register --runs=3 --retries=2 --form-factor=desktop",
+                        "toolRunner":  "apps/web/scripts/run-lighthouse.mjs",
+                        "validSamples":  18,
+                        "validSamplesPerRoute":  3,
+                        "invalidInfrastructureAttempts":  1,
+                        "invalidInfrastructureCodes":  [
+                                                           "NO_NAVSTART"
+                                                       ],
+                        "blockedMeasurements":  18,
+                        "blockedReason":  "INP requires a real interaction/field trace; navigation-only Lighthouse does not measure it.",
+                        "gateResults":  [
+                                            {
+                                                "route":  "/",
+                                                "gateStatus":  {
+                                                                   "performance":  "PASS",
+                                                                   "accessibility":  "PASS",
+                                                                   "best-practices":  "PASS",
+                                                                   "seo":  "PASS",
+                                                                   "largest-contentful-paint":  "PASS",
+                                                                   "cumulative-layout-shift":  "PASS"
+                                                               },
+                                                "failures":  [
+
+                                                             ]
+                                            },
+                                            {
+                                                "route":  "/catalog",
+                                                "gateStatus":  {
+                                                                   "performance":  "FAIL",
+                                                                   "accessibility":  "PASS",
+                                                                   "best-practices":  "PASS",
+                                                                   "seo":  "PASS",
+                                                                   "largest-contentful-paint":  "PASS",
+                                                                   "cumulative-layout-shift":  "PASS"
+                                                               },
+                                                "failures":  [
+                                                                 "performance: 87 breaches 90"
+                                                             ]
+                                            },
+                                            {
+                                                "route":  "/cart",
+                                                "gateStatus":  {
+                                                                   "performance":  "PASS",
+                                                                   "accessibility":  "PASS",
+                                                                   "best-practices":  "PASS",
+                                                                   "seo":  "PASS",
+                                                                   "largest-contentful-paint":  "PASS",
+                                                                   "cumulative-layout-shift":  "PASS"
+                                                               },
+                                                "failures":  [
+
+                                                             ]
+                                            },
+                                            {
+                                                "route":  "/checkout",
+                                                "gateStatus":  {
+                                                                   "performance":  "PASS",
+                                                                   "accessibility":  "PASS",
+                                                                   "best-practices":  "PASS",
+                                                                   "seo":  "PASS",
+                                                                   "largest-contentful-paint":  "PASS",
+                                                                   "cumulative-layout-shift":  "PASS"
+                                                               },
+                                                "failures":  [
+
+                                                             ]
+                                            },
+                                            {
+                                                "route":  "/login",
+                                                "gateStatus":  {
+                                                                   "performance":  "PASS",
+                                                                   "accessibility":  "PASS",
+                                                                   "best-practices":  "PASS",
+                                                                   "seo":  "PASS",
+                                                                   "largest-contentful-paint":  "PASS",
+                                                                   "cumulative-layout-shift":  "PASS"
+                                                               },
+                                                "failures":  [
+
+                                                             ]
+                                            },
+                                            {
+                                                "route":  "/register",
+                                                "gateStatus":  {
+                                                                   "performance":  "FAIL",
+                                                                   "accessibility":  "PASS",
+                                                                   "best-practices":  "PASS",
+                                                                   "seo":  "PASS",
+                                                                   "largest-contentful-paint":  "PASS",
+                                                                   "cumulative-layout-shift":  "PASS"
+                                                               },
+                                                "failures":  [
+                                                                 "performance: 79 breaches 90"
+                                                             ]
+                                            }
+                                        ],
+                        "lcpTelemetryCrossCheck":  {
+                                                       "sampleRows":  18,
+                                                       "rowsDifferingByMoreThan100ms":  18,
+                                                       "note":  "Raw LCP numericValue and lcp-breakdown-insight table totals differ in these samples. Preserve both values; do not infer equivalence."
+                                                   }
+                    }
+                ],
+    "limitations":  [
+                        "INP is BLOCKED in these navigation-only Lighthouse runs because no user interaction or field trace is measured.",
+                        "Desktop LCP samples are UNRELIABLE: all 18 numericValue results differ from their same-report lcp-breakdown-insight totals by more than 100 ms. Preserve raw values without claiming desktop LCP acceptance.",
+                        "Mobile gate failures remain and are listed by route in summary.json."
+                    ]
+}

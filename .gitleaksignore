@@ -5,3 +5,20 @@
 409aada0f90173b73f1be38e6da5017bf4fde0fb:docs/qa/evidence/scans/gitleaks.json:generic-api-key:9
 409aada0f90173b73f1be38e6da5017bf4fde0fb:docs/qa/evidence/scans/gitleaks.json:generic-api-key:10
 2deffc1b729b3d9ff6c1c42383c66ff4eaba2b1f:docs/reports/PHASE_7_IMPLEMENTATION_REPORT.md:generic-api-key:30
+
+# 2026-12-30 release review: 15 immutable false positives, classified per fingerprint in docs/release/SECURITY_FINDING_CLASSIFICATION.md.
+ff6530987c4e01c7ba2e9f3addd34248b548a2d7:apps/api/src/test/java/com/cloudresilience/modules/orders/OrderIntegrationTest.java:generic-api-key:119
+ff6530987c4e01c7ba2e9f3addd34248b548a2d7:apps/api/src/test/java/com/cloudresilience/modules/orders/OrderIntegrationTest.java:generic-api-key:143
+ff6530987c4e01c7ba2e9f3addd34248b548a2d7:apps/api/src/test/java/com/cloudresilience/modules/orders/OrderIntegrationTest.java:generic-api-key:155
+ff6530987c4e01c7ba2e9f3addd34248b548a2d7:apps/api/src/test/java/com/cloudresilience/modules/orders/OrderIntegrationTest.java:generic-api-key:174
+ff6530987c4e01c7ba2e9f3addd34248b548a2d7:apps/api/src/test/java/com/cloudresilience/modules/orders/OrderIntegrationTest.java:generic-api-key:188
+ff6530987c4e01c7ba2e9f3addd34248b548a2d7:apps/api/src/test/java/com/cloudresilience/modules/orders/OrderIntegrationTest.java:generic-api-key:318
+0f53aec70993bd94f4da12bb59c3675d0cfe61aa:scripts/seed-full-demo-catalog.sql:generic-api-key:159
+0f53aec70993bd94f4da12bb59c3675d0cfe61aa:scripts/seed-full-demo-catalog.sql:generic-api-key:161
+0f53aec70993bd94f4da12bb59c3675d0cfe61aa:scripts/seed-full-demo-catalog.sql:generic-api-key:162
+42694ecb8cccf3fd555ec504d9bff199e923a210:scripts/seed-full-demo-catalog.sql:generic-api-key:159
+42694ecb8cccf3fd555ec504d9bff199e923a210:scripts/seed-full-demo-catalog.sql:generic-api-key:161
+42694ecb8cccf3fd555ec504d9bff199e923a210:scripts/seed-full-demo-catalog.sql:generic-api-key:162
+5180312f664e88940fc1b9fb0b9633580b80a027:docs/qa/evidence/scans/gitleaks.json:generic-api-key:9
+5180312f664e88940fc1b9fb0b9633580b80a027:docs/qa/evidence/scans/gitleaks.json:generic-api-key:10
+5180312f664e88940fc1b9fb0b9633580b80a027:docs/qa/evidence/scans/SCAN_SUMMARY.md:generic-api-key:41

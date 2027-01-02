@@ -1,5 +1,11 @@
 -- Idempotent 300-item fictional local demo catalog. Existing product records, edits and stock are preserved.
 BEGIN;
+-- Snapshot products that already exist so the collection reconciliation only
+-- adds memberships for catalog rows inserted by this run. A later seed rerun
+-- must preserve intentional editorial removals instead of restoring them.
+CREATE TEMP TABLE collection_seed_existing_skus ON COMMIT DROP AS
+SELECT sku FROM products;
+
 INSERT INTO users(id,email,password_hash,first_name,last_name,enabled,account_locked) VALUES ('bb750000-0000-4000-8000-000000000001','catalog-seed@example.invalid','disabled','Development','Catalog',false,true) ON CONFLICT (id) DO NOTHING;
 INSERT INTO categories(id,name,slug) VALUES
 ('bb750000-0000-4000-8000-000000000001','Workspace & Desk','workspace-desk'),
@@ -332,6 +338,47 @@ WHERE p.sku = reviewed.sku
   AND p.description LIKE '%fictional CloudResilience demo design%'
   AND p.price IS DISTINCT FROM reviewed.price
 RETURNING p.sku, p.price;
+
+-- Catalog rows are loaded after Flyway in the isolated demo workflow. Add the
+-- approved memberships only for products inserted by this run. V31 handles
+-- existing products during upgrade; rerunning this seed must not restore an
+-- intentionally removed membership or alter existing editorial ordering.
+WITH collection_categories(slug, category_slugs) AS (VALUES
+    ('workspace-edit', ARRAY['workspace-desk','desk-accessories']::text[]),
+    ('technology-edit', ARRAY['technology-computing','mobile-accessories']::text[]),
+    ('audio-experience', ARRAY['audio']::text[]),
+    ('travel-essentials', ARRAY['travel','travel-essentials']::text[]),
+    ('everyday-carry', ARRAY['everyday-carry']::text[]),
+    ('home-and-living', ARRAY['home-organization','drinkware']::text[]),
+    ('creative-studio', ARRAY['creative-tools','stationery']::text[]),
+    ('wellbeing-edit', ARRAY['fitness-lifestyle']::text[])
+), eligible AS (
+    SELECT pc.id AS collection_id, p.id AS product_id, p.name, p.sku
+    FROM collection_categories cc
+    JOIN product_collections pc ON pc.slug=cc.slug AND pc.active
+    JOIN categories c ON c.slug=ANY(cc.category_slugs) AND c.active
+    JOIN products p ON p.category_id=c.id AND p.status='ACTIVE'
+    WHERE NOT EXISTS (
+        SELECT 1 FROM collection_seed_existing_skus prior WHERE prior.sku=p.sku
+    ) AND NOT EXISTS (
+        SELECT 1 FROM product_collection_items existing
+        WHERE existing.collection_id=pc.id AND existing.product_id=p.id
+    )
+), next_positions AS (
+    SELECT pc.id AS collection_id, COALESCE(MAX(pci.position)+1,0) AS first_position
+    FROM product_collections pc
+    LEFT JOIN product_collection_items pci ON pci.collection_id=pc.id
+    GROUP BY pc.id
+), ranked AS (
+    SELECT e.collection_id,e.product_id,
+           np.first_position+ROW_NUMBER() OVER (
+               PARTITION BY e.collection_id ORDER BY e.name,e.sku,e.product_id
+           )-1 AS position
+    FROM eligible e JOIN next_positions np ON np.collection_id=e.collection_id
+)
+INSERT INTO product_collection_items(collection_id,product_id,position)
+SELECT collection_id,product_id,position::integer FROM ranked
+ON CONFLICT (collection_id,product_id) DO NOTHING;
 COMMIT;
 
 

@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import { LogOut, UserRound } from 'lucide-react'
-import { useAuth } from '../../auth-context'
+import { useAuthActions, useAuthUser } from '../../auth-context'
 import { useCart } from '../../cart-context'
 import { useTheme } from '../../theme-context'
 import { useDocumentMeta } from '../../lib/useDocumentMeta'
@@ -23,7 +23,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const previousRoute = useRef<{ key: string; pathname: string } | null>(null)
   const scrollPositions = useRef(new Map<string, number>())
   const navigation = workspaceNavigation(location.pathname)
-  const { user, loading, logout } = useAuth()
+  const user = useAuthUser()
+  const { logout } = useAuthActions()
   const { cart } = useCart()
   const [menuOpen, setMenuOpen] = useState(false)
   const [logoutError, setLogoutError] = useState('')
@@ -133,9 +134,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             </>}
             {user.roles.includes('ADMIN') && <>
               <Link className={`nav-link ${location.pathname.startsWith('/admin/catalog') ? 'active' : ''}`} to="/admin/catalog">Admin catalog</Link>
+              <Link className={`nav-link ${location.pathname.startsWith('/admin/product-media') ? 'active' : ''}`} to="/admin/product-media">Product media</Link>
+              <Link className={`nav-link ${location.pathname.startsWith('/admin/customers') ? 'active' : ''}`} to="/admin/customers">Customers</Link>
               <Link className={`nav-link ${location.pathname.startsWith('/admin/orders') ? 'active' : ''}`} to="/admin/orders">Orders</Link>
             </>}
-            <button className="nav-link nav-button" onClick={() => void handleLogout()} disabled={loading}><LogOut size={18} aria-hidden="true" />Sign out</button>
+            <button className="nav-link nav-button" onClick={() => void handleLogout()}><LogOut size={18} aria-hidden="true" />Sign out</button>
           </> : <>
             <Link className="nav-link" to="/login">Sign in</Link>
             <Link className="nav-link" to="/register">Create account</Link>

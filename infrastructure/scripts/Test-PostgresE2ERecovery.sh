@@ -6,8 +6,15 @@ set -Eeuo pipefail
 
 fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 
+project='cloudresilience-release-20261230'
+compose_files=(-f compose.yaml -f docs/release/compose.isolated-ipam.yaml -f docs/release/compose.mailpit.yaml)
+compose() { docker compose -p "$project" "${compose_files[@]}" "$@"; }
+
 environment="${CLOUDRESILIENCE_ENVIRONMENT:-local}"
 [[ "$environment" == "local" ]] || fail "only CLOUDRESILIENCE_ENVIRONMENT=local is allowed"
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+cd "$repo_root"
 
 backup_id="${1:-}"
 target_database="${2:-}"
@@ -23,9 +30,27 @@ case "$endpoint" in
   *) fail "refusing non-local Docker endpoint: $endpoint" ;;
 esac
 
-source_database="$(docker compose exec -T postgres printenv POSTGRES_DB | tr -d '\r\n')" || fail "cannot read Compose database"
-database_user="$(docker compose exec -T postgres printenv POSTGRES_USER | tr -d '\r\n')" || fail "cannot read Compose database user"
-[[ "$source_database" =~ ^cloudresilience(_[a-z0-9_]+)?$ ]] || fail "refusing non-local Compose database name: $source_database"
+for service in postgres api; do
+  container_id="$(compose ps -q "$service")" || fail "cannot inspect Compose service $service"
+  [[ -n "$container_id" ]] || fail "expected $service container is missing from project $project"
+  container_json="$(docker inspect "$container_id")" || fail "cannot inspect $service container identity"
+  service_project="$(jq -r '.[0].Config.Labels["com.docker.compose.project"] // ""' <<<"$container_json")"
+  service_name="$(jq -r '.[0].Config.Labels["com.docker.compose.service"] // ""' <<<"$container_json")"
+  service_state="$(jq -r '.[0].State.Status // ""' <<<"$container_json")"
+  [[ "$service_project" == "$project" && "$service_name" == "$service" && "$service_state" == running ]] \
+    || fail "$service container identity/state mismatch; refusing recovery operation"
+done
+postgres_json="$(docker inspect "$(compose ps -q postgres)")" || fail "cannot inspect PostgreSQL identity"
+postgres_volume="$(jq -r '.[0].Mounts[] | select(.Destination == "/var/lib/postgresql/data" and .Type == "volume") | .Name' <<<"$postgres_json")"
+[[ "$postgres_volume" == "$project"*postgres* ]] || fail "PostgreSQL data volume is not scoped to $project"
+api_json="$(docker inspect "$(compose ps -q api)")" || fail "cannot inspect API identity"
+datasource="$(jq -r '.[0].Config.Env[] | select(startswith("SPRING_DATASOURCE_URL="))' <<<"$api_json")"
+[[ "$datasource" == "SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/cloudresilience_release_20261230"* ]] \
+  || fail "API datasource is not the approved isolated source database"
+
+source_database="$(compose exec -T postgres printenv POSTGRES_DB | tr -d '\r\n')" || fail "cannot read Compose database"
+database_user="$(compose exec -T postgres printenv POSTGRES_USER | tr -d '\r\n')" || fail "cannot read Compose database user"
+[[ "$source_database" == 'cloudresilience_release_20261230' ]] || fail "refusing unexpected source database: $source_database"
 [[ -n "$database_user" ]] || fail "Compose database user is empty"
 
 mkdir -p -- "$backup_directory"
@@ -39,14 +64,15 @@ recovery_api="cloudresilience-api-recovery"
 api_started=0
 cleanup() {
   if [[ "$api_started" == 1 ]]; then docker stop "$recovery_api" >/dev/null 2>&1 || true; fi
-  docker compose exec -T postgres rm -f "$container_dump" >/dev/null 2>&1 || true
-  docker compose exec -T postgres rm -f "/tmp/${target_database}.dump" >/dev/null 2>&1 || true
+  compose exec -T postgres rm -f "$container_dump" >/dev/null 2>&1 || true
+  compose exec -T postgres rm -f "/tmp/${target_database}.dump" >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 
 snapshot_sql=$(cat <<'SQL'
 SELECT json_build_object(
   'flywayMigrations', (SELECT count(*) FROM flyway_schema_history WHERE success),
+  'flywayVersion', (SELECT version FROM flyway_schema_history WHERE success AND version IS NOT NULL ORDER BY installed_rank DESC LIMIT 1),
   'users', (SELECT count(*) FROM users),
   'products', (SELECT count(*) FROM products),
   'inventoryRows', (SELECT count(*) FROM inventory),
@@ -96,7 +122,7 @@ SQL
 
 read_snapshot() {
   local database="$1"
-  docker compose exec -T postgres psql --username="$database_user" --dbname="$database" \
+  compose exec -T postgres psql --username="$database_user" --dbname="$database" \
     --set=ON_ERROR_STOP=1 --no-psqlrc --tuples-only --no-align --command="$snapshot_sql" \
     | tr -d '\r' | tail -n 1
 }
@@ -125,27 +151,29 @@ for invariant in ordersWithoutPayment paymentOrderMismatches orderItemSubtotalMi
   [[ "$(jq -r ".$invariant" <<<"$source_snapshot")" == 0 ]] || fail "source invariant failed: $invariant"
 done
 
-started_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-procedure_start="$(date +%s)"
+backup_started_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+backup_started_epoch="$(date +%s)"
 
-database_exists="$(docker compose exec -T postgres psql --username="$database_user" --dbname=postgres \
+database_exists="$(compose exec -T postgres psql --username="$database_user" --dbname=postgres \
   --set=ON_ERROR_STOP=1 --no-psqlrc --tuples-only --no-align \
   --command="SELECT 1 FROM pg_database WHERE datname='$target_database';" | tr -d '\r\n')"
 [[ -z "$database_exists" ]] || fail "target database already exists; refusing to overwrite it"
 
-docker compose exec -T postgres pg_dump --format=custom --no-owner --no-acl \
+source_snapshot_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+source_snapshot_epoch="$(date +%s)"
+compose exec -T postgres pg_dump --format=custom --no-owner --no-acl \
   --file="$container_dump" --username="$database_user" --dbname="$source_database"
-docker compose cp "postgres:$container_dump" "$dump_path"
-docker compose exec -T postgres rm -f "$container_dump" >/dev/null
+compose cp "postgres:$container_dump" "$dump_path"
+compose exec -T postgres rm -f "$container_dump" >/dev/null
 checksum="$(sha256sum "$dump_path" | awk '{print $1}')"
 bytes="$(wc -c <"$dump_path" | tr -d ' ' )"
-docker compose cp "$dump_path" "postgres:/tmp/${target_database}.dump"
-docker compose exec -T postgres pg_restore --username="$database_user" --list "/tmp/${target_database}.dump" >/dev/null
-docker compose exec -T postgres createdb --username="$database_user" --maintenance-db=postgres \
+compose cp "$dump_path" "postgres:/tmp/${target_database}.dump"
+compose exec -T postgres pg_restore --username="$database_user" --list "/tmp/${target_database}.dump" >/dev/null
+compose exec -T postgres createdb --username="$database_user" --maintenance-db=postgres \
   --owner="$database_user" "$target_database"
-docker compose exec -T postgres pg_restore --username="$database_user" --exit-on-error --no-owner --no-acl \
+compose exec -T postgres pg_restore --username="$database_user" --exit-on-error --no-owner --no-acl \
   --dbname="$target_database" "/tmp/${target_database}.dump"
-docker compose exec -T postgres rm -f "/tmp/${target_database}.dump" >/dev/null
+compose exec -T postgres rm -f "/tmp/${target_database}.dump" >/dev/null
 
 restored_snapshot="$(read_snapshot "$target_database")" || fail "cannot read restored recovery state"
 for invariant in ordersWithoutPayment paymentOrderMismatches orderItemSubtotalMismatches \
@@ -156,7 +184,7 @@ done
 
 # Start a temporary API against the isolated restored DB. It is removed by the
 # EXIT trap. Existing Compose services and volumes are left untouched.
-docker compose run --detach --no-deps --rm --name "$recovery_api" \
+compose run --detach --no-deps --rm --name "$recovery_api" \
   --env APP_MESSAGING_ENABLED=false --env APP_OUTBOX_PUBLISHER_ENABLED=false \
   --env "APP_SESSION_REDIS_NAMESPACE=${target_database}:sessions" \
   --publish 127.0.0.1:18080:8080 --publish 127.0.0.1:18081:8081 \
@@ -175,25 +203,36 @@ done
 catalog_response="$(curl --fail --silent http://127.0.0.1:18080/api/v1/products)" || fail "recovered catalog endpoint failed"
 jq -e '.totalElements > 0 and (.content | length > 0)' <<<"$catalog_response" >/dev/null || fail "recovered catalog response is empty"
 
+recovery_validated_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+recovery_validated_epoch="$(date +%s)"
+restore_rto_seconds="$(( recovery_validated_epoch - backup_started_epoch ))"
+recovery_point_age_upper_bound_seconds="$(( recovery_validated_epoch - source_snapshot_epoch ))"
 finished_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-procedure_seconds="$(( $(date +%s) - procedure_start ))"
 jq -n \
   --arg backupId "$backup_id" \
   --arg sourceDatabase "$source_database" \
   --arg targetDatabase "$target_database" \
-  --arg createdAtUtc "$started_at" \
+  --arg backupStartedAtUtc "$backup_started_at" \
+  --arg sourceSnapshotAtUtc "$source_snapshot_at" \
+  --arg recoveryValidatedAtUtc "$recovery_validated_at" \
   --arg completedAtUtc "$finished_at" \
   --arg sha256 "$checksum" \
   --argjson bytes "$bytes" \
-  --argjson procedureDurationSeconds "$procedure_seconds" \
+  --argjson restoreRtoSeconds "$restore_rto_seconds" \
+  --argjson recoveryPointAgeUpperBoundSeconds "$recovery_point_age_upper_bound_seconds" \
   --argjson source "$source_snapshot" \
   --argjson restored "$restored_snapshot" \
   --arg apiReadiness "PASS" \
   --arg catalogSmoke "PASS" \
   '{exerciseId:$backupId,environment:"local-compose",sourceDatabase:$sourceDatabase,targetDatabase:$targetDatabase,
-    startedAtUtc:$createdAtUtc,completedAtUtc:$completedAtUtc,backup:{format:"pg_dump custom",bytes:$bytes,sha256:$sha256},
+    backupStartedAtUtc:$backupStartedAtUtc,sourceSnapshotAtUtc:$sourceSnapshotAtUtc,
+    recoveryValidatedAtUtc:$recoveryValidatedAtUtc,completedAtUtc:$completedAtUtc,
+    backup:{format:"pg_dump custom",bytes:$bytes,sha256:$sha256},
     source:$source,restored:$restored,apiReadiness:$apiReadiness,catalogSmoke:$catalogSmoke,
-    snapshotsMatch:true,procedureDurationSeconds:$procedureDurationSeconds,actualRtoSeconds:null,actualRpo:null}' \
+    snapshotsMatch:true,
+    restoreRto:{seconds:$restoreRtoSeconds,method:"elapsed wall time from immediately before pg_dump through restored temporary API readiness and catalog smoke",limitations:"Single local isolated-drill observation; not a production RTO objective."},
+    recoveryPointAgeUpperBound:{seconds:$recoveryPointAgeUpperBoundSeconds,measuredFromUtc:$sourceSnapshotAtUtc,measuredThroughUtc:$recoveryValidatedAtUtc,method:"elapsed wall time from source timestamp immediately before pg_dump through restored API/catalog validation",limitations:"Conservative validation-interval upper bound, not exact RPO or a data-loss measurement."},
+    actualRpo:null}' \
   > "$manifest_path"
 
 printf 'PASS: order/payment PostgreSQL recovery; report=%s\n' "$manifest_path"

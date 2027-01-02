@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://github.com/karkalashivareddy/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/karkalashivareddy/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI" alt="Current GitHub Actions CI workflow status"></a>
   <img src="https://img.shields.io/badge/Java-25-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 25">
-  <img src="https://img.shields.io/badge/Spring%20Boot-4.1.2-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot 4.1.2">
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.1.3-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot 4.1.3">
   <img src="https://img.shields.io/badge/React-19.3.1-149ECA?style=for-the-badge&logo=react&logoColor=white" alt="React 19.3.1">
   <img src="https://img.shields.io/badge/TypeScript-6.0.3-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 6.0.3">
   <img src="https://img.shields.io/badge/PostgreSQL-17.7-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL 17.7">
@@ -40,12 +40,12 @@
 | | Verified project snapshot |
 |---|---|
 | Product | Customer storefront and resilience-engineering course project |
-| Catalog snapshot | 304 published demo listings across 13 active categories, last recorded read-only API check on 2026-12-05 |
+| Catalog snapshot | 300 published demo listings across 12 active categories, confirmed by read-only API check on 2027-01-01 |
 | Product media | Current manifest maps all 304 catalog SKUs: 82 licensed representative product-type photos, 29 generated concept photos and 193 generated fictional product visualizations. Every primary and responsive variant exists and decodes; exact-SKU semantic acceptance remains open |
 | Architecture | React + TypeScript web client; Spring Boot modular monolith; PostgreSQL, Redis and RabbitMQ |
 | Payment | Simulated provider only; no real card processing |
 | Deployment | Local Docker Compose and CI. No cloud environment is provisioned or deployed |
-| Recovery | Procedures and isolated verification tooling exist; RTO/RPO are not measured |
+| Recovery | Isolated drills have recorded local restore/outage observations; formal service RTO/RPO objectives are not established |
 
 Catalog and media counts are dated snapshots, not live counters. Recheck the API and [media audit](docs/assets/IMAGE_CREDITS.md) before treating them as current. The 2026-12-05 automated audit found no missing/broken variants, exact or perceptual duplicates, or card-budget failures; it does not replace a complete human semantic review of every SKU image. Unintegrated source masters are not included in the manifest count.
 
@@ -67,9 +67,9 @@ Local homepage capture from 2026-12-04, retained as visual context. It predates 
 
 ### Customer account
 
-The account overview and profile navigation have focused browser coverage using isolated synthetic data. The isolated V15 release candidate includes persisted profile and address workflows, a PostgreSQL wishlist, persisted order-event notifications, and credential-recovery rate limits. Screenshots with fixture identity and order data are omitted from this public showcase so test records are not presented as real customer information. Backend integration covers recovery-token single use and session invalidation; full cross-browser account journeys remain unverified.
+The account overview and profile navigation have focused browser coverage using isolated synthetic data. The current isolated V31 release candidate includes persisted profile and address workflows, a PostgreSQL wishlist, persisted order-event notifications, and credential-recovery rate limits. Screenshots with fixture identity and order data are omitted from this public showcase so test records are not presented as real customer information. Backend integration covers recovery-token single use and session invalidation; some live cross-browser account and recovery journeys remain unverified.
 
-V15 adds a persistent password-recovery request cooldown. It is applied to the isolated release-candidate database and covered by a populated V10-to-V15 migration Testcontainers test. The primary V10 database has not been migrated.
+The V31 candidate includes a persistent password-recovery request cooldown. Candidate migrations are applied only in isolated release/test databases; no claim is made that a separate primary/customer database was migrated.
 
 ## Demonstrations
 
@@ -81,14 +81,14 @@ The repository includes animated, locally authored SVG brand and architecture gr
 |---|---|
 | Storefront | Homepage, category/catalog browsing, product detail, search suggestions, filters, sorting and server pagination are wired to the existing API. All 304 SKUs now have manifest media and responsive variants; exact-SKU semantic acceptance remains incomplete |
 | Customer identity | Spring Security registration, sign-in and server-managed session. The shared account menu uses the authenticated identity and backend logout |
-| Customer account | Isolated V15 candidate verifies persisted profile/address updates, owner-scoped wishlist, order-event notifications, and recovery controls. The primary V10 runtime does not include candidate migrations; do not assume candidate APIs are deployed there |
-| Cart and checkout | Cart and authenticated checkout use backend endpoints in the candidate. Payment is simulated. Guest cart merge is implemented and under cross-browser verification; guest checkout remains outstanding. Do not use demo checkout against a customer database |
+| Customer account | Isolated V31 candidate implements persisted profile/address updates, owner-scoped wishlist, order-event notifications, and recovery controls. Live authenticated review still uses isolated synthetic identities |
+| Cart and checkout | Cart, authenticated checkout, guest-cart merge and simulated guest checkout are implemented. Payment is simulated; current live commerce/browser acceptance remains partial. Do not use demo checkout against a customer database |
 | Orders | Order list/detail views use API records and supported status history; no fabricated carrier events are shown |
 | Administration | Protected administration route surfaces exist. Full authenticated admin workflow verification remains open |
 | Events | PostgreSQL transactional outbox, RabbitMQ publishing and idempotent consumer mechanisms are present |
 | Observability | Local Compose configuration and documentation cover metrics, logs and traces; runtime health depends on environment |
 
-Not claimed complete: reviewed product imagery for every listing, guest checkout, full password-recovery browser verification, complete cross-browser account/cart journeys, production carrier integration, real payments, public cloud deployment or formal measured recovery objectives.
+Not claimed complete: final media provenance/semantic acceptance, current full checkout and recovery browser acceptance, complete cross-browser account/cart journeys, production carrier integration, real payments, public cloud deployment or formal recovery objectives.
 
 ## Engineering highlights
 
@@ -114,7 +114,7 @@ The API is a modular monolith, not a microservices deployment. Synchronous comme
 | Technology | Role |
 |---|---|
 | React 19.3.1, TypeScript 6.0.3, Vite 8.3.8 | Typed storefront and administration UI |
-| Java 25, Spring Boot 4.1.2 | Modular commerce API, validation, security and application services |
+| Java 25, Spring Boot 4.1.3 | Modular commerce API, validation, security and application services |
 | PostgreSQL 17.7 | Relational source of truth and Flyway-managed schema |
 | Redis | Shared server-side session storage |
 | RabbitMQ | Asynchronous event delivery |
@@ -182,7 +182,7 @@ docker compose up --build
 | API | `http://localhost:8080/` (default Docker Compose address after startup) |
 | OpenAPI UI | `http://localhost:8080/swagger-ui/index.html` (when enabled by the local API profile) |
 
-Compose is local orchestration, not cloud deployment. Never commit `.env`, real credentials or customer data. The current integrated isolated release candidate is `http://127.0.0.1:5175/`, with API proxy health at `/api/v1/health`, direct API at port 18083, an isolated V15 database and 304 catalog listings. The primary Compose database remains V10. The populated V10-to-V15 migration test runs in disposable Testcontainers; no migration was applied to the primary database. See [release status](docs/CURRENT_RELEASE_STATUS.md) for exact evidence boundaries.
+Compose is local orchestration, not cloud deployment. Never commit `.env`, real credentials or customer data. For the isolated release candidate, use `docs/release/Invoke-IsolatedRelease.ps1`; it owns Compose project `cloudresilience-release-20261230`, serves the app at `http://127.0.0.1:15180/`, the API directly at `http://127.0.0.1:18180/`, Mailpit at `http://127.0.0.1:18027/`, and applies the V31 candidate migrations to the project-scoped database. This is separate from the default local `5173`/`8080` Compose setup above. See [release status](docs/CURRENT_RELEASE_STATUS.md) for exact evidence boundaries.
 
 ## Routes and APIs
 
@@ -193,12 +193,12 @@ Routes reflect the current React router. Backend authorization remains authorita
 | `/` | Storefront home |
 | `/catalog` | Product discovery and filters |
 | `/products/:id` | Product detail |
-| `/cart`, `/checkout` | Cart and authenticated simulated checkout; guest checkout is not implemented |
+| `/cart`, `/checkout` | Cart, authenticated simulated checkout and guest checkout |
 | `/orders`, `/orders/:id` | Authenticated customer order list and detail |
-| `/account`, `/account/addresses`, `/account/security`, `/account/notifications`, `/account/wishlist` | Authenticated account overview, address book, security, order notifications, and saved products; V15 candidate persistence is ahead of the primary V10 runtime |
+| `/account`, `/account/addresses`, `/account/security`, `/account/notifications`, `/account/wishlist` | Authenticated account overview, address book, security, order notifications and saved products in the isolated V31 candidate |
 | `/compare` | Product comparison |
 | `/login`, `/register` | Customer authentication |
-| `/forgot-password`, `/reset-password` | Password recovery request and reset routes; full browser verification remains open |
+| `/forgot-password`, `/reset-password` | Password recovery request and reset routes; current live browser acceptance remains open |
 | `/admin`, `/admin/catalog`, `/admin/orders`, `/admin/orders/:id` | Protected administration surfaces |
 | `*` | Branded not-found route |
 
@@ -206,7 +206,11 @@ Engineering overview pages are intentionally not storefront routes. Find archite
 
 ## Verification
 
-Results below reflect local verification on 2026-12-05. They do not claim remote GitHub Actions is green, and fixture-driven browser suites are not a substitute for live commerce acceptance. A two-worker attempt was stopped for resource control; the full matrix then completed at one worker.
+Current V31 candidate (2027-01-02): wrapper RebuildWeb and Validate passed for web `sha256:3dadf623036f35a9c57a71a8c7288c9d4530b46424c3acfba586eb7e38490ce1` / API `sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916`. Whole-worktree source fingerprint `30cbe04ad67c8764302ed3739d533b9059ea3a8c79eca9d0b66665d2cae8bfa5` includes only a post-build ProductGallery test edit; runtime bundle is unchanged. Current distribution checks: CSP over 1,588 files, contrast 58/58, JS gzip 107,425 bytes under 184,320; `check:deps` and npm audit pass (0 vulnerabilities). Prior 3c/48a browser matrix was 251 passed/55 skipped/0 failed (306); a current 3dad matrix is in progress. Prior 3c Lighthouse had 36 valid samples, desktop and mobile home passed, five mobile routes failed; exact-current rerun is pending. API48 Trivy evidence remains exact; web3dad Trivy, current DAST, frozen-tree/history Gitleaks, authenticated admin review, formal DR acceptance and final package validation remain open.
+
+Local isolated recovery observations remain partial: PostgreSQL restore 66 seconds with a 62-second recovery-point-age upper bound (actual RPO unknown), Redis business recovery 10.963 seconds, RabbitMQ outbox drain 15.624 seconds. The component drills are not formal DR acceptance; no API interruption, exact loss marker/RPO, owner-approved DR-001 objectives/backup policy, or cloud/AZ cutover has been evidenced. The current review app is `http://127.0.0.1:15180/`; visual dashboard is `http://127.0.0.1:15182/`. These checks do not establish remote CI or publication.
+
+The dated table below records the **2026-12-05** run and is historical, not current-candidate acceptance.
 
 | Check | Recorded result |
 |---|---|
@@ -233,11 +237,11 @@ No formal penetration test or security certification is claimed. Read [security 
 
 <p align="center"><img src="docs/assets/readme/recovery-flow.svg" alt="Recovery workflow showing an isolated fixture, PostgreSQL backup and restore, invariant checks and API smoke validation" width="100%"></p>
 
-Recovery documentation and scripts describe backup, isolated restoration and validation. This diagram is explanatory, not evidence of a new drill in this README pass. RTO/RPO are unmeasured; no production recovery result or cloud deployment is claimed. See the [restore runbook](docs/07-disaster-recovery/RESTORE_RUNBOOK.md) and [recovery summary](docs/12-disaster-recovery/FINAL_RECOVERY_SUMMARY.md).
+Recovery documentation and scripts describe backup, isolated restoration and validation. Local isolated drills have measured individual restore/outage intervals, but they do not establish formal service RTO/RPO objectives or production recovery. See the [restore runbook](docs/07-disaster-recovery/RESTORE_RUNBOOK.md) and [recovery summary](docs/12-disaster-recovery/FINAL_RECOVERY_SUMMARY.md).
 
 ## Performance and accessibility
 
-The frontend uses local font packages, local image assets, route-level UI chunks and reduced-motion-aware effects. Latest production-preview mobile single runs scored 91 at `/` and 93 at `/catalog`, but LCP was 3.5 s and 3.283 s respectively, above the 2.5 s target. These results are not medians and were collected while the API was unavailable. See the [final validation matrix](docs/09-testing/FINAL_VALIDATION_MATRIX.md).
+The frontend uses local font packages, local image assets, route-level UI chunks and reduced-motion-aware effects. Current six-route Lighthouse acceptance is measured but not met on mobile: catalog, cart, checkout, login and register fail unchanged Performance/LCP budgets; desktop numeric results and mobile home pass. Navigation-only Lighthouse does not measure INP. See the [current release checklist](docs/release/ACCEPTANCE-CHECKLIST.md) and [final validation matrix](docs/09-testing/FINAL_VALIDATION_MATRIX.md).
 
 Accessibility work includes semantic controls, keyboard focus behavior, contrast checks and reduced-motion handling. Automated checks do not constitute WCAG certification.
 
@@ -285,9 +289,9 @@ Accessibility work includes semantic controls, keyboard focus behavior, contrast
 
 ## Release status and next work
 
-The isolated V15 candidate includes persisted profile/address management, wishlist, order notifications, password change/recovery, and guest-cart merge. Testcontainers now passes the complete 87-test Maven suite with zero skips. Evidence still varies by workflow: complete password-recovery browser coverage and Firefox/WebKit cart journeys remain open. Guest checkout is not implemented. The primary runtime remains on V10 and was not migrated.
+The current isolated V31 candidate is web `sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f` / API `sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916`. Backend verification passed 156/156 and frontend regression passed 237/237. The current 306-case browser matrix has 251 passed, 55 skipped and 0 failed; opt-in workflows are tracked separately. Lighthouse budgets fail on five mobile routes. Container Trivy scans show 0 HIGH/0 CRITICAL; final Gitleaks remains pending. Authenticated administrator review, formal recovery objectives, remaining gated workflows, exact-candidate DAST/evidence closure, remote CI and publication remain open or not run. The app is at `http://127.0.0.1:15180/`; the visual dashboard is at `http://127.0.0.1:15182/`.
 
-The latest catalog snapshot contains 304 products across 13 categories. The source manifest now has 304 mapped SKUs (82 licensed representative product-type photos, 29 generated concept photos and 193 generated fictional visualizations). The 2026-12-05 asset audit verified file decoding, responsive variants, duplicate checks and card budgets; complete semantic review remains open. Mobile Lighthouse, the full browser matrix, remaining commerce requirements, formal recovery measurements and remote CI remain release blockers. The authoritative requirement status is the [execution tracker](docs/implementation/MASTER_EXECUTION_TRACKER.md), not the visual README assets.
+The catalog has 300 published demo listings across 12 active categories and a media manifest mapping 304 SKUs. Media remains a mix of licensed representative product-type photos, generated concepts and generated fictional-product visualizations. The ten-entry persisted gallery pilot passed browser image-load, keyboard and lightbox checks; no numeric per-SKU additional-view requirement is defined in the master specification. Current semantic/provenance and live authenticated media administration acceptance is still partial. The authoritative requirement status is the [execution tracker](docs/implementation/MASTER_EXECUTION_TRACKER.md), not this README.
 
 ## Team
 

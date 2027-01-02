@@ -21,7 +21,10 @@ html[data-theme-transition] .site-footer {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html[data-motion='on'] {
+  /* Keep editorial anchor scrolling on the homepage. Account and commerce
+     routes reset scroll position during navigation; smooth root scrolling
+     makes WebKit's target position unstable when a control is scrolled into view. */
+  html[data-motion='on']:has(.store-home) {
     scroll-behavior: smooth;
   }
 }

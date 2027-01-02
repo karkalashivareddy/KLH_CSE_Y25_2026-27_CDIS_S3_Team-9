@@ -12,12 +12,14 @@ interface SweepRoute {
 
 const allViewports = [
   { width: 320, height: 700 },
+  { width: 360, height: 780 },
   { width: 390, height: 844 },
+  { width: 414, height: 896 },
   { width: 768, height: 1024 },
   { width: 1024, height: 768 },
   { width: 1280, height: 720 },
+  { width: 1440, height: 900 },
   { width: 1920, height: 1080 },
-  { width: 2560, height: 1440 },
 ] as const
 
 const defaultViewports = [
@@ -30,7 +32,7 @@ const themes: Array<'dark' | 'light'> = process.env.E2E_FULL_SWEEP === '1' ? ['d
 
 const routes: SweepRoute[] = [
   { name: 'home', path: '/', mock: { role: 'guest' }, waitFor: /Make room for better/ },
-  { name: 'catalog', path: '/catalog', mock: { role: 'guest' }, waitFor: /Explore products/ },
+  { name: 'catalog', path: '/catalog', mock: { role: 'guest', catalogPreloadProduct: true }, waitFor: /Explore products/ },
   { name: 'login', path: '/login', mock: { role: 'guest' }, waitFor: /Sign in/ },
   { name: 'cart-customer', path: '/cart', mock: { role: 'customer', cartEmpty: false }, waitFor: /Cart/ },
   { name: 'orders-customer', path: '/orders', mock: { role: 'customer' }, waitFor: /Your orders/ },
@@ -50,6 +52,9 @@ for (const route of routes) {
         await page.goto(route.path, { waitUntil: 'load' })
         await page.evaluate(() => document.fonts.ready)
         await expect(page.getByRole('heading', { name: route.waitFor }).first()).toBeVisible()
+        if (process.env.E2E_CAPTURE_SCREENSHOTS === '1') {
+          await page.screenshot({ path: testInfo.outputPath('responsive-review.png'), animations: 'disabled' })
+        }
         // The computed-style read below synchronously flushes committed styles.
         // Waiting for two animation frames here can stall for tens of seconds in
         // WebKit mobile under load without improving the accessibility snapshot.

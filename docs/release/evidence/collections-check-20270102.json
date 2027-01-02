@@ -1,0 +1,85 @@
+﻿{
+    "verification":  "public-collections-read-only-diagnostic",
+    "recordedAt":  "2027-01-02T03:21:35+05:30",
+    "endpoint":  "http://127.0.0.1:15180/api/v1/collections",
+    "command":  "node .\\collections-check.mjs",
+    "candidate":  {
+                      "webImage":  "sha256:8dd509fe873535b039d5721277fda5761c98453f7f37aa77dd30fa27ed620ca3",
+                      "apiImage":  "sha256:a25c3237ad644a0fcf7c31560dd01c1d850a1d3e89940cafb5b98eb74c4d4c0a"
+                  },
+    "rows":  [
+                 {
+                     "slug":  "workspace-edit",
+                     "count":  25,
+                     "detailRows":  25,
+                     "coverSku":  "CR-01-05-01",
+                     "flags":  [
+
+                               ]
+                 },
+                 {
+                     "slug":  "technology-edit",
+                     "count":  50,
+                     "detailRows":  50,
+                     "coverSku":  "CR-09-02-04",
+                     "flags":  [
+
+                               ]
+                 },
+                 {
+                     "slug":  "audio-experience",
+                     "count":  25,
+                     "detailRows":  25,
+                     "coverSku":  "CR-03-05-05",
+                     "flags":  [
+
+                               ]
+                 },
+                 {
+                     "slug":  "travel-essentials",
+                     "count":  25,
+                     "detailRows":  25,
+                     "coverSku":  "CR-04-01-03",
+                     "flags":  [
+
+                               ]
+                 },
+                 {
+                     "slug":  "everyday-carry",
+                     "count":  25,
+                     "detailRows":  25,
+                     "coverSku":  "CR-06-03-03",
+                     "flags":  [
+
+                               ]
+                 },
+                 {
+                     "slug":  "home-and-living",
+                     "count":  50,
+                     "detailRows":  50,
+                     "coverSku":  "CR-05-02-01",
+                     "flags":  [
+
+                               ]
+                 },
+                 {
+                     "slug":  "creative-studio",
+                     "count":  50,
+                     "detailRows":  50,
+                     "coverSku":  "CR-07-01-01",
+                     "flags":  [
+
+                               ]
+                 },
+                 {
+                     "slug":  "wellbeing-edit",
+                     "count":  25,
+                     "detailRows":  25,
+                     "coverSku":  "CR-11-04-02",
+                     "flags":  [
+
+                               ]
+                 }
+             ],
+    "result":  "PASS"
+}

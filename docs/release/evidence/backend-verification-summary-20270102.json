@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "kind": "sanitized-backend-verification-summary",
+  "verifiedAtUtc": "2027-01-01T23:19:48Z",
+  "candidate": {
+    "sourceCommit": "ff6530987c4e01c7ba2e9f3addd34248b548a2d7",
+    "repositorySourceFingerprintAtTestTime": "d0f74070aa0120953c78461d33b4b23214a7f302957db6693784e074bafd4838",
+    "apiImage": "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+  },
+  "sourceScope": {
+    "testTarget": "apps/api source with disposable Testcontainers databases",
+    "apiSourceChangedAfterTest": false,
+    "laterFrontendOnlyChanges": true
+  },
+  "tool": {
+    "runner": "Maven Wrapper",
+    "distribution": "Apache Maven 3.9.11",
+    "java": "OpenJDK Temurin 21.0.13.1 LTS"
+  },
+  "command": "mvnw.cmd -B -ntp -DrunIntegrationTests=true verify",
+  "result": {
+    "status": "PASS",
+    "maven": "BUILD SUCCESS",
+    "tests": 156,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "integrationTests": true,
+    "v31MigrationsExercised": true,
+    "databaseIsolation": "Disposable Testcontainers databases"
+  },
+  "teardownNote": "Surefire emitted a 30-second self-fork shutdown timeout after the test JVM exited; Maven force-killed the exited test JVM. This is recorded as a teardown infrastructure note, not a test failure.",
+  "scopeNote": "Sanitized test summary only. Raw Maven logs and machine-specific output are omitted. This result does not replace live candidate workflow, browser, security, recovery, or release acceptance."
+}

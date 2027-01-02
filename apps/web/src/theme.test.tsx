@@ -59,6 +59,19 @@ describe('theme and motion provider', () => {
     expect(screen.getByTestId('allowed')).toHaveTextContent('yes')
   })
 
+  it('does not rerender consumers when delayed settings already match the defaults', async () => {
+    const renderSpy = vi.fn()
+    function RenderCounter() {
+      renderSpy()
+      return <span>Storefront</span>
+    }
+
+    render(<ThemeProvider><RenderCounter /></ThemeProvider>)
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-theme', 'dark'))
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-motion', 'on'))
+    expect(renderSpy).toHaveBeenCalledTimes(1)
+  })
+
   it('cycles dark, light and system while persisting the setting', async () => {
     renderProbe()
     await waitFor(() => expect(document.documentElement).toHaveAttribute('data-theme', 'dark'))

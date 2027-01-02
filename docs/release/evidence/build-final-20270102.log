@@ -1,0 +1,2 @@
+Command: npm.cmd run build
+Observed result: exit 0; Vite built 2,180 modules in 9.66 seconds; bundle check 107,434/184,320 initial route JS gzip bytes passed.

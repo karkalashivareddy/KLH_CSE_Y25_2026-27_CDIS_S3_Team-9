@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "scanner": {
+    "name": "Gitleaks",
+    "version": "8.30.1",
+    "image": "ghcr.io/gitleaks/gitleaks:v8.30.1",
+    "imageDigest": "sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f"
+  },
+  "runs": [
+    {
+      "mode": "dir",
+      "scope": "Current working tree mounted read-only; repository root (.)",
+      "startedAtUtc": "2027-01-01T20:18:58.655022666Z",
+      "finishedAtUtc": "2027-01-01T20:28:21.056158171Z",
+      "exitCode": 0,
+      "findingCount": 0
+    },
+    {
+      "mode": "git",
+      "arguments": ["--redact", "--verbose", "--log-opts=--all"],
+      "scope": "All refs available in the local Git repository",
+      "startedAtUtc": "2027-01-01T20:39:41.974908711Z",
+      "finishedAtUtc": "2027-01-01T20:45:52.759819387Z",
+      "exitCode": 0,
+      "findingCount": 0
+    }
+  ],
+  "candidateApplicability": {
+    "status": "rescan-required-at-final-freeze",
+    "reason": "Release documentation and evidence files changed after these scans. Rerun both modes against the frozen candidate before closing the final secret-scan gate."
+  }
+}

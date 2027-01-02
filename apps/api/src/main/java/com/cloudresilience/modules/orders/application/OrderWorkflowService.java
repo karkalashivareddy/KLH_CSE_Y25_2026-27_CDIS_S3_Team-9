@@ -65,6 +65,16 @@ public class OrderWorkflowService {
         metrics.recordOrderTransition(target.name());
     }
 
+    @Transactional
+    public void recordShipmentException(UUID adminId, UUID orderId, String reason) {
+        LockedOrder order = lockOrder(null, orderId);
+        if (order.status() != OrderStatus.SHIPPED)
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "A delivery exception can only be recorded for a shipped order.");
+        var payload = OrderEventPayloads.transition(order.id(), order.customerId(), order.orderNumber(),
+                order.status(), order.paymentStatus(), order.currency(), order.itemCount(), reason);
+        outbox.append(com.cloudresilience.modules.events.domain.EventType.SHIPMENT_EXCEPTION, order.id(), payload, order.id(), null);
+    }
+
     private void cancel(LockedOrder order, UUID actorId, String reason) {
         if (reason == null || reason.isBlank()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cancellation reason is required");
         if (reason.length() > 500) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cancellation reason is too long");

@@ -11,6 +11,7 @@ public enum EventType {
     ORDER_PROCESSING_STARTED("OrderProcessingStarted", "order.processing.started"),
     ORDER_SHIPPED("OrderShipped", "order.shipped"),
     ORDER_DELIVERED("OrderDelivered", "order.delivered"),
+    SHIPMENT_EXCEPTION("ShipmentException", "shipment.exception"),
     ORDER_RETURN_UPDATED("OrderReturnUpdated", "order.return.updated");
 
     public static final int CURRENT_VERSION = 1;

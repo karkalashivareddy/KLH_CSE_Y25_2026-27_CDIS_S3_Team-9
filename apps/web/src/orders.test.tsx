@@ -5,7 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import type { Cart, Order } from './api'
 import { AuthContext } from './auth-context'
 import { CartProvider } from './cart'
-import { AdminOrdersPage, GuestOrderAccessPage, OrderDetailPage, OrderHistoryPage } from './orders'
+import { AdminOrderDetailPage, AdminOrdersPage, GuestOrderAccessPage, OrderDetailPage, OrderHistoryPage } from './orders'
 import { CheckoutPage } from './checkout'
 
 const order: Order = {
@@ -83,6 +83,35 @@ describe('checkout loading state', () => {
 describe('order detail', () => {
   afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
+  it.each(['SHIPPED', 'DELIVERED'] as const)('shows persisted carrier, tracking number and state for %s orders', async (status) => {
+    const shipment = { id: 'shipment-1', orderId: order.id, carrierCode: 'CLOUDRESILIENCE-SIM', trackingNumber: 'CRS-ABCD12345678', state: 'IN_TRANSIT', createdAt: order.createdAt, events: [] }
+    const fetchMock = vi.fn(async (input: unknown) => {
+      const url = String(input)
+      if (url.endsWith(`/orders/${order.id}/tracking`)) return json(shipment)
+      if (url.endsWith(`/orders/${order.id}`)) return json({ ...order, status })
+      return json({})
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    renderRoute('/orders/:id', [`/orders/${order.id}`], <OrderDetailPage />, customer)
+
+    await screen.findByText('CRS-ABCD12345678')
+    const tracking = screen.getByRole('region', { name: 'Shipment tracking' })
+    expect(tracking).toHaveTextContent('CRS-ABCD12345678')
+    expect(tracking).toHaveTextContent('CLOUDRESILIENCE-SIM')
+    expect(tracking).toHaveTextContent('in transit')
+    expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith(`/orders/${order.id}/tracking`))).toBe(true)
+  })
+
+  it('does not claim shipment tracking for an order that has not shipped', async () => {
+    const fetchMock = vi.fn(async (input: unknown) => String(input).endsWith(`/orders/${order.id}`) ? json({ ...order, status: 'PROCESSING' }) : json({}))
+    vi.stubGlobal('fetch', fetchMock)
+    renderRoute('/orders/:id', [`/orders/${order.id}`], <OrderDetailPage />, customer)
+
+    expect(await screen.findByRole('heading', { name: 'Order details' })).toBeVisible()
+    expect(screen.queryByRole('region', { name: 'Shipment tracking' })).not.toBeInTheDocument()
+    expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith(`/orders/${order.id}/tracking`))).toBe(false)
+  })
+
   it('shows real payment status and confirms cancellation with a required reason', async () => {
     let currentOrder: Order = order
     const cancellations: unknown[] = []
@@ -104,6 +133,9 @@ describe('order detail', () => {
     expect(await screen.findByRole('heading', { name: 'Order details' })).toBeTruthy()
     expect(screen.getByText('Payment succeeded', { exact: true })).toBeTruthy()
     expect(screen.getByText('Delivery method was not recorded for this historical order.')).toBeTruthy()
+    const discountRow = screen.getByText('Discount').closest('div')
+    expect(discountRow).toHaveTextContent('$0.00')
+    expect(discountRow).not.toHaveTextContent('−')
 
     fireEvent.click(screen.getByRole('button', { name: 'Cancel order' }))
     const dialog = screen.getByRole('dialog', { name: 'Confirm order cancellation' })
@@ -319,5 +351,31 @@ describe('admin order management', () => {
     fireEvent.change(within(dialog).getByLabelText('Cancellation reason'), { target: { value: 'Duplicate order' } })
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel order' }))
     await waitFor(() => expect(transitions).toEqual([{ status: 'CANCELLED', reason: 'Duplicate order' }]))
+  })
+
+  it('records picking and packing through the persisted fulfillment API', async () => {
+    const requests: Array<{ url: string; body?: string }> = []
+    const processing = { ...order, status: 'PROCESSING' as const }
+    const allocated = { id: 'ship-1', orderId: order.id, carrierCode: 'CLOUDRESILIENCE-SIM', trackingNumber: 'CRS-ABCD12345678', state: 'ALLOCATED', createdAt: order.createdAt, events: [] }
+    const picked = { ...allocated, state: 'PICKED', events: [{ id: 'event-1', eventKey: 'event-key', state: 'PICKED', description: 'Items picked.', location: 'Warehouse', occurredAt: order.createdAt }] }
+    vi.stubGlobal('fetch', vi.fn(async (input: unknown, init?: RequestInit) => {
+      const url = String(input)
+      requests.push({ url, body: init?.body ? String(init.body) : undefined })
+      if (url.includes('/auth/csrf')) return json({ headerName: 'X-XSRF-TOKEN', token: 'csrf-token' })
+      if (url.endsWith(`/admin/orders/${order.id}/fulfillment`) && init?.method === 'POST') return json(allocated, 201)
+      if (url.endsWith(`/admin/orders/${order.id}/fulfillment`) && !init?.method) return json({}, 404)
+      if (url.endsWith(`/admin/orders/${order.id}/fulfillment/events`)) return json(picked)
+      if (url.endsWith(`/admin/orders/${order.id}`)) return json(processing)
+      return json({})
+    }))
+    render(<AuthContext.Provider value={auth(admin)}><MemoryRouter initialEntries={[`/admin/orders/${order.id}`]}>
+      <Routes><Route path="/admin/orders/:id" element={<AdminOrderDetailPage />} /></Routes>
+    </MemoryRouter></AuthContext.Provider>)
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Start picking and packing' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Record picked' }))
+    expect(await screen.findByText('CRS-ABCD12345678')).toBeTruthy()
+    expect(requests.some((request) => request.url.endsWith(`/admin/orders/${order.id}/fulfillment/events`) && JSON.parse(request.body ?? '{}').state === 'PICKED')).toBe(true)
+    expect(within(screen.getByRole('list', { name: 'Persisted carrier events' })).getByRole('listitem')).toHaveTextContent('Items picked.')
   })
 })

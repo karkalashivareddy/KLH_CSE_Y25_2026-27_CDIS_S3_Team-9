@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test'
 
 test('release candidate shows only persisted published reviews and gates writing by delivered purchase', async ({ page, request }) => {
-  test.skip(process.env.E2E_REVIEWS !== '1', 'Requires the isolated V23 full-catalog release-candidate API.')
-
   const catalogResponse = await request.get('/api/v1/products?page=0&size=1')
   expect(catalogResponse.ok()).toBeTruthy()
   const catalog = await catalogResponse.json() as { content: Array<{ id: string; sku: string; name: string }> }

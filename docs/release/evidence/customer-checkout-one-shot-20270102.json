@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "kind": "isolated-synthetic-customer-checkout-one-shot",
+  "date": "2027-01-02",
+  "candidate": {
+    "applicationUrl": "http://127.0.0.1:15180/",
+    "webImageDigest": "sha256:0efd54aab5d6a6917390ec2ec9f6dd96b075d69bf293d7ac643101e28b746559",
+    "apiImageDigest": "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+  },
+  "execution": {
+    "test": "apps/web/e2e/shopper.spec.ts — customer can add a seeded product and complete simulated checkout",
+    "project": "chromium-desktop",
+    "workers": 1,
+    "retries": 0,
+    "mutatingTestCasesSelected": 1,
+    "result": "passed",
+    "passed": 1,
+    "skipped": 0,
+    "failed": 0,
+    "credentials": "One randomized synthetic customer was registered and authenticated in memory; no credentials or customer email are recorded here."
+  },
+  "preflight": {
+    "orders": 95,
+    "payments": 95,
+    "notifications": 76,
+    "product": {
+      "sku": "CR-11-05-02",
+      "id": "fdb4d79a-d985-54d1-ae1a-ed15125115b5",
+      "status": "ACTIVE",
+      "onHand": 18,
+      "reserved": 2,
+      "available": 16
+    },
+    "recentMatchingSyntheticOrders": 0
+  },
+  "postRunReconciliation": {
+    "orders": 96,
+    "payments": 96,
+    "notifications": 77,
+    "newOrder": {
+      "id": "49706f11-cd87-4948-916b-f18e1c973cc5",
+      "orderNumber": "CR-C344E8A440F03EA2A28491A0",
+      "status": "CONFIRMED",
+      "paymentStatus": "SUCCEEDED",
+      "currency": "INR",
+      "subtotal": 1299.0,
+      "discount": 0.0,
+      "tax": 0.0,
+      "shipping": 0.0,
+      "total": 1299.0,
+      "shippingAddressLine1": "17 Sample Road",
+      "item": {
+        "sku": "CR-11-05-02",
+        "name": "Active Recovery ball set",
+        "quantity": 1,
+        "unitPrice": 1299.0,
+        "lineTotal": 1299.0
+      }
+    },
+    "payment": {
+      "provider": "SIMULATED",
+      "status": "SUCCEEDED",
+      "amount": 1299.0,
+      "currency": "INR",
+      "exactlyOneForOrder": true
+    },
+    "invoice": {
+      "downloadCompleted": true,
+      "filename": "invoice-CR-C344E8A440F03EA2A28491A0.html",
+      "assertionsPassed": [
+        "invoice reference and order number",
+        "status and currency",
+        "simulated-payment and not-a-tax-invoice disclosure",
+        "original shipping snapshot after saved-address edit",
+        "subtotal, discount, tax, shipping and total",
+        "item SKU, name, quantity, unit price and line total"
+      ],
+      "retainedInvoiceArtifact": false
+    },
+    "inventory": {
+      "reservation": "RESERVED",
+      "reservationQuantity": 1,
+      "movement": "ORDER_RESERVATION",
+      "movementCount": 1,
+      "onHand": 18,
+      "reserved": 3,
+      "available": 15
+    },
+    "notification": {
+      "eventType": "OrderPlaced",
+      "countForOrder": 1,
+      "read": true
+    }
+  },
+  "notes": [
+    "The final candidate image digests were rechecked immediately before execution.",
+    "Checkout was run once with other checkout, recovery and account-provisioning opt-in gates disabled.",
+    "No retry was performed. The test passed, and one matching synthetic customer order, payment, inventory reservation and order notification were reconciled from the isolated database.",
+    "The order reservation remains RESERVED while the order is CONFIRMED; available stock fell by one while on-hand quantity remained unchanged, consistent with the persisted reservation lifecycle.",
+    "The passing Playwright test downloaded and inspected the invoice, but Playwright did not retain the per-test invoice file after success. Invoice assertions and persisted order/payment snapshots are recorded above."
+  ]
+}

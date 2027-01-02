@@ -1,11 +1,30 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { installMockApi } from './fixtures/mockApp'
 
 const password = 'E2E-only-Strong-Passphrase-2026!'
 const live = process.env.E2E_CHECKOUT === '1'
-const liveProductId = process.env.E2E_PRODUCT_ID ?? '60000000-0000-4000-8000-000000000003'
-const fixtureName = live ? (process.env.E2E_PRODUCT_NAME ?? 'E2E Fixture Product') : 'Resilience Starter Kit'
+let liveProductId = process.env.E2E_PRODUCT_ID ?? ''
+let fixtureName = live ? (process.env.E2E_PRODUCT_NAME ?? '') : 'Resilience Starter Kit'
+
+async function resolveLiveProduct(page: Page) {
+  if (!liveProductId) {
+    const listing = await page.request.get('/api/v1/products?page=0&size=50&sort=name&direction=asc')
+    expect(listing.ok(), 'The isolated API must provide a live catalog fixture').toBeTruthy()
+    const payload = await listing.json() as { content?: Array<{ id: string; name: string; status: string; available_quantity: number }> }
+    const product = payload.content?.find(item => item.status === 'ACTIVE' && item.available_quantity > 0)
+    expect(product, 'The isolated catalog must contain an active, stocked product').toBeTruthy()
+    liveProductId = product!.id
+    fixtureName = process.env.E2E_PRODUCT_NAME ?? product!.name
+  }
+
+  const response = await page.request.get(`/api/v1/products/${liveProductId}`)
+  expect(response.ok(), `Isolated product ${liveProductId} must be available`).toBeTruthy()
+  const product = await response.json() as { id: string; name: string; status: string; available_quantity: number }
+  expect(product).toMatchObject({ id: liveProductId, name: fixtureName || product.name, status: 'ACTIVE' })
+  expect(product.available_quantity, `Isolated product ${liveProductId} must be stocked`).toBeGreaterThan(0)
+  if (!fixtureName) fixtureName = product.name
+}
 
 async function registerAndSignIn(page: Page) {
   if (process.env.E2E_DIAGNOSTICS === '1') {
@@ -16,10 +35,7 @@ async function registerAndSignIn(page: Page) {
   }
   const email = `e2e-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.test`
   if (live) {
-    const response = await page.request.get(`/api/v1/products/${liveProductId}`)
-    expect(response.ok()).toBeTruthy()
-    const result = await response.json()
-    expect(result).toMatchObject({ id: liveProductId, name: fixtureName, status: 'ACTIVE' })
+    await resolveLiveProduct(page)
   } else {
     await installMockApi(page, { cartEmpty: true })
   }
@@ -43,6 +59,32 @@ async function registerAndSignIn(page: Page) {
 
 async function navigateToCart(page: Page) {
   await page.getByRole('link', { name: /Shopping bag, .* items/ }).click()
+}
+
+async function revealForPointer(page: Page, locator: Locator) {
+  await locator.evaluate(element => {
+    const rect = element.getBoundingClientRect()
+    const top = rect.top + (document.scrollingElement?.scrollTop ?? window.scrollY)
+    window.scrollTo({ top: Math.max(0, top - window.innerHeight / 2), behavior: 'instant' })
+  })
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    const position = await locator.evaluate(element => {
+      const rect = element.getBoundingClientRect()
+      return { top: rect.top, bottom: rect.bottom, height: innerHeight, width: innerWidth }
+    })
+    if (position.top >= 0 && position.bottom <= position.height) break
+    if (position.width <= 700) {
+      await locator.evaluate(element => {
+        const rect = element.getBoundingClientRect()
+        const root = document.scrollingElement
+        if (!root) return
+        root.scrollTo({ top: Math.max(0, root.scrollTop + rect.top - root.clientHeight / 2), behavior: 'instant' })
+      })
+    } else {
+      await page.mouse.wheel(0, position.top - position.height / 2)
+    }
+  }
+  await expect(locator).toBeInViewport()
 }
 
 test('customer can register, authenticate, browse the catalog, and inspect their cart', async ({ page }) => {
@@ -72,6 +114,7 @@ test('an empty cart does not download the SKU media library', async ({ page }) =
 test('a guest bag survives a reload and merges at sign-in', async ({ page }) => {
   test.skip(!live, 'Requires the isolated guest-cart and PostgreSQL runtime.')
 
+  await resolveLiveProduct(page)
   await page.goto(`/products/${liveProductId}`)
   await page.getByRole('spinbutton', { name: 'Quantity' }).fill('2')
   await page.getByRole('button', { name: 'Add to bag' }).click()
@@ -84,6 +127,15 @@ test('a guest bag survives a reload and merges at sign-in', async ({ page }) => 
   await navigateToCart(page)
   await expect(page.getByRole('spinbutton', { name: new RegExp(`Quantity for ${fixtureName}`) })).toHaveValue('2')
   await expect(page.getByRole('link', { name: 'Continue to checkout' })).toBeVisible()
+})
+
+test('guest bag fixture resolves to an active product page before cart changes', async ({ page }) => {
+  test.skip(!live, 'Requires the isolated guest-cart and PostgreSQL runtime.')
+
+  await resolveLiveProduct(page)
+  await page.goto(`/products/${liveProductId}`)
+  await expect(page.getByRole('heading', { name: fixtureName, exact: true })).toBeVisible()
+  await expect(page.getByRole('spinbutton', { name: 'Quantity' })).toBeVisible()
 })
 
 test('guest can place an isolated simulated order and reopen it with the private access code', async ({ page }) => {
@@ -124,7 +176,7 @@ test('guest can place an isolated simulated order and reopen it with the private
   await expect(page.getByTestId('guest-order-number')).toHaveText(orderNumber!)
 })
 
-test('customer can add a seeded product and complete simulated checkout', async ({ page }) => {
+test('customer can add a seeded product and complete simulated checkout', async ({ page }, testInfo) => {
   test.skip(process.env.E2E_CHECKOUT !== '1', 'Set E2E_CHECKOUT=1 only in a disposable local Compose environment with an active, stocked product.')
 
   await registerAndSignIn(page)
@@ -147,15 +199,21 @@ test('customer can add a seeded product and complete simulated checkout', async 
   await page.goto('/catalog')
   await expect(page.getByRole('heading', { name: 'Explore products' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Explore products' })).toBeVisible()
-  await page.getByRole('button', { name: `Add to wishlist: ${fixtureName}` }).click()
+  const wishlistButton = page.getByRole('button', { name: `Add to wishlist: ${fixtureName}` })
+  await revealForPointer(page, wishlistButton)
+  await wishlistButton.click()
   await expect(page.getByRole('button', { name: `Remove from wishlist: ${fixtureName}` })).toHaveAttribute('aria-pressed', 'true')
   await page.goto('/account/wishlist')
   await expect(page.getByRole('link', { name: fixtureName, exact: true })).toBeVisible()
   await page.goto('/catalog')
-  const addButton = page.getByRole('button', { name: 'Add to cart' }).first()
+  const productLink = page.getByRole('link', { name: fixtureName, exact: true })
+  await revealForPointer(page, productLink)
+  await productLink.click()
+  await expect(page.getByRole('heading', { name: fixtureName, exact: true })).toBeVisible()
+  const addButton = page.getByRole('button', { name: 'Add to cart' })
   await expect(addButton, 'Checkout requires at least one active, stocked catalog product').toBeVisible()
   await addButton.click()
-  await expect(page.getByText('Added to cart.')).toBeVisible()
+  await expect(page.getByText('Added to your cart.')).toBeVisible()
   await navigateToCart(page)
   await page.getByRole('link', { name: 'Continue to checkout' }).click()
   await expect(page.getByRole('heading', { name: 'Review and place order' })).toBeVisible()
@@ -176,23 +234,87 @@ test('customer can add a seeded product and complete simulated checkout', async 
   await page.goto(orderUrl)
   await expect(page.getByText('17 Sample Road', { exact: false })).toBeVisible()
   await expect(page.getByText('63 New Address Road', { exact: false })).toHaveCount(0)
+  const orderId = new URL(orderUrl).pathname.split('/').at(-1)!
+  const persistedOrderResponse = await page.request.get(`/api/v1/orders/${orderId}`)
+  expect(persistedOrderResponse.ok()).toBeTruthy()
+  const persistedOrder = await persistedOrderResponse.json() as {
+    orderNumber: string; currency: string; status: string; subtotal: number; discountAmount: number
+    taxAmount: number; shippingAmount: number; totalAmount: number
+    shippingAddress: { line1: string } | null
+    items: Array<{ sku: string; productName: string; quantity: number; unitPrice: number; lineTotal: number }>
+  }
+  expect(persistedOrder.shippingAddress?.line1).toBe('17 Sample Road')
+  expect(persistedOrder.items.length).toBeGreaterThan(0)
+  const invoiceDownloadEvent = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Download demo invoice' }).click()
+  const invoiceDownload = await invoiceDownloadEvent
+  const safeOrderNumber = persistedOrder.orderNumber.replace(/[^a-z\d-]/gi, '-')
+  expect(invoiceDownload.suggestedFilename()).toBe(`invoice-${safeOrderNumber}.html`)
+  const invoicePath = testInfo.outputPath(invoiceDownload.suggestedFilename())
+  await invoiceDownload.saveAs(invoicePath)
+  const invoice = await readFile(invoicePath, 'utf8')
+  const formatInvoiceMoney = (value: number) => new Intl.NumberFormat(
+    persistedOrder.currency === 'INR' ? 'en-IN' : 'en-US',
+    { style: 'currency', currency: persistedOrder.currency, minimumFractionDigits: 2, maximumFractionDigits: 2 },
+  ).format(Number(value) || 0)
+  expect(invoice).toContain(`Invoice reference INV-${persistedOrder.orderNumber}`)
+  expect(invoice).toContain(`Order ${persistedOrder.orderNumber}`)
+  expect(invoice).toContain(`Status: ${persistedOrder.status}`)
+  expect(invoice).toContain('Payment is simulated. This document is not a tax invoice.')
+  expect(invoice).toContain(`>${persistedOrder.currency}</div>`)
+  expect(invoice).toContain('17 Sample Road')
+  expect(invoice).not.toContain('63 New Address Road')
+  expect(invoice).toContain(formatInvoiceMoney(persistedOrder.subtotal))
+  expect(invoice).toContain(formatInvoiceMoney(persistedOrder.discountAmount))
+  expect(invoice).toContain(formatInvoiceMoney(persistedOrder.taxAmount))
+  expect(invoice).toContain(formatInvoiceMoney(persistedOrder.shippingAmount))
+  expect(invoice).toContain(formatInvoiceMoney(persistedOrder.totalAmount))
+  for (const item of persistedOrder.items) {
+    expect(invoice).toContain(item.sku)
+    expect(invoice).toContain(item.productName)
+    expect(invoice).toContain(`<td>${item.quantity}</td>`)
+    expect(invoice).toContain(formatInvoiceMoney(item.unitPrice))
+    expect(invoice).toContain(formatInvoiceMoney(item.lineTotal))
+  }
   const pendingDownload = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Download demo order summary' }).click()
   const download = await pendingDownload
   expect(download.suggestedFilename()).toMatch(/^order-[a-z0-9-]+\.txt$/i)
-  const downloadedPath = await download.path()
-  expect(downloadedPath).not.toBeNull()
-  const summary = await readFile(downloadedPath!, 'utf8')
+  const downloadedPath = testInfo.outputPath(download.suggestedFilename())
+  await download.saveAs(downloadedPath)
+  const summary = await readFile(downloadedPath, 'utf8')
   expect(summary).toContain('Payment is simulated.')
   expect(summary).toContain('Currency INR')
   expect(summary).toContain('17 Sample Road')
   expect(summary).not.toContain('63 New Address Road')
-  const orderId = new URL(orderUrl).pathname.split('/').at(-1)!
+  // Order notification projection is asynchronous (outbox -> RabbitMQ -> DB).
+  // Wait for the persisted notification for this order before opening the page;
+  // otherwise the page's one initial fetch can legitimately render the empty state.
+  await expect.poll(async () => {
+    const response = await page.request.get('/api/v1/notifications?page=0&size=50')
+    if (!response.ok()) return false
+    const payload = await response.json() as { content?: Array<{ orderId?: string }> }
+    return payload.content?.some((item) => item.orderId === orderId) ?? false
+  }, {
+    message: `notification for order ${orderId} is persisted`,
+    timeout: 20_000,
+    intervals: [250, 500, 1_000],
+  }).toBe(true)
+
   await page.goto('/account/notifications')
-  await expect(page.getByRole('link', { name: 'View order' }).filter({ visible: true }).first()).toHaveAttribute('href', `/orders/${orderId}`)
-  const notification = page.locator('article.account-notification.is-unread').first()
+  const notification = page.locator('article.account-notification').filter({
+    has: page.getByRole('link', { name: 'View order', exact: true }).and(page.locator(`a[href="/orders/${orderId}"]`)),
+  })
+  await expect(notification).toHaveCount(1)
+  await expect(notification).toHaveClass(/is-unread/)
+  const readResponse = page.waitForResponse((response) =>
+    response.request().method() === 'POST' &&
+    /\/api\/v1\/notifications\/[^/]+\/read$/.test(new URL(response.url()).pathname) &&
+    response.status() === 204,
+  )
   await notification.getByRole('button', { name: 'Mark read' }).click()
-  await expect(page.locator('article.account-notification.is-read').first()).toBeVisible()
+  await readResponse
+  await expect(notification).toHaveClass(/is-read/)
 })
 
 test('customer can quote and redeem the server-owned AURORA10 demo promotion', async ({ page }) => {
@@ -229,7 +351,11 @@ test('checkout rejects a cart quantity that exceeds currently available stock', 
 
   await registerAndSignIn(page)
   await page.goto('/catalog')
-  await page.getByRole('button', { name: 'Add to cart' }).first().click()
+  const productLink = page.getByRole('link', { name: fixtureName, exact: true })
+  await revealForPointer(page, productLink)
+  await productLink.click()
+  await expect(page.getByRole('heading', { name: fixtureName, exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Add to cart' }).click()
   await navigateToCart(page)
   const quantity = page.getByRole('spinbutton', { name: /Quantity for/ })
   await quantity.fill('999')

@@ -71,6 +71,6 @@ export function AccountReviewsPage() {
         </form> : <Button variant="secondary" onClick={() => { setError(''); setEditing(review) }}>Edit review</Button>}
       </article>)}
     </section>}
-    {!loading && data && data.totalPages > 1 && <nav className="rc-review-pagination" aria-label="Your review pages"><Button variant="secondary" disabled={page <= 0} onClick={() => { setLoading(true); setPage((value) => Math.max(0, value - 1)) }}>Previous</Button><span>Page {page + 1} of {data.totalPages}</span><Button variant="secondary" disabled={page + 1 >= data.totalPages} onClick={() => { setLoading(true); setPage((value) => value + 1) }}>Next</Button></nav>}
+    {!loading && data && data.totalPages > 1 && <nav className="rc-review-pagination" aria-label="Your review pages"><Button variant="secondary" disabled={page <= 0} onClick={() => { setLoading(true); setPage((value) => Math.max(0, value - 1)) }}>Previous</Button><span aria-current="page">Page {page + 1} of {data.totalPages}</span><Button variant="secondary" disabled={page + 1 >= data.totalPages} onClick={() => { setLoading(true); setPage((value) => value + 1) }}>Next</Button></nav>}
   </main>
 }

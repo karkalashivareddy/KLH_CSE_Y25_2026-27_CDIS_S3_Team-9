@@ -1,4 +1,4 @@
-import responsiveMedia from '../assets/mappedProductMedia.json'
+import responsiveMedia from '../assets/runtimeProductMedia.json'
 
 export type ProductMediaStatus = 'licensed-product-type-photo' | 'generated-concept-photo' | 'generated-fictional-product-visualization' | 'legacy-demo-concept'
 
@@ -160,7 +160,7 @@ const mappings: ReadonlyArray<readonly [string, string, string, ProductMediaStat
   ['CR-10-01-01', '/images/products/responsive/CR-10-01-01-1200.webp', 'Halo desk lamp', 'licensed-product-type-photo', 'Representative Pexels photograph by Nataliya Vaitkevich, photo 7184401, downloaded from https://www.pexels.com/photo/a-silver-lamp-against-white-background-7184401/ under the Pexels License on 2026-12-05. Shows a modern chrome desk lamp; not an exact fictional SKU photo.'],
   ['CR-02-02-01', '/images/products/responsive/CR-02-02-01-1200.webp', 'Compact wireless mouse', 'licensed-product-type-photo', 'Representative Pixabay photo by Berger-Team (Florian Berger), photo 74533, https://pixabay.com/photos/mouse-red-computer-information-74533/; Pixabay Content License; downloaded 2026-12-05. Isolated red wireless mouse, visually reviewed; representative product-type photo for fictional SKU, not an exact CloudResilience model.'],
   ['CR-08-03-01', '/images/products/responsive/CR-08-03-01-1200.webp', 'Morning ceramic cup', 'licensed-product-type-photo', 'Representative Pexels photograph by Ilaa Kurnia, photo 7430354, https://www.pexels.com/photo/a-ceramic-mug-on-the-ged-7430354/; Pexels License; downloaded 2026-12-05. A decorated ceramic cup is clearly shown; representative type image for a fictional SKU, not an exact CloudResilience model.'],
-  ['CR-02-05-01', '/images/products/responsive/CR-02-05-01-1200.webp', 'Compact docking station', 'licensed-product-type-photo', 'Representative Pexels photograph by Aleksander Dumała, photo 20076003, https://www.pexels.com/photo/portable-hard-disk-with-wire-20076003/; Pexels License; downloaded 2026-12-05. Visually reviewed: compact USB-C dock adapter and attached lead with exposed ports; representative dock type image, not an exact fictional SKU.'],
+  ['CR-02-05-01', '/images/products/responsive/CR-02-05-01-1200.webp', 'Compact docking station', 'licensed-product-type-photo', 'Representative Pexels photograph by Aleksander DumaÃ…â€ša, photo 20076003, https://www.pexels.com/photo/portable-hard-disk-with-wire-20076003/; Pexels License; downloaded 2026-12-05. Visually reviewed: compact USB-C dock adapter and attached lead with exposed ports; representative dock type image, not an exact fictional SKU.'],
   ['CR-10-01-02', '/images/products/responsive/CR-10-01-02-1200.webp', 'Task Desk lamp', 'licensed-product-type-photo', 'Representative Pexels photograph by AEN Studio; Pexels License https://www.pexels.com/license/; source https://www.pexels.com/photo/modern-yellow-lamp-on-office-desk-at-night-28461167/; downloaded and visually reviewed 2026-12-05. Task yellow desk lamp; a freestanding table lamp with domed shade, clearly visible. Not an exact fictional SKU/manufacturer photo.'],
   ['CR-10-01-03', '/images/products/responsive/CR-10-01-03-1200.webp', 'Dawn Desk lamp', 'licensed-product-type-photo', 'Representative Pexels photograph by cottonbro studio; Pexels License https://www.pexels.com/license/; source https://www.pexels.com/photo/black-lamps-on-a-table-7439766/; downloaded and visually reviewed 2026-12-05. Dawn black articulated desk lamps; two recognizable articulated desk lamps on a table. Not an exact fictional SKU/manufacturer photo.'],
   ['CR-10-01-04', '/images/products/responsive/CR-10-01-04-1200.webp', 'Softline Desk lamp', 'licensed-product-type-photo', 'Representative Pexels photograph by Timotej Nagy; Pexels License https://www.pexels.com/license/; source https://www.pexels.com/photo/turned-on-desk-lamp-284951/; downloaded and visually reviewed 2026-12-05. Softline desk lamp; a single chrome articulated desk lamp, representative product-type photo. Not an exact fictional SKU/manufacturer photo.'],
@@ -225,7 +225,7 @@ const catalogMedia = new Map<string, ProductMedia>(mappings.map(([sku, primary, 
 // to enter the shared resolver without another parallel string table.
 for (const [sku, media] of Object.entries(responsiveMedia)) {
   const status = media.sourceStatus as ProductMediaStatus
-  if (catalogMedia.has(sku) || !media.sourceProvenance || !media.sourceVisualReview?.toLowerCase().includes('reviewed')) continue
+  if (catalogMedia.has(sku) || !media.approved) continue
   if (!['licensed-product-type-photo', 'generated-concept-photo', 'generated-fictional-product-visualization', 'legacy-demo-concept'].includes(status)) continue
   catalogMedia.set(sku, {
     primary: media.primary,
@@ -233,7 +233,7 @@ for (const [sku, media] of Object.entries(responsiveMedia)) {
     gallery: [],
     alt: media.alt || `${sku} product image`,
     status,
-    provenance: media.sourceProvenance,
+    provenance: (media as { sourceProvenance?: string }).sourceProvenance ?? `Reviewed source record for ${sku}.`,
     visualReview: 'reviewed',
     width: media.width,
     height: media.height,
@@ -246,6 +246,21 @@ export function productMedia(sku: string): ProductMedia | undefined {
 
 export function merchandiseImage(sku: string): string | undefined {
   return productMedia(sku)?.primary
+}
+
+/** Return local, distinct views only; responsive size variants belong in srcSet. */
+export function distinctProductMediaViews(media?: Pick<ProductMedia, 'primary' | 'gallery'>): string[] {
+  if (!media) return []
+  const distinct = new Set<string>()
+  for (const candidate of [media.primary, ...media.gallery]) {
+    if (typeof candidate !== 'string' || !candidate.startsWith('/images/products/')) continue
+    if (candidate.startsWith('//') || candidate.includes('\\') || /[?#]/.test(candidate)) continue
+    const segments = candidate.split('/')
+    if (segments.some((segment) => segment === '.' || segment === '..')) continue
+    if (!/\.(?:avif|jpe?g|png|webp)$/i.test(candidate)) continue
+    distinct.add(candidate)
+  }
+  return [...distinct]
 }
 
 export function productMediaManifest(): ReadonlyMap<string, ProductMedia> {

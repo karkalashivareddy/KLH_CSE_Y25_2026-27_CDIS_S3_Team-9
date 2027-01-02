@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "status": "pilot-assets-integrated-and-live-browser-verified",
+  "classification": "original-generated",
+  "provenance": "Original generated concept views based on the corresponding existing CloudResilience generated fictional-product visualizations. No third-party media license is asserted. These are not manufacturer photographs or verified physical-product images.",
+  "distinctAdditionalViews": 10,
+  "activeProductsCovered": 10,
+  "products": [
+    { "sku": "CR-07-03-01", "name": "Archive Rollerball pen", "category": "Archive", "primary": "/images/products/responsive/CR-07-03-01-1122.webp", "additional": "/images/products/gallery/CR-07-03-01-side.webp", "view": "side", "dimensions": [1254, 1254], "semanticReview": "generated side profile retains bronze barrel and dark green grip; concept visualization" },
+    { "sku": "CR-07-02-01", "name": "Archive Weekly planner", "category": "Archive", "primary": "/images/products/responsive/CR-07-02-01-1122.webp", "additional": "/images/products/gallery/CR-07-02-01-side.webp", "view": "side", "dimensions": [1254, 1254], "semanticReview": "closed green cloth hardcover; concept visualization" },
+    { "sku": "CR-11-04-05", "name": "Balance Bottle carrier", "category": "Balance", "primary": "/images/products/responsive/CR-11-04-05-1122.webp", "additional": "/images/products/gallery/CR-11-04-05-side.webp", "view": "side", "dimensions": [1254, 1254], "semanticReview": "bottle, beige sleeve and green strap retained; concept visualization" },
+    { "sku": "CR-11-05-05", "name": "Balance Recovery ball set", "category": "Balance", "primary": "/images/products/responsive/CR-11-05-05-1122.webp", "additional": "/images/products/gallery/CR-11-05-05-side.webp", "view": "side", "dimensions": [1254, 1254], "semanticReview": "three differently colored and textured balls retained; concept visualization" },
+    { "sku": "CR-11-03-05", "name": "Balance Yoga strap", "category": "Balance", "primary": "/images/products/responsive/CR-11-03-05-1122.webp", "additional": "/images/products/gallery/CR-11-03-05-detail.webp", "view": "detail", "dimensions": [1254, 1254], "semanticReview": "detail of green strap and metal D-ring; concept visualization" },
+    { "sku": "CR-05-02-01", "name": "Calm Catchall tray", "category": "Calm", "primary": "/images/products/responsive/CR-05-02-01-1122.webp", "additional": "/images/products/gallery/CR-05-02-01-side.webp", "view": "side", "dimensions": [1254, 1254], "semanticReview": "oblique angle and pale sage speckled finish; concept visualization" },
+    { "sku": "CR-05-03-01", "name": "Calm Drawer divider set", "category": "Calm", "primary": "/images/products/responsive/CR-05-03-01-1122.webp", "additional": "/images/products/gallery/CR-05-03-01-side.webp", "view": "side", "dimensions": [1254, 1254], "semanticReview": "light wood dividers, olive panels and brass knobs retained; concept visualization" },
+    { "sku": "CR-05-04-01", "name": "Calm Shelf organizer", "category": "Calm", "primary": "/images/products/responsive/CR-05-04-01-1122.webp", "additional": "/images/products/gallery/CR-05-04-01-side.webp", "view": "side", "dimensions": [1254, 1254], "semanticReview": "two-tier light oak construction retained; concept visualization" },
+    { "sku": "CR-04-01-03", "name": "Carry Day backpack", "category": "Carry", "primary": "/images/products/responsive/CR-04-01-03-1122.webp", "additional": "/images/products/gallery/CR-04-01-03-side.webp", "view": "side", "dimensions": [1254, 1254], "semanticReview": "rear view with matching shoulder straps and colorway; concept visualization" },
+    { "sku": "CR-04-04-03", "name": "Carry Luggage organizer", "category": "Carry", "primary": "/images/products/responsive/CR-04-04-03-1122.webp", "additional": "/images/products/gallery/CR-04-04-03-side.webp", "view": "side", "dimensions": [1254, 1254], "semanticReview": "closed exterior with matching mesh panel and pocket; concept visualization" }
+  ]
+}

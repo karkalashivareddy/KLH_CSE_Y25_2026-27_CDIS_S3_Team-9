@@ -1,0 +1,1208 @@
+﻿{
+    "schemaVersion":  1,
+    "kind":  "controlled-lighthouse-current-candidate",
+    "recordedDate":  "2027-01-02",
+    "candidate":  {
+                      "gitCommit":  "ff6530987c4e01c7ba2e9f3addd34248b548a2d7",
+                      "sourceFingerprint":  "edb5710633372bc3e65649665399665b93780f1aa53c7a00c52aa22734c4447b",
+                      "images":  {
+                                     "web":  "sha256:3c3f712b2fbb6917c164bf2ccf1092ccff82a1a1085bac5c1f20e39a39a2946f",
+                                     "api":  "sha256:48a6f6956d893080346a8c36e33dbe66976685b86a535660c7dce0262191c916"
+                                 },
+                      "applicationUrl":  "http://127.0.0.1:15180/"
+                  },
+    "runner":  {
+                   "name":  "Lighthouse",
+                   "version":  "13.9.1",
+                   "node":  "v24.19.0",
+                   "browser":  "Chrome/159.0.8154.113",
+                   "throttling":  "simulated mobile; desktop explicit unthrottled profile",
+                   "runsPerRouteDevice":  3,
+                   "retryLimit":  2,
+                   "routeList":  [
+                                     "/",
+                                     "/catalog",
+                                     "/cart",
+                                     "/checkout",
+                                     "/login",
+                                     "/register"
+                                 ],
+                   "formFactors":  [
+                                       "mobile",
+                                       "desktop"
+                                   ]
+               },
+    "counts":  {
+                   "routeDeviceGroups":  12,
+                   "validSamples":  36,
+                   "invalidInfrastructureAttempts":  0,
+                   "invalidReasonCounts":  {
+
+                                           }
+               },
+    "thresholds":  {
+                       "performance":  90,
+                       "accessibility":  95,
+                       "bestPractices":  95,
+                       "publicSeo":  95,
+                       "lcpMs":  2500,
+                       "cls":  0.1,
+                       "inpMs":  200
+                   },
+    "categoryAcceptance":  {
+                               "performance":  {
+                                                   "threshold":  90,
+                                                   "desktopPass":  18,
+                                                   "desktopFail":  0,
+                                                   "mobilePass":  5,
+                                                   "mobileFail":  13
+                                               },
+                               "accessibility":  {
+                                                     "threshold":  95,
+                                                     "passed":  36,
+                                                     "failed":  0
+                                                 },
+                               "bestPractices":  {
+                                                     "threshold":  95,
+                                                     "passed":  36,
+                                                     "failed":  0
+                                                 },
+                               "publicSeo":  {
+                                                 "threshold":  95,
+                                                 "passed":  36,
+                                                 "failed":  0
+                                             },
+                               "lcp":  {
+                                           "thresholdMs":  2500,
+                                           "mobileFailedRoutes":  [
+                                                                      "/catalog",
+                                                                      "/cart",
+                                                                      "/checkout"
+                                                                  ],
+                                           "desktopStatus":  "numeric samples reported; use route rows"
+                                       },
+                               "cls":  {
+                                           "threshold":  0.1,
+                                           "passed":  36,
+                                           "failed":  0
+                                       },
+                               "inp":  {
+                                           "status":  "UNMEASURED",
+                                           "reason":  "Navigation-only Lighthouse does not measure INP from real interactions or field data."
+                                       }
+                           },
+    "routeResults":  [
+                         {
+                             "formFactor":  "mobile",
+                             "route":  "/",
+                             "acceptedSamples":  3,
+                             "metrics":  {
+                                             "performance":  {
+                                                                 "samples":  [
+                                                                                 90,
+                                                                                 93,
+                                                                                 99
+                                                                             ],
+                                                                 "min":  90,
+                                                                 "median":  93,
+                                                                 "max":  99,
+                                                                 "range":  9
+                                                             },
+                                             "lcpMs":  {
+                                                           "samples":  [
+                                                                           1975.7618,
+                                                                           1982.748,
+                                                                           2052.078
+                                                                       ],
+                                                           "min":  1975.7618,
+                                                           "median":  1982.748,
+                                                           "max":  2052.078,
+                                                           "range":  76.3162
+                                                       },
+                                             "cls":  {
+                                                         "samples":  [
+                                                                         0,
+                                                                         0,
+                                                                         2.4E-05
+                                                                     ],
+                                                         "min":  0,
+                                                         "median":  0,
+                                                         "max":  2.4E-05,
+                                                         "range":  2.4E-05
+                                                     },
+                                             "tbtMs":  {
+                                                           "samples":  [
+                                                                           70,
+                                                                           293.2305,
+                                                                           365.313
+                                                                       ],
+                                                           "min":  70,
+                                                           "median":  293.2305,
+                                                           "max":  365.313,
+                                                           "range":  295.313
+                                                       },
+                                             "fcpMs":  {
+                                                           "samples":  [
+                                                                           925.7618,
+                                                                           1029.374,
+                                                                           1176.539
+                                                                       ],
+                                                           "min":  925.7618,
+                                                           "median":  1029.374,
+                                                           "max":  1176.539,
+                                                           "range":  250.7772
+                                                       }
+                                         },
+                             "sampleRows":  [
+                                                {
+                                                    "sample":  1,
+                                                    "performance":  90,
+                                                    "lcpMs":  1982.75,
+                                                    "cls":  0,
+                                                    "tbtMs":  365.31,
+                                                    "fcpMs":  1029.37
+                                                },
+                                                {
+                                                    "sample":  2,
+                                                    "performance":  99,
+                                                    "lcpMs":  1975.76,
+                                                    "cls":  0.000024,
+                                                    "tbtMs":  70,
+                                                    "fcpMs":  925.76
+                                                },
+                                                {
+                                                    "sample":  3,
+                                                    "performance":  93,
+                                                    "lcpMs":  2052.08,
+                                                    "cls":  0,
+                                                    "tbtMs":  293.23,
+                                                    "fcpMs":  1176.54
+                                                }
+                                            ],
+                             "gateStatus":  "PASS",
+                             "failures":  [
+
+                                          ]
+                         },
+                         {
+                             "formFactor":  "mobile",
+                             "route":  "/catalog",
+                             "acceptedSamples":  3,
+                             "metrics":  {
+                                             "performance":  {
+                                                                 "samples":  [
+                                                                                 78,
+                                                                                 80,
+                                                                                 81
+                                                                             ],
+                                                                 "min":  78,
+                                                                 "median":  80,
+                                                                 "max":  81,
+                                                                 "range":  3
+                                                             },
+                                             "lcpMs":  {
+                                                           "samples":  [
+                                                                           2879.7678,
+                                                                           2897.2214,
+                                                                           2937.3574
+                                                                       ],
+                                                           "min":  2879.7678,
+                                                           "median":  2897.2214,
+                                                           "max":  2937.3574,
+                                                           "range":  57.5896
+                                                       },
+                                             "cls":  {
+                                                         "samples":  [
+                                                                         0,
+                                                                         0,
+                                                                         0
+                                                                     ],
+                                                         "min":  0,
+                                                         "median":  0,
+                                                         "max":  0,
+                                                         "range":  0
+                                                     },
+                                             "tbtMs":  {
+                                                           "samples":  [
+                                                                           543.5,
+                                                                           598.5,
+                                                                           679.5
+                                                                       ],
+                                                           "min":  543.5,
+                                                           "median":  598.5,
+                                                           "max":  679.5,
+                                                           "range":  136
+                                                       },
+                                             "fcpMs":  {
+                                                           "samples":  [
+                                                                           1019.80535,
+                                                                           1032.44195,
+                                                                           1038.33935
+                                                                       ],
+                                                           "min":  1019.80535,
+                                                           "median":  1032.44195,
+                                                           "max":  1038.33935,
+                                                           "range":  18.534
+                                                       }
+                                         },
+                             "sampleRows":  [
+                                                {
+                                                    "sample":  1,
+                                                    "performance":  81,
+                                                    "lcpMs":  2897.22,
+                                                    "cls":  0,
+                                                    "tbtMs":  543.50,
+                                                    "fcpMs":  1019.81
+                                                },
+                                                {
+                                                    "sample":  2,
+                                                    "performance":  78,
+                                                    "lcpMs":  2879.77,
+                                                    "cls":  0,
+                                                    "tbtMs":  679.50,
+                                                    "fcpMs":  1032.44
+                                                },
+                                                {
+                                                    "sample":  3,
+                                                    "performance":  80,
+                                                    "lcpMs":  2937.36,
+                                                    "cls":  0,
+                                                    "tbtMs":  598.50,
+                                                    "fcpMs":  1038.34
+                                                }
+                                            ],
+                             "gateStatus":  "FAIL",
+                             "failures":  [
+                                              "performance",
+                                              "lcp"
+                                          ]
+                         },
+                         {
+                             "formFactor":  "mobile",
+                             "route":  "/cart",
+                             "acceptedSamples":  3,
+                             "metrics":  {
+                                             "performance":  {
+                                                                 "samples":  [
+                                                                                 78,
+                                                                                 80,
+                                                                                 83
+                                                                             ],
+                                                                 "min":  78,
+                                                                 "median":  80,
+                                                                 "max":  83,
+                                                                 "range":  5
+                                                             },
+                                             "lcpMs":  {
+                                                           "samples":  [
+                                                                           2762.683,
+                                                                           2797.0934,
+                                                                           2941.603
+                                                                       ],
+                                                           "min":  2762.683,
+                                                           "median":  2797.0934,
+                                                           "max":  2941.603,
+                                                           "range":  178.92
+                                                       },
+                                             "cls":  {
+                                                         "samples":  [
+                                                                         0,
+                                                                         0,
+                                                                         2E-06
+                                                                     ],
+                                                         "min":  0,
+                                                         "median":  0,
+                                                         "max":  2E-06,
+                                                         "range":  2E-06
+                                                     },
+                                             "tbtMs":  {
+                                                           "samples":  [
+                                                                           519,
+                                                                           626,
+                                                                           664.575375
+                                                                       ],
+                                                           "min":  519,
+                                                           "median":  626,
+                                                           "max":  664.575375,
+                                                           "range":  145.575375
+                                                       },
+                                             "fcpMs":  {
+                                                           "samples":  [
+                                                                           911.8415,
+                                                                           924.3015,
+                                                                           1038.64835
+                                                                       ],
+                                                           "min":  911.8415,
+                                                           "median":  924.3015,
+                                                           "max":  1038.64835,
+                                                           "range":  126.80685
+                                                       }
+                                         },
+                             "sampleRows":  [
+                                                {
+                                                    "sample":  1,
+                                                    "performance":  78,
+                                                    "lcpMs":  2941.60,
+                                                    "cls":  0.000002,
+                                                    "tbtMs":  664.58,
+                                                    "fcpMs":  924.30
+                                                },
+                                                {
+                                                    "sample":  2,
+                                                    "performance":  80,
+                                                    "lcpMs":  2797.09,
+                                                    "cls":  0,
+                                                    "tbtMs":  626.00,
+                                                    "fcpMs":  1038.65
+                                                },
+                                                {
+                                                    "sample":  3,
+                                                    "performance":  83,
+                                                    "lcpMs":  2762.68,
+                                                    "cls":  0,
+                                                    "tbtMs":  519,
+                                                    "fcpMs":  911.84
+                                                }
+                                            ],
+                             "gateStatus":  "FAIL",
+                             "failures":  [
+                                              "performance",
+                                              "lcp"
+                                          ]
+                         },
+                         {
+                             "formFactor":  "mobile",
+                             "route":  "/checkout",
+                             "acceptedSamples":  3,
+                             "metrics":  {
+                                             "performance":  {
+                                                                 "samples":  [
+                                                                                 81,
+                                                                                 82,
+                                                                                 88
+                                                                             ],
+                                                                 "min":  81,
+                                                                 "median":  82,
+                                                                 "max":  88,
+                                                                 "range":  7
+                                                             },
+                                             "lcpMs":  {
+                                                           "samples":  [
+                                                                           2688.763,
+                                                                           2771.2106,
+                                                                           2828.3086
+                                                                       ],
+                                                           "min":  2688.763,
+                                                           "median":  2771.2106,
+                                                           "max":  2828.3086,
+                                                           "range":  139.5456
+                                                       },
+                                             "cls":  {
+                                                         "samples":  [
+                                                                         0,
+                                                                         0,
+                                                                         0
+                                                                     ],
+                                                         "min":  0,
+                                                         "median":  0,
+                                                         "max":  0,
+                                                         "range":  0
+                                                     },
+                                             "tbtMs":  {
+                                                           "samples":  [
+                                                                           371.154625,
+                                                                           543.82235,
+                                                                           584
+                                                                       ],
+                                                           "min":  371.154625,
+                                                           "median":  543.82235,
+                                                           "max":  584,
+                                                           "range":  212.845375
+                                                       },
+                                             "fcpMs":  {
+                                                           "samples":  [
+                                                                           916.3553,
+                                                                           930.69075,
+                                                                           1000.32715
+                                                                       ],
+                                                           "min":  916.3553,
+                                                           "median":  930.69075,
+                                                           "max":  1000.32715,
+                                                           "range":  83.97185
+                                                       }
+                                         },
+                             "sampleRows":  [
+                                                {
+                                                    "sample":  1,
+                                                    "performance":  88,
+                                                    "lcpMs":  2688.76,
+                                                    "cls":  0,
+                                                    "tbtMs":  371.15,
+                                                    "fcpMs":  930.69
+                                                },
+                                                {
+                                                    "sample":  2,
+                                                    "performance":  82,
+                                                    "lcpMs":  2771.21,
+                                                    "cls":  0,
+                                                    "tbtMs":  543.82,
+                                                    "fcpMs":  916.36
+                                                },
+                                                {
+                                                    "sample":  3,
+                                                    "performance":  81,
+                                                    "lcpMs":  2828.31,
+                                                    "cls":  0,
+                                                    "tbtMs":  584.00,
+                                                    "fcpMs":  1000.33
+                                                }
+                                            ],
+                             "gateStatus":  "FAIL",
+                             "failures":  [
+                                              "performance",
+                                              "lcp"
+                                          ]
+                         },
+                         {
+                             "formFactor":  "mobile",
+                             "route":  "/login",
+                             "acceptedSamples":  3,
+                             "metrics":  {
+                                             "performance":  {
+                                                                 "samples":  [
+                                                                                 87,
+                                                                                 89,
+                                                                                 89
+                                                                             ],
+                                                                 "min":  87,
+                                                                 "median":  89,
+                                                                 "max":  89,
+                                                                 "range":  2
+                                                             },
+                                             "lcpMs":  {
+                                                           "samples":  [
+                                                                           910.7567,
+                                                                           913.3157,
+                                                                           915.2933
+                                                                       ],
+                                                           "min":  910.7567,
+                                                           "median":  913.3157,
+                                                           "max":  915.2933,
+                                                           "range":  4.5366
+                                                       },
+                                             "cls":  {
+                                                         "samples":  [
+                                                                         0,
+                                                                         0,
+                                                                         0
+                                                                     ],
+                                                         "min":  0,
+                                                         "median":  0,
+                                                         "max":  0,
+                                                         "range":  0
+                                                     },
+                                             "tbtMs":  {
+                                                           "samples":  [
+                                                                           425.671075,
+                                                                           441.310825,
+                                                                           526.176675
+                                                                       ],
+                                                           "min":  425.671075,
+                                                           "median":  441.310825,
+                                                           "max":  526.176675,
+                                                           "range":  100.5056
+                                                       },
+                                             "fcpMs":  {
+                                                           "samples":  [
+                                                                           910.7567,
+                                                                           913.3157,
+                                                                           915.2933
+                                                                       ],
+                                                           "min":  910.7567,
+                                                           "median":  913.3157,
+                                                           "max":  915.2933,
+                                                           "range":  4.5366
+                                                       }
+                                         },
+                             "sampleRows":  [
+                                                {
+                                                    "sample":  1,
+                                                    "performance":  89,
+                                                    "lcpMs":  913.32,
+                                                    "cls":  0,
+                                                    "tbtMs":  425.67,
+                                                    "fcpMs":  913.32
+                                                },
+                                                {
+                                                    "sample":  2,
+                                                    "performance":  89,
+                                                    "lcpMs":  910.76,
+                                                    "cls":  0,
+                                                    "tbtMs":  441.31,
+                                                    "fcpMs":  910.76
+                                                },
+                                                {
+                                                    "sample":  3,
+                                                    "performance":  87,
+                                                    "lcpMs":  915.29,
+                                                    "cls":  0,
+                                                    "tbtMs":  526.18,
+                                                    "fcpMs":  915.29
+                                                }
+                                            ],
+                             "gateStatus":  "FAIL",
+                             "failures":  [
+                                              "performance"
+                                          ]
+                         },
+                         {
+                             "formFactor":  "mobile",
+                             "route":  "/register",
+                             "acceptedSamples":  3,
+                             "metrics":  {
+                                             "performance":  {
+                                                                 "samples":  [
+                                                                                 87,
+                                                                                 90,
+                                                                                 90
+                                                                             ],
+                                                                 "min":  87,
+                                                                 "median":  90,
+                                                                 "max":  90,
+                                                                 "range":  3
+                                                             },
+                                             "lcpMs":  {
+                                                           "samples":  [
+                                                                           915.6521,
+                                                                           917.4133,
+                                                                           919.1307
+                                                                       ],
+                                                           "min":  915.6521,
+                                                           "median":  917.4133,
+                                                           "max":  919.1307,
+                                                           "range":  3.4786
+                                                       },
+                                             "cls":  {
+                                                         "samples":  [
+                                                                         0,
+                                                                         0,
+                                                                         0
+                                                                     ],
+                                                         "min":  0,
+                                                         "median":  0,
+                                                         "max":  0,
+                                                         "range":  0
+                                                     },
+                                             "tbtMs":  {
+                                                           "samples":  [
+                                                                           400.586975,
+                                                                           408.217325,
+                                                                           524.146675
+                                                                       ],
+                                                           "min":  400.586975,
+                                                           "median":  408.217325,
+                                                           "max":  524.146675,
+                                                           "range":  123.5597
+                                                       },
+                                             "fcpMs":  {
+                                                           "samples":  [
+                                                                           915.6521,
+                                                                           917.4133,
+                                                                           919.1307
+                                                                       ],
+                                                           "min":  915.6521,
+                                                           "median":  917.4133,
+                                                           "max":  919.1307,
+                                                           "range":  3.4786
+                                                       }
+                                         },
+                             "sampleRows":  [
+                                                {
+                                                    "sample":  1,
+                                                    "performance":  90,
+                                                    "lcpMs":  915.65,
+                                                    "cls":  0,
+                                                    "tbtMs":  400.59,
+                                                    "fcpMs":  915.65
+                                                },
+                                                {
+                                                    "sample":  2,
+                                                    "performance":  87,
+                                                    "lcpMs":  917.41,
+                                                    "cls":  0,
+                                                    "tbtMs":  524.15,
+                                                    "fcpMs":  917.41
+                                                },
+                                                {
+                                                    "sample":  3,
+                                                    "performance":  90,
+                                                    "lcpMs":  919.13,
+                                                    "cls":  0,
+                                                    "tbtMs":  408.22,
+                                                    "fcpMs":  919.13
+                                                }
+                                            ],
+                             "gateStatus":  "FAIL",
+                             "failures":  [
+                                              "performance"
+                                          ]
+                         },
+                         {
+                             "formFactor":  "desktop",
+                             "route":  "/",
+                             "acceptedSamples":  3,
+                             "metrics":  {
+                                             "performance":  {
+                                                                 "samples":  [
+                                                                                 100,
+                                                                                 100,
+                                                                                 100
+                                                                             ],
+                                                                 "min":  100,
+                                                                 "median":  100,
+                                                                 "max":  100,
+                                                                 "range":  0
+                                                             },
+                                             "lcpMs":  {
+                                                           "samples":  [
+                                                                           95.0684,
+                                                                           148.7175,
+                                                                           256.71935
+                                                                       ],
+                                                           "min":  95.0684,
+                                                           "median":  148.7175,
+                                                           "max":  256.71935,
+                                                           "range":  161.65095
+                                                       },
+                                             "cls":  {
+                                                         "samples":  [
+                                                                         0.000351,
+                                                                         0.000351,
+                                                                         0.000351
+                                                                     ],
+                                                         "min":  0.000351,
+                                                         "median":  0.000351,
+                                                         "max":  0.000351,
+                                                         "range":  0
+                                                     },
+                                             "tbtMs":  {
+                                                           "samples":  [
+                                                                           0,
+                                                                           0,
+                                                                           6
+                                                                       ],
+                                                           "min":  0,
+                                                           "median":  0,
+                                                           "max":  6,
+                                                           "range":  6
+                                                       },
+                                             "fcpMs":  {
+                                                           "samples":  [
+                                                                           93.6488,
+                                                                           148.7175,
+                                                                           179.8129
+                                                                       ],
+                                                           "min":  93.6488,
+                                                           "median":  148.7175,
+                                                           "max":  179.8129,
+                                                           "range":  86.1641
+                                                       }
+                                         },
+                             "sampleRows":  [
+                                                {
+                                                    "sample":  1,
+                                                    "performance":  100,
+                                                    "lcpMs":  148.72,
+                                                    "cls":  0.000351,
+                                                    "tbtMs":  0,
+                                                    "fcpMs":  148.72
+                                                },
+                                                {
+                                                    "sample":  2,
+                                                    "performance":  100,
+                                                    "lcpMs":  256.72,
+                                                    "cls":  0.000351,
+                                                    "tbtMs":  6,
+                                                    "fcpMs":  179.81
+                                                },
+                                                {
+                                                    "sample":  3,
+                                                    "performance":  100,
+                                                    "lcpMs":  95.07,
+                                                    "cls":  0.000351,
+                                                    "tbtMs":  0,
+                                                    "fcpMs":  93.65
+                                                }
+                                            ],
+                             "gateStatus":  "PASS",
+                             "failures":  [
+
+                                          ]
+                         },
+                         {
+                             "formFactor":  "desktop",
+                             "route":  "/catalog",
+                             "acceptedSamples":  3,
+                             "metrics":  {
+                                             "performance":  {
+                                                                 "samples":  [
+                                                                                 100,
+                                                                                 100,
+                                                                                 100
+                                                                             ],
+                                                                 "min":  100,
+                                                                 "median":  100,
+                                                                 "max":  100,
+                                                                 "range":  0
+                                                             },
+                                             "lcpMs":  {
+                                                           "samples":  [
+                                                                           261.64195,
+                                                                           331.3608,
+                                                                           374.49
+                                                                       ],
+                                                           "min":  261.64195,
+                                                           "median":  331.3608,
+                                                           "max":  374.49,
+                                                           "range":  112.84805
+                                                       },
+                                             "cls":  {
+                                                         "samples":  [
+                                                                         0.000201,
+                                                                         0.000201,
+                                                                         0.000201
+                                                                     ],
+                                                         "min":  0.000201,
+                                                         "median":  0.000201,
+                                                         "max":  0.000201,
+                                                         "range":  0
+                                                     },
+                                             "tbtMs":  {
+                                                           "samples":  [
+                                                                           29,
+                                                                           35.5,
+                                                                           38
+                                                                       ],
+                                                           "min":  29,
+                                                           "median":  35.5,
+                                                           "max":  38,
+                                                           "range":  9
+                                                       },
+                                             "fcpMs":  {
+                                                           "samples":  [
+                                                                           115.14195,
+                                                                           128.87,
+                                                                           136.8472
+                                                                       ],
+                                                           "min":  115.14195,
+                                                           "median":  128.87,
+                                                           "max":  136.8472,
+                                                           "range":  21.70525
+                                                       }
+                                         },
+                             "sampleRows":  [
+                                                {
+                                                    "sample":  1,
+                                                    "performance":  100,
+                                                    "lcpMs":  374.49,
+                                                    "cls":  0.000201,
+                                                    "tbtMs":  38,
+                                                    "fcpMs":  128.87
+                                                },
+                                                {
+                                                    "sample":  2,
+                                                    "performance":  100,
+                                                    "lcpMs":  261.64,
+                                                    "cls":  0.000201,
+                                                    "tbtMs":  35.50,
+                                                    "fcpMs":  115.14
+                                                },
+                                                {
+                                                    "sample":  3,
+                                                    "performance":  100,
+                                                    "lcpMs":  331.36,
+                                                    "cls":  0.000201,
+                                                    "tbtMs":  29.00,
+                                                    "fcpMs":  136.85
+                                                }
+                                            ],
+                             "gateStatus":  "PASS",
+                             "failures":  [
+
+                                          ]
+                         },
+                         {
+                             "formFactor":  "desktop",
+                             "route":  "/cart",
+                             "acceptedSamples":  3,
+                             "metrics":  {
+                                             "performance":  {
+                                                                 "samples":  [
+                                                                                 100,
+                                                                                 100,
+                                                                                 100
+                                                                             ],
+                                                                 "min":  100,
+                                                                 "median":  100,
+                                                                 "max":  100,
+                                                                 "range":  0
+                                                             },
+                                             "lcpMs":  {
+                                                           "samples":  [
+                                                                           221.82625,
+                                                                           238.8409,
+                                                                           279.3821
+                                                                       ],
+                                                           "min":  221.82625,
+                                                           "median":  238.8409,
+                                                           "max":  279.3821,
+                                                           "range":  57.55585
+                                                       },
+                                             "cls":  {
+                                                         "samples":  [
+                                                                         0.000201,
+                                                                         0.000201,
+                                                                         0.000201
+                                                                     ],
+                                                         "min":  0.000201,
+                                                         "median":  0.000201,
+                                                         "max":  0.000201,
+                                                         "range":  0
+                                                     },
+                                             "tbtMs":  {
+                                                           "samples":  [
+                                                                           0,
+                                                                           0.5,
+                                                                           22.5
+                                                                       ],
+                                                           "min":  0,
+                                                           "median":  0.5,
+                                                           "max":  22.5,
+                                                           "range":  22.5
+                                                       },
+                                             "fcpMs":  {
+                                                           "samples":  [
+                                                                           76.2803,
+                                                                           86.92175,
+                                                                           133.4607
+                                                                       ],
+                                                           "min":  76.2803,
+                                                           "median":  86.92175,
+                                                           "max":  133.4607,
+                                                           "range":  57.1804
+                                                       }
+                                         },
+                             "sampleRows":  [
+                                                {
+                                                    "sample":  1,
+                                                    "performance":  100,
+                                                    "lcpMs":  221.83,
+                                                    "cls":  0.000201,
+                                                    "tbtMs":  0,
+                                                    "fcpMs":  86.92
+                                                },
+                                                {
+                                                    "sample":  2,
+                                                    "performance":  100,
+                                                    "lcpMs":  238.84,
+                                                    "cls":  0.000201,
+                                                    "tbtMs":  22.50,
+                                                    "fcpMs":  76.28
+                                                },
+                                                {
+                                                    "sample":  3,
+                                                    "performance":  100,
+                                                    "lcpMs":  279.38,
+                                                    "cls":  0.000201,
+                                                    "tbtMs":  0.50,
+                                                    "fcpMs":  133.46
+                                                }
+                                            ],
+                             "gateStatus":  "PASS",
+                             "failures":  [
+
+                                          ]
+                         },
+                         {
+                             "formFactor":  "desktop",
+                             "route":  "/checkout",
+                             "acceptedSamples":  3,
+                             "metrics":  {
+                                             "performance":  {
+                                                                 "samples":  [
+                                                                                 100,
+                                                                                 100,
+                                                                                 100
+                                                                             ],
+                                                                 "min":  100,
+                                                                 "median":  100,
+                                                                 "max":  100,
+                                                                 "range":  0
+                                                             },
+                                             "lcpMs":  {
+                                                           "samples":  [
+                                                                           175.00665,
+                                                                           264.9195,
+                                                                           302.636725
+                                                                       ],
+                                                           "min":  175.00665,
+                                                           "median":  264.9195,
+                                                           "max":  302.636725,
+                                                           "range":  127.630075
+                                                       },
+                                             "cls":  {
+                                                         "samples":  [
+                                                                         0.000201,
+                                                                         0.000201,
+                                                                         0.000201
+                                                                     ],
+                                                         "min":  0.000201,
+                                                         "median":  0.000201,
+                                                         "max":  0.000201,
+                                                         "range":  0
+                                                     },
+                                             "tbtMs":  {
+                                                           "samples":  [
+                                                                           0,
+                                                                           5,
+                                                                           17
+                                                                       ],
+                                                           "min":  0,
+                                                           "median":  5,
+                                                           "max":  17,
+                                                           "range":  17
+                                                       },
+                                             "fcpMs":  {
+                                                           "samples":  [
+                                                                           90.71775,
+                                                                           113.83555,
+                                                                           130.58445
+                                                                       ],
+                                                           "min":  90.71775,
+                                                           "median":  113.83555,
+                                                           "max":  130.58445,
+                                                           "range":  39.8667
+                                                       }
+                                         },
+                             "sampleRows":  [
+                                                {
+                                                    "sample":  1,
+                                                    "performance":  100,
+                                                    "lcpMs":  175.01,
+                                                    "cls":  0.000201,
+                                                    "tbtMs":  0,
+                                                    "fcpMs":  113.84
+                                                },
+                                                {
+                                                    "sample":  2,
+                                                    "performance":  100,
+                                                    "lcpMs":  264.92,
+                                                    "cls":  0.000201,
+                                                    "tbtMs":  17.00,
+                                                    "fcpMs":  90.72
+                                                },
+                                                {
+                                                    "sample":  3,
+                                                    "performance":  100,
+                                                    "lcpMs":  302.64,
+                                                    "cls":  0.000201,
+                                                    "tbtMs":  5,
+                                                    "fcpMs":  130.58
+                                                }
+                                            ],
+                             "gateStatus":  "PASS",
+                             "failures":  [
+
+                                          ]
+                         },
+                         {
+                             "formFactor":  "desktop",
+                             "route":  "/login",
+                             "acceptedSamples":  3,
+                             "metrics":  {
+                                             "performance":  {
+                                                                 "samples":  [
+                                                                                 99,
+                                                                                 100,
+                                                                                 100
+                                                                             ],
+                                                                 "min":  99,
+                                                                 "median":  100,
+                                                                 "max":  100,
+                                                                 "range":  1
+                                                             },
+                                             "lcpMs":  {
+                                                           "samples":  [
+                                                                           12.023,
+                                                                           16.26925,
+                                                                           22.7557
+                                                                       ],
+                                                           "min":  12.023,
+                                                           "median":  16.26925,
+                                                           "max":  22.7557,
+                                                           "range":  10.7327
+                                                       },
+                                             "cls":  {
+                                                         "samples":  [
+                                                                         0.000201,
+                                                                         0.000201,
+                                                                         0.000201
+                                                                     ],
+                                                         "min":  0.000201,
+                                                         "median":  0.000201,
+                                                         "max":  0.000201,
+                                                         "range":  0
+                                                     },
+                                             "tbtMs":  {
+                                                           "samples":  [
+                                                                           75.5,
+                                                                           76,
+                                                                           94.5
+                                                                       ],
+                                                           "min":  75.5,
+                                                           "median":  76,
+                                                           "max":  94.5,
+                                                           "range":  19
+                                                       },
+                                             "fcpMs":  {
+                                                           "samples":  [
+                                                                           12.023,
+                                                                           16.26925,
+                                                                           22.7557
+                                                                       ],
+                                                           "min":  12.023,
+                                                           "median":  16.26925,
+                                                           "max":  22.7557,
+                                                           "range":  10.7327
+                                                       }
+                                         },
+                             "sampleRows":  [
+                                                {
+                                                    "sample":  1,
+                                                    "performance":  99,
+                                                    "lcpMs":  22.76,
+                                                    "cls":  0.000201,
+                                                    "tbtMs":  94.50,
+                                                    "fcpMs":  22.76
+                                                },
+                                                {
+                                                    "sample":  2,
+                                                    "performance":  100,
+                                                    "lcpMs":  16.27,
+                                                    "cls":  0.000201,
+                                                    "tbtMs":  76,
+                                                    "fcpMs":  16.27
+                                                },
+                                                {
+                                                    "sample":  3,
+                                                    "performance":  100,
+                                                    "lcpMs":  12.02,
+                                                    "cls":  0.000201,
+                                                    "tbtMs":  75.50,
+                                                    "fcpMs":  12.02
+                                                }
+                                            ],
+                             "gateStatus":  "PASS",
+                             "failures":  [
+
+                                          ]
+                         },
+                         {
+                             "formFactor":  "desktop",
+                             "route":  "/register",
+                             "acceptedSamples":  3,
+                             "metrics":  {
+                                             "performance":  {
+                                                                 "samples":  [
+                                                                                 100,
+                                                                                 100,
+                                                                                 100
+                                                                             ],
+                                                                 "min":  100,
+                                                                 "median":  100,
+                                                                 "max":  100,
+                                                                 "range":  0
+                                                             },
+                                             "lcpMs":  {
+                                                           "samples":  [
+                                                                           6.7018,
+                                                                           13.97335,
+                                                                           29.7316
+                                                                       ],
+                                                           "min":  6.7018,
+                                                           "median":  13.97335,
+                                                           "max":  29.7316,
+                                                           "range":  23.0298
+                                                       },
+                                             "cls":  {
+                                                         "samples":  [
+                                                                         0.000201,
+                                                                         0.000201,
+                                                                         0.000201
+                                                                     ],
+                                                         "min":  0.000201,
+                                                         "median":  0.000201,
+                                                         "max":  0.000201,
+                                                         "range":  0
+                                                     },
+                                             "tbtMs":  {
+                                                           "samples":  [
+                                                                           0,
+                                                                           62,
+                                                                           78.5
+                                                                       ],
+                                                           "min":  0,
+                                                           "median":  62,
+                                                           "max":  78.5,
+                                                           "range":  78.5
+                                                       },
+                                             "fcpMs":  {
+                                                           "samples":  [
+                                                                           6.7018,
+                                                                           13.97335,
+                                                                           29.7316
+                                                                       ],
+                                                           "min":  6.7018,
+                                                           "median":  13.97335,
+                                                           "max":  29.7316,
+                                                           "range":  23.0298
+                                                       }
+                                         },
+                             "sampleRows":  [
+                                                {
+                                                    "sample":  1,
+                                                    "performance":  100,
+                                                    "lcpMs":  29.73,
+                                                    "cls":  0.000201,
+                                                    "tbtMs":  62,
+                                                    "fcpMs":  29.73
+                                                },
+                                                {
+                                                    "sample":  2,
+                                                    "performance":  100,
+                                                    "lcpMs":  6.70,
+                                                    "cls":  0.000201,
+                                                    "tbtMs":  0,
+                                                    "fcpMs":  6.70
+                                                },
+                                                {
+                                                    "sample":  3,
+                                                    "performance":  100,
+                                                    "lcpMs":  13.97,
+                                                    "cls":  0.000201,
+                                                    "tbtMs":  78.5,
+                                                    "fcpMs":  13.97
+                                                }
+                                            ],
+                             "gateStatus":  "PASS",
+                             "failures":  [
+
+                                          ]
+                         }
+                     ],
+    "limitations":  [
+                        "INP is unmeasured because these navigation-only Lighthouse runs contain no real interaction or field trace.",
+                        "Mobile route thresholds fail for catalog, cart, checkout, login and register; home passes.",
+                        "No invalid infrastructure attempts were included in the 36 accepted samples."
+                    ]
+}

@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ApiError, changePassword, getCurrentUser, login as apiLogin, logout as apiLogout, register as apiRegister, updateProfile, type User } from './api'
-import { AuthContext, type AuthContextValue } from './auth-context'
+import { AuthActionsContext, AuthContext, AuthUserContext, type AuthContextValue } from './auth-context'
 import { clearAccountWishlistCache } from './lib/wishlist'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -8,6 +8,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
   const bootstrap = useRef<Promise<User> | null>(null)
   const authChanged = useRef(false)
+
+  const login = useCallback(async (input: Parameters<typeof apiLogin>[0]) => {
+    const authenticated = await apiLogin(input)
+    authChanged.current = true
+    setUser(authenticated)
+    return authenticated
+  }, [])
+  const register = useCallback((input: Parameters<typeof apiRegister>[0]) => apiRegister(input), [])
+  const rename = useCallback(async (input: { firstName: string; lastName: string }) => {
+    const updated = await updateProfile(input)
+    setUser((current) => current?.id === updated.id ? updated : current)
+    return updated
+  }, [])
+  const changePasswordAction = useCallback(async (current: string, replacement: string) => {
+    await changePassword(current, replacement)
+    authChanged.current = true
+    clearAccountWishlistCache()
+    setUser(null)
+    window.dispatchEvent(new Event('cloudresilience:logout'))
+  }, [])
+  const logout = useCallback(async () => {
+    await apiLogout()
+    authChanged.current = true
+    clearAccountWishlistCache()
+    setUser(null)
+    window.dispatchEvent(new Event('cloudresilience:logout'))
+  }, [])
+  const actions = useMemo(() => ({ login, register, rename, changePassword: changePasswordAction, logout }), [login, register, rename, changePasswordAction, logout])
 
   useEffect(() => {
     let active = true
@@ -29,36 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  const value = useMemo<AuthContextValue>(() => ({
-    user,
-    loading,
-    async login(input) {
-      const authenticated = await apiLogin(input)
-      authChanged.current = true
-      setUser(authenticated)
-      return authenticated
-    },
-    async register(input) { return apiRegister(input) },
-    async rename(input) {
-      const updated = await updateProfile(input)
-      setUser((current) => current?.id === updated.id ? updated : current)
-      return updated
-    },
-    async changePassword(current, replacement) {
-      await changePassword(current, replacement)
-      authChanged.current = true
-      clearAccountWishlistCache()
-      setUser(null)
-      window.dispatchEvent(new Event('cloudresilience:logout'))
-    },
-    async logout() {
-      await apiLogout()
-      authChanged.current = true
-      clearAccountWishlistCache()
-      setUser(null)
-      window.dispatchEvent(new Event('cloudresilience:logout'))
-    },
-  }), [user, loading])
+  const value = useMemo<AuthContextValue>(() => ({ user, loading, ...actions }), [user, loading, actions])
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={value}><AuthActionsContext.Provider value={actions}><AuthUserContext.Provider value={user}>{children}</AuthUserContext.Provider></AuthActionsContext.Provider></AuthContext.Provider>
 }

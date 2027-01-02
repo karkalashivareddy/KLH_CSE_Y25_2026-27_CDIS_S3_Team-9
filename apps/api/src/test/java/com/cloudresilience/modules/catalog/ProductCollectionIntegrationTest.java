@@ -14,6 +14,8 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
@@ -120,6 +122,57 @@ class ProductCollectionIntegrationTest {
                         .content(body("empty-edit", "Empty edit", true, List.of())))
                 .andExpect(status().isCreated()).andExpect(jsonPath("$.productCount").value(0))
                 .andExpect(jsonPath("$.products").isEmpty());
+    }
+
+    @Test
+    void collectionMembershipBackfillUsesOnlyPublishedProductsInMappedActiveCategories() throws Exception {
+        Map<String, String> mappedCategories = Map.ofEntries(
+                Map.entry("workspace-desk", "Workspace & Desk"),
+                Map.entry("technology-computing", "Technology & Computing"),
+                Map.entry("mobile-accessories", "Mobile Accessories"),
+                Map.entry("audio", "Audio"),
+                Map.entry("travel", "Travel"),
+                Map.entry("everyday-carry", "Everyday Carry"),
+                Map.entry("home-organization", "Home Organization"),
+                Map.entry("drinkware", "Drinkware"),
+                Map.entry("creative-tools", "Creative Tools"),
+                Map.entry("stationery", "Stationery"),
+                Map.entry("fitness-lifestyle", "Fitness & Lifestyle"),
+                Map.entry("lighting", "Lighting"));
+        UUID lightingProduct = null;
+        for (var entry : mappedCategories.entrySet()) {
+            UUID categoryId = UUID.randomUUID();
+            jdbc.update("INSERT INTO categories(id,name,slug,active) VALUES(?,?,?,true)", categoryId, entry.getValue(), entry.getKey());
+            UUID productId = UUID.randomUUID();
+            String sku = "COLL-BACKFILL-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase(java.util.Locale.ROOT);
+            jdbc.update("INSERT INTO products(id,sku,name,slug,price,currency,category_id,status) VALUES(?,?,?,?,?,'INR',?,'ACTIVE')",
+                    productId, sku, entry.getValue() + " fixture", sku.toLowerCase(java.util.Locale.ROOT), BigDecimal.TEN, categoryId);
+            if (entry.getKey().equals("lighting")) lightingProduct = productId;
+        }
+        UUID draftId = UUID.randomUUID();
+        String draftSku = "COLL-DRAFT-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase(java.util.Locale.ROOT);
+        jdbc.update("INSERT INTO products(id,sku,name,slug,price,currency,category_id,status) VALUES(?,?,?,?,?,'INR',?,'DRAFT')",
+                draftId, draftSku, "Unpublished workspace fixture", draftSku.toLowerCase(java.util.Locale.ROOT), BigDecimal.TEN,
+                jdbc.queryForObject("SELECT id FROM categories WHERE slug='workspace-desk'", UUID.class));
+
+        new ResourceDatabasePopulator(new ClassPathResource("db/migration/V31__backfill_published_product_collections.sql"))
+                .execute(jdbc.getDataSource());
+
+        Map<String, Integer> expected = Map.of("workspace-edit", 1, "technology-edit", 2, "audio-experience", 1,
+                "travel-essentials", 1, "everyday-carry", 1, "home-and-living", 2, "creative-studio", 2,
+                "wellbeing-edit", 1);
+        for (var entry : expected.entrySet()) {
+            mvc.perform(get("/api/v1/collections/{slug}", entry.getKey()))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.productCount").value(entry.getValue()))
+                    .andExpect(jsonPath("$.products.length()").value(entry.getValue()));
+        }
+        org.assertj.core.api.Assertions.assertThat(jdbc.queryForObject(
+                "SELECT count(*) FROM product_collection_items WHERE product_id=?", Integer.class, draftId)).isZero();
+        org.assertj.core.api.Assertions.assertThat(jdbc.queryForObject(
+                "SELECT count(*) FROM product_collection_items WHERE product_id=?", Integer.class, lightingProduct)).isZero();
+        org.assertj.core.api.Assertions.assertThat(jdbc.queryForObject(
+                "SELECT count(*) FROM product_collection_items pci JOIN product_collections pc ON pc.id=pci.collection_id WHERE pc.slug='workspace-edit' AND pci.position=0", Integer.class)).isEqualTo(1);
     }
 
     private UUID product(String sku, String name, String state) {

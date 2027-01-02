@@ -1,0 +1,40 @@
+﻿{
+    "schemaVersion":  1,
+    "kind":  "sanitized-gitleaks-finalization-summary",
+    "recordedAtUtc":  "2027-01-02T08:00:31Z",
+    "tool":  {
+                 "name":  "Gitleaks",
+                 "version":  "8.30.1"
+             },
+    "candidate":  {
+                      "branch":  "release/hardening",
+                      "sourceFingerprint":  "ba4760d1dd22b3191f637df8d0d09b897ea50884dbd3de845d4a8dd63543f0dc"
+                  },
+    "scans":  [
+                  {
+                      "scope":  "staged candidate changes",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "scannedBytes":  1964647,
+                      "findings":  0
+                  },
+                  {
+                      "scope":  "all available Git history",
+                      "status":  "PASS",
+                      "exitCode":  0,
+                      "commits":  173,
+                      "scannedBytes":  476496114,
+                      "findings":  0
+                  },
+                  {
+                      "scope":  "entire working tree including historical generated evidence",
+                      "status":  "INCOMPLETE",
+                      "exitCode":  1,
+                      "timeoutSeconds":  300,
+                      "scannedBytes":  2919889657,
+                      "findingsReportedInPartialScan":  0,
+                      "reason":  "context deadline exceeded; no complete result"
+                  }
+              ],
+    "scopeNote":  "The incomplete working-tree scan is not a pass. Staged candidate source and repository history scans completed with zero findings."
+}
